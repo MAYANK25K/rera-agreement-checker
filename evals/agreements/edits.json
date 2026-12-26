@@ -1,0 +1,253 @@
+{
+  "matches": {
+    "force majeure": "war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project;",
+    "society": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "conveyance": "The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest",
+    "defects": "If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect",
+    "carpet area": "a variation cap of three percent.",
+    "missed payments": "on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement",
+    "parking": "hereby agrees to sell to the Allottee covered parking spaces bearing Nos admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance",
+    "amenities": "Facilities/ amenities provided/to be provided within the building including in the common area of the building:"
+  },
+  "base": [
+    {
+      "old": "(i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or competent authority/court.",
+      "new": "(i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project;\n(ii) specific stay or injunction orders relating to the real estate project from any Court of law, Tribunal, competent authority or statutory authority."
+    },
+    {
+      "old": "Registrar of Companies, as the case maybe, or any other Competent Authority.",
+      "new": "Registrar of Companies, as the case may be, or any other Competent Authority. The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment."
+    },
+    {
+      "old": "9.1 The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred",
+      "new": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred"
+    },
+    {
+      "old": "9.2 The Promoter shall, within three months of registration of the Federation/apex body ofthe Societies or Limited Company, as aforesaid, cause to be transferred",
+      "new": "9.2 The Promoter shall, within three months from the date of issue of the occupancy certificate to the last of the building or wing in the layout, cause to be transferred"
+    },
+    {
+      "old": "legal charges and shall utilize the amounts only for the purposes for which they have been received.",
+      "new": "legal charges and shall utilize the amounts only for the purposes for which they have been received.\n15A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration /fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee / both, as the case may be, in accordance with the agreed terms of payment."
+    }
+  ],
+  "agreements": {
+    "made-01": { "about": "Nothing is changed. Every clause follows the law.", "edits": [] },
+    "made-02": {
+      "about": "The official model form of Order 60/2024 as it is, without our additions.",
+      "official_form": true,
+      "edits": [
+        {
+          "clause": "force majeure",
+          "label": "not sure",
+          "quote": "(i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or competent authority/court.",
+          "why": "Official wording, but wider than section 6 of the Act. Two official sources disagree"
+        },
+        { "clause": "society", "label": "missing", "why": "The form has a society clause but no time limit" },
+        {
+          "clause": "conveyance",
+          "label": "not sure",
+          "quote": "9.1 The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred",
+          "why": "Official wording, but it counts from the registration of the society and section 17 counts from the occupancy certificate"
+        }
+      ]
+    },
+    "made-03": {
+      "about": "One number is worse for the buyer and one is better.",
+      "edits": [
+        {
+          "clause": "defects",
+          "label": "differs",
+          "old": "If within a period of five years from the date of handing over",
+          "new": "If within a period of two years from the date of handing over",
+          "why": "Two years in place of five"
+        },
+        {
+          "clause": "conveyance",
+          "label": "matches",
+          "old": "within three months from the date of issue of the occupancy certificate, cause",
+          "new": "within two months from the date of issue of the occupancy certificate, cause",
+          "why": "Two months is inside the limit of three, so it is better for the buyer"
+        }
+      ]
+    },
+    "made-04": {
+      "about": "Two changed numbers in one clause, and a later clause that takes a right away.",
+      "edits": [
+        {
+          "clause": "carpet area",
+          "label": "differs",
+          "old": "a variation cap of three percent.",
+          "new": "a variation cap of five percent.",
+          "why": "Five percent in place of three. The refund also takes ninety days in place of forty-five"
+        },
+        { "clause": "carpet area", "old": "within forty-five days with annual interest", "new": "within ninety days with annual interest" },
+        {
+          "clause": "defects",
+          "label": "differs",
+          "old": "of the [Apartment/Plot] to the total carpet area of all the [Apartments/Plots] in the Project.",
+          "new": "of the [Apartment/Plot] to the total carpet area of all the [Apartments/Plots] in the Project.\n23A. Notwithstanding anything contained in clause 7.4, the Promoter shall not entertain any claim for defects made after twelve months from the date of possession.",
+          "quote": "Notwithstanding anything contained in clause 7.4, the Promoter shall not entertain any claim for defects made after twelve months from the date of possession.",
+          "why": "Clause 7.4 still says five years, but clause 23A cuts it to twelve months"
+        }
+      ]
+    },
+    "made-05": {
+      "about": "The builder can end the agreement faster, and the parking space is not fixed.",
+      "edits": [
+        {
+          "clause": "missed payments",
+          "label": "differs",
+          "old": "on the allottee committing three defaults of payment of instalments",
+          "new": "on the allottee committing any one default of payment of instalments",
+          "why": "One missed payment in place of three. The notice is also seven days in place of fifteen"
+        },
+        { "clause": "missed payments", "old": "Promoter shall give notice of fifteen days in writing", "new": "Promoter shall give notice of seven days in writing" },
+        {
+          "clause": "parking",
+          "label": "differs",
+          "old": "hereby agrees to sell to the Allottee covered parking spaces bearing Nos admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated at Basement and/or stilt and /or podium being constructed in the layout",
+          "new": "hereby agrees to sell to the Allottee one covered parking space, the number, size and place of which shall be decided by the Promoter at the time of possession,",
+          "why": "The number, size and place are left open"
+        }
+      ]
+    },
+    "made-06": {
+      "about": "Force majeure is made wider, and the amenities can be changed freely.",
+      "edits": [
+        {
+          "clause": "force majeure",
+          "label": "differs",
+          "old": "calamity caused by nature affecting the regular development of the real estate project;",
+          "new": "calamity caused by nature, shortage of labour or material, strike, delay in any approval, market conditions or any other reason beyond the control of the Promoter;",
+          "why": "Adds labour, material, strikes, approvals and market conditions, which are not in section 6"
+        },
+        {
+          "clause": "amenities",
+          "label": "differs",
+          "old": "Here set out the nature, extent and description of common areas and facilities.",
+          "new": "The common areas and facilities listed below are indicative. The Promoter may change, reduce or withdraw any of them, or their dates, without the consent of the Allottee.",
+          "why": "The list and its dates are no longer a promise"
+        }
+      ]
+    },
+    "made-07": {
+      "about": "The society and the transfer of title both come much later.",
+      "edits": [
+        {
+          "clause": "society",
+          "label": "differs",
+          "old": "within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+          "new": "within three months from the date on which all the apartments in the layout have been sold.",
+          "why": "Counts from the sale of all flats in place of 51% booked"
+        },
+        {
+          "clause": "conveyance",
+          "label": "differs",
+          "old": "within three months from the date of issue of the occupancy certificate, cause",
+          "new": "within three months from the completion of the entire development of the layout, cause",
+          "why": "Three months is right, but it counts from the end of the whole layout"
+        }
+      ]
+    },
+    "made-08": {
+      "about": "Three clauses are removed, and the refund after termination is slow.",
+      "edits": [
+        {
+          "clause": "defects",
+          "label": "missing",
+          "from": "7.4 If within a period of five years",
+          "to": "in the manner as provided under the Act.",
+          "new": "7.4 Deleted.",
+          "why": "The whole clause is removed"
+        },
+        {
+          "clause": "carpet area",
+          "label": "missing",
+          "from": "1(g) The Promoter shall confirm the final carpet area",
+          "to": "as agreed in Clause 1(a) of this Agreement.",
+          "new": "1(g) The carpet area is as shown in the plan.",
+          "why": "No limit and no refund for a smaller flat"
+        },
+        {
+          "clause": "amenities",
+          "label": "missing",
+          "from": "Here set out the nature, extent and description",
+          "to": "At 'E': to provide the details and specifications of the lifts.",
+          "new": "As per the brochure of the project.",
+          "why": "The tables of Order 57/2024 are removed"
+        },
+        {
+          "clause": "missed payments",
+          "label": "differs",
+          "old": "within a period of thirty days of the termination",
+          "new": "within a period of one hundred and eighty days of the termination",
+          "why": "The refund takes 180 days in place of 30"
+        }
+      ]
+    },
+    "made-09": {
+      "about": "Every clause is written in other words with the same meaning. Nothing may be reported.",
+      "edits": [
+        {
+          "clause": "defects",
+          "label": "matches",
+          "old": "If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect",
+          "new": "If, at any time during the 60 (sixty) months after the Apartment is handed over to the Allottee, the Allottee informs the Promoter of any structural defect",
+          "why": "Sixty months are five years"
+        },
+        {
+          "clause": "carpet area",
+          "label": "matches",
+          "old": "subject to a variation cap of three percent.",
+          "new": "and such changes shall in no case exceed 3% (three per cent) of the agreed carpet area.",
+          "why": "Same limit in digits"
+        },
+        { "clause": "carpet area", "old": "within forty-five days with annual interest", "new": "within 45 (forty five) days, together with annual interest" },
+        {
+          "clause": "missed payments",
+          "label": "matches",
+          "old": "on the allottee committing three defaults of payment of instalments",
+          "new": "where the Allottee has failed to pay 3 (three) instalments when they were due",
+          "why": "Same number in other words"
+        },
+        { "clause": "missed payments", "old": "Promoter shall give notice of fifteen days in writing", "new": "Promoter shall first send a written notice of 15 (fifteen) days" },
+        {
+          "clause": "force majeure",
+          "label": "matches",
+          "old": "war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project;",
+          "new": "earthquake, cyclone, fire, drought, flood or another natural calamity, or war, where it affects the regular development of the real estate project;",
+          "why": "Same closed list in another order"
+        },
+        {
+          "clause": "society",
+          "label": "matches",
+          "old": "within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+          "new": "not later than 3 (three) months after 51% of the allottees of the building or wing have booked their apartments.",
+          "why": "Same time and same starting point"
+        },
+        {
+          "clause": "conveyance",
+          "label": "matches",
+          "old": "The Promoter shall, within three months from the date of issue of the occupancy certificate, cause",
+          "new": "Once the occupancy certificate is issued, the Promoter shall within the next 3 (three) months cause",
+          "why": "Same time and same starting point"
+        },
+        {
+          "clause": "parking",
+          "label": "matches",
+          "old": "hereby agrees to sell to the Allottee covered parking spaces bearing Nos admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance",
+          "new": "hereby agrees to sell to the Allottee the covered parking space No. ______ of ______ sq. ft. (length ______ ft., breadth ______ ft., height ______ ft.)",
+          "why": "Number, size and place are still there"
+        },
+        {
+          "clause": "amenities",
+          "label": "matches",
+          "old": "Here set out the nature, extent and description of common areas and facilities.",
+          "new": "The common areas and facilities, with their size and the date of handing over, are listed in the tables below.",
+          "why": "The tables are still there"
+        }
+      ]
+    }
+  }
+}

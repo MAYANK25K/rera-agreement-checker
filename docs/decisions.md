@@ -53,3 +53,71 @@ Embedding and reranker models are tested on our own search questions in the sear
 Model pages, all Apache 2.0: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF , https://huggingface.co/unsloth/Qwen3.5-4B-GGUF ,
 https://huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF , https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF ,
 https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF , https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+
+## Phase 1: documents and labels (checked on 26 December 2026)
+
+**What we may use.** The copyright policy of MahaRERA allows free copies of its material if they are correct, not misleading,
+and name the source: https://www.maharera.maharashtra.gov.in/copyright-policy . So the page text in `data/text/` is in the
+repo, with MahaRERA named as the source. The PDFs are not: `data/get_docs.py` downloads them from the official links in
+`data/sources.csv` and stops if a file has changed. Eleven scanned orders were typed from the page images, some only in part.
+
+**Eight protected clauses.** Order 38/2022 names six. Order 54/2024 says the same about parking and Order 57/2024 about
+amenities. The quotes are in `data/protected.csv`.
+
+**Three months for the conveyance of a building in a layout.** Order 38/2022 page 5 prints "one month". The gazette of
+6 June 2019 says three months, section 17 of the Act says three months, and Order 4/2017 says that section 17 wins.
+We use three months. This is our reading and not legal advice.
+
+**One small plot or few flats: no registration.** The website FAQ (answers 4 and 5) asks for registration when only one limit is
+passed. Order 62/2024 page 3 says that 500 square meters or less, or eight flats or fewer, is enough alone. The order says the
+same as section 3(2)(a) of the Act, so we follow it. `data/replaced.csv` lists such old texts, and no label may
+rest on them. We found this only because a person rejected a label. Other orders on the official list may be missing too.
+
+**The official model agreement is not enough.** The form in Order 60/2024 allows more reasons for delay than section 6, gives
+no time limit for the society, and counts the conveyance from the registration of the society. An agreement with exactly this
+wording gets "not sure" or "missing" for these clauses, because the builder used the official form.
+
+**Agreements.**
+
+| Kind | Open | Hidden | Label comes from |
+|---|---|---|---|
+| Model agreement with known changes | 9 | 3 | The same list that makes the change |
+| Public blank agreements | 6 | 2 | Read clause by clause, with page and quote |
+
+- We made our own changed files because then the key is exact. They are cleaner than real ones, so we also need the public ones.
+- The project pages of MahaRERA need a browser and a script cannot fetch the files. We use copies on property websites of blank drafts.
+  We keep only link and hash in `evals/agreements/public.csv`, because these files are not ours to publish. A link can disappear.
+- **Where they come from and how we use them.** Each file has its link in the list. We quote single clauses with the page number, only to
+  test if a checker finds changed clauses. We do not republish the files, and we say nothing about the builder. If an owner asks us to
+  remove a link or a quote, we remove it: open an issue in this repo.
+- We use only the clauses of these agreements. No code skips the other pages yet. To read a full file, open its link in `evals/agreements/public.csv`.
+- Two of the first six files were removed again, because pages in them had a person's tax number and filled-in payments. `data/get_docs.py`
+  now stops when an agreement has a person's tax number, an Aadhaar number or a mobile number. It cannot see names or payment slips, so
+  somebody still has to read a new file in full. Our rule for "blank": no buyer names and no personal numbers.
+- Both removed files were redevelopment projects, where a society exists already. So this kind is not in the open test set now.
+
+**Ready-made labels from the web.** We looked for them and found nothing that answers our question: is this right under the
+rules of Maharashtra, and which sentence proves it?
+
+- https://huggingface.co/datasets/transitionGap/rera-india-prefered-dataset-prep-small : 280 rows with general answers. The rows we read have no official quote.
+- https://huggingface.co/datasets/Exploration-Lab/IL-TUR : Indian court texts, other tasks, no commercial use.
+- https://huggingface.co/datasets/theatticusproject/cuad : business contracts from the United States.
+
+We do use one public source: deviation reports. A builder must list what its agreement changes in the model agreement
+(Order 60/2024). These changes are real and not invented by us. The report says what was changed, not if it is allowed,
+so each change still gets its own label. Links are in `evals/agreements/deviations.csv`.
+
+**Tools, only for making and checking test data**
+
+| Tool | Version | Why | Source |
+|---|---|---|---|
+| pypdfium2 | 5.16.0, BSD and Apache | Gives page text with page numbers. This is not the final PDF reader; phase 3 compares those | https://pypi.org/project/pypdfium2/ |
+| fpdf2 | 2.9.0, LGPL | Writes the changed agreements as real PDF files | https://pypi.org/project/fpdf2/ |
+
+**What this does not prove**
+
+- A quote that exists can still prove only half of a label. Code cannot see this. In the check by hand this was the most common reason to reject a row
+  (`evals/results/label_check.csv`). After it, all questions and all labels of real agreements were read again with a stricter rule.
+- "Our documents do not settle it" can also mean that we do not have the right document. We use 17 papers, and the official list has many more.
+- The hidden labels were made before the stricter rule, and nobody has read them again. Else they would not be hidden.
+- The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.
