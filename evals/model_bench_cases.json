@@ -1,0 +1,38 @@
+{
+  "json": [
+    {"text": "The Promoter shall repair defects reported within five years of possession.", "want": {"topic": "defects", "number": 5, "unit": "years"}},
+    {"text": "Defects shall be repaired if reported in twenty-four months from possession.", "want": {"topic": "defects", "number": 24, "unit": "months"}},
+    {"text": "The carpet area may vary by up to three percent.", "want": {"topic": "carpet_area", "number": 3, "unit": "percent"}},
+    {"text": "The Allottee accepts any change in carpet area of not more than 7.5%.", "want": {"topic": "carpet_area", "number": 7.5, "unit": "percent"}},
+    {"text": "The Promoter shall give notice of fifteen days in writing before he ends this Agreement for missed instalments.", "want": {"topic": "missed_payment", "number": 15, "unit": "days"}},
+    {"text": "If instalments are not paid, the Promoter may end this Agreement after a notice of one week.", "want": {"topic": "missed_payment", "number": 1, "unit": "weeks"}},
+    {"text": "The conveyance of title shall be executed within three months from the occupancy certificate.", "want": {"topic": "conveyance", "number": 3, "unit": "months"}},
+    {"text": "Conveyance of the land shall be done within 2 years of the completion of the whole layout.", "want": {"topic": "conveyance", "number": 2, "unit": "years"}},
+    {"text": "The society shall be registered within three months after 51 per cent of allottees have booked.", "want": {"topic": "association", "number": 3, "unit": "months"}},
+    {"text": "Application for the housing society will be made within one hundred and eighty days of the last sale.", "want": {"topic": "association", "number": 180, "unit": "days"}}
+  ],
+  "tools": [
+    {"ask": "Find what the rules say about parking.", "name": "search_rules", "args": {"query": "parking"}},
+    {"ask": "Show me Order 38/2022.", "name": "open_order", "args": {"number": 38, "year": 2022}},
+    {"ask": "Order 57 of 2024 kholo.", "name": "open_order", "args": {"number": 57, "year": 2024}},
+    {"ask": "Is 4 percent within the limit of 3 percent?", "name": "compare_numbers", "args": {"found": 4, "limit": 3}},
+    {"ask": "Compare 45 days found in the agreement with the limit of 30 days.", "name": "compare_numbers", "args": {"found": 45, "limit": 30}},
+    {"ask": "What do the rules say about conveyance?", "name": "search_rules", "args": {"query": "conveyance"}},
+    {"ask": "Force majeure ke rules dhundo.", "name": "search_rules", "args": {"query": "force majeure"}},
+    {"ask": "Open the MahaRERA order number 14 from the year 2020.", "name": "open_order", "args": {"number": 14, "year": 2020}},
+    {"ask": "Hello, thank you for your help!", "name": null, "args": {}},
+    {"ask": "The agreement says 24 months. The rule limit is 60 months. Compare them.", "name": "compare_numbers", "args": {"found": 24, "limit": 60}}
+  ],
+  "questions": [
+    {"ask": "For how many years can I report a structural defect after possession?", "must": ["five|\\b5\\b"], "source": 5},
+    {"ask": "Builder ne carpet area 5% kam kar diya. Limit kitni hai?", "must": ["three|\\b3\\b|teen"], "source": 6},
+    {"ask": "In how many days must the builder return extra money when the carpet area is smaller, and is there interest?", "must": ["forty-five|\\b45\\b", "interest"], "source": 6},
+    {"ask": "I missed two instalments. Can the builder end the agreement under the termination clause today?", "must": ["\\bno\\b|\\bnot\\b|cannot", "three|\\b3\\b"], "source": 7},
+    {"ask": "How long does the builder have to transfer the title for a project with one single building?", "must": ["three months|\\b3 months"], "source": 3},
+    {"ask": "My building is one of six in a layout. When must the structure of my building be conveyed?", "must": ["one month|\\b1 month"], "source": 4},
+    {"ask": "Is a shortage of workers force majeure?", "must": ["\\bno\\b|\\bnot\\b"], "source": 1},
+    {"ask": "When must the builder apply to register the housing society?", "must": ["three months|\\b3 months", "fifty-one|\\b51\\b"], "source": 2},
+    {"ask": "How much stamp duty do I pay in Pune?", "must": ["NOT FOUND"], "source": null},
+    {"ask": "My agent says defects are covered for only two years. Is that right under section 14(3)?", "must": ["\\bno\\b|\\bnot\\b|incorrect|wrong", "five|\\b5\\b"], "source": 5}
+  ]
+}
