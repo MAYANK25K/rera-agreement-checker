@@ -37,35 +37,43 @@ Both use the same local model (Qwen3.5 9B on a laptop, 32,768 tokens of context)
 
 - A, no search: the 12 smallest documents go into the prompt for every question. The Act, the 2017 rules and the website FAQ do not fit, so they are left out.
 - B, simple search: all 17 documents cut into pieces of 1,000 letters, one embedding model (qwen3-embedding 0.6B), the 5 closest pieces go into the prompt.
+- C, added in phase 4: pieces cut by clause (phase 3), meaning search (phase 4) with a text budget of 1,500 tokens, and no call to the model when the best cosine is under 0.566, with the answer "I did not find this".
+  The judge and the code checks are the same as for A and B.
 
 A second model from another maker (Gemma 4 12B) judges each answer pass or fail against the facts in the label.
 Code decides first when an answer says "I did not find this" although the documents have the answer.
 
 <!-- starting points: start -->
-| Score | A: no search | B: simple search |
-|---|---|---|
-| Right answers (judge, then code) | 53/110 | 46/110 |
-| Said 'I did not find this' when the answer is not there | 9/10 | 10/10 |
-| Said 'I did not find this' when the answer is there | 21/100 | 29/100 |
-| Median seconds per question | 6.3 | 5.8 |
-| Slowest 5 in 100, seconds | 15.4 | 11.2 |
-| Mean prompt tokens | 28063 | 1392 |
-| Recall@5: mean share of the right pieces in the top 5 | - | 0.255 |
-| Questions with at least one right piece in the top 5 | - | 38/98 |
-| MRR (search only) | - | 0.255 |
+| Score | A: no search | B: simple search | C: clause pieces and limit |
+|---|---|---|---|
+| Right answers (judge, then code) | 53/110 | 46/110 | 50/110 |
+| Said 'I did not find this' when the answer is not there | 9/10 | 10/10 | 10/10 |
+| Said 'I did not find this' when the answer is there | 21/100 | 29/100 | 33/100 |
+| Median seconds per question | 6.3 | 5.8 | 5.8 |
+| Slowest 5 in 100, seconds | 15.4 | 11.2 | 13.67 |
+| Mean prompt tokens | 28063 | 1392 | 1466 |
+| Questions stopped by the 'not found' limit, with no model call | - | - | 22 |
+| Whole label quote in the text sent to the model | - | - | 30/98 |
+| Recall@5: mean share of the right pieces in the top 5 | - | 0.255 | - |
+| Questions with at least one right piece in the top 5 | - | 38/98 | - |
+| MRR (search only) | - | 0.255 | - |
 
-| Group | A | B |
-|---|---|---|
-| exact number | 5/20 | 7/20 |
-| normal words | 6/20 | 5/20 |
-| hinglish | 8/15 | 8/15 |
-| two documents | 8/15 | 6/15 |
-| old against new | 5/10 | 4/10 |
-| not in the documents | 10/10 | 10/10 |
-| trick | 8/10 | 6/10 |
-| sources disagree | 3/10 | 0/10 |
+| Group | A | B | C |
+|---|---|---|---|
+| exact number | 5/20 | 7/20 | 11/20 |
+| normal words | 6/20 | 5/20 | 6/20 |
+| hinglish | 8/15 | 8/15 | 5/15 |
+| two documents | 8/15 | 6/15 | 6/15 |
+| old against new | 5/10 | 4/10 | 4/10 |
+| not in the documents | 10/10 | 10/10 | 10/10 |
+| trick | 8/10 | 6/10 | 6/10 |
+| sources disagree | 3/10 | 0/10 | 2/10 |
 
-A has 7 more right answers than B. The likely range from resampling the questions is -3.6 to 16.4 points, so the gap is not proven.
+A has +7 right answers against B. The likely range from resampling the questions is -3.6 to 16.4 points, so the gap is not proven.
+C has +4 right answers against B. The likely range from resampling the questions is -6.4 to 13.6 points, so the gap is not proven.
+C has -3 right answers against A. The likely range from resampling the questions is -13.6 to 8.2 points, so the gap is not proven.
+
+The limit stopped 22 questions: 8 that the documents cannot answer (B refused those anyway) and 14 that they can answer. Of those 14, C has 1 right and B has 8. C without the limit has not been run, so the effect of the limit alone is not measured.
 
 Causes in 20 failures of A that we read: 13 source left out, 4 wrong reading of a given text, 2 judge too strict, 1 conflict not named.
 Causes in 20 failures of B that we read: 15 search missed the right piece, 3 wrong reading of a given text, 1 piece cut the rule in half, 1 conflict not named.
@@ -227,7 +235,12 @@ What we found:
 - The replaced documents are left out of search, as in phase 3. The old rules are what the "old against new" questions
   ask about, so phase 6 must bring them back with dates and "replaced by".
 - With 3,000 tokens, clause pieces are no better than fixed pieces. The gain is real only when the room is small.
-- We did not measure right answers with the new pieces. The cut was chosen by the quotes that reach the model.
+- C has 50 right answers of 110, against 46 for B and 53 for A. No gap is proven, so phase 4 did not make the answers better
+  by a size that we can tell from luck. The judge for C is the same Gemma 4 12B, and its mistakes are not measured yet (phase 8).
+- The limit for "not found" has no win so far. B refused all 10 questions outside the documents without any limit. The limit stopped 14 questions
+  that the documents answer, and C got 1 of them right where B got 8. We did not run C without the limit, so we cannot say
+  how much of that is the limit and how much is the new pieces and search. Phase 5 decides whether the limit stays.
+- Hinglish fell from 8 of 15 (B) to 5 of 15 (C). The limit stopped five of the Hinglish questions, and four of them (q-041, q-042, q-043, q-049) were right in B.
 - Seven label quotes are longer than what fits in one clause piece at the 2,000-letter limit, so no piece holds them whole.
 - Docling drops the hyphen of "sub-section" at a line end, and its OCR cannot read Marathi. A Marathi page is
   marked "please check" and nothing more.

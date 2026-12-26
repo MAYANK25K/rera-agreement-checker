@@ -148,3 +148,10 @@ Why:           not known. The gaps are +3 and +9 (bge-m3, ranges -6.1 to 12.2 an
 What I changed: nothing
 Before, after: every likely range includes 0
 Decision:      removed for now. The 98 questions are too few to settle gaps of this size. Phase 5 looks at bge-m3 again, with the reranker, and phase 6 at the context line, with the router. Many ways were tried on the same questions, so the best one looks better than it is
+
+## 22. Starting point C: clause pieces, meaning search and a limit
+What I saw:    C answers 50 of 110 questions right, B 46 and A 53 (Gemma 4 12B judge, then code). Against B: +4, likely range -6.4 to 13.6 points. Against A: -3, range -13.6 to 8.2. Exact number questions went from 7 of 20 (B) to 11 of 20, Hinglish from 8 of 15 to 5 of 15
+Why:           the limit stopped 22 questions with no model call. 8 of them cannot be answered from the documents, and B refused those anyway. 14 can be answered: C got 1 of them right, B got 8. 5 of the stopped questions are Hinglish, and 4 of those were right in B. We did not measure why Hinglish questions fall under the limit more often
+What I changed: nothing yet. C was run once with the limit on. C without the limit was not run, so we do not know how much of the loss is the limit and how much is the new pieces and search
+Before, after: refused outside 10 of 10 (limit stopped 8, model 2), refused inside 33 of 100 (B 29, A 21), quote reached 30 of 98, median 5.8 s, mean prompt 1466 tokens
+Decision:      not proven either way. Phase 4 did not make right answers better. The limit is not a win and stays open: the test "same C, limit off, same questions" is still to be run, and phase 5 decides whether the limit stays. Judge mistakes are not measured yet (phase 8)

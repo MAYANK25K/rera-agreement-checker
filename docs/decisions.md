@@ -247,3 +247,5 @@ transaction, makes the vectors again, and rolls back, so the stored pieces do no
 
 **Embedding models are not changed.** bge-m3 is ahead at 3,000 tokens but not proven and worse on Hinglish at 1,500. Its milliseconds
 in the table are not comparable: its search runs in Python, the others in the database.
+
+**Starting point C is judged, and the limit is not a win.** C (clause pieces, meaning search, 1,500 tokens, no model call under cosine 0.566) was marked by the same judge and the same code checks as A and B. Right answers: C 50, B 46, A 53 of 110. C against B +4 (likely range -6.4 to 13.6 points) and C against A -3 (-13.6 to 8.2), so nothing is proven, and the pieces, the search and the limit together did not improve the answers by more than luck. The limit stopped 14 questions that the documents answer, and B got 8 of those right where C got 1. B refused all 10 outside questions without any limit. The test "C with the limit off" is open, so the limit stays only until phase 5 shows what it does alone. The limit was chosen on all questions, so its numbers on this run are too good, not too bad.
