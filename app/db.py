@@ -3,6 +3,7 @@
 Run by hand after the page text changes: uv run python -m app.db (needs docker compose up -d db).
 Each piece keeps its document, clause, page, date, version and hash. Old pieces of a changed or
 removed document are deleted in the same step, so a search can never find a rule that is gone.
+Then every new piece gets its vector (embed_missing), and VACUUM makes the BM25 scores match the rows.
 """
 
 import hashlib
@@ -13,9 +14,12 @@ from pathlib import Path
 import psycopg
 
 from app.cut import clause_pieces
+from app.llm import embed
 from data.get_docs import DATA, read_pages
 
 SCHEMA = Path(__file__).parent / "schema.sql"
+# Pieces sent to the embedding model in one request.
+BATCH = 32
 # The cut that makes the pieces. A new cut must change this, so every document is cut again.
 VERSION = "clause-1"
 
@@ -72,6 +76,23 @@ def remove_document(conn, doc):
     conn.execute("DELETE FROM documents WHERE id = %s", (doc,))
 
 
+def embed_missing(conn):
+    """Write a vector for every piece that has none, and return how many. A piece that was
+    just stored has none, so this is the second step after save_document."""
+    rows = conn.execute(
+        "SELECT id, text FROM pieces WHERE embedding IS NULL ORDER BY id"
+    ).fetchall()
+    for start in range(0, len(rows), BATCH):
+        batch = rows[start : start + BATCH]
+        vectors = embed([text for _, text in batch])
+        for (piece_id, _), vector in zip(batch, vectors, strict=True):
+            # pgvector reads the text form "[0.1, 0.2, ...]", so no extra library is needed.
+            conn.execute(
+                "UPDATE pieces SET embedding = %s::vector WHERE id = %s", (str(vector), piece_id)
+            )
+    return len(rows)
+
+
 def main():
     from evals.check_labels import read_rows
 
@@ -85,6 +106,9 @@ def main():
         for doc, source in sources.items():
             written = save_document(conn, source, read_pages(DATA / "text" / f"{doc}.txt"))
             print(doc, f"{written} pieces written" if written else "unchanged")
+        print(embed_missing(conn), "pieces got a vector")
+        # Deleted and replaced rows keep counting in the BM25 scores until a VACUUM (docs/fixes.md).
+        conn.execute("VACUUM pieces")
 
 
 if __name__ == "__main__":

@@ -50,6 +50,7 @@ def count_tokens(text):
     return len(post(f"{base}/tokenize", {"content": text})["tokens"])
 
 
-def embed(texts):
-    """Return one vector for each text."""
-    return post(f"{EMBED_URL}/api/embed", {"model": EMBED_MODEL, "input": texts})["embeddings"]
+def embed(texts, model=None):
+    """Return one vector for each text. `model` is for comparing embedding models."""
+    body = {"model": model or EMBED_MODEL, "input": texts}
+    return post(f"{EMBED_URL}/api/embed", body)["embeddings"]
