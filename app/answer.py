@@ -1,0 +1,37 @@
+"""Writes an answer to a question from numbered texts.
+
+evals/run.py calls it for both starting points: A gives whole documents, B gives five
+found pieces. The prompt is the same for both, so only the texts differ between them.
+"""
+
+from pathlib import Path
+
+from app.llm import chat
+
+PROMPT_FILE = Path(__file__).parent / "prompts" / "answer.txt"
+VERSION, RULES = PROMPT_FILE.read_text(encoding="utf-8").split("\n", 1)
+NOT_FOUND = "I did not find this"
+
+
+def numbered(texts):
+    """Turn pieces into "[1] act-2016, page 14" blocks that the answer can point to."""
+    blocks = [f"[{n}] {t['doc']}, page {t['page']}\n{t['text']}" for n, t in enumerate(texts, 1)]
+    return "\n\n".join(blocks)
+
+
+def messages(question, texts):
+    # The texts come first and the question last. For A the long start of the prompt is then
+    # the same for every question, and the server can reuse its work on it.
+    return [
+        {"role": "system", "content": f"{RULES}\nTexts:\n\n{numbered(texts)}"},
+        {"role": "user", "content": question},
+    ]
+
+
+def answer(question, texts):
+    """Return the answer text and the token counts."""
+    return chat(messages(question, texts))
+
+
+def refused(text):
+    return NOT_FOUND.lower() in text.lower()

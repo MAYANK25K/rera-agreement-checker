@@ -43,3 +43,24 @@ Why:           we looked for buyer names only
 What I changed: removed both, took two others, and the download stops when it finds personal numbers (`data/get_docs.py`)
 Before, after: the check stops at the first file. It does not find the payments in the second one, so reading stays necessary
 Decision:      kept
+
+## 7. A right piece could be counted as wrong
+What I saw:    a test piece that held 34 letters of a label quote was not counted as a right piece
+Why:           the check tried only every 10th starting letter of the quote, so an overlap of up to 39 letters could be missed
+What I changed: it tries every starting letter (`evals/run.py`, `is_right`)
+Before, after: the new test failed on the old check and passes now. No search score had been measured with the old check
+Decision:      kept
+
+## 8. The judge passed answers that only said "not found"
+What I saw:    22 refusals got a pass although the documents have the answer (13 in starting point A, 9 in B)
+Why:           the judge's prompt has a rule for questions without an answer, and the judge used it for other questions too
+What I changed: code decides these refusals before the judge is asked (`evals/judge.py`, `verdict`)
+Before, after: A 66 to 53 of 110, B 55 to 46 of 110. The first verdicts are in commit 49179f4 of this phase's pull request. A refusal in other words can still pass: q-012 does in both
+Decision:      kept
+
+## 9. The two starting points fail for different reasons
+What I saw:    20 failures of each were read and given one cause each (`evals/results/phase-2-failures.csv`). In A, 13 of 20 had their source document left out of the prompt. In B, 15 of 20 had no right piece in the top 5
+Why:           A has room for 12 small documents only, so the Act, the 2017 rules and the FAQ never reach the model. B's search finds the right piece for only a quarter of the questions (Recall@5 0.255), and pieces of 1,000 letters cut rules in half (q-059 ends at "and the plan s")
+What I changed: nothing in the app. These are the scores to beat. A resampling check was added (`evals/metrics.py`, `bootstrap_gap`), because A is 7 answers ahead and that can be luck
+Before, after: A 53 of 110, B 46 of 110. The likely range of the gap A minus B is -3.6 to 16.4 points, so A is not proven better. In both, some answers read the right text and drew the wrong result (A 4, B 3 of the 20)
+Decision:      the biggest group is "the right text never reached the model". Phase 3 (cut at clauses) and phase 4 (search by words and meaning) work on it first

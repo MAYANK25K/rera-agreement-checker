@@ -1,18 +1,22 @@
-"""Writes the numbers about our labels into the README.
+"""Writes the numbers about our labels and our starting points into the README.
 
-Run by hand after a label file changes: uv run python -m evals.fill_readme. It counts the rows in
-the label files, so nobody types a number and the README cannot drift away from the data.
+Run by hand after a label or result file changes: uv run python -m evals.fill_readme. It counts
+the rows in those files, so nobody types a number and the README cannot drift away from the data.
 """
 
+import json
 import re
 from collections import Counter
 from pathlib import Path
 
 from evals.check_labels import read_rows
+from evals.metrics import bootstrap_gap
 
 EVALS = Path(__file__).parent
 README = EVALS.parent / "README.md"
+RESULTS = EVALS / "results"
 START, END = "<!-- label numbers: start -->", "<!-- label numbers: end -->"
+SCORES_START, SCORES_END = "<!-- starting points: start -->", "<!-- starting points: end -->"
 AGREEMENTS = {
     "made": "Agreements that we changed ourselves",
     "public_labels": "Public blank agreements",
@@ -46,9 +50,66 @@ def label_numbers():
     return "\n".join(lines)
 
 
+def score_table(a, b):
+    """One row per score, one column per starting point."""
+    names = [
+        ("right", "Right answers (judge, then code)"),
+        ("refused_outside_documents", "Said 'I did not find this' when the answer is not there"),
+        ("refused_inside_documents", "Said 'I did not find this' when the answer is there"),
+        ("median_seconds", "Median seconds per question"),
+        ("slowest_5_percent_seconds", "Slowest 5 in 100, seconds"),
+        ("mean_prompt_tokens", "Mean prompt tokens"),
+        ("recall_at_5", "Recall@5 (search only)"),
+        ("mrr", "MRR (search only)"),
+    ]
+    lines = ["| Score | A: no search | B: simple search |", "|---|---|---|"]
+    lines += [f"| {title} | {a.get(k, '-')} | {b.get(k, '-')} |" for k, title in names]
+    lines += ["", "| Group | A | B |", "|---|---|---|"]
+    lines += [f"| {g} | {n} | {b['right_by_group'][g]} |" for g, n in a["right_by_group"].items()]
+    return lines
+
+
+def luck_line(a_rows, b_rows):
+    """Says whether the gap in right answers is more than resampling luck."""
+    # Sorted by id, so place n is the same question on both sides.
+    right = [
+        [int(r["verdict"]["pass"]) for r in sorted(rows, key=by_id)] for rows in (a_rows, b_rows)
+    ]
+    low, high = bootstrap_gap(*right)
+    gap = sum(right[0]) - sum(right[1])
+    verdict = "so the gap is not proven" if low <= 0 <= high else "so the gap is more than luck"
+    return (
+        f"A has {gap} more right answers than B. The likely range from resampling the questions "
+        f"is {low * 100:.1f} to {high * 100:.1f} points, {verdict}."
+    )
+
+
+def score_numbers():
+    a, b = (json.loads((RESULTS / f"phase-2-{s}.json").read_text(encoding="utf-8")) for s in "ab")
+    lines = score_table(a["totals"], b["totals"])
+    lines += ["", luck_line(a["rows"], b["rows"]), ""]
+    read = read_rows(RESULTS / "phase-2-failures.csv")
+    for start in "ab":
+        causes = Counter(row["cause"] for row in read if row["start"] == start)
+        found = ", ".join(f"{n} {cause}" for cause, n in causes.most_common())
+        lines.append(
+            f"Causes in {causes.total()} failures of {start.upper()} that we read: {found}."
+        )
+    return "\n".join(lines)
+
+
+def by_id(row):
+    return row["id"]
+
+
+def replace(text, start, end, body):
+    new = f"{start}\n{body}\n{end}"
+    return re.sub(f"{start}.*?{end}", lambda _: new, text, flags=re.DOTALL)
+
+
 def fill(text):
-    new = f"{START}\n{label_numbers()}\n{END}"
-    return re.sub(f"{START}.*?{END}", lambda _: new, text, flags=re.DOTALL)
+    text = replace(text, START, END, label_numbers())
+    return replace(text, SCORES_START, SCORES_END, score_numbers())
 
 
 if __name__ == "__main__":
