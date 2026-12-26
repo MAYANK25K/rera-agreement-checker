@@ -82,6 +82,11 @@ wording gets "not sure" or "missing" for these clauses, because the builder used
 - We made our own changed files because then the key is exact. They are cleaner than real ones, so we also need the public ones.
 - The project pages of MahaRERA need a browser and a script cannot fetch the files. We use copies on property websites of blank drafts.
   We keep only link and hash in `evals/agreements/public.csv`, because these files are not ours to publish. A link can disappear.
+- **Where they come from and how we use them.** Each file has its link in the list. We quote single clauses with the page number, only to
+  test if a checker finds changed clauses. We do not republish the files, and we say nothing about the builder. If an owner asks us to
+  remove a link or a quote, we remove it: open an issue in this repo.
+- One file (public-05) has a page with filled-in payment lines and no buyer name. We keep the file for its clauses. That page (56) is never
+  quoted, saved or shown.
 - Two more public files were opened while choosing. They are marked "not used", because a file that we have seen cannot be hidden.
 
 **Ready-made labels from the web.** We looked for them and found nothing that answers our question: is this right under the
