@@ -14,10 +14,6 @@ from pathlib import Path
 
 from data.get_docs import DATA, pdf_pages, read_pages
 
-QUESTION_COLUMNS = [
-    *("id", "group", "question", "facts", "doc", "page", "clause", "quote"),
-    *("doc_2", "page_2", "clause_2", "quote_2", "sure", "why"),
-]
 GROUPS = {
     *("exact number", "normal words", "hinglish", "two documents"),
     *("old against new", "not in the documents", "trick"),
@@ -92,6 +88,10 @@ def read_rows(file):
 
 
 def check_row(row, folder):
+    # The CSV reader uses None for a value without a column and for a column without a value.
+    if None in row or None in row.values():
+        name = row.get("id") or row.get("agreement") or row.get("clause")
+        return name, ["a comma without quotes moved the columns"]
     if "question" in row:
         return row["id"], question_problems(row)
     if "agreement" in row:

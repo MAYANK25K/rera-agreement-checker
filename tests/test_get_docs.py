@@ -4,6 +4,9 @@ pytest runs it. A wrong page list or a changed file must be noticed, because eve
 label is checked against the text that this helper writes.
 """
 
+import csv
+import re
+
 import pytest
 
 from data import get_docs
@@ -31,3 +34,14 @@ def test_pages_survive_writing_and_reading(tmp_path):
     file = tmp_path / "doc.txt"
     get_docs.write_pages(file, {3: "three\nmonths", 5: "five years"})
     assert get_docs.read_pages(file) == {3: "three\nmonths", 5: "five years"}
+
+
+def test_every_document_in_the_list_has_a_hash_and_checked_text():
+    # A comma in a note without quotes moves the columns, and then the hash looks wrong.
+    with (get_docs.DATA / "sources.csv").open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    for row in rows:
+        assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"] or ""), row["id"]
+        assert list(
+            get_docs.read_pages(get_docs.DATA / "text" / f"{row['id']}.txt")
+        ) == get_docs.page_list(row["pages"])

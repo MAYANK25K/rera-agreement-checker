@@ -40,8 +40,11 @@ def test_bad_quote_is_explained(page, quote, reason):
     assert reason in check_labels.quote_problem(PAGES, page, quote)
 
 
+COLUMNS = "id,group,question,facts,doc,page,clause,quote,doc_2,page_2,clause_2,quote_2,sure,why"
+
+
 def question(**changes):
-    row = dict.fromkeys(check_labels.QUESTION_COLUMNS, "")
+    row = dict.fromkeys(COLUMNS.split(","), "")
     row |= {"id": "q001", "group": "exact number", "question": "How long?", "facts": "five years"}
     return row | {"sure": "yes", "doc": "act-2016", "page": "15"} | changes
 
@@ -53,6 +56,13 @@ def test_question_without_a_source_fails():
 def test_question_outside_the_documents_needs_no_quote():
     row = question(group="not in the documents", facts="not found", doc="", page="")
     assert check_labels.question_problems(row) == []
+
+
+def test_comma_without_quotes_is_reported(tmp_path):
+    file = tmp_path / "questions.csv"
+    # "late, no reply" has a comma, so every later column moves one place.
+    file.write_text(f"{COLUMNS}\nq-001,trick,late, no reply,facts,,,,,,,,,yes,\n", encoding="utf-8")
+    assert "comma" in check_labels.check_file(file)[0]
 
 
 def test_unknown_group_fails():
