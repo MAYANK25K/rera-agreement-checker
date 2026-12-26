@@ -1,0 +1,16 @@
+[project]
+name = "rera-agreement-checker"
+version = "0.1.0"
+description = "Checks a Maharashtra agreement for sale against the protected MahaRERA clauses"
+requires-python = ">=3.13,<3.14"
+dependencies = ["httpx>=0.28"]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
