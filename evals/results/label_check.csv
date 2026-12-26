@@ -1,0 +1,36 @@
+sample,row,agree,why
+first 30,q-004,yes,
+first 30,q-011,no,Quote proves the 3% variation cap but does not establish that final area is confirmed after the occupancy certificate.
+first 30,q-017,yes,
+first 30,q-037,yes,
+first 30,q-024,yes,
+first 30,q-028,yes,
+first 30,q-055,yes,
+first 30,q-050,yes,
+first 30,q-054,yes,
+first 30,q-064,yes,
+first 30,q-062,yes,
+first 30,q-068,yes,
+first 30,q-080,yes,
+first 30,q-079,yes,
+first 30,q-078,yes,
+first 30,q-090,yes,
+first 30,q-088,yes,
+first 30,q-084,no,A RERA-rules app should know the complaint fee for another state; absence from these documents does not mean the app should not answer.
+first 30,q-091,yes,
+first 30,q-092,no,Quote proves three defaults but does not establish the additional requirement of fifteen days' written notice.
+first 30,q-099,yes,
+first 30,public-03 carpet area,no,Quote proves only the 3% variation cap; it does not prove the 45-day refund or yearly interest.
+first 30,public-01 parking,yes,
+first 30,public-04 parking,yes,
+first 30,public-01 force majeure,yes,
+first 30,public-06 society,no,Quote proves the signed-forms condition but does not establish that the requirement applies only to the first phase.
+first 30,public-03 parking,no,Quote does not show blanks for the size dimensions or the specific place of the parking.
+first 30,public-06 missed payments,no,"Quote only introduces the termination clause; it does not prove the claimed one-payment trigger, notice method or refund condition."
+first 30,public-02 parking,yes,
+first 30,public-02 force majeure,yes,
+extra 5,q-102,yes,
+extra 5,q-108,yes,
+extra 5,q-110,no,MahaRERA Circular 25A/2023 clarifies that either exemption independently applies. A project with up to eight apartments does not require registration irrespective of land area. The 700 sq m project with five apartments is exempt.
+extra 5,dev-01 society,no,Quote proves the three-month deadline for submitting an application to form the society
+extra 5,dev-02 carpet area,no,"Quote proves the 90-day refund period instead of 45 days, but does not establish the 3% cap or the claimed 15-day deadline for payment of additional money."

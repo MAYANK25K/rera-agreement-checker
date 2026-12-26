@@ -91,7 +91,10 @@ wording gets "not sure" or "missing" for these clauses, because the builder used
   test if a checker finds changed clauses. We do not republish the files, and we say nothing about the builder. If an owner asks us to
   remove a link or a quote, we remove it: open an issue in this repo.
 - We use only the clauses of these agreements. No code skips the other pages yet. To read a full file, open its link in `evals/agreements/public.csv`.
-- Two more public files were opened while choosing. They are marked "not used", because a file that we have seen cannot be hidden.
+- Two of the first six files were removed again, because pages in them had a person's tax number and filled-in payments. `data/get_docs.py`
+  now stops when an agreement has a person's tax number, an Aadhaar number or a mobile number. It cannot see names or payment slips, so
+  somebody still has to read a new file in full. Our rule for "blank": no buyer names and no personal numbers.
+- Both removed files were redevelopment projects, where a society exists already. So this kind is not in the open test set now.
 
 **Ready-made labels from the web.** We looked for them and found nothing that answers our question: is this right under the
 rules of Maharashtra, and which sentence proves it?
@@ -113,5 +116,8 @@ so each change still gets its own label. Links are in `evals/agreements/deviatio
 
 **What this does not prove**
 
-- A quote that exists can still be the wrong quote for a question. Code cannot see this, so a person checks 30 rows.
+- A quote that exists can still prove only half of a label. Code cannot see this. In the check by hand this was the most common reason to reject a row
+  (`evals/results/label_check.csv`). After it, all labels were read again with a stricter rule.
+- "Our documents do not settle it" can also mean that we do not have the right document. We use 17 papers, and the official list has many more.
+- The hidden labels were made before the stricter rule, and nobody has read them again. Else they would not be hidden.
 - The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.
