@@ -26,7 +26,7 @@ Decision:      kept
 ## 4. Quotes proved only a part of the label
 What I saw:    7 of 30 rows were rejected in the check by hand, 6 of them for this reason (`evals/results/label_check.csv`)
 Why:           the guide said that the quote must answer the question, but not that it must prove every fact
-What I changed: the rule is now "every fact", agreement labels can have a second quote, and all rows were read again
+What I changed: the rule is now "every fact", agreement labels can have a second quote, and all questions and labels of real agreements were read again
 Before, after: 59 of 156 rows were made again (31 questions, 17 and 11 agreement labels). No new check by hand was done after it
 Decision:      kept
 

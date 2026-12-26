@@ -117,7 +117,7 @@ so each change still gets its own label. Links are in `evals/agreements/deviatio
 **What this does not prove**
 
 - A quote that exists can still prove only half of a label. Code cannot see this. In the check by hand this was the most common reason to reject a row
-  (`evals/results/label_check.csv`). After it, all labels were read again with a stricter rule.
+  (`evals/results/label_check.csv`). After it, all questions and all labels of real agreements were read again with a stricter rule.
 - "Our documents do not settle it" can also mean that we do not have the right document. We use 17 papers, and the official list has many more.
 - The hidden labels were made before the stricter rule, and nobody has read them again. Else they would not be hidden.
 - The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.

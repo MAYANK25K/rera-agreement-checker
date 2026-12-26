@@ -26,7 +26,7 @@ I checked a random sample of 30 labels by hand and agreed with 23. Of 5 more fro
 <!-- label numbers: end -->
 
 Every rejected row was made again from the source. Most were rejected because the quote proved only a part of the label,
-so all other labels were read again for the same mistake. There is also a hidden set that we use only twice.
+so all questions and all labels of real agreements were read again for the same mistake. There is also a hidden set that we use only twice.
 
 ## What is not good yet
 
