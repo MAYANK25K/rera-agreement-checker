@@ -45,3 +45,17 @@ def test_every_document_in_the_list_has_a_hash_and_checked_text():
         assert list(
             get_docs.read_pages(get_docs.DATA / "text" / f"{row['id']}.txt")
         ) == get_docs.page_list(row["pages"])
+
+
+@pytest.mark.parametrize(
+    ("text", "found"),
+    [
+        ("PAN of the partner: ABCPD 1234 E", "tax number of a person"),
+        ("Aadhaar no. 1234 5678 9012", "Aadhaar number"),
+        ("call 98765 43210 or +91-9876543210", "mobile number"),
+        ("PAN of the company: ABCCD1234E, RERA No. P52100012345", ""),
+        ("Aadhaar No. ____ ____ ____, area 1200 sq. m., Rs. 9876543", ""),
+    ],
+)
+def test_personal_numbers_are_found_but_blanks_and_firms_are_not(text, found):
+    assert get_docs.personal_data({3: text}) == ([f"page 3: {found}"] if found else [])

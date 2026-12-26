@@ -15,6 +15,12 @@ import httpx
 import pypdfium2
 
 DATA = Path(__file__).parent
+# The fourth letter of a tax number (PAN) is P for a person. Firms have another letter.
+PERSONAL = {
+    "tax number of a person": r"\b[A-Z]{3}P[A-Z]\s?\d{4}\s?[A-Z]\b",
+    "Aadhaar number": r"\b\d{4}[ -]\d{4}[ -]\d{4}\b",
+    "mobile number": r"(?<!\d)(?:\+91[ -]?)?[6-9]\d{4} ?\d{5}(?!\d)",
+}
 
 
 def page_list(text):
@@ -55,6 +61,16 @@ def pdf_pages(file):
     return {n: fix_hyphens(text) for n, text in pages.items()}
 
 
+def personal_data(pages):
+    """Return the page and the kind of each personal number, never the number itself."""
+    return [
+        f"page {n}: {kind}"
+        for n, text in pages.items()
+        for kind, find in PERSONAL.items()
+        if re.search(find, text)
+    ]
+
+
 def fix_hyphens(text):
     """The PDF library writes the mark U+FFFE for a hyphen at the end of a line."""
     return text.replace("\ufffe", "-")
@@ -87,6 +103,9 @@ def main():
         rows = list(csv.DictReader(file))
     for row in rows:
         pdf = download(row, folder)
+        # Only the lists of agreements have the column "use". Official papers name officers.
+        if row.get("use") and (found := personal_data(pdf_pages(pdf))):
+            raise SystemExit(f"{row['id']} must not be used, it has personal data: {found}")
         if args.text:
             typed_file = DATA / "typed" / f"{row['id']}.txt"
             typed = read_pages(typed_file) if typed_file.exists() else {}

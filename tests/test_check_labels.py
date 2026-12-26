@@ -71,6 +71,19 @@ def test_sources_that_disagree_need_both_quotes():
     assert check_labels.question_problems(row) == ["the quote is too short to prove anything"]
 
 
+def test_second_quote_of_an_agreement_is_checked_too(monkeypatch):
+    monkeypatch.setattr(check_labels, "agreement_pages", lambda folder, name: PAGES)
+    row = {
+        "agreement": "x",
+        "label": "differs",
+        "page": "4",
+        "quote": "within a period of five years",
+    }
+    assert check_labels.agreement_problems(row, REPO) == []
+    row |= {"page_2": "5", "quote_2": "within a period of nine years"}
+    assert check_labels.agreement_problems(row, REPO) == ["the quote is not in the document"]
+
+
 def test_unknown_group_fails():
     assert "unknown group" in check_labels.question_problems(question(group="numbers"))[0]
 

@@ -78,8 +78,10 @@ def agreement_problems(row, folder):
     pages = agreement_pages(folder, row["agreement"])
     if row["label"] == "missing" or not pages:
         return []
-    problem = quote_problem(pages, row["page"], row["quote"])
-    return [problem] if problem else []
+    problems = [quote_problem(pages, row["page"], row["quote"])]
+    if row.get("quote_2"):
+        problems.append(quote_problem(pages, row["page_2"], row["quote_2"]))
+    return [problem for problem in problems if problem]
 
 
 def read_rows(file):
