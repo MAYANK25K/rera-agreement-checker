@@ -59,7 +59,7 @@ https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF , https://huggingface.co/
 **What we may use.** The copyright policy of MahaRERA allows free copies of its material if they are correct, not misleading,
 and name the source: https://www.maharera.maharashtra.gov.in/copyright-policy . So the page text in `data/text/` is in the
 repo, with MahaRERA named as the source. The PDFs are not: `data/get_docs.py` downloads them from the official links in
-`data/sources.csv` and stops if a file has changed. Ten scanned orders were typed from the page images, some only in part.
+`data/sources.csv` and stops if a file has changed. Eleven scanned orders were typed from the page images, some only in part.
 
 **Eight protected clauses.** Order 38/2022 names six. Order 54/2024 says the same about parking and Order 57/2024 about
 amenities. The quotes are in `data/protected.csv`.
@@ -67,6 +67,11 @@ amenities. The quotes are in `data/protected.csv`.
 **Three months for the conveyance of a building in a layout.** Order 38/2022 page 5 prints "one month". The gazette of
 6 June 2019 says three months, section 17 of the Act says three months, and Order 4/2017 says that section 17 wins.
 We use three months. This is our reading and not legal advice.
+
+**One small plot or few flats: no registration.** The website FAQ (answers 4 and 5) asks for registration when only one limit is
+passed. Order 62/2024 page 3 says that 500 square meters or less, or eight flats or fewer, is enough alone. The order says the
+same as section 3(2)(a) of the Act, so we follow it. `data/replaced.csv` lists such old texts, and no label may
+rest on them. We found this only because a person rejected a label. Other orders on the official list may be missing too.
 
 **The official model agreement is not enough.** The form in Order 60/2024 allows more reasons for delay than section 6, gives
 no time limit for the society, and counts the conveyance from the registration of the society. An agreement with exactly this
