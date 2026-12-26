@@ -7,7 +7,7 @@ by small stand-ins, and only our own logic is tested here.
 import pytest
 
 from app import answer, cut, search
-from evals import run
+from evals import metrics, run
 
 
 def test_pieces_never_run_over_two_pages():
@@ -67,7 +67,7 @@ ROW |= {"doc_2": "", "page_2": "", "quote_2": ""}
 def test_a_piece_is_right_when_it_holds_part_of_the_quote():
     # The cut fell inside the quote: 34 of its letters are at the start of this piece.
     piece = {"doc": "act-2016", "page": 15, "text": "aperiod of five years by the allottee from"}
-    assert run.is_right(piece, run.label_sources(ROW))
+    assert metrics.is_right(piece, metrics.label_sources(ROW))
 
 
 @pytest.mark.parametrize(
@@ -79,4 +79,4 @@ def test_a_piece_is_right_when_it_holds_part_of_the_quote():
     ],
 )
 def test_other_pages_and_short_matches_are_not_right(piece):
-    assert not run.is_right(piece, run.label_sources(ROW))
+    assert not metrics.is_right(piece, metrics.label_sources(ROW))

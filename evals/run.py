@@ -17,15 +17,13 @@ from app import answer, llm
 from app.cut import fixed_pieces
 from app.search import TOP, embed_pieces, search
 from data.get_docs import DATA, read_pages
-from evals.check_labels import read_rows, squeeze
-from evals.metrics import mrr, recall_at_k
+from evals.check_labels import read_rows
+from evals.metrics import is_right, label_sources, mrr, recall_at_k
 
 EVALS = Path(__file__).parent
 WINDOW = 32768
 # Room for the question and an answer of up to 700 tokens, with some to spare.
 ROOM = 1500
-# A found piece is right when it holds 30 letters in a row of a label quote.
-OVERLAP = 30
 
 
 def documents():
@@ -53,24 +51,6 @@ def fit_documents(docs):
             chosen.append(doc)
             used += size[doc]
     return chosen
-
-
-def label_sources(row):
-    ends = ("", "_2")
-    return [
-        (row["doc" + e], row["page" + e], squeeze(row["quote" + e])) for e in ends if row["doc" + e]
-    ]
-
-
-def is_right(piece, sources):
-    text = squeeze(piece["text"])
-    for doc, page, quote in sources:
-        if piece["doc"] == doc and str(piece["page"]) == page:
-            # Every start, because a cut can fall anywhere inside the quote.
-            starts = range(max(1, len(quote) - OVERLAP + 1))
-            if any(quote[n : n + OVERLAP] in text for n in starts):
-                return True
-    return False
 
 
 def ask(row, texts, search_seconds=0.0):

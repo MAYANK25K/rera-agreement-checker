@@ -7,6 +7,31 @@ and no library changes its meaning.
 
 import random
 
+from evals.check_labels import squeeze
+
+# A found piece is right when it holds 30 letters in a row of a label quote.
+OVERLAP = 30
+
+
+def label_sources(row):
+    """(document, page, quote) for each source of a label row; most rows have one, some two."""
+    ends = ("", "_2")
+    return [
+        (row["doc" + e], row["page" + e], squeeze(row["quote" + e])) for e in ends if row["doc" + e]
+    ]
+
+
+def is_right(piece, sources):
+    """A piece is right when it is on a source page and holds part of that page's quote."""
+    text = squeeze(piece["text"])
+    for doc, page, quote in sources:
+        if piece["doc"] == doc and str(piece["page"]) == page:
+            # Every start, because a cut can fall anywhere inside the quote.
+            starts = range(max(1, len(quote) - OVERLAP + 1))
+            if any(quote[n : n + OVERLAP] in text for n in starts):
+                return True
+    return False
+
 
 def recall_at_k(found, wanted, k):
     """Share of the right pieces that are in the first k places of the found list.
