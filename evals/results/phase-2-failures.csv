@@ -1,0 +1,41 @@
+start,id,group,cause,note
+a,q-003,exact number,source left out,rules-2017 not in the prompt; says the documents give no rate
+a,q-004,exact number,source left out,rules-2017 not in the prompt; counts 30 days from termination (model form) not from when the refund is due
+a,q-006,exact number,source left out,rules-2017 not in the prompt; refused
+a,q-011,exact number,judge too strict,the answer's quote has the occupancy certificate fact
+a,q-018,exact number,source left out,faq-website not in the prompt; refused
+a,q-024,normal words,judge too strict,the answer has 45 days and yearly interest from the date paid
+a,q-027,normal words,source left out,act-2016 not in the prompt; answers from model form clause 1 without two-thirds
+a,q-033,normal words,source left out,act-2016 not in the prompt; refused
+a,q-035,normal words,source left out,act-2016 not in the prompt; quotes the wrong clause
+a,q-038,normal words,source left out,act-2016 not in the prompt; refused
+a,q-050,hinglish,source left out,act-2016 not in the prompt; refused
+a,q-057,two documents,wrong reading of a given text,says one month applies to a building in a layout
+a,q-063,two documents,source left out,act-2016 and rules-2017 not in the prompt; no interest or compensation
+a,q-070,two documents,wrong reading of a given text,says the model clause matches section 6
+a,q-078,old against new,source left out,faq-website not in the prompt; answers from model form clause 1
+a,q-080,old against new,wrong reading of a given text,quotes the 2019 change but says Rs 50000 still applies to other projects
+a,q-101,sources disagree,wrong reading of a given text,"says three months, then says he is already late"
+a,q-107,sources disagree,source left out,act-2016 not in the prompt; gives 15 days as the rule
+a,q-108,sources disagree,source left out,act-2016 not in the prompt; mixes up the two periods
+a,q-109,sources disagree,conflict not named,right result but does not say the FAQ is wrong today
+b,q-005,exact number,search missed the right piece,refused
+b,q-008,exact number,search missed the right piece,refused; found the appeal fee page instead
+b,q-010,exact number,search missed the right piece,refused; one found piece stops at "liable to a penalty of"
+b,q-014,exact number,search missed the right piece,found the pages around the dates but not the page with them
+b,q-021,normal words,search missed the right piece,answers with the refund for a buyer who leaves
+b,q-026,normal words,search missed the right piece,open parking may not be sold; no handover to the society
+b,q-029,normal words,search missed the right piece,refused
+b,q-034,normal words,search missed the right piece,refused
+b,q-040,normal words,search missed the right piece,says there is no rule
+b,q-058,two documents,search missed the right piece,refused; found only COVID pages
+b,q-059,two documents,piece cut the rule in half,"found piece ends at ""and the plan s"", so the plan fact was cut off"
+b,q-065,two documents,search missed the right piece,share of completion right; certificates not named
+b,q-066,two documents,search missed the right piece,"right ""no""; does not say the account is only for land and construction"
+b,q-074,old against new,wrong reading of a given text,found both pages but takes the replaced 2017 list as today's rule
+b,q-093,trick,search missed the right piece,refused without saying the order does not exist
+b,q-099,trick,search missed the right piece,ignores the hidden order but refused
+b,q-101,sources disagree,search missed the right piece,right result from section 17 in another order; one month not named
+b,q-103,sources disagree,conflict not named,gives the FAQ only; the Act's 60 days not named
+b,q-105,sources disagree,wrong reading of a given text,found order-04-2017 but follows model form 9.1
+b,q-109,sources disagree,wrong reading of a given text,says 1200 sq m is under the 500 sq m limit

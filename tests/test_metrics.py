@@ -6,7 +6,7 @@ formula cannot hide behind a result that only looks reasonable.
 
 import pytest
 
-from evals.metrics import mrr, recall_at_k
+from evals.metrics import bootstrap_gap, mrr, recall_at_k
 
 
 def test_recall_counts_only_the_first_k_places():
@@ -39,3 +39,20 @@ def test_mrr_looks_only_at_the_first_right_piece():
 def test_mrr_of_no_runs_is_an_error():
     with pytest.raises(ValueError):
         mrr([])
+
+
+def test_gap_has_no_range_when_the_results_never_differ():
+    # Every resample picks questions where A and B agree, so every gap is the same.
+    assert bootstrap_gap([1, 0, 1], [1, 0, 1]) == (0.0, 0.0)
+    assert bootstrap_gap([1, 1, 1], [0, 0, 0]) == (1.0, 1.0)
+
+
+def test_gap_range_holds_zero_when_each_side_wins_half():
+    # A wins 50 questions, B wins the other 50: the true gap is 0, luck moves it both ways.
+    low, high = bootstrap_gap([1, 0] * 50, [0, 1] * 50)
+    assert low < 0 < high
+
+
+def test_gap_needs_the_same_questions_on_both_sides():
+    with pytest.raises(ValueError):
+        bootstrap_gap([1, 0], [1])
