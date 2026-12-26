@@ -53,3 +53,45 @@ Embedding and reranker models are tested on our own search questions in the sear
 Model pages, all Apache 2.0: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF , https://huggingface.co/unsloth/Qwen3.5-4B-GGUF ,
 https://huggingface.co/unsloth/gemma-4-12B-it-qat-GGUF , https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF ,
 https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF , https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+
+## Phase 1: documents and labels (checked on 26 December 2026)
+
+**What we may use.** The copyright policy of MahaRERA allows free copies of its material if they are correct, not misleading,
+and name the source: https://www.maharera.maharashtra.gov.in/copyright-policy . So the page text in `data/text/` is in the
+repo, with MahaRERA named as the source. The PDFs are not: `data/get_docs.py` downloads them from the official links in
+`data/sources.csv` and stops if a file has changed. Ten scanned orders were typed from the page images, some only in part.
+
+**Eight protected clauses.** Order 38/2022 names six. Order 54/2024 says the same about parking and Order 57/2024 about
+amenities. The quotes are in `data/protected.csv`.
+
+**Three months for the conveyance of a building in a layout.** Order 38/2022 page 5 prints "one month". The gazette of
+6 June 2019 says three months, section 17 of the Act says three months, and Order 4/2017 says that section 17 wins.
+We use three months. This is our reading and not legal advice.
+
+**The official model agreement is not enough.** The form in Order 60/2024 allows more reasons for delay than section 6, gives
+no time limit for the society, and counts the conveyance from the registration of the society. An agreement with exactly this
+wording gets "not sure" or "missing" for these clauses, because the builder used the official form.
+
+**Agreements.**
+
+| Kind | Open | Hidden | Label comes from |
+|---|---|---|---|
+| Model agreement with known changes | 9 | 3 | The same list that makes the change |
+| Public blank agreements | 6 | 2 | Read clause by clause, with page and quote |
+
+- We made our own changed files because then the key is exact. They are cleaner than real ones, so we also need the public ones.
+- The project pages of MahaRERA need a browser and a script cannot fetch the files. We use copies on property websites of blank drafts.
+  We keep only link and hash in `evals/agreements/public.csv`, because these files are not ours to publish. A link can disappear.
+- Two more public files were opened while choosing. They are marked "not used", because a file that we have seen cannot be hidden.
+
+**Tools, only for making and checking test data**
+
+| Tool | Version | Why | Source |
+|---|---|---|---|
+| pypdfium2 | 5.16.0, BSD and Apache | Gives page text with page numbers. This is not the final PDF reader; phase 3 compares those | https://pypi.org/project/pypdfium2/ |
+| fpdf2 | 2.9.0, LGPL | Writes the changed agreements as real PDF files | https://pypi.org/project/fpdf2/ |
+
+**What this does not prove**
+
+- A quote that exists can still be the wrong quote for a question. Code cannot see this, so a person checks 30 rows.
+- The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.
