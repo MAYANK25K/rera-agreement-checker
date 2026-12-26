@@ -16,7 +16,7 @@ from data.get_docs import DATA, pdf_pages, read_pages
 
 GROUPS = {
     *("exact number", "normal words", "hinglish", "two documents"),
-    *("old against new", "not in the documents", "trick"),
+    *("old against new", "not in the documents", "trick", "sources disagree"),
 }
 ANSWERS = {"matches", "differs", "missing", "not sure"}
 # Shorter quotes such as "three months" are on many pages and prove nothing.
@@ -64,7 +64,7 @@ def question_problems(row):
     if row["sure"] not in {"yes", "no"}:
         problems.append("sure must be yes or no")
     needs_first = row["group"] not in {"not in the documents", "trick"}
-    needs_second = row["group"] in {"two documents", "old against new"}
+    needs_second = row["group"] in {"two documents", "old against new", "sources disagree"}
     for end, needed in (("", needs_first), ("_2", needs_second)):
         if needed or row["doc" + end]:
             pages = source_pages(row["doc" + end])

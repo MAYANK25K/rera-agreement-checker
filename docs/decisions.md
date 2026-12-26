@@ -84,6 +84,17 @@ wording gets "not sure" or "missing" for these clauses, because the builder used
   We keep only link and hash in `evals/agreements/public.csv`, because these files are not ours to publish. A link can disappear.
 - Two more public files were opened while choosing. They are marked "not used", because a file that we have seen cannot be hidden.
 
+**Ready-made labels from the web.** We looked for them and found nothing that answers our question: is this right under the
+rules of Maharashtra, and which sentence proves it?
+
+- https://huggingface.co/datasets/transitionGap/rera-india-prefered-dataset-prep-small : 280 rows with general answers. The rows we read have no official quote.
+- https://huggingface.co/datasets/Exploration-Lab/IL-TUR : Indian court texts, other tasks, no commercial use.
+- https://huggingface.co/datasets/theatticusproject/cuad : business contracts from the United States.
+
+We do use one public source: deviation reports. A builder must list what its agreement changes in the model agreement
+(Order 60/2024). These changes are real and not invented by us. The report says what was changed, not if it is allowed,
+so each change still gets its own label. Links are in `evals/agreements/deviations.csv`.
+
 **Tools, only for making and checking test data**
 
 | Tool | Version | Why | Source |

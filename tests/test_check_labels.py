@@ -65,6 +65,12 @@ def test_comma_without_quotes_is_reported(tmp_path):
     assert "comma" in check_labels.check_file(file)[0]
 
 
+def test_sources_that_disagree_need_both_quotes():
+    quote = "within a period of five years by the allottee from the date of handing over possession"
+    row = question(group="sources disagree", quote=quote)
+    assert check_labels.question_problems(row) == ["the quote is too short to prove anything"]
+
+
 def test_unknown_group_fails():
     assert "unknown group" in check_labels.question_problems(question(group="numbers"))[0]
 
