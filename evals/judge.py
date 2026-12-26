@@ -15,6 +15,8 @@ from evals.check_labels import read_rows
 
 EVALS = Path(__file__).parent
 VERSION, RULES = (EVALS.parent / "app" / "prompts" / "judge.txt").read_text("utf-8").split("\n", 1)
+# In these groups "not found" can be the right answer, so the judge reads it.
+REFUSAL_CAN_BE_RIGHT = ("not in the documents", "trick")
 # The reason comes before the verdict, so the model thinks before it decides.
 FORM = {
     "type": "json_schema",
@@ -29,11 +31,18 @@ FORM = {
 }
 
 
-def verdict(question, facts, answer):
+def ask(question, facts, answer):
     text = f"Question: {question}\n\nNeeded facts: {facts}\n\nAnswer:\n{answer}"
     messages = [{"role": "system", "content": RULES}, {"role": "user", "content": text}]
     reply, _ = llm.chat(messages, max_tokens=300, response_format=FORM)
     return json.loads(reply)
+
+
+def verdict(row, facts):
+    """A refusal is decided by code, because the judge passed 22 wrong ones."""
+    if row["refused"] and row["group"] not in REFUSAL_CAN_BE_RIGHT:
+        return {"reason": "Code: refused, but the documents have the answer.", "pass": False}
+    return ask(row["question"], facts, row["answer"])
 
 
 def by_group(rows):
@@ -50,7 +59,7 @@ def main(path):
         raise SystemExit(f"{judge} wrote the answers, so it must not judge them.")
     facts = {row["id"]: row["facts"] for row in read_rows(EVALS / "questions.csv")}
     for row in result["rows"]:
-        row["verdict"] = verdict(row["question"], facts[row["id"]], row["answer"])
+        row["verdict"] = verdict(row, facts[row["id"]])
         print(row["id"], row["verdict"]["pass"], flush=True)
     passed = sum(row["verdict"]["pass"] for row in result["rows"])
     result["judge"] = {"model": judge, "prompt": VERSION}

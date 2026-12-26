@@ -50,3 +50,10 @@ Why:           the check tried only every 10th starting letter of the quote, so 
 What I changed: it tries every starting letter (`evals/run.py`, `is_right`)
 Before, after: the new test failed on the old check and passes now. No search score had been measured with the old check
 Decision:      kept
+
+## 8. The judge passed answers that only said "not found"
+What I saw:    22 refusals got a pass although the documents have the answer (13 in starting point A, 9 in B)
+Why:           the judge's prompt has a rule for questions without an answer, and the judge used it for other questions too
+What I changed: code decides these refusals before the judge is asked (`evals/judge.py`, `verdict`)
+Before, after: A 66 to 53 of 110, B 55 to 46 of 110. The first verdicts are in commit 49179f4 of this phase's pull request. A refusal in other words can still pass: q-012 does in both
+Decision:      kept

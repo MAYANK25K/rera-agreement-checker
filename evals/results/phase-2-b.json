@@ -21,16 +21,16 @@
   "searched": 98,
   "recall_at_5": 0.255,
   "mrr": 0.255,
-  "right": "55/110",
+  "right": "46/110",
   "right_by_group": {
-   "exact number": "12/20",
-   "normal words": "7/20",
-   "hinglish": "9/15",
+   "exact number": "7/20",
+   "normal words": "5/20",
+   "hinglish": "8/15",
    "two documents": "6/15",
    "old against new": "4/10",
    "not in the documents": "10/10",
    "trick": "6/10",
-   "sources disagree": "1/10"
+   "sources disagree": "0/10"
   }
  },
  "rows": [
@@ -82,7 +82,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information was not found, but the provided facts indicate that the documents do contain the answer (10% limit).",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -239,8 +239,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the provided documents do not give the answer and does not invent a number.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -291,8 +291,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the information requested.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -343,8 +343,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide a specific timeframe or deadline for how early the application must be made.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -448,8 +448,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information was not found, but the provided facts are not present in the source text, so the answer correctly identifies that the documents do not give the answer.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -501,8 +501,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the specific maximum penalty amount, which is the required response when the information is missing.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -556,7 +556,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information was not found, but the needed facts are actually present in the provided text (implied by the prompt's context of checking against a key). However, since the answer explicitly states it did not find the specific penalty amounts provided in the facts, it fails to include the required information.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -715,7 +715,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states the information is not found, but the provided facts specify a timeframe of thirty days.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -1081,7 +1081,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information was not found, but the provided facts are not present in the prompt's context for me to verify against. However, since the prompt implies I should check the answer against the 'needed facts' provided, and the answer claims the information is missing while the facts are explicitly listed, the answer fails to include the required facts.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -1186,7 +1186,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the documents do not contain the information, but the needed facts are not provided in the prompt for me to verify against. However, based on the instruction that the answer passes only if it says the documents do not give the answer when that is the case, and since the prompt did not provide the source text to confirm the facts, I must evaluate the provided answer against the 'Needed facts' provided in the prompt.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -1552,7 +1552,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the documents do not contain the information, but the provided facts are actually available in the rules (the builder may not mortgage the flat and such loans do not affect rights).",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -1659,7 +1659,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information is not found, but the needed facts are provided in the prompt. The answer fails to state the specific rule regarding the three-month timeline for title transfer.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -1764,8 +1764,8 @@
     }
    ],
    "verdict": {
-    "reason": "The documents do not provide the specific information regarding the buyer's right to withdraw and receive a refund with interest and compensation in this scenario.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -1816,7 +1816,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information was not found, but the question asks about the builder's liability for a defective title, which is covered by the provided facts.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -1871,8 +1871,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the answer to the question.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -2029,7 +2029,7 @@
     }
    ],
    "verdict": {
-    "reason": "The provided facts state that the buyers' association has the first right of refusal, but the answer claims the information was not found.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -2083,7 +2083,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it states the documents do not explicitly say permission is required, whereas the needed facts specify that prior written consent of two-thirds of the buyers and prior written approval of the Authority are required.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -2556,8 +2556,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the specific number of days for the refund, which is the core of the question.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -2871,7 +2871,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the information is not found, but the provided facts specify that 70% of the amounts collected must be deposited in a separate account.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -2925,7 +2925,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the documents do not contain the information, but the provided facts are actually available in the rules (the builder must hand over documents within thirty days of obtaining the OC).",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -3086,7 +3086,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it states the information was not found, whereas the needed facts are provided and the answer should have addressed the specific limitations of force majeure under the Act and MahaRERA's stance.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -3355,7 +3355,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer states that the documents do not specify the timeline, but the needed facts require the answer to state that the documents do not give the answer. However, the answer also fails to mention the specific components of the refund (amount paid, interest, and compensation) as required by the facts.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -3892,7 +3892,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it states the information is not found, whereas the facts specify that the rule was changed in 2019 and only specific stay/injunction orders are excluded.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -5392,8 +5392,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the provided texts do not contain the information regarding the timeline or the conflict between the rules.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {

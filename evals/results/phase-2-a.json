@@ -29,12 +29,12 @@
   "median_seconds": 6.3,
   "slowest_5_percent_seconds": 15.4,
   "mean_prompt_tokens": 28063,
-  "right": "66/110",
+  "right": "53/110",
   "right_by_group": {
-   "exact number": "11/20",
-   "normal words": "9/20",
-   "hinglish": "11/15",
-   "two documents": "9/15",
+   "exact number": "5/20",
+   "normal words": "6/20",
+   "hinglish": "8/15",
+   "two documents": "8/15",
    "old against new": "5/10",
    "not in the documents": "10/10",
    "trick": "8/10",
@@ -118,8 +118,8 @@
    "answer_tokens": 58,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the information requested.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -134,8 +134,8 @@
    "answer_tokens": 28,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the information is not provided in the documents.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -150,7 +150,7 @@
    "answer_tokens": 30,
    "source_given": false,
    "verdict": {
-    "reason": "The answer states that the information is not provided, but the needed facts are present in the source material.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -166,8 +166,8 @@
    "answer_tokens": 57,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the information is not provided in the documents.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -182,7 +182,7 @@
    "answer_tokens": 7,
    "source_given": false,
    "verdict": {
-    "reason": "The answer states the information is not found, but the provided facts contain the specific penalty amount.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -198,8 +198,8 @@
    "answer_tokens": 48,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the provided documents do not contain the information regarding penalties for unregistered brokers.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -246,7 +246,7 @@
    "answer_tokens": 7,
    "source_given": false,
    "verdict": {
-    "reason": "The answer states the information is not found, but the needed facts are provided in the prompt.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -294,7 +294,7 @@
    "answer_tokens": 7,
    "source_given": false,
    "verdict": {
-    "reason": "The answer states that the information was not found, but the provided facts are available in the context of the question.",
+    "reason": "Code: refused, but the documents have the answer.",
     "pass": false
    }
   },
@@ -326,8 +326,8 @@
    "answer_tokens": 51,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the information is not provided in the documents.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -358,8 +358,8 @@
    "answer_tokens": 64,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the information is not provided in the documents.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -566,8 +566,8 @@
    "answer_tokens": 152,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the answer to the specific question asked.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -582,8 +582,8 @@
    "answer_tokens": 59,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the answer regarding the time limit or the builder's liability for land title defects.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -646,8 +646,8 @@
    "answer_tokens": 29,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the answer to the question.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -742,8 +742,8 @@
    "answer_tokens": 50,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the information requested.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -758,8 +758,8 @@
    "answer_tokens": 64,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the information requested.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -838,8 +838,8 @@
    "answer_tokens": 53,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the information requested.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {
@@ -1126,8 +1126,8 @@
    "answer_tokens": 100,
    "source_given": false,
    "verdict": {
-    "reason": "The answer correctly states that the documents do not provide the answer regarding the specific scenario of a landowner's liability in a joint venture.",
-    "pass": true
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
    }
   },
   {

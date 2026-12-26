@@ -31,3 +31,17 @@ def test_a_model_may_not_judge_its_own_answers(tmp_path, monkeypatch):
 def test_the_reason_comes_before_the_verdict():
     schema = judge.FORM["json_schema"]["schema"]
     assert list(schema["properties"]) == ["reason", "pass"]
+
+
+def test_a_refusal_fails_without_the_model_when_the_documents_have_the_answer(monkeypatch):
+    monkeypatch.setattr(judge, "ask", lambda *_: {"reason": "asked the model", "pass": True})
+    row = {
+        "group": "exact number",
+        "question": "Fee?",
+        "answer": "I did not find this.",
+        "refused": True,
+    }
+    assert judge.verdict(row, "Rs 10,000")["pass"] is False
+    # Some trick questions are answered rightly by a refusal, so the model must read those.
+    for group in ("trick", "not in the documents"):
+        assert judge.verdict(row | {"group": group}, "Not in the documents")["pass"] is True
