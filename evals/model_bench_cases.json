@@ -1,4 +1,13 @@
 {
+  "clause_schema": {
+    "type": "object",
+    "properties": {
+      "topic": {"enum": ["defects", "carpet_area", "missed_payment", "conveyance", "association"]},
+      "number": {"type": "number"},
+      "unit": {"enum": ["days", "weeks", "months", "years", "percent"]}
+    },
+    "required": ["topic", "number", "unit"]
+  },
   "json": [
     {"text": "The Promoter shall repair defects reported within five years of possession.", "want": {"topic": "defects", "number": 5, "unit": "years"}},
     {"text": "Defects shall be repaired if reported in twenty-four months from possession.", "want": {"topic": "defects", "number": 24, "unit": "months"}},
