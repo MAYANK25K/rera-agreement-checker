@@ -121,3 +121,27 @@ so each change still gets its own label. Links are in `evals/agreements/deviatio
 - "Our documents do not settle it" can also mean that we do not have the right document. We use 17 papers, and the official list has many more.
 - The hidden labels were made before the stricter rule, and nobody has read them again. Else they would not be hidden.
 - The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.
+
+## Phase 2: two starting points (checked on 26 December 2026)
+
+| Tool | Version | Why | Source |
+|---|---|---|---|
+| httpx | 0.29.0, the newest stable | Talks to both model servers; no model library needed | https://pypi.org/project/httpx/ |
+| Ollama | 0.40.25 (0.40.26 of 24 December is the newest; a patch step, so we did not update in the middle of a phase) | Runs the embedding model next to llama.cpp | https://github.com/ollama/ollama/releases |
+| llama.cpp | b13718, kept. The newest release on the page is called v1.2.0 (16 December) | Phase 2 needs nothing new from it, and a new build would make the phase 0 numbers less comparable | https://github.com/ggml-org/llama.cpp/releases |
+| qwen3-embedding:0.6b | Q8_0, 1024 numbers per vector, 32,768 tokens, Apache 2.0 | Knows many languages and is small (639 MB), so it fits next to the main model | https://ollama.com/library/qwen3-embedding , https://huggingface.co/Qwen/Qwen3-Embedding-0.6B |
+
+The model card says that a question needs a one-line task in front ("Instruct: ...\nQuery:..."), and a piece does not.
+We follow it. `bge-m3` is the other candidate from the brief; phase 4 compares the two on our questions.
+
+**Why A cannot hold everything.** Our 17 texts are 119,277 tokens, counted by the main model's own tokenizer. Its window on
+this laptop is 32,768. The Act alone is 28,785 and the Rules of 2017 are 35,926. So A takes the smallest documents first until
+the window is full, and leaves out texts that a newer one replaces as a whole (the 2019 FAQ, Order 35/2022). That gives 12
+documents and 28,017 tokens. The Act, the Rules and the website FAQ stay out. We chose "smallest first" because it uses no
+knowledge of the questions. "The Act only" is another fair choice; we did not measure it.
+
+**Why B is this simple.** A new piece every 1,000 letters, never over a page end, no overlap, top 5 by cosine in plain Python.
+It is the "old way" of the brief on purpose: phase 3 and 4 must show what each better step adds.
+
+**When is a found piece right?** Same document and page as a label quote, and at least 30 letters in a row of that quote.
+A cut can split a quote, so either half counts if it is long enough.

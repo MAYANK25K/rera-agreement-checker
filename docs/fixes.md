@@ -43,3 +43,10 @@ Why:           we looked for buyer names only
 What I changed: removed both, took two others, and the download stops when it finds personal numbers (`data/get_docs.py`)
 Before, after: the check stops at the first file. It does not find the payments in the second one, so reading stays necessary
 Decision:      kept
+
+## 7. A right piece could be counted as wrong
+What I saw:    a test piece that held 34 letters of a label quote was not counted as a right piece
+Why:           the check tried only every 10th starting letter of the quote, so an overlap of up to 39 letters could be missed
+What I changed: it tries every starting letter (`evals/run.py`, `is_right`)
+Before, after: the new test failed on the old check and passes now. No search score had been measured with the old check
+Decision:      kept
