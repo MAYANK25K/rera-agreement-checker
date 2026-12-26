@@ -1,9 +1,9 @@
 """Compares PDF readers on 10 of our pages: scans, a table, page headers and Marathi.
 
-Run by hand, one reader at a time, then score. The readers are not project packages, so each
-runs in a temporary environment and the tests never import them:
+Run by hand, one reader at a time, then score. Docling is in the package group "read"; Marker is
+not a project package and runs in a temporary environment. The tests never import either:
   uv run python -m evals.compare_readers read pypdfium2
-  uv run --with docling==2.159.2 --with onnxruntime python -m evals.compare_readers read docling-en
+  uv run --group read python -m evals.compare_readers read docling-en
   uv run --with marker-pdf==2.2.1 python -m evals.compare_readers read marker
   uv run python -m evals.compare_readers score
 """
@@ -14,6 +14,7 @@ import sys
 import time
 from pathlib import Path
 
+from app.read_pdf import converter
 from data.get_docs import DATA, fix_hyphens
 from evals.read_scores import score_page
 
@@ -43,17 +44,10 @@ def pypdfium2_reader():
 
 
 def docling_reader(lang):
-    from docling.datamodel import pipeline_options as p
-    from docling.datamodel.base_models import InputFormat
-    from docling.document_converter import DocumentConverter, PdfFormatOption
-
-    # The ONNX backend, because RapidOCR's PyTorch weights fail the safe loading of torch 2.6+.
-    ocr = p.RapidOcrOptions(lang=[lang], backend="onnxruntime", replace_broken_text_layer=True)
-    option = PdfFormatOption(pipeline_options=p.PdfPipelineOptions(ocr_options=ocr))
-    converter = DocumentConverter(format_options={InputFormat.PDF: option})
+    convert = converter(lang).convert
 
     def read(file, page):
-        result = converter.convert(file, page_range=(page, page))
+        result = convert(file, page_range=(page, page))
         scores = result.confidence.pages[page]
         return result.document.export_to_markdown(), [scores.mean_grade, scores.low_grade]
 

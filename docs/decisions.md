@@ -154,3 +154,49 @@ gaps include 0, we write "not proven". Our own 15 lines in `evals/metrics.py`, s
 **Which failures we read.** 20 random failures of each starting point, with a fixed seed, so the sample is not only the
 first group in the file. One cause each, saved in `evals/results/phase-2-failures.csv` and checked by script against
 the saved data.
+
+## Phase 3: reading and cutting (checked on 26 December 2026)
+
+| Tool | Version | Why | Source |
+|---|---|---|---|
+| Docling | 2.159.2, MIT | Reads new PDFs and uploads, with a grade per page. In the package group `read`, so the GitHub check does not install PyTorch | https://pypi.org/project/docling/ , https://docling-project.github.io/docling/concepts/confidence_scores/ |
+| onnxruntime | 1.32.0 | Runs Docling's text recognition (RapidOCR 3.10.1). Its PyTorch weights fail the safe loading of torch 2.6 and newer; we did not switch that safety off | https://docling-project.github.io/docling/concepts/OCR/ |
+| Marker | 2.2.1, code Apache 2.0, weights under a modified OpenRAIL-M licence (free below 5 million USD revenue) | Compared only, in a temporary environment. Not a project package | https://pypi.org/project/marker-pdf/ , https://github.com/datalab-to/marker |
+| pypdfium2 | 5.16.0 kept (5.16.1 came out today) | Still gives the checked text of the official documents | https://pypi.org/project/pypdfium2/ |
+| psycopg | 3.3.11, LGPL | Talks to PostgreSQL | https://pypi.org/project/psycopg/ |
+| PostgreSQL image | `paradedb/paradedb:0.28.4-pg18`, still the newest | One database for text, keywords and vectors | https://hub.docker.com/r/paradedb/paradedb/tags |
+
+Ollama and llama.cpp were not changed in the middle of the project's measurements.
+
+**Which reader.** Four readers read the same 10 pages on the processor (`evals/compare_readers.py`). The scores are in the
+README and in `evals/results/phase-3-readers.json`; the text each reader gave is saved next to it. The choice was close,
+so an independent judge (a fresh model run that did not get my opinion) scored five options: Docling for every page 9 of 10,
+Marker 5, a mix of pypdfium2 and Docling 5, no reader and typing by hand 2, Docling plus Marker for poor pages 4. We took the
+only option at 9 or more. After that we saw that Marker puts the margin titles of the Act before their sections, and
+Docling and pypdfium2 do not. The judge kept its scores: the Act has a text layer, and its own list of sections gives the titles
+without any reader.
+
+**Which pages are "please check".** Docling grades every page poor, fair, good or excellent. On our 10 pages only the
+Marathi page had a mean grade of "fair" (its lowest grade was "poor"). So a mean grade of "fair" or "poor" marks a page
+"please check". Ten pages are few for this limit; phase 9 checks it on agreements.
+
+**The official documents keep their text.** The scans were typed by hand, and Docling's word similarity to them was 0.944, not 1.0.
+The text layers already pass every label quote. A new reader there would only break checked quotes, for example the
+hyphen of "sub-section" that Docling drops at a line end.
+
+**How we compare ways to cut.** Recall@5 counts right pieces, and the number of right pieces changes with the size of a
+piece, so it cannot compare two ways to cut. We ask: does every label quote stand whole in the text that the model gets,
+when every way gets the same number of tokens (1,500 and 3,000)? The last piece that does not fit is cut to the room that is
+left. Tokens are counted with the chat model's own tokenizer. The search is the same as in starting point B
+(qwen3-embedding 0.6B, cosine). The size limit of a clause piece, 2,000 letters, is about 500 tokens, a common start value.
+
+**Clause numbers.** A line that starts with "17.", "7.1", "15A." or "(2)" starts a new piece. A bare number needs its dot,
+or "2016 (the Act)" would count. Items such as "(a)" or "(iv)" do not start a piece, because they belong to the sentence
+that introduces them.
+
+**Database port 15432.** Windows refused port 5432 on this laptop ("forbidden by its access permissions", usually a range
+that Windows keeps for itself). There is no `.env` yet, so compose and `app/db.py` use the placeholder password of
+`.env.example`. The port is open only on this computer.
+
+**What "version" and "hash" mean on a piece.** Hash: the SHA-256 of the document's page text. Version: the name of the cut
+(`clause-1`). If either changes, the document's old pieces are deleted and the new ones written in one transaction.

@@ -152,14 +152,14 @@
    "mean_same_as_typed": 0.944,
    "marathi_phrases_found": "0/6",
    "noise_lines_left": 3,
-   "median_seconds_per_page": 4.1
+   "median_seconds_per_page": 4.05
   },
   "pages": [
    {
     "doc": "order-38-2022",
     "page": 1,
     "kind": "scan, order number written by hand",
-    "seconds": 13.2,
+    "seconds": 10.9,
     "grade": [
      "excellent",
      "good"
@@ -173,7 +173,7 @@
     "doc": "order-38-2022",
     "page": 7,
     "kind": "scan, protected clauses",
-    "seconds": 5.3,
+    "seconds": 5.2,
     "grade": [
      "excellent",
      "excellent"
@@ -187,7 +187,7 @@
     "doc": "order-57-2024",
     "page": 4,
     "kind": "scan with a table",
-    "seconds": 6.1,
+    "seconds": 5.9,
     "grade": [
      "excellent",
      "excellent"
@@ -201,7 +201,7 @@
     "doc": "circular-36-2021",
     "page": 2,
     "kind": "scan with a bad hidden text layer",
-    "seconds": 5.8,
+    "seconds": 5.7,
     "grade": [
      "excellent",
      "fair"
@@ -215,7 +215,7 @@
     "doc": "order-66-2026",
     "page": 1,
     "kind": "scan without a text layer",
-    "seconds": 6.5,
+    "seconds": 6.4,
     "grade": [
      "good",
      "fair"
@@ -268,7 +268,7 @@
     "doc": "order-60-2024",
     "page": 25,
     "kind": "text, numbered clauses of the model agreement",
-    "seconds": 0.6,
+    "seconds": 0.7,
     "grade": [
      "excellent",
      "excellent"

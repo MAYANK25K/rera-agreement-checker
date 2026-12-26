@@ -55,16 +55,21 @@ def please_check(grade):
     return grade in UNSURE
 
 
-def read_pdf(file):
-    """Return {page: {"text": ..., "please_check": ...}} for every page of a PDF."""
+def converter(lang="en"):
+    """Docling with text recognition for pages that are images or have a broken text layer."""
     from docling.datamodel import pipeline_options as p
     from docling.datamodel.base_models import InputFormat
     from docling.document_converter import DocumentConverter, PdfFormatOption
 
-    # English OCR on the ONNX backend: the PyTorch weights of RapidOCR fail torch's safe loading.
-    ocr = p.RapidOcrOptions(lang=["en"], backend="onnxruntime", replace_broken_text_layer=True)
+    # The ONNX backend, because the PyTorch weights of RapidOCR fail torch's safe loading.
+    ocr = p.RapidOcrOptions(lang=[lang], backend="onnxruntime", replace_broken_text_layer=True)
     option = PdfFormatOption(pipeline_options=p.PdfPipelineOptions(ocr_options=ocr))
-    result = DocumentConverter(format_options={InputFormat.PDF: option}).convert(file)
+    return DocumentConverter(format_options={InputFormat.PDF: option})
+
+
+def read_pdf(file):
+    """Return {page: {"text": ..., "please_check": ...}} for every page of a PDF."""
+    result = converter().convert(file)
     pages = {}
     for n in result.document.pages:
         text = result.document.export_to_markdown(page_no=n)

@@ -60,7 +60,42 @@ Decision:      kept
 
 ## 9. The two starting points fail for different reasons
 What I saw:    20 failures of each were read and given one cause each (`evals/results/phase-2-failures.csv`). In A, 13 of 20 had their source document left out of the prompt. In B, 15 of 20 had no right piece in the top 5
-Why:           A has room for 12 small documents only, so the Act, the 2017 rules and the FAQ never reach the model. B's search finds the right piece for only a quarter of the questions (Recall@5 0.255), and pieces of 1,000 letters cut rules in half (q-059 ends at "and the plan s")
+Why:           A has room for 12 small documents only, so the Act, the 2017 rules and the FAQ never reach the model. B's search brings at least one right piece for 38 of 98 questions (Recall@5 0.255 is the mean share of the right pieces found, not the share of questions; corrected in phase 3), and pieces of 1,000 letters cut rules in half (q-059 ends at "and the plan s")
 What I changed: nothing in the app. These are the scores to beat. A resampling check was added (`evals/metrics.py`, `bootstrap_gap`), because A is 7 answers ahead and that can be luck
 Before, after: A 53 of 110, B 46 of 110. The likely range of the gap A minus B is -3.6 to 16.4 points, so A is not proven better. In both, some answers read the right text and drew the wrong result (A 4, B 3 of the 20)
 Decision:      the biggest group is "the right text never reached the model". Phase 3 (cut at clauses) and phase 4 (search by words and meaning) work on it first
+
+## 10. Scanned pages came out with wrong words
+What I saw:    pypdfium2 copied the hidden text layer of scans: "Order No. 39" for 38, "Govetnment". The Marathi gazette came out as "¨É½þÉ®úÉ¹]Åõ". 30 of 44 label quotes on 10 test pages were found (`evals/results/phase-3-readers.json`)
+Why:           a scan has no real text. Its hidden layer was made by an old text recognition, and the gazette uses an old Marathi font without a table that maps it to letters
+What I changed: compared pypdfium2, Docling (two text recognition models) and Marker on the same 10 pages. Docling reads new PDFs and uploads (`app/read_pdf.py`); a page it grades "fair" or "poor" is marked "please check". The official scans keep their typed text, which no reader beat
+Before, after: label quotes found 30 to 41 of 44, same words as the typed scans 0.531 to 0.944. Marathi phrases stay at 0 of 6 with Docling's English model; that page is graded "poor"
+Decision:      kept
+
+## 11. My score counted Markdown marks as reading mistakes
+What I saw:    Docling lost a quote on the model agreement because its text had "- (i) war" where the page has "(i) war"
+Why:           Docling and Marker write Markdown. A list mark or a table line (|---|) is a format, not a word of the page
+What I changed: the score drops list marks and table lines before it compares (`evals/read_scores.py`, `plain`). Test first
+Before, after: Docling 39 to 41 of 44 quotes, Marker stayed at 40. pypdfium2 writes no Markdown and stayed at 30
+Decision:      kept
+
+## 12. Rules were cut in half
+What I saw:    with pieces of 1,000 letters, only 68 of 98 questions have every label quote whole inside one piece. With 1,500 tokens of room, the whole quote reached the model for 18 of 98 (`evals/results/phase-3-cuts.json`)
+Why:           the cut fell every 1,000 letters and at every page end, wherever the rule was
+What I changed: a new piece starts at each clause number ("17.", "7.1", "(2)") and stops growing at 2,000 letters. Pages are joined first, so a clause can run over a page end (`app/cut.py`, `clause_pieces`)
+Before, after: quotes whole in one piece 68 to 87 of 98. Reached with 1,500 tokens 18 to 30 of 98, likely range of the gain 3.1 to 21.4 points. With 3,000 tokens 35 to 35: no gain
+Decision:      kept
+
+## 13. Four ideas that did not help
+What I saw:    each was measured alone against the clause cut or the fixed cut, with the same budgets and questions
+Why:           headings: our documents have few, so pieces were tiny (median 29 tokens) or huge. Small pieces with the full clause: clause pieces are already small (median 95 tokens). Context line: +3 questions at both budgets. Size limit 1,500 or 3,000 letters: +1 and +5, or 0 and +6
+What I changed: nothing in the app. The context line stays in `app/cut.py` (`with_context`) so phase 4 can test it again with keyword search
+Before, after: every likely range includes 0
+Decision:      removed
+
+## 14. Removing page headers is kept without a proven gain
+What I saw:    103 lines in three documents were page headers, 64 of them the broken Marathi header of the 2017 rules
+Why:           they are not part of any rule, and a header in the middle of a clause that runs over a page splits it
+What I changed: lines at the top or bottom of a page that repeat on a third of the pages, and lines in the broken font, are dropped (`app/read_pdf.py`, `clean`). A test checks every label quote against the cleaned text
+Before, after: with fixed pieces, reached with 1,500 tokens 18 to 20 of 98, likely range 0.0 to 5.1: not proven
+Decision:      kept as a cleaning rule, not as a score gain
