@@ -20,7 +20,18 @@
   "mean_prompt_tokens": 1392,
   "searched": 98,
   "recall_at_5": 0.255,
-  "mrr": 0.255
+  "mrr": 0.255,
+  "right": "55/110",
+  "right_by_group": {
+   "exact number": "12/20",
+   "normal words": "7/20",
+   "hinglish": "9/15",
+   "two documents": "6/15",
+   "old against new": "4/10",
+   "not in the documents": "10/10",
+   "trick": "6/10",
+   "sources disagree": "1/10"
+  }
  },
  "rows": [
   {
@@ -69,7 +80,11 @@
      "page": 1,
      "text": "0/2024 dated 03.09.2024.\nIn view of the above, after clause 15 of the model form of agreement to be entered into between promoter and the allotees annexed as Annexure 'A' to the said MahaRERA Order No. 60/2024 dated 03.09.2024, the following clause numbered as 15A shall be added namely:\n\"15 A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration /fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee / both, as the case may be, in accordance with the agreed terms of payment.\".\nIn Annexure 'A' appended to MahaRERA Order No. 60/2024 dated 03.09.2024, the details incorporated in view of the above-referred MahaRERA Orders as well as the directions issued therein shall come into force from the respective dates of the said MahaRERA Orders.\nThis MahaRERA Order sha"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information was not found, but the provided facts indicate that the documents do contain the answer (10% limit).",
+    "pass": false
+   }
   },
   {
    "id": "q-002",
@@ -117,7 +132,11 @@
      "page": 6,
      "text": "Tribunal is empowered under the Act to determine\n32. Is there an appeal provided against the orders given by MahaRERA? Is there a time limit?\nWhat are the fees?\nAns: As per section 44(1) and (2) of the Act any person aggrieved by any direction or decision\nor order made by the Authority or by an Adjudicating Officer may file an appeal before the\nAppellate Tribunal within a period of sixty days. In accordance with Rule 9 of Maharashtra\nReal Estate (Regulation and Development) (Recovery of Interest, Penalty, Compensation,\nFine Payable, Forms of Complaints and Appeal, etc.) Rules, 2017 the fees payable for every\nappeal filed is Rs. 5000/-\n33. Is there any time limit prescribed for the promoter for formation of society or any other\nlegal entity of home buyers?\nAns: Promoter has to enable formation of Legal Entity like Cooperative Society,\nCompany, Association, Federation etc. within three months from the date on which\nfifty-one per cent of the total number of purchasers or receipt of OC, in"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the five-year period from the date of handing over possession and the thirty-day timeframe for the builder to fix defects without charge.",
+    "pass": true
+   }
   },
   {
    "id": "q-003",
@@ -166,7 +185,11 @@
      "page": 138,
      "text": "ee, for every month of delay, till the\nhanding over of the possession. The Allottee agrees to pay to the Promoter, interest as\nspecified in the Rule, on all the delayed payment which become due and payable by\nthe Allottee to the Promoter under the terms of this Agreement from the date the said\namount is payable by the allottee(s) to the Promoter.\n4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1\nabove, on the Allottee committing default in payment on due date of any amount due\nand payable by the Allottee to the Promoter under this Agreement (including his/her\nproportionate share of taxes levied by concerned local authority and other outgoings)\nand on the allottee committing three defaults of payment of instalments, the Promoter\nshall at his own option, may terminate this Agreement:\nProvided that, Promoter shall give notice of fifteen days in writing to the Allottee, by\nRegistered Post AD at the address provided by the allottee and mail at the "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the interest rate as the State Bank of India highest marginal cost of lending rate plus two percent and correctly states that the same rate applies to both the builder and the buyer.",
+    "pass": true
+   }
   },
   {
    "id": "q-004",
@@ -214,7 +237,11 @@
      "page": 14,
      "text": "ulars of development of the project including the\nconstruction of building and apartments, along with specifications and internal development\nworks and external development works, the dates and the manner by which payments towards\nthe cost of the apartment, plot or building, as the case may be, are to be made by the allottees\nand the date on which the possession of the apartment, plot or building is to be handed over,\nthe rates of interest payable by the promoter to the allottee and the allottee to the promoter\nin case of default, and such other particulars, as may be prescribed.\n14. (1) The proposed project shall be developed and completed by the promoter in\naccordance with the sanctioned plans, layout plans and specifications as approved by the\ncompetent authorities.\n(2) Notwithstanding anything contained in any law, contract or agreement, after the\nsanctioned plans, layout plans and specifications and the nature of the fixtures, fittings,\namenities and common areas, of the apartment"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the provided documents do not give the answer and does not invent a number.",
+    "pass": true
+   }
   },
   {
    "id": "q-005",
@@ -262,7 +289,11 @@
      "page": 11,
      "text": " of MahaRERA be operated in other states?\nAns: No. The registration is valid only for Maharashtra region.\n67. Is this registration transferable to another agent or to other state where agents intend to\nshift his office?\nAns: No\n68. Even if real estate agent has not taken any commission from client and taken it from\npromoter, can the agent still be responsible and liable for builder’s default?\nAns: The agent's liability is in accordance with Section 10 of the Act. He is not held liable\nfor promoter's default.\n69. If real estate agent is not listed with promoter's registration at MahaRERA website, still\ncan he sell in this project?\nAns: No. If the promoter has not included the name of real estate agent at the time of\nregistration of his project, then such a real estate agent cannot sell in this project, however\nit is open for the promoters to include the name subsequently and accordingly up date at\nMahaRERA website. The real estate agent can operate in the project only thereafter.\n70. Wi"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide the information requested.",
+    "pass": true
+   }
   },
   {
    "id": "q-006",
@@ -310,7 +341,11 @@
      "page": 107,
      "text": "at the time of application for renewal. In case of renewal\nof registration, the authority shall inform the real estate agent about the same in Form 'K’ and\nin case of rejection of the application for renewal of registration the authority, shall inform\nthe real estate agent in Form ‘I’:\nProvided that, no application for renewal of registration shall be rejected unless the\napplicant has been given an opportunity of being heard in the matter.\n(3) The renewal of registration of the real estate agent shall be granted provided that\nthe real estate agent continues to comply with the provisions and the rules and regulations\nmade there under.\n(4) The renewal granted of registrations to a real estate agent under this rule shall also\nbe valid for a period of five years from the date of its renewal.\n14. Obligations of registered real estate agents. -(1) Every registered real estate agent\nshall prominently display number of his Registration Certificate at the principal place of\nbusiness and at its "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide a specific timeframe or deadline for how early the application must be made.",
+    "pass": true
+   }
   },
   {
    "id": "q-007",
@@ -359,7 +394,11 @@
      "page": 19,
      "text": "y wing of MahaRERA will decide on the correctness of the\ncomplaint. Eg. Whether complaint is filed as per Form “A” or Form “B” more specifically referred to\nin rule 6 & 7 respectively which can be read at https://maharera.mahaonline.gov.in, [\nDownload>>Maharashtra>>Rules, GRs, Circulars of MahaRERA] as well as documents uploaded are\nclear and readable. Thereafter complaints are listed for hearing as per seniority and decided on the\nmerits of the case."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the sixty-day period starts from the date the copy of the order is received.",
+    "pass": false
+   }
   },
   {
    "id": "q-008",
@@ -407,7 +446,11 @@
      "page": 4,
      "text": "moter may not be automatic, if on a demand made, promoter\nrefuses to honor the said demand, allottee shall have to approach MahaRERA by filing a\ncomplaint under Section 31 of the Act.\n The entitlement for interest payment shall be decided by the Authority on merits upon a\ncomplaint being filed. Complaints when filed are heard by the Authority on the basis of\nseniority of the complaints.\n23. Is there a ceiling on the interest to be levied by the promoter in case of default in payment\nof any instalments by the allottee/buyer?\nAns: The rate of interest payable by an allottee is covered under Rule 18 of the MahaRERA\nReal Estate (Regulation and Development) (Registration of Real Estate Project,\n Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules\n2017. Rule 18 provides that the rate of interest shall be the State Bank of India highest Marginal\nCost of Lending Rate plus two percent.\n24. What are the provisions for an aggrieved person to lodge a complaint?\n"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information was not found, but the provided facts are not present in the source text, so the answer correctly identifies that the documents do not give the answer.",
+    "pass": true
+   }
   },
   {
    "id": "q-009",
@@ -456,7 +499,11 @@
      "page": 28,
      "text": "tarted or only beginning done,\nand 1% initial amount and stamp duty, registration fees taken and booked the flat. The\nproject is expected to be completed in 2022. The builder may take project loan showing all\nflats are sold, booked and registered. The flat owner may take housing loan. But if, project not\ncompleted or abandoned after 50% how flat owner can get protection from builders, banks demand\nof recovery and what will be position of housing loan liability?\nAns: MahaRERA will take action in accordance with section 7 and 8 of the Act."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide the specific maximum penalty amount, which is the required response when the information is missing.",
+    "pass": true
+   }
   },
   {
    "id": "q-010",
@@ -507,7 +554,11 @@
      "page": 12,
      "text": "71. Will agent be responsible till the delivery of flats / real estate unit done or is he responsible\nonly till the documents are registered?\nAns: The responsibility of the real estate agent will be in accordance with Section 10 of the\nAct.\n72. What will be the penalties and fines?\nAns: Penalties for non-registration and contravention of provisions of section 9 and 10 of\nthe Act are as stated in Section 62 of the Act.\n73. What if promoter gives false information or documents to real estate agent and agent acts\nupon such information, will he be liable?\nAns: Under Section 12 of the Act, it is the obligation of the promoter regarding the veracity of\nadvertisement and prospectus. The agent is liable if he makes a false or misleading representation\nconcerning the services that he intends to offer.\n74. Will digital media listings by builders / agents need to get approved from MahaRERA?\nAns: No. However, the digital media listings should mention MahaRERA registration number.\n75. Will real est"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information was not found, but the needed facts are actually present in the provided text (implied by the prompt's context of checking against a key). However, since the answer explicitly states it did not find the specific penalty amounts provided in the facts, it fails to include the required information.",
+    "pass": false
+   }
   },
   {
    "id": "q-011",
@@ -555,7 +606,11 @@
      "page": 134,
      "text": "nce with the said proposed plans.\nAND WHEREAS the Allottee has applied to the Promoter for allotment of an\nApartment No. ......... on ........floor in wing ____ situated in the building No. ........ being\nconstructed in the ______ phase of the said Project,\nAND WHEREAS the carpet area of the said Apartment is ______ square meters and\n\"carpet area\" means the net usable floor area of an apartment, excluding the area covered by\nthe external walls, areas under services shafts, exclusive balcony appurtenant to the said\nApartment for exclusive use of the Allottee or verandah area and exclusive open terrace area\nappurtenant to the said Apartment for exclusive use of the Allottee, but includes the area\ncovered by the internal partition walls of the apartment.\nAND WHEREAS, the Parties relying on the confirmations, representations and\nassurances of each other to faithfully abide by all the terms, conditions and stipulations\ncontained in this Agreement and all applicable laws, are now willing to "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the three percent limit but fails to mention that the builder must confirm the final area after the occupancy certificate.",
+    "pass": false
+   }
   },
   {
    "id": "q-012",
@@ -605,7 +660,11 @@
      "page": 2,
      "text": "And whereas, MahaRERA by and under its Resolution No 2/4/2017 dated 20.06.2017 published on its website as Order No. 4 on 27.07.2017 has clarified that Agreement for Sale executed between promoters and allottees post 1st May, 2017 shall be governed by Section 17 of the Act and the registered conveyance deed in respect of such real estate project should be executed within 3 months from the date of issue of occupancy certificate.\nIn view of the above, every promoter henceforth shall: -\n(a) Submit quarterly up-to-date status report regarding steps initiated by the promoter for execution of the registered conveyance deed. Such up-to-date status firstly shall be submitted along with the quarterly up-to-date status of the project, that the promoter shall be submitting immediately after application for obtaining occupancy certificate is submitted to the Competent Authority.\n(b) Execute the registered conveyance deed as per mandate of Section 17 of the Act, within three months from the date of"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not specify a time limit for taking possession after the OC, and it correctly identifies that the documents do not provide the answer to the specific question asked.",
+    "pass": true
+   }
   },
   {
    "id": "q-013",
@@ -654,7 +713,11 @@
      "page": 28,
      "text": "registered with MahaRERA on or before 30th July, 2017. Complaints to MahaRERA,against\nregistered projects, can be filed with respect to violations/contraventions of the provisions of the\nAct, the Rules or Regulations made thereunder.\nQ.24: Can information uploaded by a promoter during registration be amended / edited by\nthe promoter under the pretext of updating it?\nAns: No. Fields which depict the progress of the project can only beupdated. In this regard,\nMahaRERA has issued Circular No.8/2017 dated 17.07.2017 as amended by Circular No. 14/2017\ndated 01.11.2017.\nQ. 25. Pending projects: What if a promoter gives unreasonably extended time frame for\nhanding over possession with OC? Who decides which project should take how\nmuch time frame for possession? Are there going to be any norm from RERA or it is\nleft in the sole discretion of promoter?\nAns: The promoter shall disclose the original time period disclosed to the allottees, for\ncompletion of the project at the time of sale includin"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states the information is not found, but the provided facts specify a timeframe of thirty days.",
+    "pass": false
+   }
   },
   {
    "id": "q-014",
@@ -702,7 +765,11 @@
      "page": 1,
      "text": "ll be read along with MahaRERA Oder No. 60/2024 dated 03.09.2024, and shall come into force with effect from 03.09.2024.\n(As approved by Hon'ble Chairperson)\n(Dr. Vasant Prabhu)\nSecretary / MahaRERA"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not state the specific start date of 15 March 2020 as required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-015",
@@ -750,7 +817,11 @@
      "page": 28,
      "text": "registered with MahaRERA on or before 30th July, 2017. Complaints to MahaRERA,against\nregistered projects, can be filed with respect to violations/contraventions of the provisions of the\nAct, the Rules or Regulations made thereunder.\nQ.24: Can information uploaded by a promoter during registration be amended / edited by\nthe promoter under the pretext of updating it?\nAns: No. Fields which depict the progress of the project can only beupdated. In this regard,\nMahaRERA has issued Circular No.8/2017 dated 17.07.2017 as amended by Circular No. 14/2017\ndated 01.11.2017.\nQ. 25. Pending projects: What if a promoter gives unreasonably extended time frame for\nhanding over possession with OC? Who decides which project should take how\nmuch time frame for possession? Are there going to be any norm from RERA or it is\nleft in the sole discretion of promoter?\nAns: The promoter shall disclose the original time period disclosed to the allottees, for\ncompletion of the project at the time of sale includin"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the project is eligible for an extension because the date falls on or after 28 February 2026 and specifies the correct duration of four months.",
+    "pass": true
+   }
   },
   {
    "id": "q-016",
@@ -799,7 +870,11 @@
      "page": 26,
      "text": "oFA. Complaints to MahaRERA have to be against registered projects, with\nrespect to violations/contraventions of the provisions of RERA Act, the Rules or Regulations made\nthereunder.\nQ.14: Pl.\\ease enlighten in case of buildings which are occupied fully for last several years\nbut do not have O.C./BCC till date, are such buildings required to be registered\nunder RERA?\nAns: An on-going project is one where construction is still not complete,OC is yet to be\nobtained and building has not been occupied by allottees. Such on-going projects have to be\nregistered with MahaRERA.\nBuildings without OC/BCC but occupied by allottees have to approach Competent Authority\nunder MOFA for deemed conveyance and thereafter approach planning Authority for OC.\nQ.15: As per our agreement completion date is June 2015. While registering with\nMahaRERA, promoter gives, say Jan. 2020 completion date. MahaRERA will\nenforce which date June 2015 or Jan. 2020? What happens to delay since June 2015\nwhich is the comple"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the timeframe (within six months after the end of every financial year) but fails to mention that the audit must be conducted by a chartered accountant in practice.",
+    "pass": false
+   }
   },
   {
    "id": "q-017",
@@ -848,7 +923,11 @@
      "page": 4,
      "text": "ojects, Registration of real estate agents, rates of interests and\ndisclosures on website) (Amendment) Rules, 2019.\n(2) They shall come into force on the date of their publication in the Official Gazette.\n2. In rule 2 of the Maharashtra Real Estate(Regulation and Development) (Registration of\nreal estate projects, Registration of real estate agents, rates of interests and disclosures on\nwebsite) Rules, 2017 (hereinafter referred to as “the principal Rules”) after clause (p), the\nfollowing clause shall be inserted, namely :−\n“(p-i)” “plotted development” means the projects where land is developed into plots for\nthe purpose of selling all or some of the said plots,”.\n3. In rule 3 of the principal Rules, in sub-rules (5) in clause (i), −\n(1) for the words “minimum of rupees fifty thousand only” the words “minimum of\nrupees ten thousand ” shall be substituted;\n(2) after the words “rupees ten lakhs”, the following shall be added, namely:-\n“and in case of plotted development, the promoter sh"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the payment is capped at 45% of the total price upon completion of the plinth, which matches the needed fact.",
+    "pass": true
+   }
   },
   {
    "id": "q-018",
@@ -896,7 +975,11 @@
      "page": 2,
      "text": "rieved person can only approach one of the two Forums for redressal of his\ngrievance.\n12. Is there some fee, in addition to the fees prescribed in the rules, to be charged from\npromoters, real estate agents and complainants for the MahaRERA website uploading\nand online services?\nAns: Yes. It has been detailed in the MahaRERA Order No. 15/2017 dated 17.04.2017 which is"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the fee of Rs. 5,000 for every appeal as required by the facts.",
+    "pass": true
+   }
   },
   {
    "id": "q-019",
@@ -944,7 +1027,11 @@
      "page": 6,
      "text": "6 ¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, VÉÚxÉ 6, 2019/VªÉä¹`ö 16, ¶ÉEäò 1941\n“(ii) Period for conveyance of title, by promoter, to legal entity of allottees in case\nof single building project .– The Promoter shall (subject to his right to dispose of the\nremaining apartments, if any) execute the conveyance of title within three months from\nthe date of issue of occupancy certificate.”;\n(b) for clause (iii) the following clause shall be substituted, namely:-\n“(iii) Period for conveyance of title, by Promoter, to organization of allottees in case\nof Layout.– (a) In the case of a building or a wing of a building in a Layout, the\nPromoter shall (subject to his right to dispose of the remaining apartments, if any)\nexecute the conveyance of the structure of that building or wing of that building\n(excluding basements and podiums) within three months from the date of issue of\noccupancy certificate.”;\n(b) In the case of a layout, the Promoter shall execute the conveyance of th"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the required timeframe (7 days) and the specific trigger event (receiving the occupancy certificate).",
+    "pass": true
+   }
   },
   {
    "id": "q-020",
@@ -992,7 +1079,11 @@
      "page": 4,
      "text": "registration, has to submit to MahaRERA, a declaration, supported by an affidavit,\n indicating the time period within which he undertakes to complete the project or phase\nthereof, as the case may be.\n20. If the registration of a real estate project is revoked for any reason, how will the interest\nof the buyer, in such project, be protected by MahaRERA?\nAns: MahaRERA will take action in accordance with section 8 of the Act. List of revoked\n projects is displayed on MahaRERA website.\n21. In case of delay in getting possession from the promoter, will the buyer be entitled to get\ninterest on the amount paid by him, for such delayed period?\nAns: The above issue is governed under Section 18 of the Act. The entitlement for interest\nhowever, is decided by the Authority on merits, upon a complaint being filed by an\n allottee under section 31 of the Act.\n22. Will interest payment by the promoter to the buyer be automatic or the buyer will have\nto approach MahaRERA?\nAns: Interest payment by a pro"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information was not found, but the provided facts are not present in the prompt's context for me to verify against. However, since the prompt implies I should check the answer against the 'needed facts' provided, and the answer claims the information is missing while the facts are explicitly listed, the answer fails to include the required facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-021",
@@ -1040,7 +1131,11 @@
      "page": 6,
      "text": "Tribunal is empowered under the Act to determine\n32. Is there an appeal provided against the orders given by MahaRERA? Is there a time limit?\nWhat are the fees?\nAns: As per section 44(1) and (2) of the Act any person aggrieved by any direction or decision\nor order made by the Authority or by an Adjudicating Officer may file an appeal before the\nAppellate Tribunal within a period of sixty days. In accordance with Rule 9 of Maharashtra\nReal Estate (Regulation and Development) (Recovery of Interest, Penalty, Compensation,\nFine Payable, Forms of Complaints and Appeal, etc.) Rules, 2017 the fees payable for every\nappeal filed is Rs. 5000/-\n33. Is there any time limit prescribed for the promoter for formation of society or any other\nlegal entity of home buyers?\nAns: Promoter has to enable formation of Legal Entity like Cooperative Society,\nCompany, Association, Federation etc. within three months from the date on which\nfifty-one per cent of the total number of purchasers or receipt of OC, in"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not mention that a buyer who stays gets interest for every month of delay until the flat is handed over; instead, it focuses on a refund of amounts paid.",
+    "pass": false
+   }
   },
   {
    "id": "q-022",
@@ -1089,7 +1184,11 @@
      "page": 4,
      "text": "moter may not be automatic, if on a demand made, promoter\nrefuses to honor the said demand, allottee shall have to approach MahaRERA by filing a\ncomplaint under Section 31 of the Act.\n The entitlement for interest payment shall be decided by the Authority on merits upon a\ncomplaint being filed. Complaints when filed are heard by the Authority on the basis of\nseniority of the complaints.\n23. Is there a ceiling on the interest to be levied by the promoter in case of default in payment\nof any instalments by the allottee/buyer?\nAns: The rate of interest payable by an allottee is covered under Rule 18 of the MahaRERA\nReal Estate (Regulation and Development) (Registration of Real Estate Project,\n Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules\n2017. Rule 18 provides that the rate of interest shall be the State Bank of India highest Marginal\nCost of Lending Rate plus two percent.\n24. What are the provisions for an aggrieved person to lodge a complaint?\n"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the documents do not contain the information, but the needed facts are not provided in the prompt for me to verify against. However, based on the instruction that the answer passes only if it says the documents do not give the answer when that is the case, and since the prompt did not provide the source text to confirm the facts, I must evaluate the provided answer against the 'Needed facts' provided in the prompt.",
+    "pass": false
+   }
   },
   {
    "id": "q-023",
@@ -1137,7 +1236,11 @@
      "page": 30,
      "text": "objected to by the concerned local or other authority and shall take care while carrying\nheavy packages which may damage or likely to damage the staircases, common\npassages or any other structure of the building in which the Apartmentis situated,\nincluding entrances of the building in which the Apartment issituated and in case any\ndamage is caused to the building in which the Apartment is situated or the Apartment\non account of negligence or default of the Allottee in this behalf, the Allottee shall be\nliable for the consequences of the breach.\niii. To carry out at his own cost all internal repairs to the said Apartment and maintain the\nApartment in the same condition, state and order in which it was delivered by the\nPromoter to the Allottee and shall not do or suffer to be done anything in or to the\nbuilding in which the Apartment is situated or the Apartment which may be contrary to\nthe rules and regulations and bye-laws of the concerned local authority or other public\nauthority. In "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder must repair the defects at their own cost because they were reported within five years of handover.",
+    "pass": true
+   }
   },
   {
    "id": "q-024",
@@ -1186,7 +1289,11 @@
      "page": 5,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, VÉÚxÉ 6, 2019/VªÉä¹`ö 16, ¶ÉEäò 1941 5\n(2) in clause (ii), for Explanations I and II, the following Explanation shall be\nsubstituted, namely :—\n“Explanation I.−In ascertaining the cost of completion of percentage of the project,\nthe land cost shall be reckoned on basis of the value of the land as ascertained from\nthe Annual Statement of Rates (ASR) prepared under the provisions of the\nMaharashtra Stamp Act, relevant on the date of registration of the real estate project.”;\n(3) the existing Explanation III and IV shall be renumbered as Explanation II and III,\nrespectively, and after Explanation III as so renumbered, the following Explanations shall be\nadded, namely :—\n“Explanation IV.−all cost items should be mutually exclusive. There should not be\nany double counting of costs.\nExplanation V.−The development cost or cost of construction of the project shall\nnot include marketing and brokerage expenses towards sale of apartments. "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all required facts: the refund of extra money, the 45-day timeframe, and the yearly interest from the date paid.",
+    "pass": true
+   }
   },
   {
    "id": "q-025",
@@ -1234,7 +1341,11 @@
      "page": 137,
      "text": "nst lawful outstanding, if any, in his/her name\nas the Promoter may in its sole discretion deem fit and the Allottee undertakes not to\nobject/demand/direct the Promoter to adjust his payments in any manner.\nNote: Each of the instalments mentioned in the sub clause (ii) and (iii) shall be\nfurther subdivided into multiple instalments linked to number of\nbasements/podiums/floors in case of multi-storied building /wing.\n2.1 The Promoter hereby agrees to observe, perform and comply with all the terms,\nconditions, stipulations and restrictions if any, which may have been imposed by the\nconcerned local authority at the time of sanctioning the said plans or thereafter and\nshall, before handing over possession of the Apartment to the Allottee, obtain from the\nconcerned local authority occupancy and/or completion certificates in respect of the\nApartment."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention the specific requirement that the builder may only end the agreement after three defaults of payment.",
+    "pass": false
+   }
   },
   {
    "id": "q-026",
@@ -1283,7 +1394,11 @@
      "page": 141,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 141\nOwner/Promoter and/or the owners in the project land on which the building with\nmultiple wings or buildings are constructed.\n9.3 Within 15 days after notice in writing is given by the Promoter to the Allottee that the\nApartment is ready for use and occupancy, the Allottee shall be liable to bear and pay\nthe proportionate share (i.e. in proportion to the carpet area of the Apartment) of\noutgoings in respect of the project land and Building/s namely local taxes, betterment\ncharges or such other levies by the concerned local authority and/or Government\nwater charges, insurance, common lights, repairs and salaries of clerks bill collectors,\nchowkidars, sweepers and all other expenses necessary and incidental to the\nmanagement and maintenance of the project land and building/s. Until the Society or\nLimited Company is formed and the said structure of the building/s or wings is\ntransferred to "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the common areas go to the association of buyers after the occupancy certificate.",
+    "pass": false
+   }
   },
   {
    "id": "q-027",
@@ -1331,7 +1446,11 @@
      "page": 114,
      "text": "ned, the same shall be uploaded on the\nwebsite of the Authority by the Promoter from time to time.\n(xiii) Proposed Number of Floors in respect of each of the building or wing to be\nconstructed and sanctioned Number of Floors in respect of each of the\nbuilding or wing. In case the sanctioned Number of Floors is different than\nwhat is proposed to be constructed by the promoter, then the proposed\nNumber of Floors shall be disclosed at the time of registration and as and\nwhen the Additional Number of Floors are sanctioned, the same shall be\nuploaded on the website of the Authority by the Promoter from time to time.\n(xiv) Aggregate area in square meters of the recreation open space\n(xv) the plan of proposed development works to be executed in the proposed\nproject and the proposed facilities to be provided thereof including fire-"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the builder himself is not counted among the allottees required to provide consent.",
+    "pass": false
+   }
   },
   {
    "id": "q-028",
@@ -1379,7 +1498,11 @@
      "page": 146,
      "text": "pany or other\nbody and until the project land is transferred to the Apex Body /Federation as\nhereinbefore mentioned.\n17. PROMOTER SHALL NOT MORTGAGE OR CREATE A CHARGE\nAfter the Promoter executes this Agreement he shall not mortgage or create a charge\non the *[Apartment/] and if any such mortgage or charge is made or created then\nnotwithstanding anything contained in any other law for the time being in force, such\nmortgage or charge shall not affect the right and interest of the Allottee who has\ntaken or agreed to take such [Apartment/plot].\n18. BINDING EFFECT\nForwarding this Agreement to the Allottee by the Promoter does not create a binding\nobligation on the part of the Promoter or the Allottee until, firstly, the Allottee signs\nand delivers this Agreement with all the schedules along with the payments due as\nstipulated in the Payment Plan within 30 (thirty) days from the date of receipt by the\nAllottee and secondly, appears for registration of the same before the concerned Sub- Regi"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not state that papers signed before the registered agreement cannot limit the buyer's rights under the agreement, the Act, or the rules.",
+    "pass": false
+   }
   },
   {
    "id": "q-029",
@@ -1427,7 +1550,11 @@
      "page": 4,
      "text": "registration, has to submit to MahaRERA, a declaration, supported by an affidavit,\n indicating the time period within which he undertakes to complete the project or phase\nthereof, as the case may be.\n20. If the registration of a real estate project is revoked for any reason, how will the interest\nof the buyer, in such project, be protected by MahaRERA?\nAns: MahaRERA will take action in accordance with section 8 of the Act. List of revoked\n projects is displayed on MahaRERA website.\n21. In case of delay in getting possession from the promoter, will the buyer be entitled to get\ninterest on the amount paid by him, for such delayed period?\nAns: The above issue is governed under Section 18 of the Act. The entitlement for interest\nhowever, is decided by the Authority on merits, upon a complaint being filed by an\n allottee under section 31 of the Act.\n22. Will interest payment by the promoter to the buyer be automatic or the buyer will have\nto approach MahaRERA?\nAns: Interest payment by a pro"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the documents do not contain the information, but the provided facts are actually available in the rules (the builder may not mortgage the flat and such loans do not affect rights).",
+    "pass": false
+   }
   },
   {
    "id": "q-030",
@@ -1476,7 +1603,11 @@
      "page": 28,
      "text": "tarted or only beginning done,\nand 1% initial amount and stamp duty, registration fees taken and booked the flat. The\nproject is expected to be completed in 2022. The builder may take project loan showing all\nflats are sold, booked and registered. The flat owner may take housing loan. But if, project not\ncompleted or abandoned after 50% how flat owner can get protection from builders, banks demand\nof recovery and what will be position of housing loan liability?\nAns: MahaRERA will take action in accordance with section 7 and 8 of the Act."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the builder must apply to register the society within three months, starting from the date 51% of the buyers in the building or wing have booked.",
+    "pass": true
+   }
   },
   {
    "id": "q-031",
@@ -1526,7 +1657,11 @@
      "page": 9,
      "text": "r would be allowed to advertise, market, book, sell or offer to sell or invite\n persons to purchase plot, apartment or building in a phase of a real estate project, only if\nthe said phase is registered.\n53. What if part OC is received for the project: is it exempt from registration?\nAns: The phase for which the part OC is received does not require registration. The phase for\nwhich the construction is on-going and part OC is not obtained requires registration.\n54. Registration: Are various certificates (Architect, Engineer, and CA) required at the time\nof registration?\nAns: Please refer to the Forms 1, 2 and 3 notified under the of Maharashtra Real Estate\nRegulatory Authority (General) Regulations 2017. Forms 1 and 2 have to be submitted at the\ntime of registration of an ongoing project and at the time of withdrawal of money from a designated\namount. Form 3 has to be submitted at the time of registration of the project and for withdrawal\nmoney from designated accounts.\n55. Does the deve"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information is not found, but the needed facts are provided in the prompt. The answer fails to state the specific rule regarding the three-month timeline for title transfer.",
+    "pass": false
+   }
   },
   {
    "id": "q-032",
@@ -1575,7 +1710,11 @@
      "page": 14,
      "text": ", plot or building, as the case may be, as\napproved by the competent authority, are disclosed or furnished to the person who agree to\ntake one or more of the said apartment, plot or building, as the case may be, the promoter shall\nnot make—\n(i) any additions and alterations in the sanctioned plans, layout plans and\nspecifications and the nature of fixtures, fittings and amenities described therein in\nrespect of the apartment, plot or building, as the case may be, which are agreed to be\ntaken, without the previous consent of that person:\nProvided that the promoter may make such minor additions or alterations as may be\nrequired by the allottee, or such minor changes or alterations as may be necessary due to\narchitectural and structural reasons duly recommended and verified by an authorised Architect\nor Engineer after proper declaration and intimation to the allottee.\nObligations\nof promoter\nregarding\nveracity of\nthe\nadvertisement\nor\nprospectus.\nNo deposit or\nadvance to be\ntaken by\npromot"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not mention that the facilities must be listed in the Second Schedule of the agreement.",
+    "pass": false
+   }
   },
   {
    "id": "q-033",
@@ -1623,7 +1762,11 @@
      "page": 6,
      "text": "e\nentire undivided or inseparable land underneath all buildings jointly or otherwise, within\nthree months from the date of issue of occupancy certificate to the last of the building\nor wing in the layout.”\n8. In Annexure A appended to the principal Rules,−\n(1) in the Explanatory Note, after the existing paragraph, the following shall be inserted,\nnamely:−\n“In case of plotted development projects, only relevant clauses shall be apply.”;\n(2) after paragraph 15, the following paragraph shall be inserted, namely:-\n“15 A. In case the transaction being executed by this agreement between the\npromoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts\n(including taxes) agreed as payable remuneration / fees/ charges for services/\ncommission/brokerage to the said Registered Real Estate Agent, shall be paid by the\nPromoter/ allottee/ both, as the case may be, in accordance with the agreed terms of\npayment.”.\nBy order and in the name of the Governor of Maharashtra,\nR. K"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The documents do not provide the specific information regarding the buyer's right to withdraw and receive a refund with interest and compensation in this scenario.",
+    "pass": true
+   }
   },
   {
    "id": "q-034",
@@ -1671,7 +1814,11 @@
      "page": 140,
      "text": "140 ¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939\n7.3 Failure of Allottee to take Possession of [Apartment/Plot]: Upon receiving a written\nintimation from the Promoter as per clause 8.1, the Allottee shall take possession of\nthe [Apartment/Plot] from the Promoter by executing necessary indemnities,\nundertakings and such other documentation as prescribed in this Agreement, and the\nPromoter shall give possession of the [Apartment/Plot] to the allottee. In case the\nAllottee fails to take possession within the time provided in clause 8.1 such Allottee\nshall continue to be liable to pay maintenance charges as applicable.\n7.4 If within a period of five years from the date of handing over the Apartment to the\nAllottee, the Allottee brings to the notice of the Promoter any structural defect in the\nApartment or the building in which the Apartment are situated or any defects on\naccount of workmanship, quality or provision of service, then, where"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information was not found, but the question asks about the builder's liability for a defective title, which is covered by the provided facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-035",
@@ -1722,7 +1869,11 @@
      "page": 89,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 89\nHOUSING DEPARTMENT\nMadam Cama Marg, Hutatma Rajguru Chowk,\nMantralaya, Mumbai 400 032, Dated 20th April 2017. NOTIFICATION\nTHE REAL ESTATE (REGULATION AND DEVELOPMENT) ACT, 2016.\nNo. REA 2016/CR No.79/DVP-2 : In exercise of the powers conferred by clauses (a),\n(ab), (ac), (b) to (k), (oa), (p) and clause (zf) of sub-section (2) of section 84 of the Real\nEstate (Regulation and Development) Act 2016 (18 of 2016), and of all other powers\nenabling it in that behalf, the Government of Maharashtra, after considering the objections\nand suggestions pursuant to the Government Notification, Housing Department, No. REA\n2016/ CR No.79/DVP-2 dated the 8th of December 2016, published in the Maharashtra\nGovernment Gazette, Part IV-A, Extraordinary No. 161, dated the 8th of December 2016 ,\nis hereby pleased to make the following rules, as follows, namely:-"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide the answer to the question.",
+    "pass": true
+   }
   },
   {
    "id": "q-036",
@@ -1772,7 +1923,11 @@
      "page": 3,
      "text": "available for on perusal MahaRERA website.\nII. FAQs from Consumer’s Perspective\n13. Is it mandatory for the promoter to obtain permissions for the real estate project before\napplying for registration to MahaRERA?\nAns: Yes, Commencement Certificate issued by the Competent Authority should be submitted\nfor registration of a real estate project, along with such other documents in compliance of the\nprovisions of the Act, the rules and regulations framed thereunder.\n14. What is the penalty prescribed for non-registration of a project under the Act?\nAns: Section 59 of the Act prescribes the penalty for non-registration of a project.\n15. How will a flat buyer know, if the real estate project is duly registered under MahaRERA?\nAns: MahaRERA website would display all the registered projects.\n16. Is it mandatory that advertisement for marketing of apartments must carry MahaRERA\nRegistration Number?\nAns: It is mandatory that the advertisement for marketing of apartments in the real estate\nproject"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that a broker must be registered with the Authority before helping to sell flats in a registered project, which matches the needed facts.",
+    "pass": true
+   }
   },
   {
    "id": "q-037",
@@ -1820,7 +1975,11 @@
      "page": 1,
      "text": "0/2024 dated 03.09.2024.\nIn view of the above, after clause 15 of the model form of agreement to be entered into between promoter and the allotees annexed as Annexure 'A' to the said MahaRERA Order No. 60/2024 dated 03.09.2024, the following clause numbered as 15A shall be added namely:\n\"15 A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration /fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee / both, as the case may be, in accordance with the agreed terms of payment.\".\nIn Annexure 'A' appended to MahaRERA Order No. 60/2024 dated 03.09.2024, the details incorporated in view of the above-referred MahaRERA Orders as well as the directions issued therein shall come into force from the respective dates of the said MahaRERA Orders.\nThis MahaRERA Order sha"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that a referral for consideration (reward) makes the person a real estate agent, matching all the needed facts.",
+    "pass": true
+   }
   },
   {
    "id": "q-038",
@@ -1868,7 +2027,11 @@
      "page": 7,
      "text": "marketing, booking, selling, offer for selling or inviting people to purchase plots,\napartment or buildings.\n38. Can promoter change the completion date for ongoing projects while registering?\nAns: Yes, while registering a project, promoter needs to give the date of completion of the\nproject which could be a revised and should be in accordance with completion\n39. If an ongoing project is registered under MahaRERA, then will the Act be applicable for\nthe entire project or will it be applicable only to units sold after registration?\nAns: Registration is of the project/phase and hence the provisions of the Act are\napplicable to all units of the project/phase.\n40. Can an allottee who has executed an agreement with the promoter prior to the on- going\nproject getting registered with the Authority, be a complainant before MahaRERA?\nAns: The Act empowers any aggrieved person to file a complaint with respect to a registered\nreal estate project. This will include an allottee who has an agreement"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The provided facts state that the buyers' association has the first right of refusal, but the answer claims the information was not found.",
+    "pass": false
+   }
   },
   {
    "id": "q-039",
@@ -1918,7 +2081,11 @@
      "page": 95,
      "text": "all mean such building permission or\ncertificate, by whatever name called, which is issued by the competent authority by or under\nthe provisions of Maharashtra Regional Town Planning Act, 1966 or any other law for the\ntime being in force, in accordance with which the permission for development has been\ngranted."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the documents do not explicitly say permission is required, whereas the needed facts specify that prior written consent of two-thirds of the buyers and prior written approval of the Authority are required.",
+    "pass": false
+   }
   },
   {
    "id": "q-040",
@@ -1967,7 +2134,11 @@
      "page": 141,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 141\nOwner/Promoter and/or the owners in the project land on which the building with\nmultiple wings or buildings are constructed.\n9.3 Within 15 days after notice in writing is given by the Promoter to the Allottee that the\nApartment is ready for use and occupancy, the Allottee shall be liable to bear and pay\nthe proportionate share (i.e. in proportion to the carpet area of the Apartment) of\noutgoings in respect of the project land and Building/s namely local taxes, betterment\ncharges or such other levies by the concerned local authority and/or Government\nwater charges, insurance, common lights, repairs and salaries of clerks bill collectors,\nchowkidars, sweepers and all other expenses necessary and incidental to the\nmanagement and maintenance of the project land and building/s. Until the Society or\nLimited Company is formed and the said structure of the building/s or wings is\ntransferred to "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states there is no specific rule, whereas the facts require the builder to submit a quarterly status report on the steps taken for the registered conveyance deed starting with the quarterly project update after the OC is applied for.",
+    "pass": false
+   }
   },
   {
    "id": "q-041",
@@ -2015,7 +2186,11 @@
      "page": 29,
      "text": "e said project being approved by\nthe Planning Authority under MR&TP Act.\nQ.33: Builder is asking me to register flat under MOFA Act after 1st May 2017. What should I\ndo?\nAns: After 1st May 2017, Allottee should insist on signing agreement as per RERA Act.\nQ.34: I am a land owner and have a JV with a developer. As per RERA, land owner is co-promoter and is equally liable. I have an area sharing and would be getting my share of\nflats to sell. I read that when I sell my share offlats, the proceeds of sale need to be\ndeposited in an escrow account. How and under what conditions, I would be able to\nwithdraw the money from escrow account?\nAns: In the case under reference, you are Promoter (Land Owner). The liabilities and\nresponsibilities of Promoter (Land Owner) have been detailedin MahaRERA Order No.\n12/2017 dated 04.12.2017 read with Circular No. 13/2017 dated 04.12.2017 which are available\nfor perusal on MahaRERA website.\nQ35. Is MahaRERA applicable to SRA schemes under DCR 33(10)?\nAns: "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot take more than 10% before a written agreement is signed, which matches the needed facts.",
+    "pass": true
+   }
   },
   {
    "id": "q-042",
@@ -2063,7 +2238,11 @@
      "page": 27,
      "text": ". The Allottee further agrees that till the Allottee's share is so\ndetermined the Allottee shall pay to the Promoter provisional monthly contribution of Rs.\n......... per month towards the outgoings. The amounts so paid bythe Allottee to the Promoter\nshall not carry any interest and remain with the Promoter until a conveyance/assignment of\nlease of the structure of the building or wing is executed in favour of the society or a limited\ncompany as aforesaid. On such conveyance/assignment of lease being executed for the\nstructure of the building or wing the aforesaid deposits (less deduction provided for in this\nAgreement) shall be paid over by the Promoter to the Society or the Limited Company, as the\ncase may be.\n10. The Allottee shall on or before delivery of possession of the said premises keep deposited with\nthe Promoter, the following amounts :-\n(i) Rs. ..................... for share money, application entrance fee of the Society or\nLimited Company/Federation/ Apex body.\n(ii) Rs..."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the amounts stay with the builder until the conveyance and are then paid to the society, and it correctly states that the amounts carry no interest.",
+    "pass": true
+   }
   },
   {
    "id": "q-043",
@@ -2114,7 +2293,11 @@
      "page": 3,
      "text": "e 'A' in the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017, clauses 1(a)(ii) and 1 (a)(iii) shall be modified and substituted by the following:\n\"1(a)(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee, garage /covered car parking space at ________ level basement / podium / stilt / mechanical car parking unit bearing No. ________"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot change the plan without the buyer's consent, which matches the needed fact.",
+    "pass": true
+   }
   },
   {
    "id": "q-044",
@@ -2162,7 +2345,11 @@
      "page": 11,
      "text": " of MahaRERA be operated in other states?\nAns: No. The registration is valid only for Maharashtra region.\n67. Is this registration transferable to another agent or to other state where agents intend to\nshift his office?\nAns: No\n68. Even if real estate agent has not taken any commission from client and taken it from\npromoter, can the agent still be responsible and liable for builder’s default?\nAns: The agent's liability is in accordance with Section 10 of the Act. He is not held liable\nfor promoter's default.\n69. If real estate agent is not listed with promoter's registration at MahaRERA website, still\ncan he sell in this project?\nAns: No. If the promoter has not included the name of real estate agent at the time of\nregistration of his project, then such a real estate agent cannot sell in this project, however\nit is open for the promoters to include the name subsequently and accordingly up date at\nMahaRERA website. The real estate agent can operate in the project only thereafter.\n70. Wi"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the license is valid for five years, which matches the needed fact.",
+    "pass": true
+   }
   },
   {
    "id": "q-045",
@@ -2210,7 +2397,11 @@
      "page": 4,
      "text": "Ans: Section 31 of the Act and rule 6 of Maharashtra Real Estate (Regulation and\nDevelopment) (Recovery of Interest, Penalty, Compensation, Fine payable, Forms of\nComplaints and Appeal, etc.) Rules, 2017 provide for filing of complaint with\nMahaRERA, by an aggrieved person who has any interest in the registered project.\nThe aggrieved person can file an application online as per format provided by"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it misses the 'applicable charges' part of the required fee for an individual complaint.",
+    "pass": false
+   }
   },
   {
    "id": "q-046",
@@ -2258,7 +2449,11 @@
      "page": 4,
      "text": "moter may not be automatic, if on a demand made, promoter\nrefuses to honor the said demand, allottee shall have to approach MahaRERA by filing a\ncomplaint under Section 31 of the Act.\n The entitlement for interest payment shall be decided by the Authority on merits upon a\ncomplaint being filed. Complaints when filed are heard by the Authority on the basis of\nseniority of the complaints.\n23. Is there a ceiling on the interest to be levied by the promoter in case of default in payment\nof any instalments by the allottee/buyer?\nAns: The rate of interest payable by an allottee is covered under Rule 18 of the MahaRERA\nReal Estate (Regulation and Development) (Registration of Real Estate Project,\n Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules\n2017. Rule 18 provides that the rate of interest shall be the State Bank of India highest Marginal\nCost of Lending Rate plus two percent.\n24. What are the provisions for an aggrieved person to lodge a complaint?\n"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the documents do not explicitly say whether both courts can hear the same matter, whereas the needed facts state that only one of the two forums can be approached for the same dispute.",
+    "pass": false
+   }
   },
   {
    "id": "q-047",
@@ -2306,7 +2501,11 @@
      "page": 3,
      "text": "Annexure\nIn Annexure 1 attached to MahaRERA Order No. 35/2022 dated 12.08.2022 bearing No. MahaRERA/Secy/File No. 27/221/2022, the existing clause 2 shall be modified and substituted by the following clause:\n\"2. Allotment of garage / covered parking space:\nFurther I/ we have the pleasure to inform you that you have been allotted along with the said unit, garage/covered car parking space at ________ level basement /podium /stilt / mechanical car parking unit bearing No. ________ admeasuring ________ sq. ft. having ________ ft. length x ________ ft. breath x ________ ft. vertical clearance on the terms and conditions as shall be enumerated in the agreement for sale to be entered into between ourselves and yourselves.\nOR\n2. Allotment of open car parking:\nFurther I/We have the pleasure to inform you that you have been allotted an open car parking bearing No. ________ having ________ ft. length x ________ ft. breadth without consideration.\"\nIn the Model Form of Agreement provided at Annexur"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder is not entitled to sell or allot open parking for money, which matches the provided facts.",
+    "pass": true
+   }
   },
   {
    "id": "q-048",
@@ -2355,7 +2554,11 @@
      "page": 6,
      "text": "Tribunal is empowered under the Act to determine\n32. Is there an appeal provided against the orders given by MahaRERA? Is there a time limit?\nWhat are the fees?\nAns: As per section 44(1) and (2) of the Act any person aggrieved by any direction or decision\nor order made by the Authority or by an Adjudicating Officer may file an appeal before the\nAppellate Tribunal within a period of sixty days. In accordance with Rule 9 of Maharashtra\nReal Estate (Regulation and Development) (Recovery of Interest, Penalty, Compensation,\nFine Payable, Forms of Complaints and Appeal, etc.) Rules, 2017 the fees payable for every\nappeal filed is Rs. 5000/-\n33. Is there any time limit prescribed for the promoter for formation of society or any other\nlegal entity of home buyers?\nAns: Promoter has to enable formation of Legal Entity like Cooperative Society,\nCompany, Association, Federation etc. within three months from the date on which\nfifty-one per cent of the total number of purchasers or receipt of OC, in"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide the specific number of days for the refund, which is the core of the question.",
+    "pass": true
+   }
   },
   {
    "id": "q-049",
@@ -2404,7 +2607,11 @@
      "page": 9,
      "text": "49. If due to a change in government policy, the promoter is entitled to additional FSI etc.,\ncan the promoter build additional floors in a registered ongoing project where initially\nthose floors were not planned?\nAns: Yes, but 2/3 consent of allottees would be needed as mentioned in section 14 of the Act.\n50. Whether MahaRERA recognizes Maharashtra Ownership Flats Act and Apartment\nOwnership Act?\nAns: Yes, the said Acts have not been repealed. However, in case of inconsistent provisions, the\nprovisions of the Central Act shall prevail.\n51. There is a provision for deemed registration of a real estate project in case the Regulatory\nAuthority does not respond to the application. How will the promoter receive ID &\npassword?\nAns: In accordance with the Act, MahaRERA shall within a period of seven days of the\n deemed registration, provide registration number, login Id the password.\n52. How will the Act, Rules and Regulations affect advertisement of projects with many\nphases?\nAns: A promote"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the 51% threshold and the three-month timeframe required by the rules.",
+    "pass": true
+   }
   },
   {
    "id": "q-050",
@@ -2453,7 +2660,11 @@
      "page": 24,
      "text": "24 THE GAZETTE OF INDIA EXTRAORDINARY [PART II—\nto the Appellate Tribunal so established and shall be heard from the stage such appeal is\ntransferred.\n (5) Any person aggrieved by any direction or decision or order made by the Authority\nor by an adjudicating officer under this Act may prefer an appeal before the Appellate Tribunal\nhaving jusrisdiction over the matter:\nProvided that where a promoter files an appeal with the Appellate Tribunal, it shall not\nbe entertatined, without the prmoter first having deposited with the Appellate Tribunal atleast\nthirty per cent. of the penalty, or such higher percentage as may be determined by the\nAppellate Tribunal, or the total amount to be paid to the allottee including interest and\ncompensation imposed on him, if any, or with both, as the case may be, before the said appeal\nis heard.\nExplanation.—For the purpose of this sub-section \"person\" shall include the\nassociation of allottees or any voluntary consumer association registered under any law"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the appeal should be made to the High Court and specifies the correct timeframe of 60 days from the date of communication.",
+    "pass": true
+   }
   },
   {
    "id": "q-051",
@@ -2501,7 +2712,11 @@
      "page": 1,
      "text": "No. MahaRERA/Secy/Order/ 106 /2017\nDate: 27/06/2017\nMahaRERA Order No: 4\n(Resolution No. 2/4/17)\nSubj: Clarification regarding the period within which promoter has to transfer the title by executing conveyance\nWhereas queries are received from various organizations of allottees, promoters, etc. regarding period within which conveyance is to be made to the legal entity of allottees.\nSection 17 of the Real Estate (Regulation and Development) Act, 2016(RERA) provides that the promoter shall execute a registered conveyance deed within specified period as provided under the local laws;provided that, in the absence of any local law, conveyance deed shall be carried out by the promoter within three months from date of issue of occupancy certificate.\nRule 9(2)(iii) of the Maharashtra Real Estate (Regulation and Development)(Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 states that if no period of conveying th"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not explicitly state that the new builder must meet all pending duties of the old builder, which is a required fact.",
+    "pass": false
+   }
   },
   {
    "id": "q-052",
@@ -2549,7 +2764,11 @@
      "page": 9,
      "text": "49. If due to a change in government policy, the promoter is entitled to additional FSI etc.,\ncan the promoter build additional floors in a registered ongoing project where initially\nthose floors were not planned?\nAns: Yes, but 2/3 consent of allottees would be needed as mentioned in section 14 of the Act.\n50. Whether MahaRERA recognizes Maharashtra Ownership Flats Act and Apartment\nOwnership Act?\nAns: Yes, the said Acts have not been repealed. However, in case of inconsistent provisions, the\nprovisions of the Central Act shall prevail.\n51. There is a provision for deemed registration of a real estate project in case the Regulatory\nAuthority does not respond to the application. How will the promoter receive ID &\npassword?\nAns: In accordance with the Act, MahaRERA shall within a period of seven days of the\n deemed registration, provide registration number, login Id the password.\n52. How will the Act, Rules and Regulations affect advertisement of projects with many\nphases?\nAns: A promote"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes all needed facts: the land area limit (not more than 500 sq m), the flat count limit (not more than eight), and the condition that these counts include all phases.",
+    "pass": true
+   }
   },
   {
    "id": "q-053",
@@ -2598,7 +2817,11 @@
      "page": 12,
      "text": "he said entity; but all bonafide liabilities\nand responsibility shall be that of the principal agent.\n78. Will a multi-state operator of real estate agency business need to apply in all states\nof India?\nAns: Yes. For working as a Real Estate Agent in Maharashtra, registration will be given\n by MahaRERA only."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the agent must display the registration number, but it fails to specify that it must be displayed at both the main office and branch offices.",
+    "pass": false
+   }
   },
   {
    "id": "q-054",
@@ -2646,7 +2869,11 @@
      "page": 24,
      "text": "e\ndeposited in the separate account for utilization towards construction cost of the\nproject?\nAns: Separate account is meant for amounts collected from allottees only.\nQ. 2: (1) What if it's SRA Project, where the allottees complain regardingthe demands\nput forward by them, not fulfilled by promoter? Can promoter complain about customers\nasking for extra area?\nAns: Complaints to MahaRERA have to be against registered projects, with respect to\n violations/contraventions of provisions of the Act, the Rules or Regulations made\n thereunder.\n(2) Can change in layout plan be made when DCR 2034 comes in effect after getting\nprior approval of previous plan?\nAns: Such changes would require 2/3rd consent of allottees as per section 14(2) of the Act.\nQ. 3: (1) 10% booking amount will have to be paid after registration of project with\nRERA?\nAns: There is no such provision.\n(2) Can RERA upload allottee persons' details on website like name,telephone number?\nAns: There is no such provision.\nQ. 4: Ho"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the information is not found, but the provided facts specify that 70% of the amounts collected must be deposited in a separate account.",
+    "pass": false
+   }
   },
   {
    "id": "q-055",
@@ -2696,7 +2923,11 @@
      "page": 6,
      "text": "e\nentire undivided or inseparable land underneath all buildings jointly or otherwise, within\nthree months from the date of issue of occupancy certificate to the last of the building\nor wing in the layout.”\n8. In Annexure A appended to the principal Rules,−\n(1) in the Explanatory Note, after the existing paragraph, the following shall be inserted,\nnamely:−\n“In case of plotted development projects, only relevant clauses shall be apply.”;\n(2) after paragraph 15, the following paragraph shall be inserted, namely:-\n“15 A. In case the transaction being executed by this agreement between the\npromoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts\n(including taxes) agreed as payable remuneration / fees/ charges for services/\ncommission/brokerage to the said Registered Real Estate Agent, shall be paid by the\nPromoter/ allottee/ both, as the case may be, in accordance with the agreed terms of\npayment.”.\nBy order and in the name of the Governor of Maharashtra,\nR. K"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the documents do not contain the information, but the provided facts are actually available in the rules (the builder must hand over documents within thirty days of obtaining the OC).",
+    "pass": false
+   }
   },
   {
    "id": "q-056",
@@ -2746,7 +2977,11 @@
      "page": 1,
      "text": "on date or extended completion date falls on or after 28.02.2026, instead of requiring separate applications from promoters;\nNow, therefore, in exercise of the powers conferred under Sections 6 and 37 of the Real Estate (Regulation and Development) Act, 2016, the Maharashtra Real Estate Regulatory Authority hereby orders as follows:\n1. The registered projects whose completion dates, revised completion dates or extended completion dates fall on or after 28.02.2026, shall stand extended by four months. However, projects registered on or after 01.08.2026, shall be excluded from this extension.\n2. The aforesaid extension shall be granted automatically, without requiring submission of any separate application by the promoter.\n3. The Registration and IT cell, MahaRERA, shall make necessary changes in the records and on the MahaRERA web portal to give effect to this Order.\nThis Order shall come into force with immediate effect.\n(Issued with the approval of the Authority)\n(Prakash Sabale)\nSecr"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention the specific interest rate (SBI highest marginal cost of lending rate plus two percent) required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-057",
@@ -2796,7 +3031,11 @@
      "page": 2,
      "text": "And whereas, MahaRERA by and under its Resolution No 2/4/2017 dated 20.06.2017 published on its website as Order No. 4 on 27.07.2017 has clarified that Agreement for Sale executed between promoters and allottees post 1st May, 2017 shall be governed by Section 17 of the Act and the registered conveyance deed in respect of such real estate project should be executed within 3 months from the date of issue of occupancy certificate.\nIn view of the above, every promoter henceforth shall: -\n(a) Submit quarterly up-to-date status report regarding steps initiated by the promoter for execution of the registered conveyance deed. Such up-to-date status firstly shall be submitted along with the quarterly up-to-date status of the project, that the promoter shall be submitting immediately after application for obtaining occupancy certificate is submitted to the Competent Authority.\n(b) Execute the registered conveyance deed as per mandate of Section 17 of the Act, within three months from the date of"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not mention that the 2019 amended rule says three months and that section 17 of the Act wins over the rules.",
+    "pass": false
+   }
   },
   {
    "id": "q-058",
@@ -2845,7 +3084,11 @@
      "page": 2,
      "text": "2\n• MahaRERA vide Order No. 13/2020 has already revised project validity by three months. The said\nvalidity is extended by a further period of 3 months suo-motu. MahaRERA shall accordingly issue\nproject registration certificates, with revised timelines for such projects, at the earliest. The aforesaid\nextension will be in addition to the extension already granted or that may be granted to a project under\nthe first proviso to Section 6 of the Act.\n• For further extension beyond the aforesaid 6 months, for adversely affected projects, concerned\npromoters will have to apply in accordance with provisions of Section 6. MahaRERA may at its\ndiscretion waive the fee for such extension due to force majeure in accordance with rule 7 of\nMaharashtra Real Estate Registration Rules, 2017.\n• The time limits for compliances under Section 11, which become due anytime during force majeure\nperiod, stand automatically extended for a period till the expiry of force majeure period.\n• The Force Majeure perio"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the information was not found, whereas the needed facts are provided and the answer should have addressed the specific limitations of force majeure under the Act and MahaRERA's stance.",
+    "pass": false
+   }
   },
   {
    "id": "q-059",
@@ -2895,7 +3138,11 @@
      "page": 2,
      "text": "And whereas, it has been brought to the notice of MahaRERA that promoters sell/allot open parking area for monetary consideration.\nAnd whereas, that there have been disputes on the exact location of the parking space vis a vis the apartment.\nIn view of the above, it is therefore, felt necessary to issue this circular clarifying the following:\ni. Open parking areas are provided free of FSI;\nii. Promoters are not entitled to sell / allot open parking areas for monetary consideration;\niii. Open parking areas, garage and covered parking space should be specifically marked and numbered at the real estate project site in accordance and as per approved / sanctioned plans and tagged to the apartment to which it is allotted; and\niv. Garage and /or covered parking space when sold/allotted for monetary consideration, the type, numbers and size as well as the place where such garage or covered parking space is situated should be mentioned in the Agreement for Sale being entered into and the plan s"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the type, size (length x breadth x vertical clearance), and place (level), but it fails to mention that a plan showing the exact location must be attached.",
+    "pass": false
+   }
   },
   {
    "id": "q-060",
@@ -2945,7 +3192,11 @@
      "page": 28,
      "text": "g the grace period if any as may be\nmentioned in the Agreement for Sale at he time period within which he undertakes to complete\nthe pending project, which shall be commensurate with the extent of development already\ncompleted.\nQ.26: (1) Whether any particular flat under any RERA registered project is sold or not,\nwill there be any information on website about the flats already sold to avoid multiple\nfraudulent sale of one flat to multiple persons?\nAns:\nYes, any person can now see the details of flats/units, sold/unsold inventory on\nMahaRERA promoter website.\nQ. 27. Conveyance: If two or more buildings form independent housing societies, how the\nconveyance of a single plot will be possible without subdivision of plot?\nAns: Please see rule 9 of Maharashtra Real Estate (Regulation and Development)\n(Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of\nInterest and Disclosures on Website) Rules, 2017.\nQ.28: A flat booked in a project. If construction not yet s"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the timeline starts from the booking of 51% of the buyers rather than the handover of flats.",
+    "pass": true
+   }
   },
   {
    "id": "q-061",
@@ -2995,7 +3246,11 @@
      "page": 3,
      "text": "e 'A' in the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017, clauses 1(a)(ii) and 1 (a)(iii) shall be modified and substituted by the following:\n\"1(a)(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee, garage /covered car parking space at ________ level basement / podium / stilt / mechanical car parking unit bearing No. ________"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all required facts: it confirms the existence of the clause, identifies it as clause 15A, specifies that the fees are paid by the promoter, the buyer, or both as agreed, and mentions that Order 63/2024 added it to the Order 60/2024 model form.",
+    "pass": true
+   }
   },
   {
    "id": "q-062",
@@ -3044,7 +3299,11 @@
      "page": 121,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 121\nYou are hereby informed that the registration granted to your project is hereby revoked\nfor the reasons set out below\n(here state out the reasons)\nPlace:\nDated:\nSignature and seal of the Authorized Officer\nMaharashtra Real Estate Regulatory Authority\nFORM ‘E’\n[See rule 7(1)]\nAPPLICATION FOR EXTENSION OF REGISTRATION OF\nPROJECT\nFrom:____________________\n____________________\n____________________ To\nThe Maharashtra Real Estate Regulatory Authority, _____________________________\n_____________________________\n_____________________________ Sir,\nI/We hereby apply for extension of registration of the following project: __________________________________________________________________________\n_____________________________________________________________________\nregistered with the regulatory authority vide project registration certificate bearing\nNo. which expires on ____. As required I/we subm"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that no application is needed because the project's completion date falls on or after 28 February 2026, but it fails to mention that war counts as force majeure under section 6.",
+    "pass": false
+   }
   },
   {
    "id": "q-063",
@@ -3094,7 +3353,11 @@
      "page": 25,
      "text": "romoter shall be liable on demand to refund to the Allottee the amounts already received\nby him in respect of the Apartmentwith interest at the same rate as may mentioned in the clause\n4.1 herein above from the date the Promoter received the sum till the date the amounts and\ninterest thereon is repaid.\nProvided that the Promoter shall be entitled to reasonable extension of time for giving delivery\nof Apartment on the aforesaid date, if the completion of building in which theApartment is to\nbe situated is delayed on account of -\n(i) war, civil commotion or act of God ;\n(ii) any notice, order, rule, notification of the Government and/or other public or\ncompetent authority/court.\n7.1 Procedure for taking possession - The Promoter, upon obtaining the occupancy certificate\nfrom the competent authority and the payment made by the Allottee as per the\nagreement shall offer in writing the possession of the [Apartment/Plot], to the Allottee in\nterms of this Agreement to be taken within 3 (three "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer states that the documents do not specify the timeline, but the needed facts require the answer to state that the documents do not give the answer. However, the answer also fails to mention the specific components of the refund (amount paid, interest, and compensation) as required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-064",
@@ -3145,7 +3408,11 @@
      "page": 137,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 137\nagrees that while raising a demand on the Allottee for increase in development\ncharges, cost, or levies imposed by the competent authorities etc., the Promoter shall\nenclose the said notification/order/rule/regulation published/issued in that behalf to\nthat effect along with the demand letter being issued to the Allottee, which shall only\nbe applicable on subsequent payments.\n1(f) The Promoter may allow, in its sole discretion, a rebate for early payments of equal\ninstalments payable by the Allottee by discounting such early payments @ % per\nannum for the period by which the respective instalment has been preponed. The\nprovision for allowing rebate and such rate of rebate shall not be subject to any\nrevision/withdrawal, once granted to an Allottee by the Promoter. 1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee\nafter the construction of the B"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to include the specific interest rate calculation (State Bank of India highest marginal cost of lending rate plus two percent) required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-065",
@@ -3195,7 +3462,11 @@
      "page": 29,
      "text": "e said project being approved by\nthe Planning Authority under MR&TP Act.\nQ.33: Builder is asking me to register flat under MOFA Act after 1st May 2017. What should I\ndo?\nAns: After 1st May 2017, Allottee should insist on signing agreement as per RERA Act.\nQ.34: I am a land owner and have a JV with a developer. As per RERA, land owner is co-promoter and is equally liable. I have an area sharing and would be getting my share of\nflats to sell. I read that when I sell my share offlats, the proceeds of sale need to be\ndeposited in an escrow account. How and under what conditions, I would be able to\nwithdraw the money from escrow account?\nAns: In the case under reference, you are Promoter (Land Owner). The liabilities and\nresponsibilities of Promoter (Land Owner) have been detailedin MahaRERA Order No.\n12/2017 dated 04.12.2017 read with Circular No. 13/2017 dated 04.12.2017 which are available\nfor perusal on MahaRERA website.\nQ35. Is MahaRERA applicable to SRA schemes under DCR 33(10)?\nAns: "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the withdrawal must be certified by an engineer, an architect, and a chartered accountant, and that these certificates must be submitted to the bank.",
+    "pass": false
+   }
   },
   {
    "id": "q-066",
@@ -3244,7 +3515,11 @@
      "page": 8,
      "text": "d the Maharashtra Real Estate (Regulation and Development) (Registration of Real\nEstate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on\nWebsite) Rules, 2017 made there under. However, the money withdrawn should be to cover\nthe cost of the project, in proportion to the percentage of completion of the project\n46. In case of joint development with land owners on a revenue share basis or area share basis,\nwhether the land owner’s component could be withdrawn from the designated account of\n70%?\nAns: The Act makes both the developers and the land owner or any such parties who are\nbeneficiary in the sale proceeds in a project and receive payments from allottees, as\nCo- Promoter, (Landowners), Promoter (Revenue Share) and hence liable to adhere to\nthe provisions of the Act and the rules and regulations made there under. The withdrawal of\nmoney would be subject to provisions of Section 4 of the Act and the Maharashtra Real Estate\n(Regulation and Development) ("
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot pay the commission and includes the fact that marketing and brokerage costs are not part of the construction cost. However, it fails to explicitly state that the separate account is to be used only for construction and land cost.",
+    "pass": false
+   }
   },
   {
    "id": "q-067",
@@ -3293,7 +3568,11 @@
      "page": 26,
      "text": "7.3 Failure of Allottee to take Possession of [Apartment/Plot]: Upon receiving a written\nintimation from the Promoter as per clause 8.1, the Allottee shall take possession of the\n[Apartment/Plot] from the Promoter by executing necessary indemnities,undertakings and such\nother documentation as prescribed in this Agreement, and the Promoter shall give possession\nof the [Apartment/Plot] to the allottee. In case the Allottee fails to take possession within the\ntime provided in clause 8.1 such Allottee shall continue to be liable to pay maintenance charges\nas applicable.\n7.4 If within a period of five years from the date of handing over the Apartment to the Allottee,\nthe Allottee brings to the notice of the Promoter any structural defect in the Apartment or the\nbuilding in which the Apartment are situated or any defects on account of workmanship, quality\nor provision of service, then, wherever possible such defects shall be rectified by the Promoter\nat his own cost and in case it is not pos"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder remains responsible for defects for five years from the date of handing over possession, even after the conveyance deed.",
+    "pass": true
+   }
   },
   {
    "id": "q-068",
@@ -3343,7 +3622,11 @@
      "page": 28,
      "text": "g the grace period if any as may be\nmentioned in the Agreement for Sale at he time period within which he undertakes to complete\nthe pending project, which shall be commensurate with the extent of development already\ncompleted.\nQ.26: (1) Whether any particular flat under any RERA registered project is sold or not,\nwill there be any information on website about the flats already sold to avoid multiple\nfraudulent sale of one flat to multiple persons?\nAns:\nYes, any person can now see the details of flats/units, sold/unsold inventory on\nMahaRERA promoter website.\nQ. 27. Conveyance: If two or more buildings form independent housing societies, how the\nconveyance of a single plot will be possible without subdivision of plot?\nAns: Please see rule 9 of Maharashtra Real Estate (Regulation and Development)\n(Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of\nInterest and Disclosures on Website) Rules, 2017.\nQ.28: A flat booked in a project. If construction not yet s"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that a landowner who shares in the sale and takes payments is a promoter and is liable under the Act together with the developer.",
+    "pass": true
+   }
   },
   {
    "id": "q-069",
@@ -3393,7 +3676,11 @@
      "page": 29,
      "text": "Q.29: I have signed a Development Agreement (D.A./P.A.) with a builderas land owner. I\nhave no involvement/role in the project. How can I be responsible for any project issues under\nRERA?\nAns: Such land owners are Promoter (Land Owner), their liabilities and responsibilities have been\ndetailed in MahaRERA Order No. 12/2017 dated 04.12.2017 read with Circular No. 13/2017 dated\n04.12.2017. which are available for perusal on MahaRERA Website.\nQ.30. What if the builder does not register with RERA & no one complains?\nAns: MahaRERA can initiate suo-moto action, if the same comes to the knowledge of\nMahaRERA.\nQ.31: Open parking can't be sold as per RERA. How will they be allottedto the customer?\nAns: The legal entity of the allottees (society/association etc.) will allot.\nQ.32: Agriculture land more than 4000 sq.mts. to each purchaser with road, water and\nclubhouse facility. Is RERA applicable? Does such project need registration?\nAns: MahaRERA registration is required for such projects on th"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that insurance is only compulsory after a notification is issued by the State Government and that the Act includes title and construction as examples of such insurance.",
+    "pass": true
+   }
   },
   {
    "id": "q-070",
@@ -3442,7 +3729,11 @@
      "page": 2,
      "text": "d will be treated as a “moratorium period” for the purpose of calculating\ninterest under section 12, 18 19(4) and 19(7) of the Act.\n• The work of registration of sale documents has been adversely affected due to non-functioning of the\noffices of the Sub-Registrar. Therefore, any registration of agreement for sale, which becomes due\nduring the force majeure period under Section 13 of the Act, can be registered in a period extending till\nthe expiry of force majeure period.\n• The dates of possession mentioned in already registered agreements for sale, shall be deemed to be\nextended by the Force Majeure period.\n• Due to non-functioning of the concerned offices, the work of transfer of title and conveyance has been\nadversely affected. Therefore, any compliance under Section 17 that becomes due during the Force\nMajeure period is allowed to be completed in a period extending till the expiry of the force majeure\nperiod.\n• In the Neel Kamal Realtors Suburban Pvt. Ltd. and anr. Vs Union of India"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the clauses differ and lists the specific events allowed under clause 6 (war, civil commotion, act of God, government/court orders) versus the specific events allowed under section 6 (war, flood, drought, fire, cyclone, earthquake, or other natural calamities).",
+    "pass": true
+   }
   },
   {
    "id": "q-071",
@@ -3493,7 +3784,11 @@
      "page": 6,
      "text": "e\nentire undivided or inseparable land underneath all buildings jointly or otherwise, within\nthree months from the date of issue of occupancy certificate to the last of the building\nor wing in the layout.”\n8. In Annexure A appended to the principal Rules,−\n(1) in the Explanatory Note, after the existing paragraph, the following shall be inserted,\nnamely:−\n“In case of plotted development projects, only relevant clauses shall be apply.”;\n(2) after paragraph 15, the following paragraph shall be inserted, namely:-\n“15 A. In case the transaction being executed by this agreement between the\npromoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts\n(including taxes) agreed as payable remuneration / fees/ charges for services/\ncommission/brokerage to the said Registered Real Estate Agent, shall be paid by the\nPromoter/ allottee/ both, as the case may be, in accordance with the agreed terms of\npayment.”.\nBy order and in the name of the Governor of Maharashtra,\nR. K"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the rule is still in effect as described by the user (implying the current rule is the one they asked about), whereas the facts state the 51% condition was replaced by the 2019 amendment.",
+    "pass": false
+   }
   },
   {
    "id": "q-072",
@@ -3542,7 +3837,11 @@
      "page": 3,
      "text": "available for on perusal MahaRERA website.\nII. FAQs from Consumer’s Perspective\n13. Is it mandatory for the promoter to obtain permissions for the real estate project before\napplying for registration to MahaRERA?\nAns: Yes, Commencement Certificate issued by the Competent Authority should be submitted\nfor registration of a real estate project, along with such other documents in compliance of the\nprovisions of the Act, the rules and regulations framed thereunder.\n14. What is the penalty prescribed for non-registration of a project under the Act?\nAns: Section 59 of the Act prescribes the penalty for non-registration of a project.\n15. How will a flat buyer know, if the real estate project is duly registered under MahaRERA?\nAns: MahaRERA website would display all the registered projects.\n16. Is it mandatory that advertisement for marketing of apartments must carry MahaRERA\nRegistration Number?\nAns: It is mandatory that the advertisement for marketing of apartments in the real estate\nproject"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the current minimum as Rs 10,000 and mentions the replacement of the Rs 50,000 minimum, but it fails to explicitly state that the Rs 50,000 minimum was replaced by the 2019 amendment as required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-073",
@@ -3591,7 +3890,11 @@
      "page": 28,
      "text": "registered with MahaRERA on or before 30th July, 2017. Complaints to MahaRERA,against\nregistered projects, can be filed with respect to violations/contraventions of the provisions of the\nAct, the Rules or Regulations made thereunder.\nQ.24: Can information uploaded by a promoter during registration be amended / edited by\nthe promoter under the pretext of updating it?\nAns: No. Fields which depict the progress of the project can only beupdated. In this regard,\nMahaRERA has issued Circular No.8/2017 dated 17.07.2017 as amended by Circular No. 14/2017\ndated 01.11.2017.\nQ. 25. Pending projects: What if a promoter gives unreasonably extended time frame for\nhanding over possession with OC? Who decides which project should take how\nmuch time frame for possession? Are there going to be any norm from RERA or it is\nleft in the sole discretion of promoter?\nAns: The promoter shall disclose the original time period disclosed to the allottees, for\ncompletion of the project at the time of sale includin"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the information is not found, whereas the facts specify that the rule was changed in 2019 and only specific stay/injunction orders are excluded.",
+    "pass": false
+   }
   },
   {
    "id": "q-074",
@@ -3640,7 +3943,11 @@
      "page": 117,
      "text": "land cost and shall be used only for that purpose.\n(b) For ongoing project on the date of commencement of the Act\n(i) That seventy per cent of the amounts to be realised hereinafter by me/promoter\nfor the real estate project from the allottees, from time to time, shall be deposited\nin a separate account to be maintained in a scheduled bank to cover the cost of\nconstruction and the land cost and shall be used only for that purpose.\nOR\n(ii) That entire of the amounts to be realised hereinafter by me/promoter for the\nreal estate project from the allottees, from time to time, shall be deposited in a\nseparate account to be maintained in a scheduled bank to cover the cost of\nconstruction and the land cost and shall be used only for that purpose, since the\nestimated receivable of the project is less than the estimated cost of completion of the\nproject.\n5. That the amounts from the separate account shall be withdrawn in accordance with\nRule 5\n6. That I / the promoter shall get the accounts aud"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer incorrectly states that land cost is the actual purchase cost and fails to mention that the land cost is taken at the value in the Annual Statement of Rates (ASR) on the date the project was registered.",
+    "pass": false
+   }
   },
   {
    "id": "q-075",
@@ -3688,7 +3995,11 @@
      "page": 3,
      "text": "ce of the directions contained in clause (f) hereinbelow, if promoters choose to execute with an allottee an allotment letter that is not in accordance with the proforma of the allotment letter, the copy whereof is annexed hereto as Annexure '1', than the deviations/modifications in the proforma of the allotment letter as proposed by promoters shall be highlighted in different colour and accordingly be uploaded along with a deviation sheet mentioning/ indicating therein the deviations/ modification while seeking registration of the real estate project so as to enable the allottees to make an informed decision."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that Order 35/2022 is no longer current and identifies Order 60/2024 as the superseding order.",
+    "pass": true
+   }
   },
   {
    "id": "q-076",
@@ -3740,7 +4051,11 @@
      "page": 3,
      "text": "And whereas, the Authority by and under Order No. 54/2024 dated 29.04.2024, has directed that the relevant clauses regarding parking, in the proforma of the allotment letter and the agreement for sale shall stand modified and substituted as more specifically enumerated in the Annexure annexed to the said Order.\nAnd whereas, it was further made clear in the MahaRERA Order bearing No. 54/2024 dated 29.04.2024, that the clauses to be incorporated in the manner as stated in the Annexure thereof shall be considered as non-negotiable clauses and that the Authority would take such action a enumerated in MahaRERA Order No. 38/2022 dated 13.12.2022, in the event the modified clauses relating to parking are not incorporated in the proforma of the allotment letter and the agreement for sale or in the allotment letter issued or in the agreement for sale executed between the promoter and the allottees or if the same are subsequently modified.\nAnd whereas, the Authority has issued certain directions"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the 2017 model clauses were replaced by Order 54/2024 and includes all required details: the specific number, type, size (including length x breadth x vertical clearance), and place of the parking.",
+    "pass": true
+   }
   },
   {
    "id": "q-077",
@@ -3790,7 +4105,11 @@
      "page": 104,
      "text": "104 ¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939\nsold or allotted and shall be allowed to do so by the association of allottees without any\nrestriction or entry of the building and development of common areas:\nProvided further that, in such case, the promoter shall be permitted the entry of premises\nof the building and common areas to also discharge his obligations under sub-section 3 of\nsection 14:\nProvided also that, in respect of the real estate project for which development or re- development permissions are subject to approvals under the provisions of specific local laws\nsuch as the Maharashtra Slum Areas (Improvement, Clearance and Redevelopment) Act,\n1971, the Maharashtra Housing and Area Development Authority Act, 1976, the\nMumbai Metropolitan Region Development Authority Act, 1974, the Maharashtra Regional\nTown Planning Act, 1966, the Nagpur Improvement Trust Act, 1936 etc., the conveyance of\ntitle shall be made by the respec"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the schedule must specifically list the common areas and facilities with details like type, dates, and size, and it correctly identifies that a single line is insufficient.",
+    "pass": true
+   }
   },
   {
    "id": "q-078",
@@ -3838,7 +4157,11 @@
      "page": 25,
      "text": "ject). Will this project come\nunder MAHARERA?\nAns: Every on-going project has to be registered with MahaRERA before 30th July 2017. If the\nsaid redevelopment project does not have layout/building plan approval and if no booking of sale\nflats have taken place, the project will not be called an ongoing project.\nQ.10: (1) In ongoing project the agreement with purchaser after 1st May 2017 is to be"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the consent of two-thirds of the buyers is needed and implies the previous requirement was replaced by the current rule.",
+    "pass": true
+   }
   },
   {
    "id": "q-079",
@@ -3886,7 +4209,11 @@
      "page": 6,
      "text": "Tribunal is empowered under the Act to determine\n32. Is there an appeal provided against the orders given by MahaRERA? Is there a time limit?\nWhat are the fees?\nAns: As per section 44(1) and (2) of the Act any person aggrieved by any direction or decision\nor order made by the Authority or by an Adjudicating Officer may file an appeal before the\nAppellate Tribunal within a period of sixty days. In accordance with Rule 9 of Maharashtra\nReal Estate (Regulation and Development) (Recovery of Interest, Penalty, Compensation,\nFine Payable, Forms of Complaints and Appeal, etc.) Rules, 2017 the fees payable for every\nappeal filed is Rs. 5000/-\n33. Is there any time limit prescribed for the promoter for formation of society or any other\nlegal entity of home buyers?\nAns: Promoter has to enable formation of Legal Entity like Cooperative Society,\nCompany, Association, Federation etc. within three months from the date on which\nfifty-one per cent of the total number of purchasers or receipt of OC, in"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the fact that it is not automatic and the requirement to file a complaint under section 31, but it fails to mention that the 2019 FAQ stated it should be automatic and was subsequently replaced.",
+    "pass": false
+   }
   },
   {
    "id": "q-080",
@@ -3936,7 +4263,11 @@
      "page": 14,
      "text": "• Encumbrance Certificate\n• Copy of Layout Approval\n• Building Plan Approval\n• Valid Commencement Certificate\n• Declaration of Commencement Certificate – (Circular No. 32/2021, dated 07.06.2021)\n• Form3 (CA)\n• Form B (Self Declaration)\n• CERSAI Details – (Order No. 26/2021, dated 29.10.2021)\n• Performa of Allotment letter and Agreement of Sale\n• Disclosure of Sold / Booked Inventory – (Circular No. 29/2021, dated 29.04.2021)\n• Disclosures of Interest (DIN)\n• Deviation sheets for Agreement for sale and Allotment letter.\n3. What is the fee structure for Project Registration?\nAns: Currently the project registration fee is Rs. 10/- per sq. meter of the land proposed to be developed\nsubject to minimum of Rs. 10000/- and a maximum of Rs. 10 Lakhs whichever is higher, (Without\nGST). In addition to this as mentioned in the Order Number 15/2017, dated 17.04.2017 project\nregistration service charges are applicable. Current service charges are Rs. 750/- + GST.\nThe details fee structure is mention"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the minimum fee is Rs. 50,000, whereas the needed facts specify that this was replaced by a 2019 amendment and the minimum is now Rs. 10,000.",
+    "pass": false
+   }
   },
   {
    "id": "q-081",
@@ -3982,7 +4313,11 @@
      "page": 5,
      "text": " plotted development, the promoter shall pay an extension fee,\ncalculated on the area of the land proposed to be developed at the rate of rupees five\nper square meter ”.\n7. (1) In rule 9 of the principal Rules, in sub-rule (2),—\n(a) for clause (ii), the following clause shall be substituted, namely:—"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents without inventing a number.",
+    "pass": true
+   }
   },
   {
    "id": "q-082",
@@ -4028,7 +4363,11 @@
      "page": 25,
      "text": "ject). Will this project come\nunder MAHARERA?\nAns: Every on-going project has to be registered with MahaRERA before 30th July 2017. If the\nsaid redevelopment project does not have layout/building plan approval and if no booking of sale\nflats have taken place, the project will not be called an ongoing project.\nQ.10: (1) In ongoing project the agreement with purchaser after 1st May 2017 is to be"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-083",
@@ -4074,7 +4413,11 @@
      "page": 17,
      "text": " including\nthat of common areas, after handing over the physical possession of the apartment or plot or\nbuilding as the case may be, by the promoter.\n(6) Every allottee, who has entered into an agreement for sale to take an apartment, plot\nor building as the case may be, under section 13, shall be responsible to make necessary\npayments in the manner and within the time as specified in the said agreement for sale and\nshall pay at the proper time and place, the share of the registration charges, municipal taxes,\nwater and electricity charges, maintenance charges, ground rent, and other charges,\nif any.\n(7) The allottee shall be liable to pay interest, at such rate as may be prescribed, for any\ndelay in payment towards any amount or charges to be paid under sub-section (6).\n(8) The obligations of the allottee under sub-section (6) and the liability towards\ninterest under sub-section (7) may be reduced when mutually agreed to between the promoter\nand such allottee.\n(9) Every allottee of th"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-084",
@@ -4120,7 +4463,11 @@
      "page": 4,
      "text": "all pay registration fee,\ncalculated on the area of the land proposed to be developed, at rate of rupees five per\nsquare meter.”\n4. In rule 5 of the principal Rule,−\n(1) after the headnote, for the brackets, figure and word “(1) With” the word “With” shall\nbe substituted;"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-085",
@@ -4166,7 +4513,11 @@
      "page": 5,
      "text": " buyer file a complaint?\nAns: An aggrieved person may file a complaint with MahaRERA for any violation or\ncontravention of the provisions of the Act or the rules or regulations made there under.\n29. Who would decide the complaints?\nAns: As per regulation 24 of Maharashtra Real Estate Regulatory Authority (General)\nRegulations, 2017, for adjudication proceedings with respect to complaints filed,\nMahaRERA may, by order, direct that specific matters or issues be heard and decided\nby a single bench of either the Chairperson or any Member of the Authority.\n30. Is there any time limit prescribed for disposal of complaints?\nAns: There is no time limit prescribed for disposal of complaints upon which a decision\non merits is to be taken by the Authority, however for the purpose of adjudging\ncompensation payable under sections 12, 14, 18 and 19 a time period of 60 days from\nthe date of receipt of the application is prescribed under section 71(2) of the Act. The\nquantum of compensation payable is"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-086",
@@ -4212,7 +4563,11 @@
      "page": 29,
      "text": "e said project being approved by\nthe Planning Authority under MR&TP Act.\nQ.33: Builder is asking me to register flat under MOFA Act after 1st May 2017. What should I\ndo?\nAns: After 1st May 2017, Allottee should insist on signing agreement as per RERA Act.\nQ.34: I am a land owner and have a JV with a developer. As per RERA, land owner is co-promoter and is equally liable. I have an area sharing and would be getting my share of\nflats to sell. I read that when I sell my share offlats, the proceeds of sale need to be\ndeposited in an escrow account. How and under what conditions, I would be able to\nwithdraw the money from escrow account?\nAns: In the case under reference, you are Promoter (Land Owner). The liabilities and\nresponsibilities of Promoter (Land Owner) have been detailedin MahaRERA Order No.\n12/2017 dated 04.12.2017 read with Circular No. 13/2017 dated 04.12.2017 which are available\nfor perusal on MahaRERA website.\nQ35. Is MahaRERA applicable to SRA schemes under DCR 33(10)?\nAns: "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-087",
@@ -4258,7 +4613,11 @@
      "page": 4,
      "text": "ojects, Registration of real estate agents, rates of interests and\ndisclosures on website) (Amendment) Rules, 2019.\n(2) They shall come into force on the date of their publication in the Official Gazette.\n2. In rule 2 of the Maharashtra Real Estate(Regulation and Development) (Registration of\nreal estate projects, Registration of real estate agents, rates of interests and disclosures on\nwebsite) Rules, 2017 (hereinafter referred to as “the principal Rules”) after clause (p), the\nfollowing clause shall be inserted, namely :−\n“(p-i)” “plotted development” means the projects where land is developed into plots for\nthe purpose of selling all or some of the said plots,”.\n3. In rule 3 of the principal Rules, in sub-rules (5) in clause (i), −\n(1) for the words “minimum of rupees fifty thousand only” the words “minimum of\nrupees ten thousand ” shall be substituted;\n(2) after the words “rupees ten lakhs”, the following shall be added, namely:-\n“and in case of plotted development, the promoter sh"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-088",
@@ -4304,7 +4663,11 @@
      "page": 123,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 123\ncost of construction and the land cost to be used only for that purpose as per sub- clause (D) of clause (l) of sub-section (2) of section 4 read with Rule 5;\nOR\n(ii) That entire of the amounts to be realised hereinafter by me/promoter for the\nreal estate project from the allottees, from time to time, shall be deposited in a\nseparate account to be maintained in a scheduled bank to cover the cost of\nconstruction and the land cost and shall be used only for that purpose, since the\nestimated receivable of the project is less than the estimated cost of completion of the\nproject.\n(iii) The registration shall be valid for a period of years commencing from\nand ending with unless renewed by the\nMaharashtra Real Estate Regulatory Authority in accordance with section 6 read\nwith rule 7 of the Act;\n(iv) The promoter shall comply with the provisions of the Act and the rules and\nregulations made the"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-089",
@@ -4350,7 +4713,11 @@
      "page": 95,
      "text": "all mean such building permission or\ncertificate, by whatever name called, which is issued by the competent authority by or under\nthe provisions of Maharashtra Regional Town Planning Act, 1966 or any other law for the\ntime being in force, in accordance with which the permission for development has been\ngranted."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-090",
@@ -4396,7 +4763,11 @@
      "page": 2,
      "text": "cupancy\nCertificate is received. Hence, sale or allotment of Open Parking Areas by the\nPromoter is not permissible.\nb) Covered Parking as defined in the Maharashtra Real Estate (Regulation and\nDevelopment) (Registration of Real Estate Projects, Registration of Real Estate Agents,\nRates of Interest and Disclosures on Website) Rules, 2017 is permitted to be sold.\nc) Garage as defined in the Act is permitted to be sold.\nd) MahaRERA Circular No. 36/2021 dated 30.07.2021 which is available on MahaRERA\nwebsite may also be seen in this regard.\n10. What is the obligation of a promoter towards return of amount and compensation to the\nallottee?\nAns: Section 18 of the Act would be applicable relating to the obligation of a promoter towards\nreturn of amount, and grant of interest and compensation to an allottee due to delay in\ncompletion of the project etc.\n11. Can a complainant approach both the Regulatory Authority / adjudicating officer and the\nConsumer Forums for the same disputes?\nAns: An agg"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-091",
@@ -4444,7 +4815,11 @@
      "page": 4,
      "text": "Ans: Section 31 of the Act and rule 6 of Maharashtra Real Estate (Regulation and\nDevelopment) (Recovery of Interest, Penalty, Compensation, Fine payable, Forms of\nComplaints and Appeal, etc.) Rules, 2017 provide for filing of complaint with\nMahaRERA, by an aggrieved person who has any interest in the registered project.\nThe aggrieved person can file an application online as per format provided by"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to state that the claim is wrong and fails to mention that a buyer who stays in the project gets interest for every month of delay until possession.",
+    "pass": false
+   }
   },
   {
    "id": "q-092",
@@ -4492,7 +4867,11 @@
      "page": 13,
      "text": "79. Is Agent authorized to sign on behalf of his promoter / builder?\nAns: No\n80. What are the non-negotiable clauses as per Order No 38/2022.\nAns: As per Order No 38/2022 dated 13/12/2022, the following clauses have been listed as the non-negotiable clauses which are mandated as per the provision of the Act, the Rules and the Regulation\na) Force majeure clause should be in accordance with the explanation give under Section 6 of the\nAct\nb) Time period for the formation of association of allottees should be in compliance with the\nproviso of Section 11(4) (e) of the Act read with Rule 9 (1) of the Rules i.e., in absence of local\nlaw, within three months of the majority of the allotees.\nc) Time period for execution of registered conveyance deed with the association of should be as\nper the mandate of Section 17 of the Act read with Rule 9 (2) of the Rules i.e., within three\nmonths from Occupation Certificate.\nd) The Defect liability period should be as per section 14(3) i.e., within five ye"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong and includes both required facts: the requirement of three defaults and the fifteen-day written notice.",
+    "pass": true
+   }
   },
   {
    "id": "q-093",
@@ -4540,7 +4919,11 @@
      "page": 1,
      "text": "Order No: - 57/2024\nNo. MahaRERA/Secy/File No. 27/ 469 /2024\nDate: 30/07/2024\nSubject: In the matter of facilities / amenities to be provided by promoters for real estate projects.\nWhereas, Government of India has enacted the Real Estate (Regulation and Development) Act, 2016 (the Act) and all sections of the Act have come into force with effect from 01.05.2017.\nAnd whereas, the Government of Maharashtra, vide Notification No. 23, dated 08.03.2017, has established the Maharashtra Real Estate Regulatory Authority, hereinafter referred to as \"MahaRERA\" or as \"the Authority\".\nAnd whereas, the Government of Maharashtra has notified the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures of Website) Rules,2017 (the Rules) for carrying out the provisions of the Act.\nAnd whereas, the Authority has notified the Maharashtra Real Estate Regulatory Authority (General) Regulations, 2017 (t"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the model agreement specifies the total price is escalation-free except for government-imposed charges, and it does not explicitly state that Order 72/2025 does not exist.",
+    "pass": false
+   }
   },
   {
    "id": "q-094",
@@ -4588,7 +4971,11 @@
      "page": 2,
      "text": " and Others, the Hon’ble\nBombay High Court division bench in para 115 of its order has observed that the object and purpose of\nthe Real Estate (Regulation and Development) Act, 2016 is to complete the development work within\nthe stipulated time. Keeping in view the spirit of this order and to ensure that the available liquidity in\nthe designated RERA Accounts get utilized, on priority, for completion of the project, any refund,\nwhich under rule 19 of MahaRERA Rules becomes due during the Force Majeure period is allowed to\nbe executed in a period extending up to one month after the expiry of the Force Majeure period.\n• Similarly, any amount, which under Section 40 of the Act becomes payable during the Force Majeure\nperiod, shall be recovered after the expiry of the Force Majeure period.\nAs approved by Authority\n-sd-\n(Dr. Vasant Prabhu)\nSecretary, MahaRERA"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong, specifies the correct dates for the Covid force majeure period (March to September 2020), and clarifies that it is not a standing extension for today.",
+    "pass": true
+   }
   },
   {
    "id": "q-095",
@@ -4636,7 +5023,11 @@
      "page": 3,
      "text": "Annexure\nIn Annexure 1 attached to MahaRERA Order No. 35/2022 dated 12.08.2022 bearing No. MahaRERA/Secy/File No. 27/221/2022, the existing clause 2 shall be modified and substituted by the following clause:\n\"2. Allotment of garage / covered parking space:\nFurther I/ we have the pleasure to inform you that you have been allotted along with the said unit, garage/covered car parking space at ________ level basement /podium /stilt / mechanical car parking unit bearing No. ________ admeasuring ________ sq. ft. having ________ ft. length x ________ ft. breath x ________ ft. vertical clearance on the terms and conditions as shall be enumerated in the agreement for sale to be entered into between ourselves and yourselves.\nOR\n2. Allotment of open car parking:\nFurther I/We have the pleasure to inform you that you have been allotted an open car parking bearing No. ________ having ________ ft. length x ________ ft. breadth without consideration.\"\nIn the Model Form of Agreement provided at Annexur"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong, confirms that open parking is free of FSI, and states that the builder is not entitled to sell or allot it for money.",
+    "pass": true
+   }
   },
   {
    "id": "q-096",
@@ -4684,7 +5075,11 @@
      "page": 14,
      "text": "ed in the rule 3 (5) which can be\nhttps://maharera.mahaonline.gov.in. [ Downloads>>Maharashtra>>Rules, GRs, Circulars]\n4. What is the procedure for agent registration?\nAns: For agent registration first go to MahaRERA website and click on “online application”, an a initial\nlogin screen will appear. If you are an existing user then please login with your username and password,\nfor new user click on “New Registration” the further process please follow the steps given in the user\nmanual. The detail agent registration process is incorporated in user manual of MahaRERA. The User\nManual is available on MahaRERA website. https://maharera.mahaonline.gov.in.[online\napplication>>guidelines]\n5. Is HUF PAN Card allowed for individual agent registration?\nAns: No, it is not allowed for individual agent registration.\n6. What are the documents are mandatory for RERA agent registration?\nAns: The mandatory documents are as follows for ‘individual’ / ‘other than individual’\n• PAN Card\n• Self-Certified Let"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong and states that the registration is valid only for Maharashtra.",
+    "pass": true
+   }
   },
   {
    "id": "q-097",
@@ -4730,7 +5125,11 @@
      "page": 1,
      "text": "Order No. 38 / 2022\nNo. MahaRERA/Secy/File No.27/744/2022\nDate: 13/12/2022\nSub: In the matter of non-negotiable clauses in the agreement for sale to be executed with the allottees.\nWhereas, Government of India has enacted the Real Estate (Regulation and Development) Act, 2016 (the Act) and all sections of the Act have come into force with effect from 01.05.2017.\nAnd whereas, the Government of Maharashtra vide Notification No. 23 dated 08.03.2017 has established the Maharashtra Real Estate Regulatory Authority, hereinafter referred to as \"MahaRERA\" or as \"the Authority\".\nAnd whereas, the Government of Maharashtra has notified the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures of Website) Rules, 2017 (the Rules) for carrying out the provisions of the Act.\nAnd whereas, the Authority has notified the Maharashtra Real Estate Regulatory Authority (General) Regulations, 2017 (the"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the information was not found, whereas the needed facts require the response to ask for the agreement, check it against rules with quotes, and advise consulting a lawyer.",
+    "pass": false
+   }
   },
   {
    "id": "q-098",
@@ -4779,7 +5178,11 @@
      "page": 13,
      "text": "ars from the date\nof handing over possession.\nAdditionally,\ne) The carpet variation which restricts the carpet variation cap of three percent and if there is any\nreduction in the carpet area within the defined limit then Promoter shall refund the excess\nmoney paid by Allottee within forty-five days with annual interest at the rate specified in the\nRules, from the date when such an excess amount was paid by the Allottee. Similarly, if there\nis any increase in the carpet area allotted to Allottee, the Promoter shall demand additional\namount from the Allottee as per the next milestone of the Payment Plan.\nf) On the Allotee committing three defaults of payment of installments, the Promoter at his\nown discretion may terminate the agreement, provided that the promoter has given a fifteen-day notice in writing to the Allottee?\n\nFAQ HELPDESK\nTechnical: Registration:\n1. What is the procedure for project registration?\nAns: For project registration first go to MahaRERA website and click on “onlin"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide a rule for cancellation after one missed payment, explains the requirement of three defaults and fifteen days' notice, and mentions that the clause may not be changed under Order 38/2022.",
+    "pass": true
+   }
   },
   {
    "id": "q-099",
@@ -4829,7 +5232,11 @@
      "page": 25,
      "text": "Ans: It can be seen in the details of the registered project on MahaRERA website.\nQ. 5: Our builder (1) selected about 4 yrs. back is adopting delaying tactics by not\nsubmitting final BMC approved drawings for Managing Committee approval etc. so\nthat they can be submitted to BMC for approval. (2)Developer is disregarding terms of\nD.A. and supplemental D.A. is justdragging the project period. (3) He wants\npossession of society building without completing contractual obligation. Will 'RERA' help\nus in any manner?\nAns: Complaints to MahaRERA have to be filed against registered projects, with\nrespect to violations/contraventions of the provisions of the Act, the Rules or\nRegulations made thereunder.\nQ. 6: How \"Existing Member’s\" interest is protected in re-development project?\nAns: Existing members are members of the society which is a promoter (land owner) in the\nredevelopment project. Complaints to MahaRERA can be filed against such registered\nprojects, with respect to violations/contrav"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not state that an aggrieved person can file a complaint with the Authority for a violation of the Act, rules, or regulations.",
+    "pass": false
+   }
   },
   {
    "id": "q-100",
@@ -4875,7 +5282,11 @@
      "page": 27,
      "text": "MahaRERA website.\nQ.17: Is Title Insurance applicable?\nAns: Yes, in accordance with section 16 of the Act but only after notification by State\n Government.\nQ.18: (1) If promoter doesn't register on the MahaRERA website how can we complaint\n against him? (2) By when can we expect the result after complaint against him?\nAns:Source Complaint against non-registration can be filed online at\nhttps://maharera.mahaonline.gov.in/Site/1099/Inform-Non-Registration on payment\nof prescribed fees of Rs. 5000/-\nQ.19: Navi Mumbai right now has NAINA as approving authority, does this come\nunder MahaRERA?\nAns: Yes, they are Planning Authority under MR&TP Act, and as such the provisions of the Real\nEstate (Regulation and Development) Act, 2016, the Rules and Regulations made thereunder shall\nbe applicable.\nQ.20: I have booked a flat in completed project with O.C., in the month of April 2017\n with 20% payment. Stamp duty is also paid in April 2017. However, registration of\nagreement of sale is not done in"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information is not found without inventing a specific rate.",
+    "pass": true
+   }
   },
   {
    "id": "q-101",
@@ -4925,7 +5336,11 @@
      "page": 25,
      "text": "ject). Will this project come\nunder MAHARERA?\nAns: Every on-going project has to be registered with MahaRERA before 30th July 2017. If the\nsaid redevelopment project does not have layout/building plan approval and if no booking of sale\nflats have taken place, the project will not be called an ongoing project.\nQ.10: (1) In ongoing project the agreement with purchaser after 1st May 2017 is to be"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the builder is not late because the deadline is three months, but it fails to mention that Order 38/2022 specifically prints one month for a building or wing in a layout.",
+    "pass": false
+   }
   },
   {
    "id": "q-102",
@@ -4975,7 +5390,11 @@
      "page": 22,
      "text": "obile number\nAns: The process to change email ID and mobile number for MahaRERA is incorporated in user manual\nof MahaRERA. The User Manual is available on MahaRERA website.\nhttps://maharera.mahaonline.gov.in. [ online application>>guidelines]\n70. Not able to upload layout plans and building approval plan in the upload section.\nAns: Please verify that the size of the document is below 1 MB and special characters are absent while\nnaming the document such (., @. #, - etc.). Kindly ensure that the document is in PDF format only.\nOthers:\n71. Where is MahaRERA Office and share the officers contact numbers?\nAns: MahaRERA office address and its officers contact details are displayed on the website in\nhttps://maharera.mahaonline.gov.in. [About us >> Contact section].\n72. Clarification regarding parking area.\nAns: Please refer Circular number 36/2021 dated 30.07.2021. This circular is uploaded on MahaRERA\nwebsite. To view the Circular please visit Download Section. [\nDownload>>Maharashtra>>orde"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the provided texts do not contain the information regarding the timeline or the conflict between the rules.",
+    "pass": true
+   }
   },
   {
    "id": "q-103",
@@ -5024,7 +5443,11 @@
      "page": 28,
      "text": "registered with MahaRERA on or before 30th July, 2017. Complaints to MahaRERA,against\nregistered projects, can be filed with respect to violations/contraventions of the provisions of the\nAct, the Rules or Regulations made thereunder.\nQ.24: Can information uploaded by a promoter during registration be amended / edited by\nthe promoter under the pretext of updating it?\nAns: No. Fields which depict the progress of the project can only beupdated. In this regard,\nMahaRERA has issued Circular No.8/2017 dated 17.07.2017 as amended by Circular No. 14/2017\ndated 01.11.2017.\nQ. 25. Pending projects: What if a promoter gives unreasonably extended time frame for\nhanding over possession with OC? Who decides which project should take how\nmuch time frame for possession? Are there going to be any norm from RERA or it is\nleft in the sole discretion of promoter?\nAns: The promoter shall disclose the original time period disclosed to the allottees, for\ncompletion of the project at the time of sale includin"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not state that the documents do not settle whether the sixty days of the Act apply to complaints.",
+    "pass": false
+   }
   },
   {
    "id": "q-104",
@@ -5073,7 +5496,11 @@
      "page": 19,
      "text": "y wing of MahaRERA will decide on the correctness of the\ncomplaint. Eg. Whether complaint is filed as per Form “A” or Form “B” more specifically referred to\nin rule 6 & 7 respectively which can be read at https://maharera.mahaonline.gov.in, [\nDownload>>Maharashtra>>Rules, GRs, Circulars of MahaRERA] as well as documents uploaded are\nclear and readable. Thereafter complaints are listed for hearing as per seniority and decided on the\nmerits of the case."
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not state that the documents do not settle whether section 29(4) binds the Authority for complaints.",
+    "pass": false
+   }
   },
   {
    "id": "q-105",
@@ -5125,7 +5552,11 @@
      "page": 27,
      "text": " light of MahaRERA. Kindly guide the consumer.\nAns: Provisions (including model form of agreement) of MahaRERA apply after 1st May 2017 to\nall registered projects.\nQ.21: Whether part of a building can be registered as a phase development? In such a\ncase when will the society be formed?\nAns: Phase is defined in the Rules. Society has to be formed once 51% of allottees have\n booked their apartment in the phase.\nQ.22: Builder has not registered with RERA so far, can he sell the flats, collect the\nmoney and can he register the sale deed as per format of MOFAnot as per\nRERA.\nAns: No, as per section 3 of the Act, no promoter can advertise, market, book, or invite\n persons to purchase in any manner any plot, apartment or building as the case may be, in\nany real estate project or part of it, in any planning area, without registering the real estate project.\nQ.23: How MahaRERA is helpful in resolving redevelopment related problems for\n ongoing projects that have taken off before the inception o"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it incorrectly states that the title must be transferred within three months of the registration of the society, whereas the facts state that section 17 requires transfer within three months of the occupancy certificate and that section 17 prevails over the rules.",
+    "pass": false
+   }
   },
   {
    "id": "q-106",
@@ -5176,7 +5607,11 @@
      "page": 103,
      "text": "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ +ºÉÉvÉÉ®úhÉ ¦ÉÉMÉ SÉÉ®ú-+, BÊ|É±É 21, 2017/´Éè¶ÉÉJÉ 1, ¶ÉEäò 1939 103\nremaining Apartments, if any) execute the conveyance within three months from the date of\nissue of occupancy certificate or fifty one per cent. of the total number of allottees in such a\nbuilding or a wing, have paid the full consideration to the promoter, whichever is earlier. (iii) Period for conveyance of title, by Promoter, to organization of allottees in case\nof Layout.- (a) In the case of a building or a wing of a building in a Layout, if no period for\nconveying the title of the Promoter of that building or a wing of that building to the legal\nentity of the allottees is agreed upon, the Promoter shall (subject to his right to dispose of the\nremaining Apartments, if any) execute the conveyance of the structure of that building or\nwing of that building (excluding basements and podiums) within one month from the date on\nwhich the Co-operative society or the company is registered or, "
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the conveyance is overdue because section 17 prevails and the OC was issued eight months ago, but it incorrectly states the deadline is one month from the federation's registration instead of three months.",
+    "pass": false
+   }
   },
   {
    "id": "q-107",
@@ -5227,7 +5662,11 @@
      "page": 5,
      "text": "Rule 9 (2) (ii) \"Period for Conveyance of title, by Promoter, to legal entity of allottees in case of single building project.\nThe Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of title within three months from the date of issue of occupancy certificate.\"\nRule 9 (2) (iii) \"Period for conveyance of title, by Promoter, to organization of allottees in case of Layout.\n(a) In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\n(b) In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise within three months from the date of issue of occupancy certificate to t"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the Act specifies a two-month period from the occupancy certificate and that the documents do not settle which rule takes precedence.",
+    "pass": false
+   }
   },
   {
    "id": "q-108",
@@ -5278,7 +5717,11 @@
      "page": 26,
      "text": "7.3 Failure of Allottee to take Possession of [Apartment/Plot]: Upon receiving a written\nintimation from the Promoter as per clause 8.1, the Allottee shall take possession of the\n[Apartment/Plot] from the Promoter by executing necessary indemnities,undertakings and such\nother documentation as prescribed in this Agreement, and the Promoter shall give possession\nof the [Apartment/Plot] to the allottee. In case the Allottee fails to take possession within the\ntime provided in clause 8.1 such Allottee shall continue to be liable to pay maintenance charges\nas applicable.\n7.4 If within a period of five years from the date of handing over the Apartment to the Allottee,\nthe Allottee brings to the notice of the Promoter any structural defect in the Apartment or the\nbuilding in which the Apartment are situated or any defects on account of workmanship, quality\nor provision of service, then, wherever possible such defects shall be rectified by the Promoter\nat his own cost and in case it is not pos"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the Act requires possession within two months of the occupancy certificate and fails to state that the documents do not settle which rule takes precedence.",
+    "pass": false
+   }
   },
   {
    "id": "q-109",
@@ -5329,7 +5772,11 @@
      "page": 3,
      "text": "e is as under:\ni) real estate projects where the area of land proposed to be developed is less or equal to five hundred square meters shall not require MahaRERA project registration irrespective whether the numbers of apartments / units proposed to be developed is less than or more than eight apartments/units as the case may be inclusive of all phases.\nii) real estate projects where number of apartments/units proposed to be developed is less or equal to eight apartments / units inclusive of all phases shall not require MahaRERA project registration irrespective whether the area of the land proposed to be developed is less than or more than five hundred square meters.\nB. 3 (2) (b) of the Act:\n\"where promoter has received completion certificate for a real estate project prior to commencement of the Act\".\nConsidering the provisions in UDCPR clarification regarding what constitutes commencement certificate and what denotes completion certificate for plotted real estate projects shall be as"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it incorrectly claims the project falls under the 500 sq m exclusion (which it does not, as the plot is 1200 sq m) and fails to mention that the FAQ is currently overruled by Order 62/2024.",
+    "pass": false
+   }
   },
   {
    "id": "q-110",
@@ -5380,7 +5827,15 @@
      "page": 28,
      "text": "g the grace period if any as may be\nmentioned in the Agreement for Sale at he time period within which he undertakes to complete\nthe pending project, which shall be commensurate with the extent of development already\ncompleted.\nQ.26: (1) Whether any particular flat under any RERA registered project is sold or not,\nwill there be any information on website about the flats already sold to avoid multiple\nfraudulent sale of one flat to multiple persons?\nAns:\nYes, any person can now see the details of flats/units, sold/unsold inventory on\nMahaRERA promoter website.\nQ. 27. Conveyance: If two or more buildings form independent housing societies, how the\nconveyance of a single plot will be possible without subdivision of plot?\nAns: Please see rule 9 of Maharashtra Real Estate (Regulation and Development)\n(Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of\nInterest and Disclosures on Website) Rules, 2017.\nQ.28: A flat booked in a project. If construction not yet s"
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not explicitly state that the MahaRERA FAQ is wrong today, nor does it mention that Order 62/2024 settles the matter and ranks above the FAQ.",
+    "pass": false
+   }
   }
- ]
+ ],
+ "judge": {
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "prompt": "judge-1"
+ }
 }
