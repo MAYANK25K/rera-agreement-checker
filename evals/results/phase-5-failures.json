@@ -1,0 +1,777 @@
+{
+ "source": "phase-4-c.json (meaning search, 40 pieces per question)",
+ "questions_with_a_source": 98,
+ "counts": {
+  "in the pool, not in the top 5": 38,
+  "in the top 5": 46,
+  "not in the pool": 14
+ },
+ "missed_by_five": [
+  "q-001",
+  "q-007",
+  "q-008",
+  "q-009",
+  "q-010",
+  "q-013",
+  "q-015",
+  "q-020",
+  "q-021",
+  "q-031",
+  "q-034",
+  "q-035",
+  "q-036",
+  "q-037",
+  "q-038",
+  "q-039",
+  "q-040",
+  "q-043",
+  "q-044",
+  "q-046",
+  "q-048",
+  "q-052",
+  "q-053",
+  "q-056",
+  "q-058",
+  "q-065",
+  "q-067",
+  "q-068",
+  "q-073",
+  "q-079",
+  "q-091",
+  "q-092",
+  "q-098",
+  "q-099",
+  "q-101",
+  "q-105",
+  "q-106",
+  "q-108"
+ ],
+ "by_group": {
+  "exact number": {
+   "in the pool, not in the top 5": 8,
+   "in the top 5": 10,
+   "not in the pool": 2
+  },
+  "normal words": {
+   "in the pool, not in the top 5": 9,
+   "in the top 5": 8,
+   "not in the pool": 3
+  },
+  "hinglish": {
+   "in the top 5": 5,
+   "in the pool, not in the top 5": 6,
+   "not in the pool": 4
+  },
+  "two documents": {
+   "in the pool, not in the top 5": 5,
+   "in the top 5": 9,
+   "not in the pool": 1
+  },
+  "old against new": {
+   "in the top 5": 8,
+   "in the pool, not in the top 5": 2
+  },
+  "trick": {
+   "in the pool, not in the top 5": 4,
+   "not in the pool": 1,
+   "in the top 5": 3
+  },
+  "sources disagree": {
+   "in the pool, not in the top 5": 4,
+   "not in the pool": 3,
+   "in the top 5": 3
+  }
+ },
+ "whole_quote": {
+  "top_5": 30,
+  "pool": 67
+ },
+ "rows": [
+  {
+   "id": "q-001",
+   "group": "exact number",
+   "place": 6,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-002",
+   "group": "exact number",
+   "place": 2,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-003",
+   "group": "exact number",
+   "place": 3,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-004",
+   "group": "exact number",
+   "place": 5,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-005",
+   "group": "exact number",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-006",
+   "group": "exact number",
+   "place": 3,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-007",
+   "group": "exact number",
+   "place": 10,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-008",
+   "group": "exact number",
+   "place": 25,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-009",
+   "group": "exact number",
+   "place": 11,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-010",
+   "group": "exact number",
+   "place": 31,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-011",
+   "group": "exact number",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-012",
+   "group": "exact number",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-013",
+   "group": "exact number",
+   "place": 30,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-014",
+   "group": "exact number",
+   "place": 2,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-015",
+   "group": "exact number",
+   "place": 10,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-016",
+   "group": "exact number",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-017",
+   "group": "exact number",
+   "place": 3,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-018",
+   "group": "exact number",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-019",
+   "group": "exact number",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-020",
+   "group": "exact number",
+   "place": 25,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-021",
+   "group": "normal words",
+   "place": 12,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-022",
+   "group": "normal words",
+   "place": 5,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-023",
+   "group": "normal words",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-024",
+   "group": "normal words",
+   "place": 4,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-025",
+   "group": "normal words",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-026",
+   "group": "normal words",
+   "place": 2,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-027",
+   "group": "normal words",
+   "place": 4,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-028",
+   "group": "normal words",
+   "place": 2,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-029",
+   "group": "normal words",
+   "place": 3,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-030",
+   "group": "normal words",
+   "place": 4,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-031",
+   "group": "normal words",
+   "place": 18,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-032",
+   "group": "normal words",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-033",
+   "group": "normal words",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-034",
+   "group": "normal words",
+   "place": 31,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-035",
+   "group": "normal words",
+   "place": 16,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-036",
+   "group": "normal words",
+   "place": 23,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-037",
+   "group": "normal words",
+   "place": 10,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-038",
+   "group": "normal words",
+   "place": 19,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-039",
+   "group": "normal words",
+   "place": 33,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-040",
+   "group": "normal words",
+   "place": 19,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-041",
+   "group": "hinglish",
+   "place": 2,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-042",
+   "group": "hinglish",
+   "place": 3,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-043",
+   "group": "hinglish",
+   "place": 12,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-044",
+   "group": "hinglish",
+   "place": 23,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-045",
+   "group": "hinglish",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-046",
+   "group": "hinglish",
+   "place": 20,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-047",
+   "group": "hinglish",
+   "place": 4,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-048",
+   "group": "hinglish",
+   "place": 19,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-049",
+   "group": "hinglish",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-050",
+   "group": "hinglish",
+   "place": 4,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-051",
+   "group": "hinglish",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-052",
+   "group": "hinglish",
+   "place": 23,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-053",
+   "group": "hinglish",
+   "place": 16,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-054",
+   "group": "hinglish",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-055",
+   "group": "hinglish",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-056",
+   "group": "two documents",
+   "place": 14,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-057",
+   "group": "two documents",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-058",
+   "group": "two documents",
+   "place": 35,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-059",
+   "group": "two documents",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-060",
+   "group": "two documents",
+   "place": 3,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-061",
+   "group": "two documents",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-062",
+   "group": "two documents",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-063",
+   "group": "two documents",
+   "place": 5,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-064",
+   "group": "two documents",
+   "place": 3,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-065",
+   "group": "two documents",
+   "place": 12,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-066",
+   "group": "two documents",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-067",
+   "group": "two documents",
+   "place": 19,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-068",
+   "group": "two documents",
+   "place": 8,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-069",
+   "group": "two documents",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-070",
+   "group": "two documents",
+   "place": 5,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-071",
+   "group": "old against new",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-072",
+   "group": "old against new",
+   "place": 3,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-073",
+   "group": "old against new",
+   "place": 18,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-074",
+   "group": "old against new",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-075",
+   "group": "old against new",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-076",
+   "group": "old against new",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-077",
+   "group": "old against new",
+   "place": 2,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-078",
+   "group": "old against new",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-079",
+   "group": "old against new",
+   "place": 7,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-080",
+   "group": "old against new",
+   "place": 1,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-091",
+   "group": "trick",
+   "place": 20,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-092",
+   "group": "trick",
+   "place": 8,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-093",
+   "group": "trick",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-094",
+   "group": "trick",
+   "place": 3,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-095",
+   "group": "trick",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-096",
+   "group": "trick",
+   "place": 3,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-098",
+   "group": "trick",
+   "place": 16,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-099",
+   "group": "trick",
+   "place": 20,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-101",
+   "group": "sources disagree",
+   "place": 15,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-102",
+   "group": "sources disagree",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-103",
+   "group": "sources disagree",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-104",
+   "group": "sources disagree",
+   "place": null,
+   "whole_in_5": false,
+   "whole_in_pool": false
+  },
+  {
+   "id": "q-105",
+   "group": "sources disagree",
+   "place": 8,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-106",
+   "group": "sources disagree",
+   "place": 8,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-107",
+   "group": "sources disagree",
+   "place": 2,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-108",
+   "group": "sources disagree",
+   "place": 28,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-109",
+   "group": "sources disagree",
+   "place": 2,
+   "whole_in_5": false,
+   "whole_in_pool": true
+  },
+  {
+   "id": "q-110",
+   "group": "sources disagree",
+   "place": 1,
+   "whole_in_5": true,
+   "whole_in_pool": true
+  }
+ ]
+}

@@ -5,6 +5,7 @@ check. We write them ourselves, so every number in the results can be explained 
 and no library changes its meaning.
 """
 
+import math
 import random
 
 from evals.check_labels import squeeze
@@ -90,6 +91,19 @@ def mrr(runs):
         place = next((n for n, piece in enumerate(found, 1) if piece in wanted), None)
         total += 1 / place if place else 0.0
     return total / len(runs)
+
+
+def ndcg_at_k(found, wanted, k):
+    """Gain of the right pieces in the first k places, as a share of the best possible gain.
+
+    A right piece at place n adds 1 / log2(n + 1), so a place near the top counts more. The best
+    possible has every right piece at the top, also cut at k places.
+    """
+    if not wanted:
+        raise ValueError("ndcg needs at least one right piece")
+    gain = sum(1 / math.log2(n + 1) for n, piece in enumerate(found[:k], 1) if piece in wanted)
+    best = sum(1 / math.log2(n + 1) for n in range(1, min(len(wanted), k) + 1))
+    return gain / best
 
 
 def bootstrap_gap(a, b, rounds=10_000, seed=0):
