@@ -2,7 +2,7 @@
 
 Run by hand, in three kinds of step. Only "run" needs a model, and only the reranker, never the chat model:
   uv run python -m evals.compare_rerank run LABEL server URL
-  uv run python -m evals.compare_rerank run LABEL cross HF_NAME DEVICE
+  uv run python -m evals.compare_rerank run LABEL cross HF_NAME DEVICE [FIRST_N_QUESTIONS]
   uv run python -m evals.compare_rerank tokens        (needs the chat server, once)
   uv run python -m evals.compare_rerank score LABEL ...  (needs nothing, compares with the search order)
 The 40 pieces per question come from evals/results/phase-4-c.json, so no question is embedded again.
@@ -40,14 +40,14 @@ def make_scorer(kind, target, device=None):
     return server_scorer(target) if kind == "server" else cross_encoder_scorer(target, device)
 
 
-def run_reranker(label, scorer, extra):
-    """Order the saved 40 pieces of every question, with the seconds each question took."""
+def run_reranker(label, scorer, extra, limit=None):
+    """Order the saved 40 pieces of every question (or the first `limit`), with the seconds each took."""
     saved = read_json(RESULTS / "phase-4-c.json")
     questions = {r["id"]: r["question"] for r in read_rows(EVALS / "questions.csv")}
     with connect() as conn:
         pieces = load_pieces(conn, {i for row in saved["rows"] for i in row["found"]})
     rows = []
-    for row in saved["rows"]:
+    for row in saved["rows"][:limit]:
         pool = [pieces[i] for i in row["found"]]
         start = time.perf_counter()
         ordered = rerank(questions[row["id"]], pool, scorer)
@@ -128,10 +128,12 @@ def main(argv):
     if step == "run":
         label, kind, target = argv[1:4]
         device = argv[4] if len(argv) > 4 else None
+        limit = int(argv[5]) if len(argv) > 5 else None
         run_reranker(
             label,
             make_scorer(kind, target, device),
-            {"kind": kind, "target": target, "device": device},
+            {"kind": kind, "target": target, "device": device, "limit": limit},
+            limit,
         )
     elif step == "tokens":
         count_tokens_once()
