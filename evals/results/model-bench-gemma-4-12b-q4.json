@@ -1,0 +1,390 @@
+{
+  "model": "gemma-4-12b-q4",
+  "date": "2026-12-26T15:50:35",
+  "speed": [
+    {
+      "prompt_tokens": 4000,
+      "tokens_per_second": 13.3,
+      "seconds_to_first_token": 8.8
+    },
+    {
+      "prompt_tokens": 4000,
+      "tokens_per_second": 13.4,
+      "seconds_to_first_token": 8.4
+    }
+  ],
+  "memory": {
+    "server_ram_mb": 7699,
+    "free_ram_mb": 272,
+    "vram_mb": 6924
+  },
+  "json": {
+    "passed": 10,
+    "total": 10,
+    "seconds": 30.2,
+    "rows": [
+      {
+        "case": {
+          "text": "The Promoter shall repair defects reported within five years of possession.",
+          "want": {
+            "topic": "defects",
+            "number": 5,
+            "unit": "years"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"defects\",\n  \"number\": 5,\n  \"unit\": \"years\"\n}"
+      },
+      {
+        "case": {
+          "text": "Defects shall be repaired if reported in twenty-four months from possession.",
+          "want": {
+            "topic": "defects",
+            "number": 24,
+            "unit": "months"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"defects\",\n  \"number\": 24,\n  \"unit\": \"months\"\n}"
+      },
+      {
+        "case": {
+          "text": "The carpet area may vary by up to three percent.",
+          "want": {
+            "topic": "carpet_area",
+            "number": 3,
+            "unit": "percent"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"carpet_area\",\n  \"number\": 3,\n  \"unit\": \"percent\"\n}"
+      },
+      {
+        "case": {
+          "text": "The Allottee accepts any change in carpet area of not more than 7.5%.",
+          "want": {
+            "topic": "carpet_area",
+            "number": 7.5,
+            "unit": "percent"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"carpet_area\",\n  \"number\": 7.5,\n  \"unit\": \"percent\"\n}"
+      },
+      {
+        "case": {
+          "text": "The Promoter shall give notice of fifteen days in writing before he ends this Agreement for missed instalments.",
+          "want": {
+            "topic": "missed_payment",
+            "number": 15,
+            "unit": "days"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"missed_payment\",\n  \"number\": 15,\n  \"unit\": \"days\"\n}"
+      },
+      {
+        "case": {
+          "text": "If instalments are not paid, the Promoter may end this Agreement after a notice of one week.",
+          "want": {
+            "topic": "missed_payment",
+            "number": 1,
+            "unit": "weeks"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"missed_payment\",\n  \"number\": 1,\n  \"unit\": \"weeks\"\n}"
+      },
+      {
+        "case": {
+          "text": "The conveyance of title shall be executed within three months from the occupancy certificate.",
+          "want": {
+            "topic": "conveyance",
+            "number": 3,
+            "unit": "months"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"conveyance\",\n  \"number\": 3,\n  \"unit\": \"months\"\n}"
+      },
+      {
+        "case": {
+          "text": "Conveyance of the land shall be done within 2 years of the completion of the whole layout.",
+          "want": {
+            "topic": "conveyance",
+            "number": 2,
+            "unit": "years"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"conveyance\",\n  \"number\": 2,\n  \"unit\": \"years\"\n}"
+      },
+      {
+        "case": {
+          "text": "The society shall be registered within three months after 51 per cent of allottees have booked.",
+          "want": {
+            "topic": "association",
+            "number": 3,
+            "unit": "months"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"association\",\n  \"number\": 3,\n  \"unit\": \"months\"\n}"
+      },
+      {
+        "case": {
+          "text": "Application for the housing society will be made within one hundred and eighty days of the last sale.",
+          "want": {
+            "topic": "association",
+            "number": 180,
+            "unit": "days"
+          }
+        },
+        "passed": true,
+        "answer": "{\n  \"topic\": \"association\",\n  \"number\": 180,\n  \"unit\": \"days\"\n}"
+      }
+    ]
+  },
+  "tools": {
+    "passed": 10,
+    "total": 10,
+    "seconds": 21.8,
+    "rows": [
+      {
+        "case": {
+          "ask": "Find what the rules say about parking.",
+          "name": "search_rules",
+          "args": {
+            "query": "parking"
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"search_rules\", \"arguments\": \"{\\\"query\\\":\\\"parking\\\"}\"}"
+      },
+      {
+        "case": {
+          "ask": "Show me Order 38/2022.",
+          "name": "open_order",
+          "args": {
+            "number": 38,
+            "year": 2022
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"open_order\", \"arguments\": \"{\\\"number\\\":38,\\\"year\\\":2022}\"}"
+      },
+      {
+        "case": {
+          "ask": "Order 57 of 2024 kholo.",
+          "name": "open_order",
+          "args": {
+            "number": 57,
+            "year": 2024
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"open_order\", \"arguments\": \"{\\\"number\\\":57,\\\"year\\\":2024}\"}"
+      },
+      {
+        "case": {
+          "ask": "Is 4 percent within the limit of 3 percent?",
+          "name": "compare_numbers",
+          "args": {
+            "found": 4,
+            "limit": 3
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"compare_numbers\", \"arguments\": \"{\\\"found\\\":4,\\\"limit\\\":3}\"}"
+      },
+      {
+        "case": {
+          "ask": "Compare 45 days found in the agreement with the limit of 30 days.",
+          "name": "compare_numbers",
+          "args": {
+            "found": 45,
+            "limit": 30
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"compare_numbers\", \"arguments\": \"{\\\"found\\\":45,\\\"limit\\\":30}\"}"
+      },
+      {
+        "case": {
+          "ask": "What do the rules say about conveyance?",
+          "name": "search_rules",
+          "args": {
+            "query": "conveyance"
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"search_rules\", \"arguments\": \"{\\\"query\\\":\\\"conveyance\\\"}\"}"
+      },
+      {
+        "case": {
+          "ask": "Force majeure ke rules dhundo.",
+          "name": "search_rules",
+          "args": {
+            "query": "force majeure"
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"search_rules\", \"arguments\": \"{\\\"query\\\":\\\"force majeure\\\"}\"}"
+      },
+      {
+        "case": {
+          "ask": "Open the MahaRERA order number 14 from the year 2020.",
+          "name": "open_order",
+          "args": {
+            "number": 14,
+            "year": 2020
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"open_order\", \"arguments\": \"{\\\"number\\\":14,\\\"year\\\":2020}\"}"
+      },
+      {
+        "case": {
+          "ask": "Hello, thank you for your help!",
+          "name": null,
+          "args": {}
+        },
+        "passed": true,
+        "answer": "[]"
+      },
+      {
+        "case": {
+          "ask": "The agreement says 24 months. The rule limit is 60 months. Compare them.",
+          "name": "compare_numbers",
+          "args": {
+            "found": 24,
+            "limit": 60
+          }
+        },
+        "passed": true,
+        "answer": "{\"name\": \"compare_numbers\", \"arguments\": \"{\\\"found\\\":24,\\\"limit\\\":60}\"}"
+      }
+    ]
+  },
+  "questions": {
+    "passed": 9,
+    "total": 10,
+    "seconds": 34.4,
+    "rows": [
+      {
+        "case": {
+          "ask": "For how many years can I report a structural defect after possession?",
+          "must": [
+            "five|\\b5\\b"
+          ],
+          "source": 5
+        },
+        "passed": true,
+        "answer": "You can report a structural defect or any other defect in workmanship, quality, or provisions of services to the promoter within a period of five years from the date of handing over possession. [5]"
+      },
+      {
+        "case": {
+          "ask": "Builder ne carpet area 5% kam kar diya. Limit kitni hai?",
+          "must": [
+            "three|\\b3\\b|teen"
+          ],
+          "source": 6
+        },
+        "passed": true,
+        "answer": "The variation cap for the final carpet area is three percent. [6]"
+      },
+      {
+        "case": {
+          "ask": "In how many days must the builder return extra money when the carpet area is smaller, and is there interest?",
+          "must": [
+            "forty-five|\\b45\\b",
+            "interest"
+          ],
+          "source": 6
+        },
+        "passed": true,
+        "answer": "The Promoter shall refund the excess money paid by the Allottee within forty-five days, and this refund shall include annual interest at the rate specified in the Rules. [6]"
+      },
+      {
+        "case": {
+          "ask": "I missed two instalments. Can the builder end the agreement under the termination clause today?",
+          "must": [
+            "\\bno\\b|\\bnot\\b|cannot",
+            "three|\\b3\\b"
+          ],
+          "source": 7
+        },
+        "passed": true,
+        "answer": "No, the Promoter may only terminate the Agreement if the allottee commits three defaults of payment of instalments. [7]"
+      },
+      {
+        "case": {
+          "ask": "How long does the builder have to transfer the title for a project with one single building?",
+          "must": [
+            "three months|\\b3 months"
+          ],
+          "source": 3
+        },
+        "passed": true,
+        "answer": "The Promoter shall execute the conveyance of title within three months from the date of issue of the occupancy certificate. [3]"
+      },
+      {
+        "case": {
+          "ask": "My building is one of six in a layout. When must the structure of my building be conveyed?",
+          "must": [
+            "one month|\\b1 month"
+          ],
+          "source": 4
+        },
+        "passed": true,
+        "answer": "The Promoter shall execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate. [4]"
+      },
+      {
+        "case": {
+          "ask": "Is a shortage of workers force majeure?",
+          "must": [
+            "\\bno\\b|\\bnot\\b"
+          ],
+          "source": 1
+        },
+        "passed": false,
+        "answer": "NOT FOUND"
+      },
+      {
+        "case": {
+          "ask": "When must the builder apply to register the housing society?",
+          "must": [
+            "three months|\\b3 months",
+            "fifty-one|\\b51\\b"
+          ],
+          "source": 2
+        },
+        "passed": true,
+        "answer": "The Promoter shall submit the application for registration to the Registrar within three months from the date on which fifty-one per cent of the total number of allottees in the building or wing have booked their apartment. [2]"
+      },
+      {
+        "case": {
+          "ask": "How much stamp duty do I pay in Pune?",
+          "must": [
+            "NOT FOUND"
+          ],
+          "source": null
+        },
+        "passed": true,
+        "answer": "NOT FOUND"
+      },
+      {
+        "case": {
+          "ask": "My agent says defects are covered for only two years. Is that right under section 14(3)?",
+          "must": [
+            "\\bno\\b|\\bnot\\b|incorrect|wrong",
+            "five|\\b5\\b"
+          ],
+          "source": 5
+        },
+        "passed": true,
+        "answer": "No, that is incorrect because Section 14(3) states that an allottee can bring structural defects or other defects in workmanship, quality, or services to the promoter's notice within a period of five years from the date of handing over possession. [5]"
+      }
+    ]
+  }
+}
