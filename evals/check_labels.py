@@ -57,6 +57,16 @@ def agreement_pages(folder, name):
     return next((pdf_pages(file) for file in files if file.exists()), {})
 
 
+def replaced_problem(row):
+    """An old text may only be the second source, or the label teaches a rule that is gone."""
+    quote = squeeze(row["quote"])
+    for old in read_rows(DATA / "replaced.csv"):
+        text = squeeze(old["quote"])
+        if quote and row["doc"] == old["doc"] and (quote in text or text in quote):
+            return f"the main source is replaced text, use {old['better']}"
+    return ""
+
+
 def question_problems(row):
     problems = [] if row["group"] in GROUPS else [f"unknown group {row['group']}"]
     if not row["question"].strip() or not row["facts"].strip():
@@ -69,6 +79,7 @@ def question_problems(row):
         if needed or row["doc" + end]:
             pages = source_pages(row["doc" + end])
             problems.append(quote_problem(pages, row["page" + end], row["quote" + end]))
+    problems.append(replaced_problem(row))
     return [problem for problem in problems if problem]
 
 
@@ -99,7 +110,7 @@ def check_row(row, folder):
     if "agreement" in row:
         return f"{row['agreement']} {row['clause']}", agreement_problems(row, folder)
     problem = quote_problem(source_pages(row["doc"]), row["page"], row["quote"])
-    return f"{row['clause']} {row['doc']}", [problem] if problem else []
+    return f"{row.get('clause', 'replaced')} {row['doc']}", [problem] if problem else []
 
 
 def check_file(file):

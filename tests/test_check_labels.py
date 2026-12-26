@@ -84,10 +84,22 @@ def test_second_quote_of_an_agreement_is_checked_too(monkeypatch):
     assert check_labels.agreement_problems(row, REPO) == ["the quote is not in the document"]
 
 
+def test_replaced_text_cannot_be_the_main_source():
+    old = "A real estate project which has land area less than 500 sq mts but contains more than 8"
+    row = question(doc="faq-website", page="1", quote=old)
+    assert "replaced" in check_labels.question_problems(row)[0]
+    # As the second source it is fine: that is where an old text belongs.
+    row = question(group="old against new", quote="within a period of five years by the allottee")
+    row |= {"doc_2": "faq-website", "page_2": "1", "quote_2": old}
+    assert check_labels.question_problems(row) == []
+
+
 def test_unknown_group_fails():
     assert "unknown group" in check_labels.question_problems(question(group="numbers"))[0]
 
 
-@pytest.mark.parametrize("name", ["data/protected.csv", "evals/agreements/made.csv"])
+@pytest.mark.parametrize(
+    "name", ["data/protected.csv", "data/replaced.csv", "evals/agreements/made.csv"]
+)
 def test_label_files_in_the_repo_are_clean(name):
     assert check_labels.check_file(REPO / name) == []
