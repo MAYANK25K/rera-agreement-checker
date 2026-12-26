@@ -22,10 +22,12 @@ def label_sources(row):
 
 
 def is_right(piece, sources):
-    """A piece is right when it is on a source page and holds part of that page's quote."""
+    """A piece is right when it is on a source page and holds part of that page's quote.
+    A clause piece can run over a page end, so the page may be anywhere from page to last_page."""
     text = squeeze(piece["text"])
+    last = piece.get("last_page", piece["page"])
     for doc, page, quote in sources:
-        if piece["doc"] == doc and str(piece["page"]) == page:
+        if piece["doc"] == doc and piece["page"] <= int(page) <= last:
             # Every start, because a cut can fall anywhere inside the quote.
             starts = range(max(1, len(quote) - OVERLAP + 1))
             if any(quote[n : n + OVERLAP] in text for n in starts):

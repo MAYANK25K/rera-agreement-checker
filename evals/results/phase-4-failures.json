@@ -1,0 +1,196 @@
+{
+ "names": {
+  "{}": {
+   "meaning": "2/11",
+   "words": "8/11",
+   "meaning+words": "8/11"
+  },
+  "What does {} say?": {
+   "meaning": "2/11",
+   "words": "7/11",
+   "meaning+words": "8/11"
+  }
+ },
+ "returns_something": [
+  {
+   "id": "q-081",
+   "question": "what is the stamp duty percentage on a new flat agreement in Pune",
+   "doc": "faq-website",
+   "page": 14,
+   "cosine": 0.511
+  },
+  {
+   "id": "q-082",
+   "question": "under construction flat pe GST kitna lagta hai",
+   "doc": "rules-2019-amendment",
+   "page": 5,
+   "cosine": 0.512
+  },
+  {
+   "id": "q-083",
+   "question": "Can I claim an income tax deduction on the instalments I pay to the builder?",
+   "doc": "faq-website",
+   "page": 4,
+   "cosine": 0.566
+  },
+  {
+   "id": "q-084",
+   "question": "first home for us, family income about 9 lakh a year. how much PMAY subsidy can we get on this flat?",
+   "doc": "faq-website",
+   "page": 9,
+   "cosine": 0.438
+  },
+  {
+   "id": "q-085",
+   "question": "how many complaints are pending against the builder of my project",
+   "doc": "faq-website",
+   "page": 4,
+   "cosine": 0.642
+  },
+  {
+   "id": "q-086",
+   "question": "average rate per sq ft for new flats in Thane West right now?",
+   "doc": "faq-website",
+   "page": 14,
+   "cosine": 0.41
+  },
+  {
+   "id": "q-087",
+   "question": "property tax for a 2BHK in Mumbai after possession, roughly how much?",
+   "doc": "rules-2019-amendment",
+   "page": 5,
+   "cosine": 0.483
+  },
+  {
+   "id": "q-088",
+   "question": "I'm an NRI. Which RBI rules apply when I pay the builder from abroad?",
+   "doc": "faq-website",
+   "page": 10,
+   "cosine": 0.592
+  },
+  {
+   "id": "q-089",
+   "question": "bank ne home loan ka paisa builder ko release karne ke liye kaunse documents maange hai",
+   "doc": "faq-website",
+   "page": 9,
+   "cosine": 0.565
+  },
+  {
+   "id": "q-090",
+   "question": "If I cancel my booking, can I get back the stamp duty I paid on the agreement?",
+   "doc": "rules-2019-amendment",
+   "page": 4,
+   "cosine": 0.485
+  }
+ ],
+ "names_with_context_line": {
+  "{}": {
+   "meaning": "5/11",
+   "words": "10/11",
+   "meaning+words": "10/11"
+  },
+  "What does {} say?": {
+   "meaning": "5/11",
+   "words": "9/11",
+   "meaning+words": "11/11"
+  }
+ },
+ "limit_meaning": {
+  "folds": [
+   {
+    "limit": 0.5657552649306566,
+    "on_chosen_half": [
+     0.8,
+     0.8979591836734694
+    ],
+    "on_other_half": [
+     0.8,
+     0.8571428571428571
+    ],
+    "refuse_questions": [
+     5,
+     5
+    ],
+    "answer_questions": [
+     49,
+     49
+    ]
+   },
+   {
+    "limit": 0.5996454121584736,
+    "on_chosen_half": [
+     1.0,
+     0.8367346938775511
+    ],
+    "on_other_half": [
+     0.8,
+     0.7142857142857143
+    ],
+    "refuse_questions": [
+     5,
+     5
+    ],
+    "answer_questions": [
+     49,
+     49
+    ]
+   }
+  ],
+  "all": {
+   "limit": 0.5657552649306566,
+   "rates": [
+    0.8,
+    0.8775510204081632
+   ]
+  }
+ },
+ "limit_words": {
+  "folds": [
+   {
+    "limit": 16.818527,
+    "on_chosen_half": [
+     0.8,
+     0.6326530612244898
+    ],
+    "on_other_half": [
+     0.4,
+     0.7142857142857143
+    ],
+    "refuse_questions": [
+     5,
+     5
+    ],
+    "answer_questions": [
+     49,
+     49
+    ]
+   },
+   {
+    "limit": 23.092817,
+    "on_chosen_half": [
+     1.0,
+     0.3877551020408163
+    ],
+    "on_other_half": [
+     0.8,
+     0.22448979591836735
+    ],
+    "refuse_questions": [
+     5,
+     5
+    ],
+    "answer_questions": [
+     49,
+     49
+    ]
+   }
+  ],
+  "all": {
+   "limit": 17.306358,
+   "rates": [
+    0.7,
+    0.6530612244897959
+   ]
+  }
+ }
+}

@@ -6,7 +6,7 @@ formula cannot hide behind a result that only looks reasonable.
 
 import pytest
 
-from evals.metrics import bootstrap_gap, fill_budget, mrr, quotes_reached, recall_at_k
+from evals.metrics import bootstrap_gap, fill_budget, is_right, mrr, quotes_reached, recall_at_k
 
 
 def piece(text, tokens, doc="act-2016", page=16, last_page=16):
@@ -28,6 +28,15 @@ def test_a_quote_reaches_the_model_only_whole_and_from_its_own_page():
     assert not quotes_reached([piece("within three months", 5, page=18, last_page=18)], sources)
     two = sources + [("rules-2017", "109", "SBIrate")]
     assert not quotes_reached([piece("within three months", 5, page=17, last_page=17)], two)
+
+
+def test_a_clause_piece_that_runs_over_a_page_end_is_right_for_a_quote_on_its_second_page():
+    text = "x the promoter shall refund the money within forty-five days"
+    # Label quotes are stored without spaces (squeeze), as label_sources gives them.
+    sources = [("act-2016", "17", text[2:].replace(" ", ""))]
+    assert is_right(piece(text, 20, page=16, last_page=17), sources)
+    assert not is_right(piece(text, 20, page=16, last_page=16), sources)
+    assert not is_right(piece(text, 20, page=18, last_page=19), sources)
 
 
 def test_recall_counts_only_the_first_k_places():

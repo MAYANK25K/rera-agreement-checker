@@ -200,3 +200,52 @@ that Windows keeps for itself). There is no `.env` yet, so compose and `app/db.p
 
 **What "version" and "hash" mean on a piece.** Hash: the SHA-256 of the document's page text. Version: the name of the cut
 (`clause-1`). If either changes, the document's old pieces are deleted and the new ones written in one transaction.
+
+## Phase 4: search by words and by meaning (checked on 26 December 2026)
+
+| Tool | Version | Why | Source |
+|---|---|---|---|
+| ParadeDB `pg_search` | 0.28.4 in the image `paradedb/paradedb:0.28.4-pg18`, still the newest pg18 tag | BM25 inside PostgreSQL. In 0.28 the index is made with `USING paradedb`, not `USING bm25`; the score is `pdb.score(id)`; `|||` means "any of these words" | https://www.paradedb.com/docs/reference/indexing/create-index , https://www.paradedb.com/docs/reference/full-text/match , https://www.paradedb.com/docs/reference/full-text/score , https://www.paradedb.com/docs/reference/indexing/field-types/text , https://www.paradedb.com/docs/reference/token-filters/stopwords |
+| pgvector | 0.8.7 in the image. The tag `v1.0.0` of 8 December 2026 exists on GitHub, but it is not a release page entry and the image does not carry it, so we did not change it in the middle of a phase | Vector column, cosine operator `<=>`, HNSW index (defaults: `m` 16, `ef_construction` 64, `ef_search` 40) | https://github.com/pgvector/pgvector , https://github.com/pgvector/pgvector/tags |
+| bge-m3 | via Ollama, MIT licence, 1024 numbers per vector, 8,192 tokens, about 567 million parameters (Ollama tag) | The second embedding model that the plan wanted compared with qwen3-embedding | https://ollama.com/library/bge-m3 , https://huggingface.co/BAAI/bge-m3 |
+
+The combined option `text::pdb.simple('stemmer=english', 'stopwords_language=english')` is on no docs page. We tested it on
+the database before using it, and it worked.
+
+**What stays the default.** Meaning search with qwen3-embedding over the clause pieces, an exact scan, the best pieces up to a
+token budget, and "I did not find this" below the cosine limit. No other way beat it by more than luck, and many ways were
+tried on the same 98 questions, so the best one looks better than it is. The plan said to prefer the simpler way when a gap is
+not proven. An independent judge (one fresh model run that did not see my opinion) scored five options: meaning only 7,
+meaning and a context line 5, the plain join 3, the context line and the join 4, and "meaning only now, word search kept as a
+tool, a router for named papers tested in phase 6" 8. No option reached 9, so we took the one that is easiest to undo, and
+the project owner should confirm it. The judge's one fact that would change its pick: how many real questions name a paper
+or a section. Our set has 4 of 98.
+
+**How "more than luck" is decided.** The same paired resampling as before (`bootstrap_gap`). A range that includes 0, also
+if it only touches 0, is "not proven".
+
+**How a way is scored.** The same three scores for every way: does every label quote stand whole in the first 1,500 or 3,000
+tokens of the result (the last piece is cut to the room that is left), and is it whole inside the first 40 pieces, which is
+the list that a reranker will read. Every way ends with the same list size, so a way with a longer list cannot win. A right
+piece in the top 5 (hit at 5) is shown as well. The replaced documents stay out, as in phase 3, except in the two rows that
+say so.
+
+**BM25 and the questions.** The question goes in as it is. `|||` needs one shared word. The index stems English words, so
+"refunded" matches "refund". The stop-word variant is in the table. Hinglish and everyday words are not translated, which is
+why the "normal words" group fails for word search. That is phase 6.
+
+**The limit for "not found".** The score is the best cosine of the question. Questions that the documents cannot answer are the
+10 of the group "not in the documents", and questions that they can answer are the 98 with a source. The two trick questions
+without a source are in neither. The limit is the value with the best mean of two rates: the share of outside questions below
+it and the share of inside questions at or above it. Ties go to the lower value, which keeps more answers. It was chosen on one
+half and measured on the other half, then the halves swapped (each kind is shared out by turns by id). The limit for the app
+was chosen on all questions, and its own rates are too good, because the same questions chose it. It is fitted to qwen3-embedding
+with this instruction line; another model needs its own limit.
+
+**What a context line test needs.** `evals/search_methods.py`, `context_pieces`, writes the line in front of every piece inside a
+transaction, makes the vectors again, and rolls back, so the stored pieces do not change. It then runs a `VACUUM`, because of fix 16.
+
+**Embedding models are not changed.** bge-m3 is ahead at 3,000 tokens but not proven and worse on Hinglish at 1,500. Its milliseconds
+in the table are not comparable: its search runs in Python, the others in the database.
+
+**Starting point C is judged, and the limit is not a win.** C (clause pieces, meaning search, 1,500 tokens, no model call under cosine 0.566) was marked by the same judge and the same code checks as A and B. Right answers: C 50, B 46, A 53 of 110. C against B +4 (likely range -6.4 to 13.6 points) and C against A -3 (-13.6 to 8.2), so nothing is proven, and the pieces, the search and the limit together did not improve the answers by more than luck. The limit stopped 14 questions that the documents answer, and B got 8 of those right where C got 1. B refused all 10 outside questions without any limit. The test "C with the limit off" is open, so the limit stays only until phase 5 shows what it does alone. The limit was chosen on all questions, so its numbers on this run are too good, not too bad.

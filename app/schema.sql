@@ -24,3 +24,14 @@ CREATE TABLE IF NOT EXISTS pieces (
 );
 
 CREATE INDEX IF NOT EXISTS pieces_doc ON pieces (doc);
+
+-- Phase 4. The vector of a piece (1024 numbers from qwen3-embedding:0.6b) is written by
+-- app/db.py, embed_missing. It is added here with ALTER, so a database made in phase 3 gets it too.
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pg_search;
+ALTER TABLE pieces ADD COLUMN IF NOT EXISTS embedding vector(1024);
+
+-- BM25 over the words of each piece, with English stemming ("refunded" and "refund" match).
+-- No index for the vectors: 743 pieces are searched exactly in under a millisecond (docs/fixes.md).
+CREATE INDEX IF NOT EXISTS pieces_words ON pieces
+    USING paradedb (id, (text::pdb.simple('stemmer=english')));

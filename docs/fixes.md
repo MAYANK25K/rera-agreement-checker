@@ -99,3 +99,59 @@ Why:           they are not part of any rule, and a header in the middle of a cl
 What I changed: lines at the top or bottom of a page that repeat on a third of the pages, and lines in the broken font, are dropped (`app/read_pdf.py`, `clean`). A test checks every label quote against the cleaned text
 Before, after: with fixed pieces, reached with 1,500 tokens 18 to 20 of 98, likely range 0.0 to 5.1: not proven
 Decision:      kept as a cleaning rule, not as a score gain
+
+## 15. Meaning search did not find a paper by its name
+What I saw:    the question "Order 38/2022" brought pieces of the FAQ and the rules (cosine 0.56 to 0.62 for all five) and not the order. For 11 papers asked by name, a piece of the named paper was in the top 5 for only 2 (`evals/results/phase-4-failures.json`, `names`)
+Why:           "Order 38/2022" is a few number tokens, and meaning search compares topics. Almost every piece talks about orders and years, and a piece does not say which paper it belongs to
+What I changed: added BM25 word search (`app/search.py`, `word_search`, and the index in `app/schema.sql`). Also tested a context line in front of each piece, as phase 3 promised
+Before, after: papers found 2 of 11 by meaning, 8 of 11 by words, 8 of 11 joined. With a context line: meaning 5, words 10, joined 10 (11 with the second phrasing)
+Decision:      word search kept as a tool, not on the default path (see 16). Phase 6 tests a router for questions that name a paper. Only 4 of 98 questions name a paper, so the set cannot show a gain
+
+## 16. The same word search gave other lists after a rolled-back change
+What I saw:    the same 110 questions gave different BM25 lists after the context-line test, which changes the pieces and rolls back. After a rolled-back change only 8 of 110 top-5 lists stayed the same. After a clean rebuild or a `VACUUM`, 110 of 110 did
+Why:           the BM25 statistics still counted the rows of the rolled-back change. The same happens after any delete and insert (`save_document`) until the table is cleaned
+What I changed: `uv run python -m app.db` ends with `VACUUM pieces`. The comparison starts with one, and the context-line test runs one after its rollback. All results of phase 4 were thrown away and made again from a clean state
+Before, after: identical top-5 lists after a change 8 of 110, after `VACUUM` 110 of 110
+Decision:      kept. A search score that moves without any change in the documents would break every comparison
+
+## 17. Joining the two lists did not help
+What I saw:    at 3,000 tokens, meaning alone reaches 35 of 98 questions and words alone 30. 10 questions are reached only by words, so together they reach 45. The join keeps 29. At 1,500 tokens: 30 (meaning), 25 (join)
+Why:           the join counts places, so the first word hit counts as much as the first meaning hit. For everyday words ("builder", not "promoter") the word list is mostly wrong, and its hits take places in the budget
+What I changed: nothing in the default path. Four joins were tried: plain, meaning counted twice, BM25 without stop words, and with ts_rank. Meaning counted twice was worse than plain meaning at 1,500 tokens by more than luck
+Before, after: join minus meaning at 1,500 and 3,000 tokens: -5 and -6 (likely ranges -12.2 to 2.0 and -14.3 to 2.0, not proven). 3 more joins in the README table, all below meaning
+Decision:      removed from the default. `join_lists` stays, because a reranker (phase 5) or a router (phase 6) may use it. The section 5 claim "BM25 makes vector search better" is wrong for our data
+
+## 18. ts_rank against BM25
+What I saw:    on the same questions BM25 reaches 20, 30 and 49 of 98 (1,500 tokens, 3,000 tokens, first 40 pieces) and ts_rank 16, 23 and 45. ts_rank takes about 60 ms and BM25 about 8 ms. Here ts_rank ran without an index, and we did not test it with one
+Why:           ts_rank counts words and ignores how rare a word is and how long a piece is. BM25 weighs both
+What I changed: nothing. The comparison is in the README
+Before, after: BM25 minus ts_rank +4, +7, +4. Likely ranges -2.0 to 10.2, 0.0 to 14.3 and -3.1 to 11.2: not proven. With meaning joined, +1 and +2 at the two budgets, not proven
+Decision:      BM25 kept as the word search, as the plan said, because it is ahead on all three. The gap itself is not proven, so the claim in section 5 of the plan is "right in direction, not proven" for us
+
+## 19. HNSW index: not needed
+What I saw:    with the index, meaning search gave the same top 5 as without it for 109 of the 110 questions (the index is approximate, and one question differed). All scores were the same. Median time 1.6 ms against 4.0 ms, and the index took 0.14 seconds to build
+Why:           743 vectors are few. An exact scan is already quick, and the answering model needs seconds. A document filter also made the planner ignore the index at first, so the test searches all documents
+What I changed: nothing. The test is in `evals/search_methods.py` and builds and drops the index each time
+Before, after: reached 32 and 38 of 98 both ways, likely range of the gap 0.0 to 0.0
+Decision:      removed. Add the index when the pieces grow to many thousands. Not measured at that size
+
+## 20. A limit for "not found"
+What I saw:    for all 10 questions that the documents cannot answer, meaning search still returned 40 pieces. Their best cosine: median 0.511, highest 0.642. For the questions with a source: median 0.652, lowest 0.495. The two overlap
+Why:           meaning search always returns the nearest pieces, also when nothing is near. All our documents are about real estate, so even a question about stamp duty finds something close
+What I changed: `NOT_FOUND_BELOW` and `nothing_fits` in `app/search.py`. The limit was chosen on one half of the questions and measured on the other, then the halves swapped. It is 0.566 when chosen on all questions
+Before, after: on the half that did not choose the limit: 4 of 5 outside questions refused and 42 of 49 inside questions kept (limit 0.566); 4 of 5 and 35 of 49 (limit 0.600). BM25 limits are not stable: 16.8 and 23.1 depending on the half
+Decision:      kept for the cosine. It rests on 10 outside questions, so treat it as a rough value. A BM25 limit was not kept
+
+## 21. Another embedding model and the context line: not proven
+What I saw:    bge-m3 reaches 33 and 44 of 98 (1,500 and 3,000 tokens) against 30 and 35 for qwen3-embedding, and 3 against 5 of 15 on the Hinglish questions at 1,500 tokens. The context line gives 33 and 38 for meaning
+Why:           not known. The gaps are +3 and +9 (bge-m3, ranges -6.1 to 12.2 and 0.0 to 18.4) and +3 and +3 (context line, ranges -2.0 to 8.2 and -3.1 to 10.2)
+What I changed: nothing
+Before, after: every likely range includes 0
+Decision:      removed for now. The 98 questions are too few to settle gaps of this size. Phase 5 looks at bge-m3 again, with the reranker, and phase 6 at the context line, with the router. Many ways were tried on the same questions, so the best one looks better than it is
+
+## 22. Starting point C: clause pieces, meaning search and a limit
+What I saw:    C answers 50 of 110 questions right, B 46 and A 53 (Gemma 4 12B judge, then code). Against B: +4, likely range -6.4 to 13.6 points. Against A: -3, range -13.6 to 8.2. Exact number questions went from 7 of 20 (B) to 11 of 20, Hinglish from 8 of 15 to 5 of 15
+Why:           the limit stopped 22 questions with no model call. 8 of them cannot be answered from the documents, and B refused those anyway. 14 can be answered: C got 1 of them right, B got 8. 5 of the stopped questions are Hinglish, and 4 of those were right in B. We did not measure why Hinglish questions fall under the limit more often
+What I changed: nothing yet. C was run once with the limit on. C without the limit was not run, so we do not know how much of the loss is the limit and how much is the new pieces and search
+Before, after: refused outside 10 of 10 (limit stopped 8, model 2), refused inside 33 of 100 (B 29, A 21), quote reached 30 of 98, median 5.8 s, mean prompt 1466 tokens
+Decision:      not proven either way. Phase 4 did not make right answers better. The limit is not a win and stays open: the test "same C, limit off, same questions" is still to be run, and phase 5 decides whether the limit stays. Judge mistakes are not measured yet (phase 8)
