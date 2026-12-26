@@ -6,7 +6,28 @@ formula cannot hide behind a result that only looks reasonable.
 
 import pytest
 
-from evals.metrics import bootstrap_gap, mrr, recall_at_k
+from evals.metrics import bootstrap_gap, fill_budget, mrr, quotes_reached, recall_at_k
+
+
+def piece(text, tokens, doc="act-2016", page=16, last_page=16):
+    return {"doc": doc, "page": page, "last_page": last_page, "text": text, "tokens": tokens}
+
+
+def test_fill_budget_takes_pieces_in_order_and_cuts_the_last_one():
+    # 40 + 50 tokens fit into 100. The third piece has room for 10 of its 20 tokens: half its letters.
+    ranked = [piece("a" * 40, 40), piece("b" * 50, 50), piece("cdefghijkl" * 2, 20)]
+    sent = fill_budget(ranked, 100)
+    assert [p["text"] for p in sent] == ["a" * 40, "b" * 50, "cdefghijkl"]
+    assert sum(p["tokens"] for p in sent) == 100
+
+
+def test_a_quote_reaches_the_model_only_whole_and_from_its_own_page():
+    sources = [("act-2016", "17", "withinthreemonths")]
+    assert quotes_reached([piece("deed within three\nmonths", 5, page=16, last_page=17)], sources)
+    assert not quotes_reached([piece("deed within three", 5, page=16, last_page=17)], sources)
+    assert not quotes_reached([piece("within three months", 5, page=18, last_page=18)], sources)
+    two = sources + [("rules-2017", "109", "SBIrate")]
+    assert not quotes_reached([piece("within three months", 5, page=17, last_page=17)], two)
 
 
 def test_recall_counts_only_the_first_k_places():
