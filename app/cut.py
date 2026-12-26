@@ -1,8 +1,8 @@
 """Cuts the page text of a document into pieces for search, in four ways.
 
-evals/compare_cuts.py compares them and evals/run.py uses them. fixed: 1,000 letters per page.
-heading and clause: a new piece at each heading or clause number. child: small pieces for search
-that point to their full clause, which is what the model reads. Every piece keeps its page.
+app/db.py stores clause pieces, evals/compare_cuts.py compares all four, evals/run.py keeps fixed
+pieces for starting point B. fixed: 1,000 letters per page. heading and clause: a new piece at
+each heading or clause number. child: small pieces for search that point to their full clause.
 """
 
 import re

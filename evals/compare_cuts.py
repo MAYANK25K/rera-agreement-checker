@@ -13,7 +13,15 @@ from datetime import datetime
 from pathlib import Path
 
 from app import llm
-from app.cut import child_pieces, clause_pieces, fixed_pieces, heading_pieces, with_context
+from app.cut import (
+    child_pieces,
+    clause_pieces,
+    fixed_pieces,
+    heading_pieces,
+    is_clause,
+    structured_pieces,
+    with_context,
+)
 from app.read_pdf import clean
 from app.search import embed_pieces, question_vector, top_k
 from data.get_docs import DATA
@@ -30,6 +38,9 @@ CUTS = {
     "fixed-clean": lambda doc, pages: fixed_pieces(doc, clean(pages)),
     "heading": heading_pieces,
     "clause": clause_pieces,
+    # Experiments with the size limit of a clause piece. MOST in app/cut.py is 2,000 letters.
+    "clause-1500": lambda doc, pages: structured_pieces(doc, pages, is_clause, most=1500),
+    "clause-3000": lambda doc, pages: structured_pieces(doc, pages, is_clause, most=3000),
 }
 
 
@@ -43,12 +54,13 @@ def pieces_for(method, docs):
     name, _, extra = method.partition("+")
     cut = CUTS["clause" if name == "child" else name]
     sent = [piece for doc, pages in docs.items() for piece in cut(doc, pages)]
-    searched = child_pieces(sent) if name == "child" else sent
+    children = child_pieces(sent) if name == "child" else None
     if extra == "context":
         title = titles()
         sent = [p | {"text": with_context(p, title[p["doc"]])} for p in sent]
-        searched = [p | {"text": with_context(p, title[p["doc"]])} for p in searched]
-    return searched, sent
+        if children:
+            children = [p | {"text": with_context(p, title[p["doc"]])} for p in children]
+    return children or sent, sent
 
 
 def ranked_sent(places, searched, sent):

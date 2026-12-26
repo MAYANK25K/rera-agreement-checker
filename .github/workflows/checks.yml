@@ -1,4 +1,5 @@
-# Runs on every pull request: style check first, then the tests.
+# Runs on every pull request: style check first, then the tests, with the same database image
+# as compose.yaml. NEED_DB makes the database tests fail, not skip, when it is missing here.
 name: checks
 on:
   pull_request:
@@ -9,6 +10,24 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: paradedb/paradedb:0.28.4-pg18
+        env:
+          POSTGRES_USER: rera
+          POSTGRES_DB: rera
+          POSTGRES_PASSWORD: only-for-the-check
+        ports:
+          - 15432:5432
+        options: >-
+          --health-cmd "pg_isready -U rera -d rera"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      POSTGRES_PASSWORD: only-for-the-check
+      POSTGRES_PORT: "15432"
+      NEED_DB: "1"
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.2

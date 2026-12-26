@@ -1,6 +1,8 @@
-"""Tests for cleaning page text and for the "please check" mark."""
+"""Tests for cleaning page text, for the "please check" mark, and for reading a real scan."""
 
-from app.read_pdf import clean, is_broken_font, please_check
+import pytest
+
+from app.read_pdf import clean, is_broken_font, please_check, read_pdf
 from data.get_docs import DATA, read_pages
 from evals.read_scores import all_quotes, flat
 
@@ -43,6 +45,17 @@ def test_cleaning_keeps_every_label_quote():
         if file.exists() and flat(quote) not in flat(clean(read_pages(file))[int(page)]):
             lost.append((doc, page))
     assert lost == []
+
+
+def test_docling_reads_a_scan_and_trusts_it():
+    # Only where the read group and the downloaded PDF exist; the GitHub check has neither.
+    pytest.importorskip("docling")
+    scan = DATA / "docs" / "order-66-2026.pdf"
+    if not scan.exists():
+        pytest.skip("run uv run python -m data.get_docs first")
+    page = read_pdf(scan)[1]
+    assert "Order No.66/2026" in page["text"]
+    assert not page["please_check"]
 
 
 def test_please_check_when_the_reader_is_not_sure():
