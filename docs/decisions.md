@@ -85,7 +85,7 @@ wording gets "not sure" or "missing" for these clauses, because the builder used
 - **Where they come from and how we use them.** Each file has its link in the list. We quote single clauses with the page number, only to
   test if a checker finds changed clauses. We do not republish the files, and we say nothing about the builder. If an owner asks us to
   remove a link or a quote, we remove it: open an issue in this repo.
-- We use only the clauses of these agreements. Pages that are not part of the agreement text are left out. To read a full file, open its link in `evals/agreements/public.csv`.
+- We use only the clauses of these agreements. No code skips the other pages yet. To read a full file, open its link in `evals/agreements/public.csv`.
 - Two more public files were opened while choosing. They are marked "not used", because a file that we have seen cannot be hidden.
 
 **Ready-made labels from the web.** We looked for them and found nothing that answers our question: is this right under the
