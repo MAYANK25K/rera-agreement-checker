@@ -41,8 +41,30 @@ erDiagram
         text version
         text hash
         text text
+        vector embedding
     }
 ```
 
 `version` is the name of the cut and `hash` the SHA-256 of the page text. Both are copied onto each piece, so a found
 piece says by itself which text and which cut it came from. Deleting a document deletes its pieces.
+`embedding` is the vector of the piece (1024 numbers). The `text` column also has a BM25 index. A piece that was
+just stored has no vector until `embed_missing` runs.
+
+## How a question finds its pieces
+
+```mermaid
+flowchart LR
+    Q[Question] --> V[Vector of the question<br>Ollama]
+    V --> M[Meaning search<br>cosine in pgvector]
+    Q --> W[Word search<br>BM25 in pg_search]
+    M --> G{Best cosine<br>below the limit?}
+    G -->|yes| N[I did not find this]
+    G -->|no| P[Best pieces up to<br>1,500 tokens]
+    W -.-> J[Join by place<br>join_lists]
+    M -.-> J
+    P --> A[Answer<br>app/answer.py]
+```
+
+The solid path is what starting point C runs. The dotted path is the join of the two lists. It is measured, but it
+is not on the default path, because it did not beat meaning search alone (`docs/decisions.md`, phase 4).
+Word search stays as a tool, and phase 6 tests a router that sends a question naming a paper to it.

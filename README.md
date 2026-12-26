@@ -8,7 +8,8 @@ It is not legal advice. A lawyer must confirm every result.
 
 Status: the official documents and the test cases are ready. Two simple ways to answer questions are
 measured, so every later change has a score to beat. PDF readers and ways to cut the text are compared,
-and the documents are stored in PostgreSQL in pieces cut at clause numbers. The agreement checker is not built yet.
+and the documents are stored in PostgreSQL in pieces cut at clause numbers. Search by meaning and by words is compared.
+The agreement checker is not built yet.
 
 ## The test cases
 
@@ -124,14 +125,107 @@ What we keep:
 
 What we removed: headings (our documents have few, so pieces became tiny or huge), small pieces that send their
 full clause, a context line in front of each piece, and other size limits. None was more than luck. The context line
-gets one more test in phase 4, together with keyword search.
+got one more test in phase 4, together with word search (below).
+
+## Searching by meaning and by words
+
+Meaning search compares what a question and a piece are about, with vectors from an embedding model. Word
+search (BM25) counts shared words and weighs rare words more. We stored the vectors and a BM25 index in
+PostgreSQL, and compared the ways on the same questions as in phase 3. Each way gets the same text budget.
+There is one new score: is every quote inside the first 40 pieces? That is the list that a reranker will read in
+phase 5. "Not proven" means that the likely range of the gap, from resampling the questions, includes 0.
+The last table is the name test: a question that is only the name of a paper, asked for each paper.
+
+<!-- phase 4: start -->
+| Way to search | Reached at 1,500 tokens | Reached at 3,000 tokens | Quote in the first 40 pieces | Right piece in the top 5 | Median milliseconds |
+|---|---|---|---|---|---|
+| Meaning, qwen3-embedding 0.6B, exact search (kept) | 30/98 | 35/98 | 67/98 | 46/98 | 4.5 |
+| Words, BM25 | 20/98 | 30/98 | 49/98 | 35/98 | 7.8 |
+| Words, BM25 without stop words | 23/98 | 32/98 | 49/98 | 37/98 | 1.3 |
+| Words, PostgreSQL ts_rank | 16/98 | 23/98 | 45/98 | 36/98 | 61.3 |
+| Meaning and BM25, joined by place | 25/98 | 29/98 | 64/98 | 44/98 | 11.6 |
+| Meaning and BM25 without stop words, joined | 27/98 | 32/98 | 65/98 | 44/98 | 5.1 |
+| Meaning counted twice, and BM25, joined | 23/98 | 30/98 | 67/98 | 40/98 | 16.2 |
+| Meaning and ts_rank, joined | 24/98 | 27/98 | 67/98 | 45/98 | 64.15 |
+| Meaning with bge-m3 instead | 33/98 | 44/98 | 66/98 | 51/98 | 90.1 |
+| Meaning, with a context line | 33/98 | 38/98 | 66/98 | 46/98 | 4.7 |
+| Words, with a context line | 21/98 | 33/98 | 48/98 | 42/98 | 8.3 |
+| Both joined, with a context line | 28/98 | 37/98 | 64/98 | 45/98 | 12.4 |
+| Meaning, with the replaced documents back in | 32/98 | 38/98 | 65/98 | 44/98 | 4 |
+| Same, with an HNSW index | 32/98 | 38/98 | 65/98 | 44/98 | 1.6 |
+
+| New way against old way | 1,500 tokens | 3,000 tokens | first 40 pieces |
+|---|---|---|---|
+| Words, BM25 against Meaning, qwen3-embedding 0.6B, exact search (kept) | -10 (-19.4 to 0.0), not proven | -5 (-15.3 to 5.1), not proven | -18 (-28.6 to -7.1), more than luck |
+| Meaning and BM25, joined by place against Meaning, qwen3-embedding 0.6B, exact search (kept) | -5 (-12.2 to 2.0), not proven | -6 (-14.3 to 2.0), not proven | -3 (-10.2 to 3.1), not proven |
+| Meaning counted twice, and BM25, joined against Meaning, qwen3-embedding 0.6B, exact search (kept) | -7 (-14.3 to -1.0), more than luck | -5 (-13.3 to 2.0), not proven | +0 (0.0 to 0.0), not proven |
+| Meaning and BM25 without stop words, joined against Meaning, qwen3-embedding 0.6B, exact search (kept) | -3 (-10.2 to 4.1), not proven | -3 (-12.2 to 5.1), not proven | -2 (-9.2 to 5.1), not proven |
+| Words, BM25 without stop words against Words, BM25 | +3 (0.0 to 7.1), not proven | +2 (-2.0 to 6.1), not proven | +0 (-4.1 to 4.1), not proven |
+| Words, BM25 against Words, PostgreSQL ts_rank | +4 (-2.0 to 10.2), not proven | +7 (0.0 to 14.3), not proven | +4 (-3.1 to 11.2), not proven |
+| Meaning and BM25, joined by place against Meaning and ts_rank, joined | +1 (-4.1 to 6.1), not proven | +2 (-4.1 to 8.2), not proven | -3 (-8.2 to 2.0), not proven |
+| Meaning with bge-m3 instead against Meaning, qwen3-embedding 0.6B, exact search (kept) | +3 (-6.1 to 12.2), not proven | +9 (0.0 to 18.4), not proven | -1 (-10.2 to 8.2), not proven |
+| Meaning, with a context line against Meaning, qwen3-embedding 0.6B, exact search (kept) | +3 (-2.0 to 8.2), not proven | +3 (-3.1 to 10.2), not proven | -1 (-8.2 to 5.1), not proven |
+| Both joined, with a context line against Meaning, qwen3-embedding 0.6B, exact search (kept) | -2 (-9.2 to 5.1), not proven | +2 (-7.1 to 11.2), not proven | -3 (-11.2 to 5.1), not proven |
+| Both joined, with a context line against Meaning and BM25, joined by place | +3 (-1.0 to 8.2), not proven | +8 (3.1 to 14.3), more than luck | +0 (-5.1 to 5.1), not proven |
+| Meaning, with the replaced documents back in against Meaning, qwen3-embedding 0.6B, exact search (kept) | +2 (-2.0 to 6.1), not proven | +3 (0.0 to 7.1), not proven | -2 (-8.2 to 3.1), not proven |
+| Same, with an HNSW index against Meaning, with the replaced documents back in | +0 (0.0 to 0.0), not proven | +0 (0.0 to 0.0), not proven | +0 (0.0 to 0.0), not proven |
+
+| The question is | Pieces | Meaning | Words, BM25 | Joined |
+|---|---|---|---|---|
+| only the name | plain | 2/11 | 8/11 | 8/11 |
+| "What does ... say?" | plain | 2/11 | 7/11 | 8/11 |
+| only the name | with a context line | 5/11 | 10/11 | 10/11 |
+| "What does ... say?" | with a context line | 5/11 | 9/11 | 11/11 |
+
+Best cosine of a question that the documents answer: median 0.652, lowest 0.495. Of a question that they cannot answer: median 0.511, highest 0.642. Meaning search still returned pieces for 10 of those 10 questions.
+- cosine limit 0.566, chosen on one half of the questions: on the other half it said 'not found' for 4 of 5 questions that the documents cannot answer, and kept 42 of 49 that they can answer.
+- cosine limit 0.600, chosen on one half of the questions: on the other half it said 'not found' for 4 of 5 questions that the documents cannot answer, and kept 35 of 49 that they can answer.
+- BM25 score limit 16.819, chosen on one half of the questions: on the other half it said 'not found' for 2 of 5 questions that the documents cannot answer, and kept 35 of 49 that they can answer.
+- BM25 score limit 23.093, chosen on one half of the questions: on the other half it said 'not found' for 4 of 5 questions that the documents cannot answer, and kept 11 of 49 that they can answer.
+
+Sizes: 98 questions with a source, of which 4 name a paper such as 'Order 38/2022'. The name test has 11 papers. The limit for 'not found' was measured with 10 questions that the documents cannot answer (5 in each half) and 98 that they can answer. The HNSW index took 0.137 seconds to build, and the planner used it: True.
+<!-- phase 4: end -->
+
+What we found:
+
+- **Meaning search stays the default.** No other way beats it by more than luck on the questions with a source.
+  Many ways were tried on the same questions, so the best of them looks better than it is. When a gap is not
+  proven, we keep the simpler way. An independent judge scored five options for the default, and the best was
+  "meaning search now, word search kept as a tool, and a router for named papers tested in phase 6". No option
+  reached 9 of 10, so this is for the project owner to confirm.
+- **Word search fails on everyday words** ("builder" for "promoter") and wins on names. A question that is only
+  a paper name, such as "Order 38/2022", finds that paper far more often by words than by meaning. Meaning search
+  returns pieces of the FAQ and the rules, with a cosine close to what it gives any other question.
+- **Joining the two lists did not help.** In the table, every join without a context line scores below meaning
+  search alone at both budgets. A weak word result takes a place from a good meaning result. Counting meaning
+  twice and removing stop words did not fix this. With a context line the join is level with meaning search
+  (not proven either way), and it finds a named paper in most cases. That is the case for the router in phase 6.
+- **BM25 against ts_rank:** BM25 is ahead at both budgets and in the first 40 pieces, and none of the gaps is
+  proven. We keep BM25 as the word search.
+- **A context line in front of each piece** helps word search find a paper by its name, but it costs tokens and
+  is not proven on the questions with a source.
+- **bge-m3** is ahead at 3,000 tokens, but not proven, and it did worse on the Hinglish questions at 1,500 tokens.
+  We keep qwen3-embedding and look again in phase 5.
+- **No HNSW index.** The index gives the same results as the exact search, and our pieces are searched exactly in a
+  few milliseconds, while the model needs seconds. At this size the index is cost without gain.
+- **A limit for "not found".** The best cosine of a question that the documents cannot answer is lower than that of
+  most questions that they can, but the two overlap. We chose the limit on one half of the questions and measured it
+  on the other half, then swapped. The limit of BM25 scores is not stable: it depends on how many words the question has.
+  The limit in `app/search.py` was chosen on all questions, so the numbers on the other half are the honest ones.
+- **A BM25 index goes stale.** After rows were changed and rolled back, the same query gave other lists (see
+  `docs/fixes.md`), until a `VACUUM`. `uv run python -m app.db` now ends with a `VACUUM`.
 
 ## What is not good yet
 
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
-- Search is now the biggest wall. Clause pieces hold the whole quote for most questions, but the search brings it
-  to the model for only about a third of them (phase 4).
+- Search is still the biggest wall. Clause pieces hold the whole quote for most questions, but the search brings it
+  to the model for only about a third of them. Phase 5 adds a reranker, phase 6 better questions.
+- Few questions name a paper, so the questions say little about name search, and the name test has few papers
+  (the sizes are under the tables above).
+- The limit for "not found" rests on few questions that the documents cannot answer, and it is a rough guess.
+- The replaced documents are left out of search, as in phase 3. The old rules are what the "old against new" questions
+  ask about, so phase 6 must bring them back with dates and "replaced by".
 - With 3,000 tokens, clause pieces are no better than fixed pieces. The gain is real only when the room is small.
 - We did not measure right answers with the new pieces. The cut was chosen by the quotes that reach the model.
 - Seven label quotes are longer than what fits in one clause piece at the 2,000-letter limit, so no piece holds them whole.
@@ -151,6 +245,7 @@ gets one more test in phase 4, together with keyword search.
 - `evals/good_answer.md`: what counts as a good answer
 - `evals/questions.csv` and `evals/agreements/`: the test cases
 - `app/read_pdf.py`, `app/cut.py`, `app/db.py`: clean the page text, cut it at clause numbers, store the pieces
+- `app/search.py`: search by meaning and by words, join two lists, the limit for "not found"
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 
