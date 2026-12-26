@@ -32,7 +32,10 @@ def embed_pieces(pieces):
     return [vector for n in range(0, len(texts), BATCH) for vector in embed(texts[n : n + BATCH])]
 
 
+def question_vector(question):
+    return embed([f"Instruct: {TASK}\nQuery:{question}"])[0]
+
+
 def search(question, vectors, k=TOP):
     """Return the places of the k pieces closest to the question."""
-    question_vector = embed([f"Instruct: {TASK}\nQuery:{question}"])[0]
-    return top_k(question_vector, vectors, k)
+    return top_k(question_vector(question), vectors, k)

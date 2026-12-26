@@ -3,10 +3,17 @@ name = "rera-agreement-checker"
 version = "0.1.0"
 description = "Checks a Maharashtra agreement for sale against the protected MahaRERA clauses"
 requires-python = ">=3.13,<3.14"
-dependencies = ["httpx>=0.28"]
+dependencies = [
+    "httpx>=0.28",
+    "psycopg[binary]>=3.3.11",
+]
 
 [dependency-groups]
 dev = ["fpdf2>=2.9", "pypdfium2>=5.16", "pytest>=9.2", "ruff>=0.17"]
+read = [
+    "docling==2.159.2",
+    "onnxruntime>=1.23",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

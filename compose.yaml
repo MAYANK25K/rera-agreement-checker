@@ -1,0 +1,17 @@
+# Runs the database: docker compose up -d db
+# PostgreSQL 18 with pgvector and pg_search in one image (docs/decisions.md, phase 0).
+# Set POSTGRES_PASSWORD in .env. The port is open only on this computer. It is not 5432,
+# because Windows refused that port on the laptop of this project.
+services:
+  db:
+    image: paradedb/paradedb:0.28.4-pg18
+    environment:
+      POSTGRES_USER: rera
+      POSTGRES_DB: rera
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+volumes:
+  pgdata:

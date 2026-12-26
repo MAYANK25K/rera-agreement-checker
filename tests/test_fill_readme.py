@@ -11,6 +11,15 @@ def test_readme_has_todays_numbers():
     assert fill_readme.fill(text) == text
 
 
+def test_a_hit_needs_one_right_piece_and_questions_without_one_are_left_out():
+    rows = [
+        {"found": [1, 2], "right": [2, 9]},
+        {"found": [1, 2], "right": [7]},
+        {"found": [1, 2], "right": []},
+    ]
+    assert fill_readme.hit_at_5(rows) == "1/2"
+
+
 def test_only_the_marked_part_is_replaced():
     text = f"top\n{fill_readme.START}\nyesterday\n{fill_readme.END}\nbottom"
     filled = fill_readme.fill(text)

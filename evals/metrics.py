@@ -33,6 +33,37 @@ def is_right(piece, sources):
     return False
 
 
+def fill_budget(ranked, budget):
+    """Take pieces in ranked order until `budget` tokens are used. The piece that does not fit
+    is cut to the room that is left, so every way to cut gets exactly the same budget."""
+    sent, used = [], 0
+    for piece in ranked:
+        room = budget - used
+        if room <= 0:
+            break
+        if piece["tokens"] > room:
+            keep = len(piece["text"]) * room // piece["tokens"]
+            piece = piece | {"text": piece["text"][:keep], "tokens": room}
+        sent.append(piece)
+        used += piece["tokens"]
+    return sent
+
+
+def quotes_reached(sent, sources):
+    """True when every label quote stands whole in one sent piece from its own page.
+    This does not depend on the piece size, so two ways to cut can be compared with it."""
+
+    def reached(doc, page, quote):
+        return any(
+            p["doc"] == doc
+            and p["page"] <= int(page) <= p.get("last_page", p["page"])
+            and quote in squeeze(p["text"])
+            for p in sent
+        )
+
+    return all(reached(*source) for source in sources)
+
+
 def recall_at_k(found, wanted, k):
     """Share of the right pieces that are in the first k places of the found list.
 

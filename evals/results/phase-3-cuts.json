@@ -1,0 +1,7239 @@
+{
+ "methods": {
+  "fixed": {
+   "pieces_searched": 565,
+   "pieces_sent": 565,
+   "median_tokens_per_sent_piece": 217,
+   "quotes_whole_in_one_piece": "68/98",
+   "reached_1500": "18/98",
+   "reached_3000": "35/98",
+   "by_group_1500": {
+    "exact number": "8/20",
+    "normal words": "4/20",
+    "hinglish": "2/15",
+    "two documents": "0/15",
+    "old against new": "2/10",
+    "trick": "2/8",
+    "sources disagree": "0/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "fixed-clean": {
+   "pieces_searched": 558,
+   "pieces_sent": 558,
+   "median_tokens_per_sent_piece": 214.0,
+   "quotes_whole_in_one_piece": "70/98",
+   "reached_1500": "20/98",
+   "reached_3000": "34/98",
+   "by_group_1500": {
+    "exact number": "8/20",
+    "normal words": "4/20",
+    "hinglish": "2/15",
+    "two documents": "1/15",
+    "old against new": "3/10",
+    "trick": "2/8",
+    "sources disagree": "0/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "heading": {
+   "pieces_searched": 584,
+   "pieces_sent": 584,
+   "median_tokens_per_sent_piece": 29.0,
+   "quotes_whole_in_one_piece": "83/98",
+   "reached_1500": "23/98",
+   "reached_3000": "27/98",
+   "by_group_1500": {
+    "exact number": "9/20",
+    "normal words": "2/20",
+    "hinglish": "4/15",
+    "two documents": "4/15",
+    "old against new": "1/10",
+    "trick": "3/8",
+    "sources disagree": "0/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    }
+   ]
+  },
+  "clause": {
+   "pieces_searched": 655,
+   "pieces_sent": 655,
+   "median_tokens_per_sent_piece": 95,
+   "quotes_whole_in_one_piece": "87/98",
+   "reached_1500": "30/98",
+   "reached_3000": "35/98",
+   "by_group_1500": {
+    "exact number": "9/20",
+    "normal words": "7/20",
+    "hinglish": "5/15",
+    "two documents": "2/15",
+    "old against new": "2/10",
+    "trick": "3/8",
+    "sources disagree": "2/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "child": {
+   "pieces_searched": 1319,
+   "pieces_sent": 655,
+   "median_tokens_per_sent_piece": 95,
+   "quotes_whole_in_one_piece": "87/98",
+   "reached_1500": "28/98",
+   "reached_3000": "36/98",
+   "by_group_1500": {
+    "exact number": "11/20",
+    "normal words": "5/20",
+    "hinglish": "4/15",
+    "two documents": "2/15",
+    "old against new": "1/10",
+    "trick": "3/8",
+    "sources disagree": "2/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "clause+context": {
+   "pieces_searched": 655,
+   "pieces_sent": 655,
+   "median_tokens_per_sent_piece": 127,
+   "quotes_whole_in_one_piece": "87/98",
+   "reached_1500": "33/98",
+   "reached_3000": "38/98",
+   "by_group_1500": {
+    "exact number": "10/20",
+    "normal words": "6/20",
+    "hinglish": "7/15",
+    "two documents": "3/15",
+    "old against new": "2/10",
+    "trick": "3/8",
+    "sources disagree": "2/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "child+context": {
+   "pieces_searched": 1319,
+   "pieces_sent": 655,
+   "median_tokens_per_sent_piece": 127,
+   "quotes_whole_in_one_piece": "87/98",
+   "reached_1500": "27/98",
+   "reached_3000": "37/98",
+   "by_group_1500": {
+    "exact number": "10/20",
+    "normal words": "5/20",
+    "hinglish": "5/15",
+    "two documents": "1/15",
+    "old against new": "2/10",
+    "trick": "3/8",
+    "sources disagree": "1/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "clause-1500": {
+   "pieces_searched": 702,
+   "pieces_sent": 702,
+   "median_tokens_per_sent_piece": 96.0,
+   "quotes_whole_in_one_piece": "89/98",
+   "reached_1500": "31/98",
+   "reached_3000": "40/98",
+   "by_group_1500": {
+    "exact number": "10/20",
+    "normal words": "8/20",
+    "hinglish": "4/15",
+    "two documents": "3/15",
+    "old against new": "0/10",
+    "trick": "4/8",
+    "sources disagree": "2/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    }
+   ]
+  },
+  "clause-3000": {
+   "pieces_searched": 623,
+   "pieces_sent": 623,
+   "median_tokens_per_sent_piece": 91,
+   "quotes_whole_in_one_piece": "92/98",
+   "reached_1500": "30/98",
+   "reached_3000": "41/98",
+   "by_group_1500": {
+    "exact number": "9/20",
+    "normal words": "7/20",
+    "hinglish": "7/15",
+    "two documents": "1/15",
+    "old against new": "1/10",
+    "trick": "4/8",
+    "sources disagree": "1/10"
+   },
+   "rows": [
+    {
+     "id": "q-001",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-002",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-003",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-004",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-005",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-006",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-007",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-008",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-009",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-010",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-011",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-012",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-013",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-014",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-015",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-016",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-017",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-018",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-019",
+     "group": "exact number",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-020",
+     "group": "exact number",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-021",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-022",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-023",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-024",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-025",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-026",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-027",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-028",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-029",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-030",
+     "group": "normal words",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-031",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-032",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-033",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-034",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-035",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-036",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-037",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-038",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-039",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-040",
+     "group": "normal words",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-041",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-042",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-043",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-044",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-045",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-046",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-047",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-048",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-049",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-050",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-051",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-052",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-053",
+     "group": "hinglish",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-054",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-055",
+     "group": "hinglish",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-056",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-057",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-058",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-059",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-060",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-061",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-062",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-063",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-064",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-065",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-066",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-067",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-068",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-069",
+     "group": "two documents",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-070",
+     "group": "two documents",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-071",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-072",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-073",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-074",
+     "group": "old against new",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-075",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-076",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-077",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-078",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-079",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-080",
+     "group": "old against new",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-091",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-092",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-093",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-094",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-095",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-096",
+     "group": "trick",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-098",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-099",
+     "group": "trick",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-101",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-102",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-103",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-104",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-105",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-106",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-107",
+     "group": "sources disagree",
+     "reached": {
+      "1500": true,
+      "3000": true
+     }
+    },
+    {
+     "id": "q-108",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-109",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": false
+     }
+    },
+    {
+     "id": "q-110",
+     "group": "sources disagree",
+     "reached": {
+      "1500": false,
+      "3000": true
+     }
+    }
+   ]
+  }
+ },
+ "date": "2026-12-26T22:54:41",
+ "budgets": [
+  1500,
+  3000
+ ],
+ "commit": "f92a0ab",
+ "embed_model": "qwen3-embedding:0.6b",
+ "token_model": "Qwen3.5-9B-Q4_K_M.gguf"
+}

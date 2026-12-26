@@ -11,6 +11,7 @@ from pathlib import Path
 
 from evals.check_labels import read_rows
 from evals.metrics import bootstrap_gap
+from evals.phase_3_tables import READ_END, READ_START, phase_3_numbers
 
 EVALS = Path(__file__).parent
 README = EVALS.parent / "README.md"
@@ -59,7 +60,8 @@ def score_table(a, b):
         ("median_seconds", "Median seconds per question"),
         ("slowest_5_percent_seconds", "Slowest 5 in 100, seconds"),
         ("mean_prompt_tokens", "Mean prompt tokens"),
-        ("recall_at_5", "Recall@5 (search only)"),
+        ("recall_at_5", "Recall@5: mean share of the right pieces in the top 5"),
+        ("hit_at_5", "Questions with at least one right piece in the top 5"),
         ("mrr", "MRR (search only)"),
     ]
     lines = ["| Score | A: no search | B: simple search |", "|---|---|---|"]
@@ -84,8 +86,15 @@ def luck_line(a_rows, b_rows):
     )
 
 
+def hit_at_5(rows):
+    """How many searched questions got at least one right piece back. Easier to read than Recall@5."""
+    scored = [r for r in rows if r.get("right")]
+    return f"{sum(bool(set(r['found']) & set(r['right'])) for r in scored)}/{len(scored)}"
+
+
 def score_numbers():
     a, b = (json.loads((RESULTS / f"phase-2-{s}.json").read_text(encoding="utf-8")) for s in "ab")
+    b["totals"]["hit_at_5"] = hit_at_5(b["rows"])
     lines = score_table(a["totals"], b["totals"])
     lines += ["", luck_line(a["rows"], b["rows"]), ""]
     read = read_rows(RESULTS / "phase-2-failures.csv")
@@ -109,7 +118,8 @@ def replace(text, start, end, body):
 
 def fill(text):
     text = replace(text, START, END, label_numbers())
-    return replace(text, SCORES_START, SCORES_END, score_numbers())
+    text = replace(text, SCORES_START, SCORES_END, score_numbers())
+    return replace(text, READ_START, READ_END, phase_3_numbers())
 
 
 if __name__ == "__main__":
