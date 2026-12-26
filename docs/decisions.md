@@ -145,3 +145,12 @@ It is the "old way" of the brief on purpose: phase 3 and 4 must show what each b
 
 **When is a found piece right?** Same document and page as a label quote, and at least 30 letters in a row of that quote.
 A cut can split a quote, so either half counts if it is long enough.
+
+**When is a gap more than luck?** We resample the 110 questions 10,000 times with repeats (a bootstrap) and note the gap
+in right answers on each draw. Each draw takes the same question for both sides (paired), so a question that is easy for
+both does not widen the range. The seed is fixed, so the README number is the same on every run. If the middle 95 in 100
+gaps include 0, we write "not proven". Our own 15 lines in `evals/metrics.py`, so no library is needed.
+
+**Which failures we read.** 20 random failures of each starting point, with a fixed seed, so the sample is not only the
+first group in the file. One cause each, saved in `evals/results/phase-2-failures.csv` and checked by script against
+the saved data.
