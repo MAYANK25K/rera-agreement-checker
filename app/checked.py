@@ -6,12 +6,12 @@ try, then "not sure". If the clauses do not fit, we search again with better wor
 """
 
 import json
-import re
 from itertools import zip_longest
 from pathlib import Path
 
 from app.answer import NOT_FOUND, messages, refused
 from app.answer_form import answer_text, form_schema, problems, right_numbers, schema
+from app.cache import plain
 from app.llm import chat
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -78,9 +78,8 @@ def better_words(talk, tried, steps):
 
 
 def same_line(words, tried):
-    """True when a search line was used before. Capitals, spaces and marks do not count."""
-    lines = [re.findall(r"\w+", line.lower()) for line in (words, *tried)]
-    return lines[0] in lines[1:]
+    """True when a search line was used before. Capitals and spaces do not count."""
+    return plain(words) in map(plain, tried)
 
 
 def search_until_it_fits(question, clauses, search, steps):
