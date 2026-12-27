@@ -14,28 +14,15 @@ from datetime import datetime
 from pathlib import Path
 
 from app import llm
+from app.ask import searcher
 from app.checked import checked_answer, prompt
 from app.db import connect
-from app.rerank import rerank, server_scorer
-from app.search import RERANK_POOL, meaning_search, question_vector
 from evals.check_labels import read_rows
 from evals.compare_questions import TOKENS
 from evals.compare_rerank import RESULTS, read_json, write_json
 from evals.metrics import label_sources, quotes_reached
-from evals.question_scores import MAIN_K
 from evals.quote_failures import piece_texts
 from evals.run import EVALS, documents, git, totals
-
-
-def second_search(conn, url):
-    """The default search since phase 5 (meaning, 50 pieces, reranker), with the better words."""
-    docs, scorer = list(documents()), server_scorer(url)
-
-    def search(words):
-        found = meaning_search(conn, question_vector(words), docs, RERANK_POOL)
-        return rerank(words, found, scorer, MAIN_K)
-
-    return search
 
 
 def answer_row(row, texts, search, tokens):
@@ -80,7 +67,8 @@ def answer_all(start, workers, source, url):
     kept = {i: r for i, r in saved.items() if url and fitted(r)}
     pieces = piece_texts(start, source)
     with connect() if url else nullcontext() as conn, ThreadPoolExecutor(workers) as pool:
-        search = second_search(conn, url) if url else None
+        # The default search since phase 5 (meaning, 50 pieces, reranker keeps 8), as in the app.
+        search = searcher(conn, list(documents()), url) if url else None
 
         def one(row):
             texts = [pieces[t["id"]] for t in saved[row["id"]]["texts"]]

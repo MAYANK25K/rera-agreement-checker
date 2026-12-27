@@ -346,6 +346,18 @@ What we found:
   removed it. The app sends the pieces as they are again (prompt answer-1). `app/replaced.py`, `data/replaced.csv`
   and `evals/run_e.py` stay, so the test can be repeated.
 
+## Answers I can trust
+
+The model writes its answer, then proves it: a list of quotes, each with the number of the clause it comes from.
+Code checks every quote word for word in its clause, and every quote inside the answer text too. If one is not
+there, the model gets one more try, and then the answer is "I am not sure". If the model says the clauses do not
+fit the question, it can write better search words, at most two times. Same 8 pieces as phase 5 for every version.
+"Right answers" and "quotes support the answer" are marked by the judge (Gemma 4 12B); everything else is counted
+by code (`evals/trust_scores.py`). A refusal is "not found" or "not sure".
+
+<!-- phase 7: start -->
+<!-- phase 7: end -->
+
 ## What is not good yet
 
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
