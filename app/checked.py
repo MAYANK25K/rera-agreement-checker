@@ -1,6 +1,7 @@
-"""Writes an answer that code can check: a fixed form with quotes, their clause numbers and the answer.
+"""Writes an answer, asks the model to prove it with quotes and clause numbers, and checks each quote.
 
-evals/run_f.py calls it. Every quote must stand word for word in its clause (app/answer_form.py).
+evals/run_f.py calls it. The answer is written freely first (app/answer.py), because an answer written
+inside the form left out needed facts. Every quote must stand word for word in its clause (app/answer_form.py).
 If one does not, the model gets one more try, and then we say "not sure". If the clauses do not fit
 the question, the model writes better search words and we search again, at most two times.
 """
@@ -9,10 +10,9 @@ import json
 from itertools import zip_longest
 from pathlib import Path
 
-from app.answer import NOT_FOUND, numbered
+from app.answer import NOT_FOUND, messages, refused
 from app.answer_form import answer_text, form_schema, problems, schema
 from app.llm import chat
-from app.replaced import with_notes
 
 PROMPTS = Path(__file__).parent / "prompts"
 NOT_SURE = "I am not sure. I found no exact words in the documents that prove an answer."
@@ -38,10 +38,22 @@ def ask(talk, form, steps):
     return talk + [{"role": "assistant", "content": text}], reply
 
 
-def ask_form(question, clauses, rows, steps):
-    system = f"{prompt('checked')[1]}\nClauses:\n\n{numbered(with_notes(clauses, rows))}"
-    talk = [{"role": "system", "content": system}, {"role": "user", "content": question}]
-    return ask(talk, form_schema(len(clauses)), steps)
+def ask_form(question, clauses, steps):
+    """The free answer first, then its proof as a second step of the same talk."""
+    talk = messages(question, clauses)
+    text, usage = chat(talk)
+    if refused(text):
+        reply = {"answer": "", "quotes": [], "clauses_fit": False, "not_found": True}
+        steps.append(
+            {"reply": reply} | {k: usage[k] for k in ("prompt_tokens", "completion_tokens")}
+        )
+        return talk + [{"role": "assistant", "content": text}], reply
+    talk = follow_up(talk + [{"role": "assistant", "content": text}], "proof")
+    talk, proof = ask(talk, form_schema(len(clauses)), steps)
+    reply = proof and proof | {"answer": text, "not_found": False}
+    steps[-1]["reply"] = reply
+    steps[-1]["completion_tokens"] += usage["completion_tokens"]
+    return talk, reply
 
 
 def follow_up(talk, name, **parts):
@@ -65,11 +77,11 @@ def better_words(talk, tried, steps):
     return reply["search"].strip() if reply else ""
 
 
-def search_until_it_fits(question, clauses, search, rows, steps):
+def search_until_it_fits(question, clauses, search, steps):
     """Ask, and while the clauses do not fit, search with better words and ask again.
     `search` takes the words and gives clauses, best first. None means no second search."""
     lists, searches = [clauses], []
-    talk, reply = ask_form(question, clauses, rows, steps)
+    talk, reply = ask_form(question, clauses, steps)
     while search and reply and len(searches) < MOST_SEARCHES:
         if reply["clauses_fit"] and not reply["not_found"]:
             break
@@ -79,25 +91,24 @@ def search_until_it_fits(question, clauses, search, rows, steps):
         searches.append(words)
         lists.append(search(words))
         clauses = mix(lists, len(clauses))
-        talk, reply = ask_form(question, clauses, rows, steps)
+        talk, reply = ask_form(question, clauses, steps)
     return talk, reply, clauses, searches
 
 
-def checked_answer(question, clauses, search=None, rows=()):
-    """The answer with its status, the clauses of the last round, the searches and every step.
-    `rows` are old rules to mark. None are marked by default: in phase 6 the marks did not win."""
+def checked_answer(question, clauses, search=None):
+    """The answer with its status, the clauses of the last round, the searches and every step."""
     steps = []
-    talk, reply, clauses, searches = search_until_it_fits(question, clauses, search, rows, steps)
-    wrong = problems(reply, clauses, rows)
+    talk, reply, clauses, searches = search_until_it_fits(question, clauses, search, steps)
+    wrong = problems(reply, clauses)
     if wrong:
         talk = follow_up(talk, "quote_again", problems="\n".join(wrong))
-        reply = ask(talk, form_schema(len(clauses)), steps)[1]
-        wrong = problems(reply, clauses, rows)
+        reply = ask(talk, form_schema(len(clauses), whole=True), steps)[1]
+        wrong = problems(reply, clauses)
     if wrong:
         status, text = "not sure", NOT_SURE
     elif reply["not_found"]:
         status, text = "not found", f"{NOT_FOUND}."
     else:
-        status, text = "answered", answer_text(reply, clauses, rows)
+        status, text = "answered", answer_text(reply, clauses)
     more = {"clauses": clauses, "searches": searches, "steps": steps, "problems": wrong}
     return {"status": status, "answer": text} | more

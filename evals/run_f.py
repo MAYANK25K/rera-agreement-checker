@@ -1,10 +1,9 @@
 """Answers every daily question in the fixed form of phase 7 and saves the answers for the judge.
 
-Run by hand: uv run python -m evals.run_f START NAME WORKERS PIECES|db [RERANK_URL|swap]. START is a saved
+Run by hand: uv run python -m evals.run_f START NAME WORKERS PIECES|db [RERANK_URL]. START is a saved
 answer file; each question gets the same 8 pieces as there. NAME goes into phase-7-answers-NAME.json.
 RERANK_URL turns the second search on (needs the database and Ollama). Then a START made by this script
-gives its rows unchanged where the clauses did fit, so only the search differs. "swap" instead puts
-today's words in place of old ones and redoes only those rows. Never opens evals/hidden.
+gives its rows unchanged where the clauses did fit, so only the search differs. Never opens evals/hidden.
 """
 
 import sys
@@ -17,7 +16,6 @@ from pathlib import Path
 from app import llm
 from app.checked import checked_answer, prompt
 from app.db import connect
-from app.replaced import with_notes
 from app.rerank import rerank, server_scorer
 from app.search import RERANK_POOL, meaning_search, question_vector
 from evals.check_labels import read_rows
@@ -76,29 +74,6 @@ def fitted(saved_row):
     return reply is None or (reply["clauses_fit"] and not reply["not_found"])
 
 
-def old_words_inside(texts):
-    return any(new != old for new, old in zip(with_notes(texts), texts, strict=True))
-
-
-def swap_all(start, workers, source):
-    """As answer_all, but the change is the swap of old words (app/replaced.py), and no search."""
-    pieces, tokens = piece_texts(start, source), read_json(TOKENS)
-    questions = {r["id"]: r for r in read_rows(EVALS / "questions.csv")}
-    texts = {r["id"]: [pieces[t["id"]] for t in r["texts"]] for r in start["rows"]}
-    redo = {i for i, t in texts.items() if old_words_inside(t)}
-
-    def one(row):
-        i = row["id"]
-        return (
-            answer_row(questions[i], with_notes(texts[i]), None, tokens) | {"swapped": True}
-            if i in redo
-            else row
-        )
-
-    with ThreadPoolExecutor(workers) as pool:
-        return list(pool.map(one, start["rows"])), len(texts) - len(redo)
-
-
 def answer_all(start, workers, source, url):
     """The rows in the order of questions.csv, and how many were taken over from START."""
     saved, tokens = {r["id"]: r for r in start["rows"]}, read_json(TOKENS)
@@ -114,14 +89,8 @@ def answer_all(start, workers, source, url):
         return list(pool.map(one, read_rows(EVALS / "questions.csv"))), len(kept)
 
 
-def main(start_file, name, workers, source, change=None):
-    swap = change == "swap"
-    url = None if swap else change
-    start = read_json(start_file)
-    if swap:
-        rows, taken = swap_all(start, int(workers), source)
-    else:
-        rows, taken = answer_all(start, int(workers), source, url)
+def main(start_file, name, workers, source, url=None):
+    rows, taken = answer_all(read_json(start_file), int(workers), source, url)
     reached = [r["quote_reached"] for r in rows if r["quote_reached"] is not None]
     result = {
         "start": f"phase-7-{name}",
@@ -129,10 +98,9 @@ def main(start_file, name, workers, source, change=None):
         "commit": git("rev-parse", "--short", "HEAD"),
         "changed_files": git("status", "--porcelain", "app", "evals").splitlines(),
         "model": llm.model_name(),
-        "prompt": [prompt(n)[0] for n in ("checked", "quote_again", "search_again")],
+        "prompt": [prompt(n)[0] for n in ("answer", "proof", "quote_again", "search_again")],
         "pieces_from": Path(start_file).name,
         "second_search": bool(url),
-        "old_words_swapped": swap,
         "rows_taken_over": taken,
         "workers": int(workers),
         "totals": totals(rows) | {"quote_reached": f"{sum(reached)}/{len(reached)}"},

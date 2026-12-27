@@ -1,9 +1,10 @@
 """The fixed form of an answer: its fields, what code can prove wrong in it, and how it is printed.
 
-app/checked.py calls it. The model writes the answer, then the quotes with their clause numbers, and
-says whether the clauses fit the question. A form with one unproven quote may not go out.
+app/checked.py calls it. The model gives the quotes with their clause numbers that prove its answer,
+and says whether the clauses fit the question. A form with one unproven quote may not go out.
 """
 
+from app.cited import cited_quotes
 from app.quotes import quote_problem, source_of
 
 LAWYER = "This is not legal advice. A lawyer must confirm."
@@ -15,23 +16,19 @@ def schema(name, fields):
     return {"type": "json_schema", "json_schema": {"name": name, "schema": body}}
 
 
-def form_schema(clause_count):
-    """The answer comes first. With the quotes first, the model left them empty and then said
-    "not found" for 55 of 100 questions that the documents answer (docs/fixes.md)."""
+def form_schema(clause_count, whole=False):
+    """The proof of an answer that is already written. `whole` is for the second try: then the
+    model writes the answer again, and it comes first (quotes first made it refuse too much)."""
     number = {"type": "integer", "minimum": 1, "maximum": clause_count}
     quote = schema("quote", {"clause": number, "quote": {"type": "string"}})
-    return schema(
-        "answer",
-        {
-            "answer": {"type": "string"},
-            "quotes": {"type": "array", "maxItems": 4, "items": quote["json_schema"]["schema"]},
-            "clauses_fit": {"type": "boolean"},
-            "not_found": {"type": "boolean"},
-        },
-    )
+    quotes = {"type": "array", "maxItems": 5, "items": quote["json_schema"]["schema"]}
+    fields = {"quotes": quotes, "clauses_fit": {"type": "boolean"}}
+    if whole:
+        fields = {"answer": {"type": "string"}} | fields | {"not_found": {"type": "boolean"}}
+    return schema("answer", fields)
 
 
-def problems(reply, clauses, rows):
+def problems(reply, clauses):
     """What code can prove wrong in a form, one line each. An empty list means it may go out."""
     if reply is None:
         return ["- The form was cut off. Use fewer and shorter quotes."]
@@ -44,16 +41,22 @@ def problems(reply, clauses, rows):
         number, words = quote["clause"], quote["quote"]
         if not 1 <= number <= len(clauses):
             found.append(f"- There is no clause {number}.")
-        elif not source_of(words, clauses[number - 1], rows):
+        elif not source_of(words, clauses[number - 1], ()):
             why = quote_problem(words, clauses[number - 1]["text"])
             found.append(f'- Quote from clause {number}: "{words}": {why}.')
+    # A quote inside the answer text is read by the user too, so it must be real as well.
+    for _, words in cited_quotes(reply["answer"]):
+        if not any(source_of(words, clause, ()) for clause in clauses):
+            found.append(f'- Quote in the answer: "{words}": not word for word in any text.')
     return found
 
 
-def answer_text(reply, clauses, rows):
+def answer_text(reply, clauses):
     """The answer with every quote under it, each with the document and page that code found."""
     lines = [
-        f'[{q["clause"]}] {source_of(q["quote"], clauses[q["clause"] - 1], rows)}: "{q["quote"]}"'
+        f'[{q["clause"]}] {source_of(q["quote"], clauses[q["clause"] - 1], ())}: "{q["quote"]}"'
         for q in reply["quotes"]
     ]
-    return "\n\n".join([reply["answer"].strip(), "\n".join(lines), LAWYER])
+    # The written answer often ends with the lawyer line already. It must stand once, at the end.
+    text = reply["answer"].replace(LAWYER, "").strip()
+    return "\n\n".join([text, "\n".join(lines), LAWYER])

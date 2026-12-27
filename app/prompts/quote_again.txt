@@ -1,4 +1,4 @@
-quote-again-1
-Code checked your form and found this:
+quote-again-2
+Code checked every quote in your answer and in your form, and found this:
 {problems}
-Fill the whole form again. Copy each quote letter by letter from the clause whose number you give. A short part of one sentence is enough. If no clause has words that prove an answer, set not_found to true.
+Write the whole answer again under the same rules, and fill the form. Copy each quote letter by letter from the text whose number you give. A short part of one sentence is enough. If no text has words that prove an answer, set not_found to true.

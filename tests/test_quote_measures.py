@@ -3,7 +3,8 @@
 pytest runs it. The answers have the forms that the model really wrote in phase 5.
 """
 
-from evals.quote_measures import answer_facts, bare_statements, cited_quotes, count_answers
+from app.cited import cited_quotes
+from evals.quote_measures import answer_facts, bare_statements, count_answers
 
 A = "the promoter shall repair every defect without further charge"
 B = "the allottee shall pay interest for every month of delay"
