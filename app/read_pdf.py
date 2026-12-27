@@ -31,21 +31,34 @@ def edge_lines(text):
     return set(lines[:EDGE] + lines[-EDGE:])
 
 
-def clean(pages):
-    """Drop page headers and footers, and lines in a broken font. Nothing else changes.
-
-    A header is an edge line whose shape is on at least a third of the pages, so a document
-    needs a few pages before anything counts as a header.
-    """
+def header_shapes(pages):
+    """A header is an edge line whose shape is on at least a third of the pages, so a document
+    needs a few pages before anything counts as a header."""
     seen = Counter(shape(line) for text in pages.values() for line in edge_lines(text))
-    limit = max(3, len(pages) / 3)
+    return {line for line, times in seen.items() if times >= max(3, len(pages) / 3)}
+
+
+def headers(pages):
+    """Every page header and footer once, as one text. app/check.py reads them apart, because a
+    clause that somebody writes there must not get lost."""
+    shapes, found = header_shapes(pages), {}
+    for text in pages.values():
+        for line in text.splitlines():
+            if shape(line) in shapes:
+                found.setdefault(shape(line), line)
+    return "\n".join(found.values())
+
+
+def clean(pages):
+    """Drop page headers and footers, and lines in a broken font. Nothing else changes."""
+    shapes = header_shapes(pages)
     cleaned = {}
     for n, text in pages.items():
         edges = edge_lines(text)
         keep = [
             line
             for line in text.splitlines()
-            if not is_broken_font(line) and not (line in edges and seen[shape(line)] >= limit)
+            if not is_broken_font(line) and not (line in edges and shape(line) in shapes)
         ]
         cleaned[n] = "\n".join(keep)
     return cleaned

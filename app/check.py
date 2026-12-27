@@ -13,7 +13,7 @@ from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
 from app.hidden_text import UNSEEN, seen_pages, trust_only_seen
 from app.law_words import clauses, protected_rules, sentences
-from app.read_pdf import clean
+from app.read_pdf import clean, headers
 from data.get_docs import pdf_pages
 
 # A page with less text than this is a scan or a picture, so a clause may be hidden there.
@@ -45,8 +45,9 @@ def check_clause(clause, pieces, all_sentences):
 
 def code_results(pages):
     """What code alone says about each clause, and the sentences that it read."""
+    header = {"text": headers(pages)}
     pages = clean(pages)
-    pieces = clauses(pages)
+    pieces = [header, *clauses(pages)]
     all_sentences = sentences(pieces)
     unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
     found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
@@ -84,10 +85,11 @@ def check_pages(pages, use_model=False, steps=None, seen=None):
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]
-        page = page_of(found["quote"], clean(seen or pages)) or page_of(
-            found["quote"], clean(pages)
+        # Seen text first. Then hidden text, and at last the page headers that cleaning drops.
+        places = (
+            page_of(found["quote"], texts) for texts in (clean(seen or pages), clean(pages), pages)
         )
-        row = {"clause": clause} | found | {"page": page}
+        row = {"clause": clause} | found | {"page": next(filter(None, places), None)}
         row |= {"rule": rule["rule"], "rule_quote": rule["quote"], "doc": rule["doc"]}
         rows.append(row | {"rule_page": int(rule["page"])})
     return rows

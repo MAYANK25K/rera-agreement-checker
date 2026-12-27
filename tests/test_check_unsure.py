@@ -82,6 +82,28 @@ def test_official_form_is_never_called_fine_where_it_breaks_the_law():
     assert found["conveyance"] == found["force majeure"] == "not sure"
 
 
+def with_line_on_each_page(line, pages=4):
+    """FORM with more pages, and the same first line on every page."""
+    more = {n: "The Allottee shall use the Apartment as a residence. " * 3 for n in range(3, pages)}
+    return {n: f"{line.format(page=n)}\n{text}" for n, text in (FORM | more).items()}
+
+
+def test_a_clause_that_stands_as_a_page_header_is_read():
+    # Cleaning takes page headers out of the text, so a bad clause was lost there.
+    bad = "Notwithstanding clause 7.4, no claim for defects is allowed after one year."
+    rows = check.check_pages(with_line_on_each_page(bad))
+    assert {r["clause"]: r["label"] for r in rows if r["label"] != "matches"} == {
+        "defects": "differs"
+    }
+
+
+def test_a_normal_page_header_changes_nothing():
+    rows = check.check_pages(
+        with_line_on_each_page("Agreement for Sale - Example Heights - {page}")
+    )
+    assert {row["label"] for row in rows} == {"matches"}
+
+
 def test_only_not_sure_goes_to_the_model(monkeypatch):
     asked = []
     monkeypatch.setattr(check.llm, "answer_model_is_on", lambda: True)
