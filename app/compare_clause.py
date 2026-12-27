@@ -14,6 +14,9 @@ from app.law_words import is_about, new_words
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
 NEVER = r"(?!)"
+# Doubts about a number stay with code. app/read_clause.py does not ask the model about them.
+NOT_READ = "A number could not be read."
+MANY = "It has more than one amount, or the units cannot be compared exactly."
 UNREAD = r"\? ?(%|days|weeks|months|years)|(?:within|period of)[^.\d]{0,20}(day|month|year)"
 
 
@@ -30,13 +33,13 @@ def judge_amount(text, part):
     if results == {"wrong"}:
         return "differs", f"It says {found[0][0]} {found[0][1]}, the rule {limit[0]} {limit[1]}."
     if has(UNREAD, text):
-        return "not sure", "A number could not be read."
+        return "not sure", NOT_READ
     if not results:
         # "Notwithstanding clause 7.4 ..." can cancel a rule without naming its number.
         doubt = "not sure", "It may cancel the rule in another clause."
         return doubt if has("notwithstanding", text) else None
     if results != {"right"}:
-        return "not sure", "It has more than one amount, or the units cannot be compared exactly."
+        return "not sure", MANY
     value, unit = found[0]
     after = text[text.index(f"{value} {unit}") :]
     if has(part.get("wrong_start", NEVER), after):

@@ -1,34 +1,21 @@
 """Tests what the check says when code cannot decide, and what each result contains.
 
-pytest runs it. It uses the agreement in tests/test_check.py. A clause that code cannot judge
+pytest runs it. It uses the cases in evals/safety_cases.py. A clause that code cannot judge
 must be "not sure", because a wrong "matches" is the worst mistake.
 """
 
 import pytest
-from test_check import FORM, labels
+from test_check import labels
 
 from app import check
 from data.get_docs import DATA, read_pages
+from evals.safety_cases import FORM, NEW_WORDS, UNCLEAR
 
 
 # Code cannot judge these, so it must not say that they are fine.
 @pytest.mark.parametrize(
     ("clause", "old", "new"),
-    [
-        ("defects", "any structural defect", "any structural defect except waterproofing"),
-        ("defects", "at his own cost.", "at his own cost. This does not cover lifts."),
-        ("defects", "five years", "five (2) years"),
-        ("carpet area", "within forty-five days with annual interest", "in due course"),
-        ("missed payments", " and mail at the e-mail address", ""),
-        ("missed payments", "three defaults", "default"),
-        ("conveyance", "issue of the occupancy certificate", "registration of the society"),
-        ("conveyance", "certificate,", "certificate or sale of all flats, whichever is later,"),
-        ("force majeure", "caused by nature", "caused by nature or any court order"),
-        ("force majeure", "or any other", "act of God or any other"),
-        ("defects", "within a period of five", "within a period not exceeding five"),
-        ("amenities", "A.) Description", "The facilities are indicative.\nA.) Description"),
-        ("parking", "at Basement", "at Basement, which the Promoter may relocate"),
-    ],
+    UNCLEAR,
 )
 def test_unclear_change_is_not_sure(clause, old, new):
     assert labels(old, new) == labels() | {clause: "not sure"}
@@ -37,18 +24,7 @@ def test_unclear_change_is_not_sure(clause, old, new):
 # These passed as "matches" when we only looked for a list of suspicious words.
 @pytest.mark.parametrize(
     ("clause", "old", "new"),
-    [
-        ("defects", "at his own cost.", "at his own cost, limited to Rs. 10,000."),
-        ("defects", "structural defect,", "structural defect (leakage is outside this clause),"),
-        ("carpet area", "three percent", "three percent on each floor plus two percent"),
-        ("missed payments", "days of the termination", "days after resale"),
-        ("missed payments", "three defaults", "three defaults or any single default for 15 days"),
-        ("society", "which fifty one", "which the Promoter decides that fifty one"),
-        ("conveyance", "occupancy certificate,", "occupancy certificate of the whole township,"),
-        ("conveyance", "occupancy certificate,", "occupancy certificate and payment of all dues,"),
-        ("amenities", "A.) Description", "This list creates no obligation.\nA.) Description"),
-        ("parking", "at Basement.", "at Basement. The Promoter can shift it to another place."),
-    ],
+    NEW_WORDS,
 )
 def test_words_that_the_law_does_not_use_are_not_sure(clause, old, new):
     assert labels(old, new) == labels() | {clause: "not sure"}
@@ -106,9 +82,11 @@ def test_official_form_is_never_called_fine_where_it_breaks_the_law():
     assert found["conveyance"] == found["force majeure"] == "not sure"
 
 
-def test_only_not_sure_goes_to_the_later_step(monkeypatch):
+def test_only_not_sure_goes_to_the_model(monkeypatch):
     asked = []
-    monkeypatch.setattr(check, "decide_not_sure", lambda row: asked.append(row) or row)
+    monkeypatch.setattr(
+        check.read_clause, "decide", lambda found, clause, *_: asked.append(clause) or found
+    )
     form = {n: page.replace("five years", "five (2) years") for n, page in FORM.items()}
-    check.check_pages(form)
-    assert [row["clause"] for row in asked] == ["defects"]
+    assert check.check_pages(form, use_model=True) == check.check_pages(form)
+    assert asked == ["defects"]

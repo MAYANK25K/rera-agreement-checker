@@ -1,11 +1,13 @@
-"""Scores the agreement check on the made agreements against their answer key.
+"""Scores the agreement check on the made and the public agreements against their answer keys.
 
-Run by hand: uv run python -m evals.check_agreements. It needs no model and no database. The worst
-mistake, "matches" for a clause that differs or is missing, is counted alone with every case.
-The public agreements are not in Git, so they are scored only when their PDFs are on this machine.
+Run by hand: uv run python -m evals.check_agreements. It needs no model and no database, and
+evals/check_with_model.py runs the same with the model. The worst mistake, "matches" for a clause
+that differs or is missing, is counted alone with every case. The public agreements are not in
+Git, so they are scored only when their PDFs are on this machine.
 """
 
 import json
+import time
 from datetime import datetime
 
 from app.check import check_agreement
@@ -13,6 +15,7 @@ from evals.check_labels import read_rows
 from evals.run import EVALS, git
 
 FOLDER = EVALS / "agreements"
+SETS = [("made", "made", "made.csv"), ("public", "docs", "public_labels.csv")]
 
 
 def score_rows(labels, results):
@@ -49,29 +52,41 @@ def totals(rows):
     }
 
 
-def check_set(folder, labels):
+def check_set(folder, labels, use_model=False):
     """Check every agreement of a key whose PDF is here. Return the scores and the names left out."""
     names = dict.fromkeys(label["agreement"] for label in labels)
     files = {name: folder / f"{name}.pdf" for name in names}
-    results = {
-        name: {row["clause"]: row for row in check_agreement(file)}
-        for name, file in files.items()
-        if file.exists()
-    }
+    results, seconds, steps = {}, {}, {}
+    for name, file in files.items():
+        if file.exists():
+            start, steps[name] = time.time(), []
+            found = check_agreement(file, use_model, steps[name])
+            results[name] = {row["clause"]: row for row in found}
+            seconds[name] = round(time.time() - start, 1)
     rows = score_rows([label for label in labels if label["agreement"] in results], results)
     skipped = [name for name in names if name not in results]
-    return {"totals": totals(rows) if rows else None, "skipped": skipped, "rows": rows}
+    result = {"totals": totals(rows) if rows else None, "skipped": skipped, "rows": rows}
+    return result | ({"seconds": seconds, "steps": steps} if use_model else {})
 
 
-def main():
-    result = {
+def about_run(model):
+    return {
         "date": datetime.now().isoformat(timespec="seconds"),
         "commit": git("rev-parse", "--short", "HEAD"),
         "changed_files": git("status", "--porcelain", "app", "evals").splitlines(),
-        "model": None,
-        "made": check_set(FOLDER / "made", read_rows(FOLDER / "made.csv")),
-        "public": check_set(FOLDER / "docs", read_rows(FOLDER / "public_labels.csv")),
+        "model": model,
     }
+
+
+def check_sets(use_model=False):
+    return {
+        name: check_set(FOLDER / folder, read_rows(FOLDER / key), use_model)
+        for name, folder, key in SETS
+    }
+
+
+def main():
+    result = about_run(None) | check_sets()
     path = EVALS / "results" / "phase-9-code-only.json"
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for name in ("made", "public"):

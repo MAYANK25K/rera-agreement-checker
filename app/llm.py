@@ -44,6 +44,14 @@ def model_name():
     return reply.json()["data"][0]["id"].replace("\\", "/").rsplit("/", 1)[-1]
 
 
+def chat_is_on():
+    """A quick look, so a check of an agreement without a server does not wait for three tries."""
+    try:
+        return httpx.get(f"{LLM_URL}/models", timeout=3).is_success
+    except httpx.HTTPError:
+        return False
+
+
 def count_tokens(text):
     """Count tokens with the model's own tokenizer, because letters are only a guess."""
     base = LLM_URL.removesuffix("/v1")
