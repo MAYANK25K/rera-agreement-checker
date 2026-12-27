@@ -14,7 +14,9 @@ def test_only_the_first_eight_pieces_go():
 
 def test_the_app_puts_the_note_into_every_prompt():
     old = {"id": 99, "doc": "rules-2017", "page": 94}
-    old["text"] = "subject to a minimum of rupees fifty thousand only and a maximum of rupees ten lakhs;"
+    old["text"] = (
+        "subject to a minimum of rupees fifty thousand only and a maximum of rupees ten lakhs;"
+    )
     system = answer.messages("What is the fee?", [old])[0]["content"]
     assert "NOTE, OLD WORDS" in system
     assert "2019-06-06" in system
