@@ -1,0 +1,147 @@
+{
+ "source": "phase-7-answers-search.json",
+ "searched_twice": 27,
+ "same_line_twice": 17,
+ "same_form_after_it": 13,
+ "of_these_wrong": 8,
+ "wasted_prompt_tokens": 90882,
+ "wasted_answer_tokens": 6150,
+ "rows": [
+  {
+   "id": "q-040",
+   "line": "Does the promoter have to inform the allottee or society about the progress of the handover of the land and building?",
+   "same_form": true,
+   "right": false,
+   "prompt_tokens": 5447,
+   "answer_tokens": 212
+  },
+  {
+   "id": "q-053",
+   "line": "real estate agent office display MahaRERA registration number mandatory rule",
+   "same_form": false,
+   "right": false,
+   "prompt_tokens": 3535,
+   "answer_tokens": 242
+  },
+  {
+   "id": "q-056",
+   "line": "interest rate prescribed promoter allottee apartment possession delay",
+   "same_form": false,
+   "right": false,
+   "prompt_tokens": 5561,
+   "answer_tokens": 677
+  },
+  {
+   "id": "q-076",
+   "line": "Does the 2017 model clause garage No __ at basement for Rs __ satisfy the 2024 order requirements for promoter and allottee agreement?",
+   "same_form": true,
+   "right": false,
+   "prompt_tokens": 7588,
+   "answer_tokens": 1012
+  },
+  {
+   "id": "q-079",
+   "line": "interest rate prescribed for promoter delay in giving possession of apartment to allottee",
+   "same_form": true,
+   "right": false,
+   "prompt_tokens": 5556,
+   "answer_tokens": 971
+  },
+  {
+   "id": "q-081",
+   "line": "stamp duty percentage new flat agreement Pune promoter allottee",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 4059,
+   "answer_tokens": 65
+  },
+  {
+   "id": "q-084",
+   "line": "PMAY subsidy amount for first home allottee apartment possession conveyance agreement for sale promoter real estate agent",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 5363,
+   "answer_tokens": 122
+  },
+  {
+   "id": "q-085",
+   "line": "rule on number of pending complaints against promoter for possession or conveyance",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 5092,
+   "answer_tokens": 28
+  },
+  {
+   "id": "q-088",
+   "line": "RBI rules for NRI payment to promoter from abroad for apartment conveyance",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 3620,
+   "answer_tokens": 48
+  },
+  {
+   "id": "q-090",
+   "line": "refund stamp duty allottee termination agreement for sale promoter",
+   "same_form": false,
+   "right": true,
+   "prompt_tokens": 6184,
+   "answer_tokens": 614
+  },
+  {
+   "id": "q-093",
+   "line": "MahaRERA rule on price increase after agreement for sale between promoter and allottee",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 6575,
+   "answer_tokens": 154
+  },
+  {
+   "id": "q-094",
+   "line": "possession dates extended by force majeure period under 2020 order",
+   "same_form": false,
+   "right": true,
+   "prompt_tokens": 7836,
+   "answer_tokens": 527
+  },
+  {
+   "id": "q-097",
+   "line": "rule regarding mandatory clauses in agreement for sale that cannot be modified by promoter or allottee",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 7389,
+   "answer_tokens": 542
+  },
+  {
+   "id": "q-098",
+   "line": "promoter cancel agreement for sale after one missed payment allottee apartment",
+   "same_form": true,
+   "right": false,
+   "prompt_tokens": 4686,
+   "answer_tokens": 181
+  },
+  {
+   "id": "q-099",
+   "line": "rule for filing complaint by allottee against promoter for delay in possession of apartment",
+   "same_form": true,
+   "right": false,
+   "prompt_tokens": 2848,
+   "answer_tokens": 281
+  },
+  {
+   "id": "q-100",
+   "line": "stamp duty allottee promoter conveyance apartment Maharashtra",
+   "same_form": true,
+   "right": true,
+   "prompt_tokens": 4285,
+   "answer_tokens": 35
+  },
+  {
+   "id": "q-103",
+   "line": "time limit for MahaRERA to decide a complaint after listing for hearing",
+   "same_form": true,
+   "right": false,
+   "prompt_tokens": 5258,
+   "answer_tokens": 439
+  }
+ ]
+}

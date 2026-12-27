@@ -130,6 +130,23 @@ def test_the_search_is_repeated_at_most_two_times(model):
     assert "first" in asked[3][-1]["content"]
 
 
+def test_a_repeated_search_line_stops_the_loop(model):
+    # In phase 7 the model often sent its first line again, and the same clauses came back.
+    asked = model(NONE, {"search": "rate of interest"}, NONE, {"search": "Rate of  interest."})
+    searched = []
+    result = checked.checked_answer("Refund rate?", CLAUSES, lambda w: searched.append(w) or NEW)
+    assert searched == result["searches"] == ["rate of interest"]
+    assert result["status"] == "not found"
+    assert len(asked) == 4
+
+
+def test_the_question_itself_is_not_searched_again(model):
+    model(NONE, {"search": "refund rate"})
+    searched = []
+    checked.checked_answer("Refund rate?", CLAUSES, lambda w: searched.append(w) or NEW)
+    assert searched == []
+
+
 def test_without_a_search_the_same_reply_is_final(model):
     asked = model(FREE, form((1, REFUND), fit=False))
     assert checked.checked_answer("Refund rate?", CLAUSES)["status"] == "answered"

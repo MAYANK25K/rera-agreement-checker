@@ -6,6 +6,7 @@ try, then "not sure". If the clauses do not fit, we search again with better wor
 """
 
 import json
+import re
 from itertools import zip_longest
 from pathlib import Path
 
@@ -76,6 +77,12 @@ def better_words(talk, tried, steps):
     return reply["search"].strip() if reply else ""
 
 
+def same_line(words, tried):
+    """True when a search line was used before. Capitals, spaces and marks do not count."""
+    lines = [re.findall(r"\w+", line.lower()) for line in (words, *tried)]
+    return lines[0] in lines[1:]
+
+
 def search_until_it_fits(question, clauses, search, steps):
     """Ask, and while the clauses do not fit, search with better words and ask again.
     `search` takes the words and gives clauses, best first. None means no second search."""
@@ -85,7 +92,8 @@ def search_until_it_fits(question, clauses, search, steps):
         if reply["clauses_fit"] and not reply["not_found"]:
             break
         words = better_words(talk, [question, *searches], steps)
-        if not words:
+        # The same line finds the same clauses, so another round could only repeat the last answer.
+        if not words or same_line(words, [question, *searches]):
             break
         searches.append(words)
         lists.append(search(words))
