@@ -27,8 +27,8 @@ STOPPED = "The server stopped."
 
 
 def problem_of(reply, texts, judged):
-    """What code can prove wrong in a reply, or "" when it may be used. The first `judged` texts
-    hold the rule. "matches" needs a quote from them, or it can rest on another rule."""
+    """What code can prove wrong in a reply, or "" when it may be used. `judged` are the
+    sentences with the rule. "matches" needs a quote from them, or it can rest on another rule."""
     if reply is None:
         return "The form was cut off. Use a shorter reason and quote."
     if reply["label"] == "not sure":
@@ -36,8 +36,8 @@ def problem_of(reply, texts, judged):
     problems = [quote_problem(reply["quote"], text) for text in texts]
     if "" not in problems:
         return f'The quote "{reply["quote"]}" is {problems[0]}.'
-    if reply["label"] == "matches" and "" not in problems[:judged]:
-        return f"The quote is about another rule. Quote from passage 1 to {judged}."
+    if reply["label"] == "matches" and all(quote_problem(reply["quote"], s) for s in judged):
+        return "The quote is about another rule. Quote the sentence that holds this rule."
     return ""
 
 
@@ -82,7 +82,7 @@ def read_part(result, clause, part, rules, all_sentences, steps):
     if not texts or stays_with_code(clause, result["reason"], texts):
         return result
     talk = [{"role": "user", "content": question(rules, part, result["reason"], texts)}]
-    reply = ask(talk, texts, len(about), steps)
+    reply = ask(talk, texts, [s["text"] for s in about], steps)
     if reply is None or reply["label"] == "not sure":
         return result
     if reply["label"] == "matches" and not code_saw_the_rule(about, part):
