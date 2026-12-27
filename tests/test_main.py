@@ -15,6 +15,11 @@ MADE = Path("evals/agreements/made")
 client = TestClient(main.app)
 
 
+@pytest.fixture(autouse=True)
+def no_checks_before():
+    main.recent.clear()
+
+
 def send(data):
     return client.post("/check", content=data, headers={"Content-Type": "application/pdf"})
 
@@ -62,17 +67,17 @@ def test_a_bad_file_gets_a_clear_message(data, status, words):
 
 
 def test_a_too_large_file_is_refused(monkeypatch):
-    monkeypatch.setattr(main, "MOST_BYTES", 1000)
+    monkeypatch.setitem(main.SETTINGS, "MAX_MB", 0.001)
     reply = send((MADE / "made-01.pdf").read_bytes())
     assert reply.status_code == 413
     assert "too large" in reply.json()["detail"]
 
 
 def test_a_failed_check_never_shows_or_logs_the_text(monkeypatch, caplog):
-    def fail(data):
+    def fail(*_):
         raise ValueError("Flat 12 of a buyer")
 
-    monkeypatch.setattr(main, "check_agreement", fail)
+    monkeypatch.setattr(main, "check_file", fail)
     with caplog.at_level(logging.DEBUG):
         reply = send((MADE / "made-01.pdf").read_bytes())
     assert reply.status_code == 500
@@ -85,12 +90,12 @@ def test_the_upload_is_never_written_to_disk(monkeypatch, tmp_path, works):
     # The check gets the bytes, so there is no file to delete, also when it fails.
     seen = []
 
-    def check(data):
+    def check(data, *limits):
         seen.append(type(data))
-        return [] if works else 1 / 0
+        return {"pages": 1, "clauses": []} if works else 1 / 0
 
     monkeypatch.setattr("tempfile.tempdir", str(tmp_path))
-    monkeypatch.setattr(main, "check_agreement", check)
+    monkeypatch.setattr(main, "check_file", check)
     send((MADE / "made-01.pdf").read_bytes())
     assert seen == [bytes]
     assert list(tmp_path.iterdir()) == []

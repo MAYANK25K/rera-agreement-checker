@@ -1,0 +1,45 @@
+"""Checks one uploaded PDF in its own Python process, so it can be stopped when it takes too long.
+
+app/main.py calls check_file(). The same file also runs as that process: it reads the PDF from its
+input and writes the result to its output, so nothing touches the disk. A PDF that crashes the PDF
+library then ends only this process and not the web API.
+"""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pypdfium2
+
+from app.check import check_agreement
+
+ROOT = Path(__file__).parent.parent
+
+
+def check_file(data, most_pages, most_seconds):
+    """Return pages and clauses, or an error. Raises TimeoutExpired after most_seconds."""
+    command = [sys.executable, "-m", "app.check_file", str(most_pages)]
+    done = subprocess.run(
+        command, input=data, capture_output=True, timeout=most_seconds, cwd=ROOT, check=True
+    )
+    return json.loads(done.stdout)
+
+
+def answer(data, most_pages):
+    """An error is passed on by its kind only, because its message can hold the text."""
+    pages = 0
+    try:
+        with pypdfium2.PdfDocument(data) as pdf:
+            pages = len(pdf)
+        if pages > most_pages:
+            return {"pages": pages, "error": "too many pages"}
+        return {"pages": pages, "clauses": check_agreement(data)}
+    except pypdfium2.PdfiumError:
+        return {"pages": pages, "error": "cannot open"}
+    except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
+        return {"pages": pages, "error": type(error).__name__}
+
+
+if __name__ == "__main__":
+    print(json.dumps(answer(sys.stdin.buffer.read(), int(sys.argv[1]))))

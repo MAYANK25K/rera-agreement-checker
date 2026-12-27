@@ -1,7 +1,7 @@
 // The fixed words of the page and of the report, in easy English.
 //
 // App.jsx, Results.jsx and report.js use them. The keys are the names that the web API sends.
-// MOST_BYTES is the same limit as in app/main.py.
+// MOST_BYTES is the same limit as MAX_MB in app/settings.py.
 export const MOST_BYTES = 20 * 1024 * 1024;
 
 export const WARNING = "This is not legal advice. A lawyer must confirm.";

@@ -2,30 +2,38 @@
 
 Start it with: uv run uvicorn app.main:app --host 127.0.0.1 --port 8000. The built page from
 web/ is served at the same address. An upload stays in memory only and is gone after the check.
-The text of an agreement is private, so it never goes into the log, also not with an error.
+The text of an agreement is private, so the log line of a request has only its id, size, pages,
+seconds and labels. The limits are in app/settings.py.
 """
 
 import csv
 import logging
+import subprocess
+import time
+from collections import Counter, deque
 from functools import cache
 from pathlib import Path
 from threading import Lock
+from uuid import uuid4
 
-import pypdfium2
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.check import check_agreement
+from app.check_file import check_file
+from app.hide import hide_record
+from app.settings import read_settings
 from data.get_docs import DATA
 
-# web/src/words.js has the same limit, so the page can say it before it sends the file.
-MOST_BYTES = 20 * 1024 * 1024
 PAGE = Path(__file__).parent.parent / "web" / "dist"
+SETTINGS = read_settings()
 
 log = logging.getLogger("uvicorn.error")
-# The PDF library may not run in two threads at the same time, so checks wait for each other.
+# A second safety net: our own lines hold no text, but a later change could forget that.
+log.addFilter(hide_record)
 one_at_a_time = Lock()
+recent = deque()  # the start times of the checks in the last minute
 app = FastAPI(title="RERA Agreement Checker")
 
 
@@ -36,13 +44,23 @@ def sources():
         return {row["id"]: row for row in csv.DictReader(file)}
 
 
+def count_request():
+    """One count for everybody, because the limit protects the computer and not one user."""
+    now = time.monotonic()
+    while recent and now - recent[0] > 60:
+        recent.popleft()
+    if len(recent) >= SETTINGS["CHECKS_PER_MINUTE"]:
+        raise HTTPException(429, "Too many checks in the last minute. Please try again soon.")
+    recent.append(now)
+
+
 async def read_upload(request):
     """Read the file part by part and stop at the limit, so a huge file never fills the memory."""
     data = bytearray()
     async for part in request.stream():
         data += part
-        if len(data) > MOST_BYTES:
-            most = MOST_BYTES // 1024**2
+        if len(data) > SETTINGS["MAX_MB"] * 1024**2:
+            most = SETTINGS["MAX_MB"]
             raise HTTPException(413, f"This file is too large. The limit is {most} MB.")
     if not data:
         raise HTTPException(400, "The file is empty. Please choose your agreement as a PDF.")
@@ -53,28 +71,62 @@ async def read_upload(request):
 
 
 def run_check(data):
-    """Check the agreement. An error is logged by its kind only, because it can hold the text."""
+    """Check one agreement at a time and turn every problem into a clear message."""
+    if not one_at_a_time.acquire(blocking=False):
+        raise HTTPException(503, "Another agreement is being checked. Please try again soon.")
     try:
-        with one_at_a_time:
-            rows = check_agreement(data)
-    except pypdfium2.PdfiumError:
-        message = "We could not open this PDF. It may be damaged or need a password."
-        raise HTTPException(422, message) from None
+        return check_file(data, SETTINGS["MAX_PAGES"], SETTINGS["MAX_SECONDS"])
+    except subprocess.TimeoutExpired:
+        raise HTTPException(504, "This agreement took too long, so we stopped.") from None
     except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
-        log.error("The check failed: %s", type(error).__name__)
-        message = "Something went wrong on our side. Your file was not kept. Please try again."
-        raise HTTPException(500, message) from None
-    for row in rows:
+        return {"pages": 0, "error": type(error).__name__}
+    finally:
+        one_at_a_time.release()
+
+
+def refuse(kind):
+    """The kind of an error goes into the log, and the user gets a message in plain words."""
+    if kind == "too many pages":
+        most = SETTINGS["MAX_PAGES"]
+        raise HTTPException(413, f"This file is too long. The limit is {most} pages.")
+    if kind == "cannot open":
+        message = "We could not open this PDF. It may be damaged or need a password."
+        raise HTTPException(422, message)
+    log.error("The check failed: %s", kind)
+    message = "Something went wrong on our side. Your file was not kept. Please try again."
+    raise HTTPException(500, message)
+
+
+async def answer(request, note):
+    """Return the clauses with their sources, and write the facts for the log into `note`."""
+    count_request()
+    data = await read_upload(request)
+    note["bytes"] = len(data)
+    found = await run_in_threadpool(run_check, data)
+    note["pages"] = found["pages"]
+    if "error" in found:
+        refuse(found["error"])
+    for row in found["clauses"]:
         source = sources()[row["doc"]]
         row |= {"doc_title": source["title"], "doc_link": source["link"]}
-    return rows
+    labels = Counter(row["label"].replace(" ", "-") for row in found["clauses"])
+    note["labels"] = ",".join(f"{label}:{n}" for label, n in labels.most_common())
+    return {"clauses": found["clauses"]}
 
 
 @app.post("/check")
 async def check(request: Request):
     """The body is the PDF itself. A form upload would first be written to a file on the disk."""
-    data = await read_upload(request)
-    return {"clauses": await run_in_threadpool(run_check, data)}
+    start = time.monotonic()
+    note = {"id": uuid4().hex[:8], "status": 200, "bytes": 0, "pages": 0, "labels": "none"}
+    try:
+        body = await answer(request, note)
+    except HTTPException as error:
+        note["status"], body = error.status_code, {"detail": error.detail}
+    note["seconds"] = round(time.monotonic() - start, 2)
+    log.info("check %s", " ".join(f"{name}={value}" for name, value in note.items()))
+    headers = {"X-Request-Id": note["id"]}
+    return JSONResponse({"id": note["id"]} | body, note["status"], headers)
 
 
 @app.get("/health")
