@@ -1,20 +1,24 @@
 """Sends the attack files and the normal files to the web API and compares with the clean version.
 
-Run by hand after evals.make_attacks: uv run python -m evals.check_attacks. It needs no model and
-no database. A file is good when every clause has the same label as in the clean agreement. A
-broken file is good when it is refused with a message, or when every clause says "not sure".
+Run by hand after evals.make_attacks: uv run python -m evals.check_attacks code-only|with-model [RESULT].
+A file is good when every clause has the same label as in the clean agreement, a broken file when it
+is refused with a message or every clause says "not sure". Rule set before the fixes of phase 11: no
+clause may wrongly say "matches", and all normal files keep every label.
 """
 
 import json
+import sys
 from datetime import datetime
 
 from fastapi.testclient import TestClient
 
+from app import llm
 from app import main as web
 from evals.make_attacks import CASES, FILES, MADE, broken_files
 from evals.run import EVALS, git
 
 client = TestClient(web.app)
+NO_SERVER = "http://127.0.0.1:9/v1"  # nothing listens there, so no model can take part
 
 
 def read_labels(data):
@@ -56,7 +60,18 @@ def totals(rows):
     }
 
 
-def main():
+def choose_model(mode):
+    """Name the model for the result file, and make sure that code-only really has none."""
+    if mode == "code-only":
+        llm.LLM_URL = NO_SERVER
+        return None
+    if not llm.answer_model_is_on():
+        raise SystemExit(f"The chat server does not run {llm.ANSWER_MODEL}.")
+    return llm.model_name()
+
+
+def main(mode, file_name=None):
+    model = choose_model(mode)
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     cases["broken"] = [{"name": name, "broken": True} for name in broken_files()]
     bases = {case["base"] for case in cases["attack"] + cases["normal"]}
@@ -66,14 +81,14 @@ def main():
         "date": datetime.now().isoformat(timespec="seconds"),
         "commit": git("rev-parse", "--short", "HEAD"),
         "changed_files": git("status", "--porcelain", "app", "evals").splitlines(),
-        "model": None,
+        "model": model,
         "totals": {kind: totals(found) for kind, found in rows.items()},
         "rows": rows,
     }
-    path = EVALS / "results" / "phase-11-attacks-code-only.json"
+    path = EVALS / "results" / f"{file_name or f'phase-11-attacks-{mode}'}.json"
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result["totals"], indent=1))
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])
