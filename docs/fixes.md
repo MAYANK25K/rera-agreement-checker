@@ -267,3 +267,24 @@ Why:           the judge server had 2,048 tokens of room per request, too little
 What I changed: a reply that cannot be read now counts as a fail with the reason "the judge did not finish its reply", with a test (`evals/judge_quotes.py`, `tests/test_trust_scores.py`). The judge server now runs with 8,192 tokens in 2 slots, and both files were marked again
 Before, after: after the new run no judge reply is cut off. Quotes support the answer: 86 of 93 (proof) and 89 of 96 (second search). The 82 of 93 first written for the proof was made with too little room, so it is not used
 Decision:      kept. A judge mark that is a fail by code is counted, not hidden
+
+## 39. The judge and the labeller disagree on 18 of 100 answers
+What I saw:    the labeller marked 100 answers of `phase-7-answers-search.json` without seeing the judge. The judge agrees on 82 of 100, Cohen's kappa 0.572 (likely range 0.379 to 0.738). It passed 8 of the 29 answers the labeller failed, and failed 10 the labeller passed (`evals/results/phase-8-agreement.json`)
+Why:           all 18 were read, with both reasons (`evals/results/phase-8-disagreements.csv`). In 9 the needed fact was only inside a quote, and the judge failed it. In 5 a needed fact was missing and the judge passed it anyway, 3 of them rows where sources disagree. In 3 the answer added a wrong rule and the judge did not fail it. In 1 the fact was in the answer and the judge missed it. The judge prompt says nothing about quotes and does not ask about wrong extra rules; the labeller rule does
+What I changed: nothing in the judge. Every score of phases 2 to 7 was made with `judge-1`, and the gate compares new runs with them. A stricter judge goes on the list for later, with an honest split of the rows to tune it
+Before, after: not a change. The judge says 69 of 100 right where the labeller says 71 of 100
+Decision:      kept as it is, measured. The gate refuses a judge whose kappa falls below 0.379
+
+## 40. The rewrite check dropped answers that kept every fact
+What I saw:    in a trial of 10 rewrites for the judge's weak spots, 3 were dropped as "a fact was lost". Read by hand: q-004 kept every fact
+Why:           the check took any text between two quote marks as a quote. One quote mark without a partner made the words between two quotes look like a quote
+What I changed: the check takes only the source lines of the form `[n] document, page p: "..."` (`kept_facts` in `evals/judge_tests.py`), after a test that failed on the old check
+Before, after: 7 of 10 kept, then 9 of 10. q-009 is still dropped, rightly: the model changed the words of a quote. Full job: 91 of 97 kept
+Decision:      kept
+
+## 41. The gate crashed on older answer files
+What I saw:    the score gate stopped with an error on `phase-2-b.json`
+Why:           older files save the prompt version as one word, newer ones as a list
+What I changed: `stale_prompts` in `evals/gate.py` takes both, after a test that failed first
+Before, after: the gate now reports on the old file: prompts are not the current ones, fewer right answers (more than luck), and four groups lost more than 2 right answers
+Decision:      kept

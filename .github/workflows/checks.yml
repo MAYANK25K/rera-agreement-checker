@@ -1,5 +1,6 @@
 # Runs on every pull request: style check first, then the tests, with the same database image
-# as compose.yaml. NEED_DB makes the database tests fail, not skip, when it is missing here.
+# as compose.yaml, then the score gate (evals/gate.py) on the saved answers. NEED_DB makes the
+# database tests fail, not skip, when it is missing here.
 name: checks
 on:
   pull_request:
@@ -35,3 +36,4 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      - run: uv run python -m evals.gate

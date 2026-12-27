@@ -391,6 +391,84 @@ What we found:
 - **More statements without a quote.** The free answers say more than their quotes prove: 54 such statements with the
   second search, against 41 in phase 5. Code counts them, but it does not stop them.
 
+## Can we trust our own scores?
+
+Every "right answers" number above comes from a judge model. Here we test that judge. A labeller run marked 100 of the
+final answers of phase 7 as pass or fail, without seeing the judge's verdicts (`evals/answer_marks.csv`). The judge
+marked the same answers. Then we changed answers in ways that keep every fact (a paragraph without facts added, the
+paragraphs in reverse, the same answer rewritten by each model) and judged them again. A fair judge gives the same
+verdict. The rule for "weak spot" was written before the judge ran: the likely range of the gap leaves out 0. All
+numbers come from `evals/agreement.py`, `evals/judge_test_scores.py`, `evals/score_ranges.py`,
+`evals/ragas_compare.py` and `evals/hidden_run.py`.
+
+<!-- phase 8: start -->
+**The judge against the labeller**
+
+| | Judge: pass | Judge: fail |
+|---|---|---|
+| Labeller: pass | 61 | 10 |
+| Labeller: fail | 8 | 21 |
+
+They agree on 82/100 answers. Cohen's kappa is 0.572 (likely range 0.379 to 0.738). The judge let 8 of the 29 answers that the labeller failed through. Right answers: 69/100 by the judge, 71/100 by the labeller. Causes of the 18 differences, read one by one: 9 fact only inside a quote, 5 needed fact missing but passed, 3 wrong extra rule not failed, 1 fact in the answer but missed by the judge.
+
+**Weak spots of the judge**
+
+Not run yet: the judge has not marked the changed answers.
+
+**Likely ranges** (95 in 100, by resampling the questions)
+
+| Version | Right answers | Confident and wrong | Refused, answer in the documents | Refused, answer not in the documents |
+|---|---|---|---|---|
+| A: no search | 53/110 (39.1 to 57.3) | 39/110 (26.4 to 44.5) | 21/100 (13.0 to 29.0) | 9/10 (70.0 to 100) |
+| B: simple search | 46/110 (32.7 to 50.9) | 37/110 (25.5 to 42.7) | 29/100 (20.0 to 38.0) | 10/10 (100 to 100) |
+| C: clause pieces and a limit | 50/110 (36.4 to 54.5) | 29/110 (18.2 to 34.5) | 33/100 (24.0 to 42.0) | 10/10 (100 to 100) |
+| C without the limit | 58/110 (43.6 to 61.8) | 33/110 (21.8 to 39.1) | 21/100 (13.0 to 29.0) | 9/10 (70.0 to 100) |
+| Reranker, 8 pieces (phase 5) | 76/110 (60.0 to 77.3) | 32/110 (20.9 to 37.3) | 5/100 (1.0 to 10.0) | 8/10 (50.0 to 100) |
+| Proof and second search (phase 7) | 76/110 (60.0 to 77.3) | 29/110 (18.2 to 34.5) | 7/100 (2.0 to 12.0) | 7/10 (40.0 to 100) |
+
+- B: simple search against A: no search: -7 right answers (-16.4 to 3.6 points, not proven), -2 confident and wrong.
+- C: clause pieces and a limit against B: simple search: +4 right answers (-6.4 to 13.6 points, not proven), -8 confident and wrong.
+- C without the limit against C: clause pieces and a limit: +8 right answers (1.8 to 12.7 points, more than luck), +4 confident and wrong.
+- Reranker, 8 pieces (phase 5) against C without the limit: +18 right answers (6.4 to 26.4 points, more than luck), -1 confident and wrong.
+- Proof and second search (phase 7) against Reranker, 8 pieces (phase 5): +0 right answers (-8.2 to 8.2 points, not proven), -3 confident and wrong.
+- Proof and second search (phase 7) against A: no search: +23 right answers (9.1 to 31.8 points, more than luck), -10 confident and wrong.
+- Proof and second search (phase 7) against B: simple search: +30 right answers (17.3 to 37.3 points, more than luck), -8 confident and wrong.
+- Judge against labeller on the same 100 answers: 69/100 (60.0 to 78.0) against 71/100 (62.0 to 80.0), gap -10.0 to 6.0 points.
+
+**Ragas on the same 100 answers**
+
+Not run yet: Ragas has not scored the answers.
+
+**Hidden set, first use** (the phase 7 version, once)
+
+| Group | Daily | Hidden |
+|---|---|---|
+| exact number | 16/20 | 7/10 |
+| normal words | 14/20 | 7/10 |
+| hinglish | 9/15 | 4/8 |
+| two documents | 9/15 | 2/7 |
+| old against new | 6/10 | 3/5 |
+| not in the documents | 10/10 | 5/5 |
+| trick | 8/10 | 3/5 |
+| sources disagree | 4/10 | 1/5 |
+| All | 76/110 | 32/55 |
+
+| Count | Daily | Hidden |
+|---|---|---|
+| Confident and wrong | 29/110 | 19/55 |
+| Refused, answer in the documents | 7/100 | 4/50 |
+| Refused, answer not in the documents | 7/10 | 5/5 |
+| Not sure | 1/110 | 1/55 |
+| Searched again | 34/110 | 15/55 |
+| Whole label quote reached the model | 50/98 | 28/49 |
+| Right, when the quote reached the model | 42/50 | 22/28 |
+| Right, when it did not | 22/48 | 5/21 |
+
+Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
+
+**The score gate.** On every pull request GitHub runs `evals/gate.py` on phase-7-answers-search.json against phase-7-answers-search.json (`evals/gate.json`). It fails when a prompt or one of the 15 files on the answer path changed since the answers were saved, when the judge's kappa is below 0.379 (the low end of its range above) or its prompt changed, or when the candidate is worse: fewer right or more confident wrong answers by more than luck, more than 2 right answers lost in one group, or fewer refusals on the questions that the documents do not answer. No model runs on GitHub, so a new version must be answered and judged on the laptop first.
+<!-- phase 8: end -->
+
 ## What is not good yet
 
 - **A real quote does not make an answer right.** Code checks that the words stand in the clause, not that they are
@@ -398,7 +476,13 @@ What we found:
 - A quote shortened with "..." can leave out the part that matters (q-034 of phase 5), and the check passes it.
 - The line about "as prescribed" in the proof prompt was written after reading two failures (q-056, q-064), so the 110
   questions are not a blind test of it.
-- The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
+- The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Phase 8 measured it against a blind labeller (see "Can we trust our own scores?"): it passes some answers that miss a needed fact or add a wrong rule, and fails some that hold the fact only inside a quote.
+- The judge prompt was not changed after that. Every earlier score uses it, and a stricter prompt tuned on the same 100 marks
+  would be tested on the rows it was tuned on. It needs a split of the marks.
+- The hidden questions were answered once and score lower than the daily ones, mostly where the whole label quote did
+  not reach the model (see the table). With 55 questions the gap is not proven to be more than luck.
+- The score gate reads saved files. It cannot tell whether an answer file was really made by the code that its
+  fingerprint names; it trusts whoever made the run.
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
 - Search is still a wall. With 8 pieces after the reranker, the whole quote reaches the model for about half of the
   questions with a source (see the table). The rest are lost before the model. None of the seven ways to change the
@@ -416,7 +500,7 @@ What we found:
   (20 rows written by hand), but search does not use them, and the replaced documents are still left out of search.
 - With 3,000 tokens, clause pieces are no better than fixed pieces. The gain is real only when the room is small.
 - C has 50 right answers of 110, against 46 for B and 53 for A. No gap is proven, so phase 4 did not make the answers better
-  by a size that we can tell from luck. The judge for C is the same Gemma 4 12B, and its mistakes are not measured yet (phase 8).
+  by a size that we can tell from luck. The judge for C is the same Gemma 4 12B. Its mistakes were measured in phase 8 on the phase 7 answers, not on those of C.
 - The limit for "not found" was removed in phase 5: it gave no win, and without it C has more right answers. The code and
   the saved result of phase 4 stay, so the run can be repeated. It rested on only 10 questions that the documents cannot answer.
 - Hinglish fell from 8 of 15 (B) to 5 of 15 (C). The limit stopped five of the Hinglish questions, and four of them (q-041, q-042, q-043, q-049) were right in B.
