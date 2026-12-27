@@ -1,0 +1,2043 @@
+{
+ "pieces": 655,
+ "links": 338,
+ "to": {
+  "act-2016": 250,
+  "rules-2017": 73,
+  "circular-36-2021": 5,
+  "order-38-2022": 5,
+  "order-54-2024": 2,
+  "order-57-2024": 2,
+  "order-60-2024": 1
+ },
+ "rows": [
+  {
+   "from": 14,
+   "to_doc": "act-2016",
+   "to_section": "1",
+   "words": "Section 1 "
+  },
+  {
+   "from": 15,
+   "to_doc": "act-2016",
+   "to_section": "71(1)",
+   "words": "sub-section (1) of section 71"
+  },
+  {
+   "from": 15,
+   "to_doc": "act-2016",
+   "to_section": "43",
+   "words": "section 43"
+  },
+  {
+   "from": 16,
+   "to_doc": "act-2016",
+   "to_section": "20(1)",
+   "words": "sub-section (1) of section 20"
+  },
+  {
+   "from": 16,
+   "to_doc": "act-2016",
+   "to_section": "21",
+   "words": "section 21"
+  },
+  {
+   "from": 19,
+   "to_doc": "act-2016",
+   "to_section": "21",
+   "words": "section 21 "
+  },
+  {
+   "from": 30,
+   "to_doc": "act-2016",
+   "to_section": "4(1)",
+   "words": "sub-section (1) of section 4"
+  },
+  {
+   "from": 32,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 33,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5 "
+  },
+  {
+   "from": 34,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5"
+  },
+  {
+   "from": 35,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5 "
+  },
+  {
+   "from": 37,
+   "to_doc": "act-2016",
+   "to_section": "8",
+   "words": "section 8"
+  },
+  {
+   "from": 37,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 39,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3"
+  },
+  {
+   "from": 46,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 47,
+   "to_doc": "act-2016",
+   "to_section": "5(2)",
+   "words": "sub-section (2) of section 5"
+  },
+  {
+   "from": 47,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 50,
+   "to_doc": "act-2016",
+   "to_section": "14(3)",
+   "words": "sub-section (3) of section 14"
+  },
+  {
+   "from": 51,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "section 17 "
+  },
+  {
+   "from": 74,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 77,
+   "to_doc": "act-2016",
+   "to_section": "13",
+   "words": "section 13"
+  },
+  {
+   "from": 82,
+   "to_doc": "act-2016",
+   "to_section": "17(1)",
+   "words": "sub-section (1) of section 17 "
+  },
+  {
+   "from": 90,
+   "to_doc": "act-2016",
+   "to_section": "23",
+   "words": "section 23"
+  },
+  {
+   "from": 90,
+   "to_doc": "act-2016",
+   "to_section": "26",
+   "words": "section 26 "
+  },
+  {
+   "from": 138,
+   "to_doc": "act-2016",
+   "to_section": "46(1)",
+   "words": "sub-section (1) of section 46"
+  },
+  {
+   "from": 145,
+   "to_doc": "act-2016",
+   "to_section": "47",
+   "words": "section 47"
+  },
+  {
+   "from": 145,
+   "to_doc": "act-2016",
+   "to_section": "49",
+   "words": "section 49"
+  },
+  {
+   "from": 169,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3"
+  },
+  {
+   "from": 170,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3"
+  },
+  {
+   "from": 171,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4"
+  },
+  {
+   "from": 172,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3 "
+  },
+  {
+   "from": 172,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4"
+  },
+  {
+   "from": 173,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 173,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "section 10"
+  },
+  {
+   "from": 179,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4"
+  },
+  {
+   "from": 179,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "sections 9 "
+  },
+  {
+   "from": 183,
+   "to_doc": "act-2016",
+   "to_section": "12",
+   "words": "sections 12"
+  },
+  {
+   "from": 183,
+   "to_doc": "act-2016",
+   "to_section": "19",
+   "words": "section 19"
+  },
+  {
+   "from": 186,
+   "to_doc": "act-2016",
+   "to_section": "71",
+   "words": "section 71"
+  },
+  {
+   "from": 204,
+   "to_doc": "act-2016",
+   "to_section": "85",
+   "words": "section 85"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "9(2)",
+   "words": "sub-section (2) of section 9"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "9(3)",
+   "words": "sub-section (3) of section 9"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "9(6)",
+   "words": "sub-section (6) of section 9"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "section 10"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "12",
+   "words": "section 12"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "13(2)",
+   "words": "sub-section (2) of section 13"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "18(1)",
+   "words": "sub-section (1) of section 18"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "19(4)",
+   "words": "sub-section (4) of section 19"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "19(7)",
+   "words": "sub-section (7) of section 19"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "22",
+   "words": "section 22"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "24(1)",
+   "words": "sub-section (1) of section 24"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "25",
+   "words": "section 25"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "28(2)",
+   "words": "sub-section (2) of section 28"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "section 34"
+  },
+  {
+   "from": 213,
+   "to_doc": "act-2016",
+   "to_section": "35(2)",
+   "words": "sub-section (2) of section 35"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "40(1)",
+   "words": "sub-section (1) of section 40"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "40(2)",
+   "words": "sub-section (2) of section 40"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "42(2)",
+   "words": "sub-section (2) of section 42"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "44(2)",
+   "words": "sub-section (2) of section 44"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "46(3)",
+   "words": "sub-section (3) of section 46"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "48(1)",
+   "words": "sub-section (1) of section 48"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "49(4)",
+   "words": "sub-section (4) of section 49"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "51(3)",
+   "words": "sub-section (3) of section 51"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "53(4)",
+   "words": "sub-section (4) of section 53"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "54",
+   "words": "section 54"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "70",
+   "words": "section 70"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "71(1)",
+   "words": "sub-section (1) of section 71"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "77(1)",
+   "words": "sub-section (1) of section 77"
+  },
+  {
+   "from": 214,
+   "to_doc": "act-2016",
+   "to_section": "78(1)",
+   "words": "sub-section (1) of section 78"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "4(1)",
+   "words": "sub-section (1) of section 4"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "section 6"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "11(1)",
+   "words": "sub-section (1) of section 11"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "11(3)",
+   "words": "sub-section (3) of section 11"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "11(6)",
+   "words": "sub-section (6) of section 11"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "29(1)",
+   "words": "sub-section (1) of section 29"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "31(2)",
+   "words": "sub-section (2) of section 31"
+  },
+  {
+   "from": 216,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "section 34"
+  },
+  {
+   "from": 226,
+   "to_doc": "act-2016",
+   "to_section": "84(2)",
+   "words": "sub-section (2) of section 84 "
+  },
+  {
+   "from": 228,
+   "to_doc": "act-2016",
+   "to_section": "43(1)",
+   "words": "sub-section (1) of section 43 "
+  },
+  {
+   "from": 228,
+   "to_doc": "act-2016",
+   "to_section": "20(1)",
+   "words": "sub-section (1) of section 20 "
+  },
+  {
+   "from": 228,
+   "to_doc": "act-2016",
+   "to_section": "21",
+   "words": "section 21"
+  },
+  {
+   "from": 229,
+   "to_doc": "act-2016",
+   "to_section": "21",
+   "words": "section 21"
+  },
+  {
+   "from": 231,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4 "
+  },
+  {
+   "from": 236,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4 "
+  },
+  {
+   "from": 236,
+   "to_doc": "act-2016",
+   "to_section": "4(3)",
+   "words": "sub-section (3) of section 4"
+  },
+  {
+   "from": 238,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 238,
+   "to_doc": "act-2016",
+   "to_section": "5(1)",
+   "words": "sub-section (1) of section 5"
+  },
+  {
+   "from": 239,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 239,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "section 2"
+  },
+  {
+   "from": 239,
+   "to_doc": "act-2016",
+   "to_section": "3(2)",
+   "words": "sub-section (2) of section 3"
+  },
+  {
+   "from": 239,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3"
+  },
+  {
+   "from": 240,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4 "
+  },
+  {
+   "from": 240,
+   "to_doc": "rules-2017",
+   "to_section": "3",
+   "words": "Rule 3 "
+  },
+  {
+   "from": 242,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3 "
+  },
+  {
+   "from": 242,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 243,
+   "to_doc": "act-2016",
+   "to_section": "3(1)",
+   "words": "sub-section (1) of section 3 "
+  },
+  {
+   "from": 243,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of Section 4 "
+  },
+  {
+   "from": 244,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4"
+  },
+  {
+   "from": 246,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5 "
+  },
+  {
+   "from": 246,
+   "to_doc": "rules-2017",
+   "to_section": "3",
+   "words": "rule 3"
+  },
+  {
+   "from": 247,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "section 6"
+  },
+  {
+   "from": 248,
+   "to_doc": "act-2016",
+   "to_section": "7",
+   "words": "section 7"
+  },
+  {
+   "from": 248,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5 "
+  },
+  {
+   "from": 248,
+   "to_doc": "act-2016",
+   "to_section": "8",
+   "words": "section 8 "
+  },
+  {
+   "from": 250,
+   "to_doc": "act-2016",
+   "to_section": "11(4)",
+   "words": "sub-section (4) of section 11 "
+  },
+  {
+   "from": 251,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "section 17 "
+  },
+  {
+   "from": 253,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "sub-rule (2) of rule 9"
+  },
+  {
+   "from": 253,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "section 17"
+  },
+  {
+   "from": 253,
+   "to_doc": "act-2016",
+   "to_section": "14(3)",
+   "words": "sub-section 3 of section 14"
+  },
+  {
+   "from": 254,
+   "to_doc": "act-2016",
+   "to_section": "16",
+   "words": "section 16 "
+  },
+  {
+   "from": 255,
+   "to_doc": "act-2016",
+   "to_section": "13(2)",
+   "words": "sub-section (2) of section 13"
+  },
+  {
+   "from": 257,
+   "to_doc": "act-2016",
+   "to_section": "9(2)",
+   "words": "sub-section (2) of section 9 "
+  },
+  {
+   "from": 260,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 261,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 262,
+   "to_doc": "rules-2017",
+   "to_section": "11",
+   "words": "Rule 11"
+  },
+  {
+   "from": 263,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 266,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 267,
+   "to_doc": "rules-2017",
+   "to_section": "11(2)",
+   "words": "sub-rule (2) of rule 11 "
+  },
+  {
+   "from": 278,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "section 34"
+  },
+  {
+   "from": 278,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of Section 4"
+  },
+  {
+   "from": 278,
+   "to_doc": "rules-2017",
+   "to_section": "3(2)",
+   "words": "sub-rule (2) of rule 3 "
+  },
+  {
+   "from": 278,
+   "to_doc": "act-2016",
+   "to_section": "11(1)",
+   "words": "sub-section (1) of section 11"
+  },
+  {
+   "from": 279,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "section 34"
+  },
+  {
+   "from": 281,
+   "to_doc": "rules-2017",
+   "to_section": "3(3)",
+   "words": "rule 3(3)"
+  },
+  {
+   "from": 282,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "section 4 (2)"
+  },
+  {
+   "from": 282,
+   "to_doc": "rules-2017",
+   "to_section": "3(5)",
+   "words": "sub-rule (5) of rule 3"
+  },
+  {
+   "from": 283,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2 "
+  },
+  {
+   "from": 286,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 286,
+   "to_doc": "rules-2017",
+   "to_section": "3",
+   "words": "Rule 3 "
+  },
+  {
+   "from": 287,
+   "to_doc": "rules-2017",
+   "to_section": "3(6)",
+   "words": "rule 3(6)"
+  },
+  {
+   "from": 295,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 295,
+   "to_doc": "rules-2017",
+   "to_section": "3",
+   "words": "rule 3 "
+  },
+  {
+   "from": 297,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "rule 6"
+  },
+  {
+   "from": 297,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5 "
+  },
+  {
+   "from": 298,
+   "to_doc": "rules-2017",
+   "to_section": "9",
+   "words": "Rule 9"
+  },
+  {
+   "from": 298,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 298,
+   "to_doc": "rules-2017",
+   "to_section": "5",
+   "words": "Rule 5"
+  },
+  {
+   "from": 298,
+   "to_doc": "act-2016",
+   "to_section": "5",
+   "words": "section 5 "
+  },
+  {
+   "from": 298,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "rule 6"
+  },
+  {
+   "from": 299,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "Rule 6"
+  },
+  {
+   "from": 299,
+   "to_doc": "rules-2017",
+   "to_section": "7(2)",
+   "words": "Rule 7(2)"
+  },
+  {
+   "from": 299,
+   "to_doc": "rules-2017",
+   "to_section": "8(1)",
+   "words": "Rule 8(1)"
+  },
+  {
+   "from": 299,
+   "to_doc": "rules-2017",
+   "to_section": "7(1)",
+   "words": "rule 7(1)"
+  },
+  {
+   "from": 300,
+   "to_doc": "rules-2017",
+   "to_section": "7(3)",
+   "words": "sub-rule (3) of rule 7"
+  },
+  {
+   "from": 300,
+   "to_doc": "rules-2017",
+   "to_section": "7(2)",
+   "words": "rule 7(2)"
+  },
+  {
+   "from": 300,
+   "to_doc": "act-2016",
+   "to_section": "7",
+   "words": "section 7 "
+  },
+  {
+   "from": 301,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "sub-rule (2) of rule 9"
+  },
+  {
+   "from": 301,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of section 4 "
+  },
+  {
+   "from": 301,
+   "to_doc": "rules-2017",
+   "to_section": "5",
+   "words": "Rule 5"
+  },
+  {
+   "from": 301,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "section 6 "
+  },
+  {
+   "from": 301,
+   "to_doc": "rules-2017",
+   "to_section": "7",
+   "words": "rule 7 "
+  },
+  {
+   "from": 302,
+   "to_doc": "rules-2017",
+   "to_section": "11(2)",
+   "words": "rule 11(2)"
+  },
+  {
+   "from": 305,
+   "to_doc": "rules-2017",
+   "to_section": "11(3)",
+   "words": "sub-rule (3) of rule 11"
+  },
+  {
+   "from": 306,
+   "to_doc": "rules-2017",
+   "to_section": "12(1)",
+   "words": "rule 12(1)"
+  },
+  {
+   "from": 307,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 308,
+   "to_doc": "rules-2017",
+   "to_section": "16",
+   "words": "rule 16"
+  },
+  {
+   "from": 308,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "section 10 "
+  },
+  {
+   "from": 308,
+   "to_doc": "rules-2017",
+   "to_section": "17",
+   "words": "Rule 17"
+  },
+  {
+   "from": 310,
+   "to_doc": "rules-2017",
+   "to_section": "12(2)",
+   "words": "rule 12(2)"
+  },
+  {
+   "from": 310,
+   "to_doc": "rules-2017",
+   "to_section": "13(1)",
+   "words": "rule 13(1)"
+  },
+  {
+   "from": 311,
+   "to_doc": "rules-2017",
+   "to_section": "13(2)",
+   "words": "rule 13(2)"
+  },
+  {
+   "from": 312,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 313,
+   "to_doc": "rules-2017",
+   "to_section": "16",
+   "words": "rule 16"
+  },
+  {
+   "from": 313,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "section 10 "
+  },
+  {
+   "from": 313,
+   "to_doc": "rules-2017",
+   "to_section": "17",
+   "words": "Rule 17"
+  },
+  {
+   "from": 315,
+   "to_doc": "rules-2017",
+   "to_section": "10(1)",
+   "words": "rule 10(1)"
+  },
+  {
+   "from": 320,
+   "to_doc": "act-2016",
+   "to_section": "13",
+   "words": "section 13 "
+  },
+  {
+   "from": 364,
+   "to_doc": "act-2016",
+   "to_section": "84(2)",
+   "words": "sub-section (2) of section 84 "
+  },
+  {
+   "from": 367,
+   "to_doc": "rules-2017",
+   "to_section": "2",
+   "words": "rule 2 "
+  },
+  {
+   "from": 368,
+   "to_doc": "rules-2017",
+   "to_section": "3",
+   "words": "rule 3 "
+  },
+  {
+   "from": 371,
+   "to_doc": "rules-2017",
+   "to_section": "5",
+   "words": "rule 5 "
+  },
+  {
+   "from": 376,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "rule 6 "
+  },
+  {
+   "from": 377,
+   "to_doc": "rules-2017",
+   "to_section": "7",
+   "words": "rule 7 "
+  },
+  {
+   "from": 380,
+   "to_doc": "rules-2017",
+   "to_section": "9",
+   "words": "rule 9 "
+  },
+  {
+   "from": 472,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2"
+  },
+  {
+   "from": 473,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2"
+  },
+  {
+   "from": 476,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "section 2"
+  },
+  {
+   "from": 478,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2"
+  },
+  {
+   "from": 479,
+   "to_doc": "circular-36-2021",
+   "to_section": "",
+   "words": "Circular No. 36/2021"
+  },
+  {
+   "from": 480,
+   "to_doc": "act-2016",
+   "to_section": "18",
+   "words": "Section 18 "
+  },
+  {
+   "from": 484,
+   "to_doc": "act-2016",
+   "to_section": "59",
+   "words": "Section 59 "
+  },
+  {
+   "from": 488,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 488,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "section 10 "
+  },
+  {
+   "from": 490,
+   "to_doc": "act-2016",
+   "to_section": "8",
+   "words": "section 8 "
+  },
+  {
+   "from": 491,
+   "to_doc": "act-2016",
+   "to_section": "18",
+   "words": "Section 18 "
+  },
+  {
+   "from": 491,
+   "to_doc": "act-2016",
+   "to_section": "31",
+   "words": "section 31 "
+  },
+  {
+   "from": 492,
+   "to_doc": "act-2016",
+   "to_section": "31",
+   "words": "Section 31 "
+  },
+  {
+   "from": 493,
+   "to_doc": "rules-2017",
+   "to_section": "18",
+   "words": "Rule 18 "
+  },
+  {
+   "from": 494,
+   "to_doc": "rules-2017",
+   "to_section": "18",
+   "words": "Rule 18 "
+  },
+  {
+   "from": 495,
+   "to_doc": "act-2016",
+   "to_section": "31",
+   "words": "Section 31 "
+  },
+  {
+   "from": 495,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "rule 6 "
+  },
+  {
+   "from": 497,
+   "to_doc": "act-2016",
+   "to_section": "36",
+   "words": "section 36 "
+  },
+  {
+   "from": 501,
+   "to_doc": "act-2016",
+   "to_section": "12",
+   "words": "sections 12"
+  },
+  {
+   "from": 501,
+   "to_doc": "act-2016",
+   "to_section": "71(2)",
+   "words": "section 71(2)"
+  },
+  {
+   "from": 501,
+   "to_doc": "act-2016",
+   "to_section": "71",
+   "words": "section 71 "
+  },
+  {
+   "from": 501,
+   "to_doc": "act-2016",
+   "to_section": "72",
+   "words": "section 72 "
+  },
+  {
+   "from": 502,
+   "to_doc": "act-2016",
+   "to_section": "79",
+   "words": "section 79 "
+  },
+  {
+   "from": 503,
+   "to_doc": "act-2016",
+   "to_section": "44(1)",
+   "words": "section 44(1)"
+  },
+  {
+   "from": 503,
+   "to_doc": "rules-2017",
+   "to_section": "9",
+   "words": "Rule 9 "
+  },
+  {
+   "from": 504,
+   "to_doc": "act-2016",
+   "to_section": "11(4)",
+   "words": "section 11(4)"
+  },
+  {
+   "from": 505,
+   "to_doc": "act-2016",
+   "to_section": "17(1)",
+   "words": "section 17(1)"
+  },
+  {
+   "from": 512,
+   "to_doc": "act-2016",
+   "to_section": "14",
+   "words": "section 14 "
+  },
+  {
+   "from": 513,
+   "to_doc": "act-2016",
+   "to_section": "14",
+   "words": "section 14 "
+  },
+  {
+   "from": 516,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4 "
+  },
+  {
+   "from": 517,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "Section 4 "
+  },
+  {
+   "from": 520,
+   "to_doc": "act-2016",
+   "to_section": "14",
+   "words": "section 14 "
+  },
+  {
+   "from": 529,
+   "to_doc": "act-2016",
+   "to_section": "13(1)",
+   "words": "Section 13(1)"
+  },
+  {
+   "from": 530,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "section 2"
+  },
+  {
+   "from": 534,
+   "to_doc": "rules-2017",
+   "to_section": "11",
+   "words": "Rule 11 "
+  },
+  {
+   "from": 535,
+   "to_doc": "rules-2017",
+   "to_section": "11(3)",
+   "words": "Rule 11(3)"
+  },
+  {
+   "from": 536,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2"
+  },
+  {
+   "from": 539,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "Section 10 "
+  },
+  {
+   "from": 542,
+   "to_doc": "act-2016",
+   "to_section": "10",
+   "words": "Section 10 "
+  },
+  {
+   "from": 543,
+   "to_doc": "act-2016",
+   "to_section": "9",
+   "words": "section 9 "
+  },
+  {
+   "from": 543,
+   "to_doc": "act-2016",
+   "to_section": "62",
+   "words": "Section 62 "
+  },
+  {
+   "from": 544,
+   "to_doc": "act-2016",
+   "to_section": "12",
+   "words": "Section 12 "
+  },
+  {
+   "from": 551,
+   "to_doc": "order-38-2022",
+   "to_section": "",
+   "words": "Order No 38/2022"
+  },
+  {
+   "from": 551,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  },
+  {
+   "from": 551,
+   "to_doc": "act-2016",
+   "to_section": "11(4)",
+   "words": "Section 11(4)"
+  },
+  {
+   "from": 551,
+   "to_doc": "rules-2017",
+   "to_section": "9(1)",
+   "words": "Rule 9 (1)"
+  },
+  {
+   "from": 551,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 551,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "Rule 9 (2)"
+  },
+  {
+   "from": 551,
+   "to_doc": "act-2016",
+   "to_section": "14(3)",
+   "words": "section 14(3)"
+  },
+  {
+   "from": 554,
+   "to_doc": "rules-2017",
+   "to_section": "3(5)",
+   "words": "rule 3 (5)"
+  },
+  {
+   "from": 558,
+   "to_doc": "rules-2017",
+   "to_section": "11(3)",
+   "words": "rule 11(3)"
+  },
+  {
+   "from": 564,
+   "to_doc": "circular-36-2021",
+   "to_section": "",
+   "words": "Circular Number 36/2021"
+  },
+  {
+   "from": 572,
+   "to_doc": "act-2016",
+   "to_section": "15",
+   "words": "section 15 "
+  },
+  {
+   "from": 575,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  },
+  {
+   "from": 575,
+   "to_doc": "act-2016",
+   "to_section": "7(3)",
+   "words": "Section 7(3)"
+  },
+  {
+   "from": 598,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "rule 6 "
+  },
+  {
+   "from": 605,
+   "to_doc": "act-2016",
+   "to_section": "7",
+   "words": "section 7"
+  },
+  {
+   "from": 605,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "Rule 6"
+  },
+  {
+   "from": 605,
+   "to_doc": "act-2016",
+   "to_section": "31",
+   "words": "section 31 "
+  },
+  {
+   "from": 612,
+   "to_doc": "act-2016",
+   "to_section": "15",
+   "words": "section 15 "
+  },
+  {
+   "from": 623,
+   "to_doc": "circular-36-2021",
+   "to_section": "",
+   "words": "Circular number 36/2021"
+  },
+  {
+   "from": 624,
+   "to_doc": "act-2016",
+   "to_section": "3(2)",
+   "words": "section 3(2)"
+  },
+  {
+   "from": 633,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2"
+  },
+  {
+   "from": 636,
+   "to_doc": "act-2016",
+   "to_section": "14(2)",
+   "words": "section 14(2)"
+  },
+  {
+   "from": 638,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4 "
+  },
+  {
+   "from": 638,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3 "
+  },
+  {
+   "from": 639,
+   "to_doc": "act-2016",
+   "to_section": "18",
+   "words": "Section 18 "
+  },
+  {
+   "from": 639,
+   "to_doc": "act-2016",
+   "to_section": "16",
+   "words": "section 16 "
+  },
+  {
+   "from": 640,
+   "to_doc": "act-2016",
+   "to_section": "3",
+   "words": "section 3 "
+  },
+  {
+   "from": 641,
+   "to_doc": "rules-2017",
+   "to_section": "9",
+   "words": "rule 9 "
+  },
+  {
+   "from": 641,
+   "to_doc": "act-2016",
+   "to_section": "7",
+   "words": "section 7 "
+  },
+  {
+   "from": 644,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2"
+  },
+  {
+   "from": 646,
+   "to_doc": "act-2016",
+   "to_section": "8",
+   "words": "Section 8 "
+  },
+  {
+   "from": 647,
+   "to_doc": "act-2016",
+   "to_section": "15",
+   "words": "section 15 "
+  },
+  {
+   "from": 649,
+   "to_doc": "act-2016",
+   "to_section": "44",
+   "words": "Section 44 "
+  },
+  {
+   "from": 650,
+   "to_doc": "act-2016",
+   "to_section": "63",
+   "words": "section 63 "
+  },
+  {
+   "from": 651,
+   "to_doc": "act-2016",
+   "to_section": "64",
+   "words": "section 64 "
+  },
+  {
+   "from": 652,
+   "to_doc": "act-2016",
+   "to_section": "67",
+   "words": "section 67 "
+  },
+  {
+   "from": 653,
+   "to_doc": "act-2016",
+   "to_section": "68",
+   "words": "section 68 "
+  },
+  {
+   "from": 654,
+   "to_doc": "act-2016",
+   "to_section": "3(1)",
+   "words": "Section 3(1)"
+  },
+  {
+   "from": 654,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "section 2"
+  },
+  {
+   "from": 656,
+   "to_doc": "act-2016",
+   "to_section": "4",
+   "words": "section 4"
+  },
+  {
+   "from": 656,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "section 4(2)"
+  },
+  {
+   "from": 657,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "section 4(2)"
+  },
+  {
+   "from": 658,
+   "to_doc": "act-2016",
+   "to_section": "3(2)",
+   "words": "section 3(2)"
+  },
+  {
+   "from": 661,
+   "to_doc": "order-38-2022",
+   "to_section": "",
+   "words": "Order No 38/2022"
+  },
+  {
+   "from": 661,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  },
+  {
+   "from": 661,
+   "to_doc": "act-2016",
+   "to_section": "11(4)",
+   "words": "Section 11(4)"
+  },
+  {
+   "from": 661,
+   "to_doc": "rules-2017",
+   "to_section": "9(1)",
+   "words": "Rule 9 (1)"
+  },
+  {
+   "from": 661,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 661,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "Rule 9 (2)"
+  },
+  {
+   "from": 661,
+   "to_doc": "act-2016",
+   "to_section": "14(3)",
+   "words": "section 14(3)"
+  },
+  {
+   "from": 663,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 663,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "Rule 9(2)"
+  },
+  {
+   "from": 663,
+   "to_doc": "rules-2017",
+   "to_section": "9",
+   "words": "Rule 9 "
+  },
+  {
+   "from": 664,
+   "to_doc": "act-2016",
+   "to_section": "89",
+   "words": "section 89 "
+  },
+  {
+   "from": 664,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "section 17 "
+  },
+  {
+   "from": 666,
+   "to_doc": "act-2016",
+   "to_section": "37",
+   "words": "section 37 "
+  },
+  {
+   "from": 666,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "Section 34"
+  },
+  {
+   "from": 666,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  },
+  {
+   "from": 666,
+   "to_doc": "rules-2017",
+   "to_section": "7",
+   "words": "rule 7 "
+  },
+  {
+   "from": 666,
+   "to_doc": "act-2016",
+   "to_section": "11",
+   "words": "Section 11"
+  },
+  {
+   "from": 666,
+   "to_doc": "act-2016",
+   "to_section": "12",
+   "words": "section 12"
+  },
+  {
+   "from": 666,
+   "to_doc": "act-2016",
+   "to_section": "13",
+   "words": "Section 13 "
+  },
+  {
+   "from": 667,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 667,
+   "to_doc": "rules-2017",
+   "to_section": "19",
+   "words": "rule 19 "
+  },
+  {
+   "from": 667,
+   "to_doc": "act-2016",
+   "to_section": "40",
+   "words": "Section 40 "
+  },
+  {
+   "from": 668,
+   "to_doc": "act-2016",
+   "to_section": "25",
+   "words": "Section 25 "
+  },
+  {
+   "from": 668,
+   "to_doc": "act-2016",
+   "to_section": "11",
+   "words": "Section 11 "
+  },
+  {
+   "from": 668,
+   "to_doc": "act-2016",
+   "to_section": "5(2)",
+   "words": "sub-section (2) of Section 5"
+  },
+  {
+   "from": 668,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "sub-section (2) of Section 4 "
+  },
+  {
+   "from": 668,
+   "to_doc": "rules-2017",
+   "to_section": "3(2)",
+   "words": "sub-rule (2) of Rule 3 "
+  },
+  {
+   "from": 668,
+   "to_doc": "rules-2017",
+   "to_section": "3(1)",
+   "words": "sub-rule (1) of Rule 3 "
+  },
+  {
+   "from": 668,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 668,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "sub-rule 2 of Rule 9 "
+  },
+  {
+   "from": 669,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 670,
+   "to_doc": "act-2016",
+   "to_section": "25",
+   "words": "Section 25 "
+  },
+  {
+   "from": 670,
+   "to_doc": "act-2016",
+   "to_section": "2",
+   "words": "Section 2 "
+  },
+  {
+   "from": 670,
+   "to_doc": "rules-2017",
+   "to_section": "2(1)",
+   "words": "sub-rule (1) of Rule 2 "
+  },
+  {
+   "from": 674,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "Section 34 "
+  },
+  {
+   "from": 674,
+   "to_doc": "act-2016",
+   "to_section": "37",
+   "words": "Section 37 "
+  },
+  {
+   "from": 674,
+   "to_doc": "act-2016",
+   "to_section": "25",
+   "words": "Section 25 "
+  },
+  {
+   "from": 674,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "Section 4 (2)"
+  },
+  {
+   "from": 675,
+   "to_doc": "act-2016",
+   "to_section": "13(2)",
+   "words": "Section 13 (2)"
+  },
+  {
+   "from": 675,
+   "to_doc": "rules-2017",
+   "to_section": "10(1)",
+   "words": "Rule 10 (1)"
+  },
+  {
+   "from": 675,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  },
+  {
+   "from": 676,
+   "to_doc": "rules-2017",
+   "to_section": "6",
+   "words": "Rule 6 "
+  },
+  {
+   "from": 676,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  },
+  {
+   "from": 676,
+   "to_doc": "act-2016",
+   "to_section": "11(4)",
+   "words": "Section 11 (4)"
+  },
+  {
+   "from": 676,
+   "to_doc": "rules-2017",
+   "to_section": "9(1)",
+   "words": "Rule 9 (1)"
+  },
+  {
+   "from": 677,
+   "to_doc": "act-2016",
+   "to_section": "17",
+   "words": "Section 17 "
+  },
+  {
+   "from": 677,
+   "to_doc": "rules-2017",
+   "to_section": "9(2)",
+   "words": "Rule 9 (2)"
+  },
+  {
+   "from": 677,
+   "to_doc": "act-2016",
+   "to_section": "14(3)",
+   "words": "Section 14 (3)"
+  },
+  {
+   "from": 678,
+   "to_doc": "rules-2017",
+   "to_section": "10(1)",
+   "words": "Rule 10 (1)"
+  },
+  {
+   "from": 679,
+   "to_doc": "rules-2017",
+   "to_section": "10(1)",
+   "words": "Rule 10 (1)"
+  },
+  {
+   "from": 680,
+   "to_doc": "circular-36-2021",
+   "to_section": "",
+   "words": "Circular No. 36/2021"
+  },
+  {
+   "from": 681,
+   "to_doc": "order-38-2022",
+   "to_section": "",
+   "words": "Order No. 38/2022"
+  },
+  {
+   "from": 681,
+   "to_doc": "circular-36-2021",
+   "to_section": "",
+   "words": "Circular bearing No. 36/2021"
+  },
+  {
+   "from": 683,
+   "to_doc": "act-2016",
+   "to_section": "34",
+   "words": "Section 34 "
+  },
+  {
+   "from": 683,
+   "to_doc": "act-2016",
+   "to_section": "37",
+   "words": "Section 37 "
+  },
+  {
+   "from": 683,
+   "to_doc": "act-2016",
+   "to_section": "25",
+   "words": "Section 25 "
+  },
+  {
+   "from": 683,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "Section 4 (2)"
+  },
+  {
+   "from": 684,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "Section 4 (2)"
+  },
+  {
+   "from": 684,
+   "to_doc": "act-2016",
+   "to_section": "13(2)",
+   "words": "Section 13 (2)"
+  },
+  {
+   "from": 684,
+   "to_doc": "act-2016",
+   "to_section": "13(1)",
+   "words": "Section 13 (1)"
+  },
+  {
+   "from": 685,
+   "to_doc": "order-38-2022",
+   "to_section": "",
+   "words": "Order No. 38/2022"
+  },
+  {
+   "from": 685,
+   "to_doc": "act-2016",
+   "to_section": "14(2)",
+   "words": "Section 14(2)"
+  },
+  {
+   "from": 685,
+   "to_doc": "rules-2017",
+   "to_section": "10",
+   "words": "Rule 10 "
+  },
+  {
+   "from": 688,
+   "to_doc": "order-54-2024",
+   "to_section": "",
+   "words": "Order No. 54/2024"
+  },
+  {
+   "from": 688,
+   "to_doc": "order-38-2022",
+   "to_section": "",
+   "words": "Order No. 38/2022"
+  },
+  {
+   "from": 688,
+   "to_doc": "order-57-2024",
+   "to_section": "",
+   "words": "Order No. 57/2024"
+  },
+  {
+   "from": 688,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "Sub-section 2 of Section 4 "
+  },
+  {
+   "from": 688,
+   "to_doc": "act-2016",
+   "to_section": "13(2)",
+   "words": "Sub-section 2 of Section 13 "
+  },
+  {
+   "from": 689,
+   "to_doc": "rules-2017",
+   "to_section": "10",
+   "words": "Rule 10 "
+  },
+  {
+   "from": 690,
+   "to_doc": "rules-2017",
+   "to_section": "10(1)",
+   "words": "rule 10(1)"
+  },
+  {
+   "from": 695,
+   "to_doc": "act-2016",
+   "to_section": "13",
+   "words": "section 13 "
+  },
+  {
+   "from": 746,
+   "to_doc": "act-2016",
+   "to_section": "3(2)",
+   "words": "sub-section (2) of section 3 "
+  },
+  {
+   "from": 747,
+   "to_doc": "act-2016",
+   "to_section": "3(2)",
+   "words": "Section 3 (2)"
+  },
+  {
+   "from": 748,
+   "to_doc": "order-54-2024",
+   "to_section": "",
+   "words": "Order No. 54/2024"
+  },
+  {
+   "from": 748,
+   "to_doc": "order-57-2024",
+   "to_section": "",
+   "words": "Order No. 57/2024"
+  },
+  {
+   "from": 748,
+   "to_doc": "order-60-2024",
+   "to_section": "",
+   "words": "Order No. 60/2024"
+  },
+  {
+   "from": 748,
+   "to_doc": "act-2016",
+   "to_section": "4(2)",
+   "words": "Section 4 (2)"
+  },
+  {
+   "from": 841,
+   "to_doc": "act-2016",
+   "to_section": "6",
+   "words": "Section 6 "
+  }
+ ]
+}

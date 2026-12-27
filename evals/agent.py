@@ -5,10 +5,15 @@ line for the part that is missing, or none. Code sets the limits: at most four s
 twice, and never more clauses than the first search gave. app/checked.py then writes the answer.
 """
 
+from pathlib import Path
+
 from app.answer import messages
 from app.answer_form import schema
-from app.checked import ask, checked_answer, mix, prompt, same_line
+from app.checked import ask, checked_answer, mix, same_line
 
+# The prompt moves to app/prompts only if the loop wins.
+PLAN = Path(__file__).parent / "prompts" / "plan.txt"
+VERSION, RULES = PLAN.read_text(encoding="utf-8").split("\n", 1)
 MOST_SEARCHES = 4
 # With at most five kept, a new search always finds room among the eight clauses.
 MOST_KEPT = 5
@@ -29,7 +34,7 @@ def collect(question, search):
     clauses, tried, steps = search(question), [question], []
     room = len(clauses)
     while clauses and len(tried) < MOST_SEARCHES:
-        talk = messages(question, clauses, prompt("plan")[1])
+        talk = messages(question, clauses, RULES)
         plan = ask(talk, plan_form(len(clauses)), steps)[1]
         # A cut-off plan leaves the clauses as they are. The step is saved with the reply None.
         if plan is None:

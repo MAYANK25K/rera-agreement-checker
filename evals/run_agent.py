@@ -11,10 +11,10 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Lock
 
 from app import llm
-from app.agent import agent_answer
 from app.ask import RERANK_URL, searcher
 from app.checked import checked_answer, prompt
 from app.db import connect
+from evals.agent import VERSION, agent_answer
 from evals.check_labels import read_rows
 from evals.compare_questions import TOKENS
 from evals.compare_rerank import RESULTS, read_json, write_json
@@ -22,7 +22,7 @@ from evals.run import EVALS, documents, git, totals
 from evals.run_f import saved_row
 
 GROUP = "two documents"
-PROMPTS = ("answer", "proof", "quote_again", "search_again", "plan")
+PROMPTS = ("answer", "proof", "quote_again", "search_again")
 
 
 def questions(small=None):
@@ -41,7 +41,7 @@ def setup(way, workers):
         "commit": git("rev-parse", "--short", "HEAD"),
         "changed_files": git("status", "--porcelain", "app", "evals").splitlines(),
         "model": llm.model_name(),
-        "prompt": [prompt(name)[0] for name in PROMPTS],
+        "prompt": [prompt(name)[0] for name in PROMPTS] + [VERSION],
         "workers": workers,
     }
 

@@ -1,0 +1,73 @@
+{
+ "questions": 98,
+ "today": 50,
+ "luck_best": 5,
+ "ways": {
+  "out": {
+   "reached": 51,
+   "reached_in_pool": 73,
+   "median_tokens": 1931.0,
+   "gap": [
+    -0.04081632653061224,
+    0.061224489795918366
+   ],
+   "won": [
+    "q-005",
+    "q-047",
+    "q-065",
+    "q-099"
+   ],
+   "lost": [
+    "q-061",
+    "q-068",
+    "q-098"
+   ],
+   "net_by_group": {
+    "exact number": 1,
+    "normal words": 0,
+    "hinglish": 1,
+    "two documents": -1,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  },
+  "both": {
+   "reached": 49,
+   "reached_in_pool": 73,
+   "median_tokens": 2209.5,
+   "gap": [
+    -0.07142857142857142,
+    0.05102040816326531
+   ],
+   "won": [
+    "q-005",
+    "q-047",
+    "q-065",
+    "q-099"
+   ],
+   "lost": [
+    "q-026",
+    "q-059",
+    "q-061",
+    "q-068",
+    "q-098"
+   ],
+   "net_by_group": {
+    "exact number": 1,
+    "normal words": -1,
+    "hinglish": 1,
+    "two documents": -2,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  }
+ },
+ "pool": {
+  "whole_label_in_the_50": 72,
+  "whole_label_in_the_longer_list": 75,
+  "most_questions_it_can_win": 3,
+  "pairs_without_a_score": 1501
+ }
+}

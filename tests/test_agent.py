@@ -8,7 +8,8 @@ import json
 
 import pytest
 
-from app import agent, checked
+from app import checked
+from evals import agent
 
 
 def clause(n):
