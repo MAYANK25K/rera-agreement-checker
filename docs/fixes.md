@@ -302,3 +302,10 @@ Why:           the run was ended from outside, before the sample was done; it sa
 What I changed: `evals/ragas_compare.py` now counts the drawn answers that Ragas reached and names the groups without a score, and the README says it (test first). `evals/ragas_why.py` saves each answer as soon as it is done and keeps a broken step by its name (test first). The run was not continued: the graphics card was planned for other work. `uv run --group ragas python -m evals.ragas_run 1 sample` continues it, because scores already saved are skipped
 Before, after: the README said "a fixed sample" and nothing of the cut. Now it names 18 of 32 and the three groups
 Decision:      kept as a cut-off sample, said plainly
+
+## 44. Removing the limit for "not found" also added confident wrong answers
+What I saw:    with a likely range for both counts, C without the limit against C has +8 right answers (1.8 to 12.7 points) and +4 confident and wrong answers (0.9 to 7.3 points). Both are more than luck. It is the only gap in confident wrong answers that is (`evals/results/phase-8-ranges.json`)
+Why:           counted by script on the two files: only the 22 questions that the limit had stopped got new answers. Among them, confident wrong answers went from 0 to 3, while refusals fell from 22 to 9. The fourth is in the 88 unchanged answers (29 to 30): the judge changed its verdict on the same text, as it did once in 97 in the noise test. Phase 5 (fix 26) looked only at right answers, and the README printed "more than luck" only for them
+What I changed: the README lines that compare versions now give the range and "more than luck" or "not proven" for confident wrong answers too (`gap` in `evals/phase_8_tables.py`, test first). Nothing in the app
+Before, after: the line said "+4 confident and wrong", without a range. Now it says that this rise is more than luck
+Decision:      the limit stays removed for now: phase 8 changes no version. The trade (more right answers, more confident wrong ones) goes to the accuracy round after phase 11

@@ -70,6 +70,12 @@ def cell(share):
     return f"{share['count']} ({low} to {high})"
 
 
+def gap(c, key, words):
+    low, high = c[f"{key}_range"]
+    proven = "more than luck" if c[f"{key}_proven"] else "not proven"
+    return f"{c[f'{key}_gap']:+d} {words} ({low} to {high} points, {proven})"
+
+
 def range_lines(r):
     lines = ["| Version | " + " | ".join(TITLES[m] for m in MEASURES) + " |"]
     lines.append("|---|" + "---|" * len(MEASURES))
@@ -79,12 +85,9 @@ def range_lines(r):
     lines.append("")
     for pair, c in r["compared"].items():
         old, new = (VERSIONS[n] for n in pair.split(" -> "))
-        low, high = c["right_range"]
-        proven = "more than luck" if c["right_proven"] else "not proven"
-        lines.append(
-            f"- {new} against {old}: {c['right_gap']:+d} right answers ({low} to {high} points, "
-            f"{proven}), {c['confident_and_wrong_gap']:+d} confident and wrong."
-        )
+        right = gap(c, "right", "right answers")
+        wrong = gap(c, "confident_and_wrong", "confident and wrong")
+        lines.append(f"- {new} against {old}: {right}, {wrong}.")
     j = r["judge_against_labeller"]
     lines.append(
         f"- Judge against labeller on the same 100 answers: {cell(j['judge'])} against "

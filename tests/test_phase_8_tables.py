@@ -79,6 +79,21 @@ def test_the_why_lines_say_when_the_steps_were_not_made():
     assert p8r.why_lines(None, {}, {}) == ["Not run yet: the inside steps of Ragas were not made."]
 
 
+def test_a_comparison_line_says_for_both_counts_whether_the_gap_is_more_than_luck():
+    share = {"count": "1/2", "range": [0, 1]}
+    version = dict.fromkeys(p8.MEASURES, share) | {"name": "X"}
+    gap = {"right_gap": 8, "right_range": [1.8, 12.7], "right_proven": True}
+    gap |= {"confident_and_wrong_gap": 4, "confident_and_wrong_range": [0.9, 7.3]}
+    gap |= {"confident_and_wrong_proven": True}
+    r = {"versions": dict.fromkeys(p8.VERSIONS, version), "compared": {}}
+    old, new = list(p8.VERSIONS)[:2]
+    r["compared"][f"{old} -> {new}"] = gap
+    r["judge_against_labeller"] = {"judge": share, "labeller": share, "gap_range": [-10, 6]}
+    text = "\n".join(p8.range_lines(r))
+    assert "+8 right answers (1.8 to 12.7 points, more than luck)" in text
+    assert "+4 confident and wrong (0.9 to 7.3 points, more than luck)" in text
+
+
 def test_a_range_cell_shows_the_count_and_the_range():
     assert p8.cell({"count": "76/110", "range": [60.9, 77.3]}) == "76/110 (60.9 to 77.3)"
 

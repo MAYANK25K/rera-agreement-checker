@@ -433,13 +433,13 @@ Judge replies that did not parse, kept apart: 0.
 | Reranker, 8 pieces (phase 5) | 76/110 (60.0 to 77.3) | 32/110 (20.9 to 37.3) | 5/100 (1.0 to 10.0) | 8/10 (50.0 to 100) |
 | Proof and second search (phase 7) | 76/110 (60.0 to 77.3) | 29/110 (18.2 to 34.5) | 7/100 (2.0 to 12.0) | 7/10 (40.0 to 100) |
 
-- B: simple search against A: no search: -7 right answers (-16.4 to 3.6 points, not proven), -2 confident and wrong.
-- C: clause pieces and a limit against B: simple search: +4 right answers (-6.4 to 13.6 points, not proven), -8 confident and wrong.
-- C without the limit against C: clause pieces and a limit: +8 right answers (1.8 to 12.7 points, more than luck), +4 confident and wrong.
-- Reranker, 8 pieces (phase 5) against C without the limit: +18 right answers (6.4 to 26.4 points, more than luck), -1 confident and wrong.
-- Proof and second search (phase 7) against Reranker, 8 pieces (phase 5): +0 right answers (-8.2 to 8.2 points, not proven), -3 confident and wrong.
-- Proof and second search (phase 7) against A: no search: +23 right answers (9.1 to 31.8 points, more than luck), -10 confident and wrong.
-- Proof and second search (phase 7) against B: simple search: +30 right answers (17.3 to 37.3 points, more than luck), -8 confident and wrong.
+- B: simple search against A: no search: -7 right answers (-16.4 to 3.6 points, not proven), -2 confident and wrong (-12.7 to 9.1 points, not proven).
+- C: clause pieces and a limit against B: simple search: +4 right answers (-6.4 to 13.6 points, not proven), -8 confident and wrong (-16.4 to 0.9 points, not proven).
+- C without the limit against C: clause pieces and a limit: +8 right answers (1.8 to 12.7 points, more than luck), +4 confident and wrong (0.9 to 7.3 points, more than luck).
+- Reranker, 8 pieces (phase 5) against C without the limit: +18 right answers (6.4 to 26.4 points, more than luck), -1 confident and wrong (-10.9 to 9.1 points, not proven).
+- Proof and second search (phase 7) against Reranker, 8 pieces (phase 5): +0 right answers (-8.2 to 8.2 points, not proven), -3 confident and wrong (-10.9 to 5.5 points, not proven).
+- Proof and second search (phase 7) against A: no search: +23 right answers (9.1 to 31.8 points, more than luck), -10 confident and wrong (-19.1 to 0.9 points, not proven).
+- Proof and second search (phase 7) against B: simple search: +30 right answers (17.3 to 37.3 points, more than luck), -8 confident and wrong (-16.4 to 1.8 points, not proven).
 - Judge against labeller on the same 100 answers: 69/100 (60.0 to 78.0) against 71/100 (62.0 to 80.0), gap -10.0 to 6.0 points.
 
 **Ragas on the same answers**
@@ -513,6 +513,8 @@ Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
   not reach the model (see the table). With 55 questions the gap is not proven to be more than luck.
 - The score gate reads saved files. It cannot tell whether an answer file was really made by the code that its
   fingerprint names; it trusts whoever made the run.
+- Removing the limit for "not found" in phase 5 gave more right answers and also more confident wrong ones, and both
+  gaps are more than luck (see the likely ranges). Phase 5 looked only at the right answers.
 - Ragas scored only a part of its fixed sample before the run was cut off, so three groups have no Ragas score, and
   some of its scores broke on cut-off replies (see the table). The reasons were read on a few answers chosen by hand.
   Its scores are not used for any decision.
