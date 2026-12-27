@@ -142,6 +142,19 @@ def test_long_passages_never_fill_the_room_of_the_model():
     assert (about, more) == ([], [other])
 
 
+def test_model_sees_the_other_rules_of_the_clause(model):
+    # With one rule alone it called the notice of 15 days an addition, and so "differs".
+    asked = model("not sure")
+    rows("at his\nown option", "if he so wishes")
+    assert "15 days of written notice" in asked[0][0]["content"]
+
+
+def test_matches_may_not_rest_on_the_sentence_of_another_rule(model):
+    asked = model("matches", quote="Promoter shall give notice of fifteen days in writing")
+    assert rows("at his\nown option", "if he so wishes")["missed payments"]["label"] == "not sure"
+    assert "about another rule" in asked[1][-1]["content"]
+
+
 def test_official_wording_comes_from_sentences_that_code_calls_fine():
     parts = check.PARTS
     assert "workmanship" in model_limits.official_words(parts["defects"][0])
