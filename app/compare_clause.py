@@ -14,6 +14,11 @@ from app.law_words import is_about, is_hinglish, new_words
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
 NEVER = r"(?!)"
+# "No claim for defects is allowed" cancels a rule without naming its number.
+CANCEL = (
+    r"notwithstanding|\bno (?:claim|right|liabilit|dut|notice)|\bwaive|\bgives? up\b|\bgiven up\b"
+    r"|not (?:be )?(?:liable|responsible|bound|entitled|required)|without (?:any )?notice"
+)
 # Doubts about a number stay with code. app/read_clause.py does not ask the model about them.
 NOT_READ = "A number could not be read."
 MANY = "It has more than one amount, or the units cannot be compared exactly."
@@ -35,9 +40,8 @@ def judge_amount(text, part):
     if has(UNREAD, text):
         return "not sure", NOT_READ
     if not results:
-        # "Notwithstanding clause 7.4 ..." can cancel a rule without naming its number.
         doubt = "not sure", "It may cancel the rule in another clause."
-        return doubt if has("notwithstanding", text) else None
+        return doubt if has(CANCEL, text) else None
     if results != {"right"}:
         return "not sure", MANY
     value, unit = found[0]

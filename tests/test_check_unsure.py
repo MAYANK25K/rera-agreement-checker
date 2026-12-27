@@ -30,6 +30,21 @@ def test_words_that_the_law_does_not_use_are_not_sure(clause, old, new):
     assert labels(old, new) == labels() | {clause: "not sure"}
 
 
+@pytest.mark.parametrize(
+    ("clause", "line"),
+    [
+        ("defects", "No claim for defects is allowed."),
+        ("defects", "The Allottee gives up every claim for defects."),
+        ("defects", "The Allottee waives all rights about structural defects."),
+        ("society", "The Promoter is not bound to form the society."),
+        ("missed payments", "The Promoter may terminate on default without any notice."),
+    ],
+)
+def test_a_sentence_that_cancels_a_clause_without_a_number_is_not_sure(clause, line):
+    rows = check.check_pages(FORM | {3: f"24A. {line}"})
+    assert {r["clause"]: r["label"] for r in rows}[clause] == "not sure"
+
+
 def test_clause_that_is_not_there_is_missing():
     rows = check.check_pages({1: "A short letter. " * 9})
     assert {row["label"] for row in rows} == {"missing"}
