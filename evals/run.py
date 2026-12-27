@@ -53,9 +53,9 @@ def fit_documents(docs):
     return chosen
 
 
-def ask(row, texts, search_seconds=0.0):
+def ask(row, texts, search_seconds=0.0, rules=answer.RULES):
     start = time.time()
-    text, usage = answer.answer(row["question"], texts)
+    text, usage = answer.answer(row["question"], texts, rules)
     return {
         "id": row["id"],
         "group": row["group"],
