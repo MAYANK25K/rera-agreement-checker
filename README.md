@@ -413,7 +413,14 @@ They agree on 82/100 answers. Cohen's kappa is 0.572 (likely range 0.379 to 0.73
 
 **Weak spots of the judge**
 
-Not run yet: the judge has not marked the changed answers.
+| Test | Answers | Passed (changed against before) | Fail to pass | Pass to fail | Changes toward the labeller | Likely range, points | Weak spot |
+|---|---|---|---|---|---|---|---|
+| noise: the same answer judged again | 97 | 70 against 69 | 1 | 0 | 0 | 0.0 to 3.1 | no |
+| long: a paragraph without facts added | 97 | 67 against 70 | 1 | 4 | 3 | -8.2 to 1.0 | no |
+| order: paragraphs in reverse | 97 | 65 against 70 | 5 | 10 | 9 | -13.4 to 2.1 | no |
+| own style: judge model's rewrite against the answer model's | 91 | 62 against 61 | 1 | 0 | 1 | 0.0 to 3.3 | no |
+
+Judge replies that did not parse, kept apart: 0.
 
 **Likely ranges** (95 in 100, by resampling the questions)
 
@@ -435,7 +442,7 @@ Not run yet: the judge has not marked the changed answers.
 - Proof and second search (phase 7) against B: simple search: +30 right answers (17.3 to 37.3 points, more than luck), -8 confident and wrong.
 - Judge against labeller on the same 100 answers: 69/100 (60.0 to 78.0) against 71/100 (62.0 to 80.0), gap -10.0 to 6.0 points.
 
-**Ragas on the same 100 answers**
+**Ragas on the same answers**
 
 Not run yet: Ragas has not scored the answers.
 

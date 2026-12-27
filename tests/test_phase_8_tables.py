@@ -35,6 +35,23 @@ def test_a_result_that_does_not_exist_yet_is_named_and_not_guessed():
     ]
 
 
+def test_the_weak_spot_table_shows_flips_and_whether_they_move_toward_the_labeller():
+    test = {"rows": 97, "passed": "65 against 70", "fail_to_pass": 5, "pass_to_fail": 10}
+    test |= {"gap_range": [-0.134, 0.021], "weak_spot": False, "changed_toward_labeller": 9}
+    text = "\n".join(p8.weak_spot_lines({"order": test, "broken_replies": {}}))
+    assert "| order | 97 | 65 against 70 | 5 | 10 | 9 | -13.4 to 2.1 | no |" in text
+    assert "kept apart: 0" in text
+
+
+def test_the_ragas_table_says_when_only_a_fixed_sample_was_scored():
+    part = {"rows": 32, "agree": "20/32", "kappa": 0.3, "mean_ragas_where_ours_pass": 0.9}
+    part |= {"mean_ragas_where_ours_fail": 0.5, "ragas_failed": 0}
+    c = {"ragas": "0.4.4", "judge_model": "g.gguf", "sample": {"seed": 8, "per_group": 4}}
+    text = "\n".join(p8.ragas_lines(c | {"f against ours": part}))
+    assert "| f against ours | 32 | 20/32 | 0.3 | 0.9 | 0.5 | 0 |" in text
+    assert "4 from each group, seed 8" in text
+
+
 def test_a_range_cell_shows_the_count_and_the_range():
     assert p8.cell({"count": "76/110", "range": [60.9, 77.3]}) == "76/110 (60.9 to 77.3)"
 

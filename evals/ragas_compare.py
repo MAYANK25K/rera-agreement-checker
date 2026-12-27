@@ -1,4 +1,4 @@
-"""Sets the Ragas scores beside our own marks on the same 100 answers, and names where they differ.
+"""Sets the Ragas scores beside our own marks on the same answers, and names where they differ.
 
 Run by hand after evals/ragas_run.py: uv run python -m evals.ragas_compare. No model. A Ragas score of
 1.0 counts as a pass, the same bar as ours (every fact, every claim). The mean scores need no bar.
@@ -68,11 +68,17 @@ def our_marks(saved):
     }
 
 
+def scored_ids(scores):
+    """The fixed sample when there is one, so rows scored in a trial do not slip in."""
+    return (scores.get("sample") or {}).get("ids") or list(scores["rows"])
+
+
 def main():
     scores, marks = read_json(OUT), our_marks(read_json(RESULTS / ANSWERS))
     result = {"ragas": scores["ragas"], "judge_model": scores["model"]}
+    result["sample"] = {k: v for k, v in (scores.get("sample") or {}).items() if k != "ids"}
     for metric, title, ours in PAIRS:
-        got = {i: r["scores"].get(metric, {}) for i, r in scores["rows"].items()}
+        got = {i: scores["rows"][i]["scores"].get(metric, {}) for i in scored_ids(scores)}
         rows = {i: {"ours": marks[ours].get(i), "value": g.get("value")} for i, g in got.items()}
         failed = sum(g.get("error") is not None for g in got.values())
         result[f"{metric} against {title}"] = side_by_side(rows) | {"ragas_failed": failed}

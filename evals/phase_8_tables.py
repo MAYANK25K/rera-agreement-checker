@@ -51,12 +51,13 @@ def weak_spot_lines(w):
     if not w:
         return ["Not run yet: the judge has not marked the changed answers."]
     lines = ["| Test | Answers | Passed (changed against before) | Fail to pass | Pass to fail |"]
-    lines[0] += " Likely range, points | Weak spot |"
-    lines.append("|---|---|---|---|---|---|---|")
+    lines[0] += " Changes toward the labeller | Likely range, points | Weak spot |"
+    lines.append("|---|---|---|---|---|---|---|---|")
+    keys = ("rows", "passed", "fail_to_pass", "pass_to_fail", "changed_toward_labeller")
     for name, s in w.items():
         if name != "broken_replies":
             low, high = (round(x * 100, 1) for x in s["gap_range"])
-            cells = [s[k] for k in ("rows", "passed", "fail_to_pass", "pass_to_fail")]
+            cells = [s[k] for k in keys]
             cells += [f"{low} to {high}", "yes" if s["weak_spot"] else "no"]
             lines.append(f"| {name} | " + " | ".join(map(str, cells)) + " |")
     broken = w.get("broken_replies") or {}
@@ -98,11 +99,16 @@ def ragas_lines(c):
     lines[0] += " Mean Ragas, ours fail | Ragas failed |"
     lines.append("|---|---|---|---|---|---|---|")
     for name, s in c.items():
-        if isinstance(s, dict):
+        if isinstance(s, dict) and name != "sample":
             cells = [s["rows"], s["agree"], s["kappa"], s["mean_ragas_where_ours_pass"]]
             cells += [s["mean_ragas_where_ours_fail"], s["ragas_failed"]]
             lines.append(f"| {name} | " + " | ".join(map(str, cells)) + " |")
     note = f"Ragas {c['ragas']}, judge model {c['judge_model']}, a 1.0 counts as a pass."
+    if c.get("sample"):
+        note += (
+            f" A fixed sample of the marked answers, {c['sample']['per_group']} from each group, "
+            f"seed {c['sample']['seed']}: all of them would take too long on one server slot."
+        )
     return lines + ["", note]
 
 
@@ -132,7 +138,7 @@ def phase_8_numbers():
         weak_spot_lines(load("phase-8-judge-test-scores.json")),
         ["", "**Likely ranges** (95 in 100, by resampling the questions)", ""],
         range_lines(ranges),
-        ["", "**Ragas on the same 100 answers**", ""],
+        ["", "**Ragas on the same answers**", ""],
         ragas_lines(load("phase-8-ragas-compare.json")),
         ["", "**Hidden set, first use** (the phase 7 version, once)", ""],
         hidden_lines(load("phase-8-hidden.json"), daily, ranges["hidden_against_daily"]),

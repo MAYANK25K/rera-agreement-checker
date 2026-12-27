@@ -7,6 +7,7 @@ import math
 import os
 
 from evals import ragas_run as rr
+from evals import ragas_setup as rs
 
 ROW = {
     "question": "Q?",
@@ -17,7 +18,7 @@ ROW = {
 
 
 def test_every_outside_channel_is_off_once_the_file_is_imported():
-    for name, value in rr.QUIET.items():
+    for name, value in rs.QUIET.items():
         assert os.environ[name] == value
     assert os.environ["RAGAS_DO_NOT_TRACK"] == "true"
 
@@ -56,6 +57,20 @@ def test_a_score_is_kept_and_a_failed_or_empty_one_is_kept_apart():
     failed = rr.score_one(Metric(error=ValueError("bad json")), "faithfulness", ROW)
     assert failed == {"value": None, "error": "ValueError"}
     assert rr.score_one(Metric(math.nan), "faithfulness", ROW) == {"value": None, "error": "nan"}
+
+
+def test_the_sample_takes_the_same_rows_from_every_group_each_time():
+    rows = {f"q-{n}": {"group": g} for n, g in enumerate("aaaaabbbbbcc")}
+    first = rr.sample(rows, 2, seed=8)
+    assert first == rr.sample(rows, 2, seed=8)
+    assert sorted(rows[i]["group"] for i in first) == ["a", "a", "b", "b", "c", "c"]
+
+
+def test_the_sample_mode_saves_its_seed_and_ids_in_the_results():
+    state = {"rows": {f"q-{n}": {"group": g} for n, g in enumerate("aabb")}}
+    chosen = rr.chosen_ids(state, {}, None, "sample")
+    assert state["sample"]["ids"] == chosen and state["sample"]["seed"] == rr.SEED
+    assert len(chosen) == 4
 
 
 def test_rows_are_the_marked_answers_with_the_text_of_the_pieces_they_got():

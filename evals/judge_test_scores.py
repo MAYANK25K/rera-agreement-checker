@@ -39,6 +39,10 @@ def change(rows, new, old):
         "weak_spot": not low <= 0 <= high,
         # Answers the labeller failed that the judge passed in the new text.
         "let_through": sum(mark(r, new) and not r["labeller"] for r in both),
+        # Does a change make the judge better or only less steady? Flips that now match the labeller.
+        "changed_toward_labeller": sum(
+            mark(r, new) != mark(r, old) and mark(r, new) == r["labeller"] for r in both
+        ),
     }
 
 

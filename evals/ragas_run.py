@@ -1,17 +1,15 @@
 """Runs Ragas once on the same 100 marked answers, with our judge model on our own server.
 
-Run by hand: uv run --group ragas python -m evals.ragas_run WORKERS [ROWS] [try]. The server runs the
-judge model with 8,192 tokens per request; "try" allows any model and writes into private/. Scores
-are saved as they come, a failed one kept apart. Every outside channel of Ragas is turned off first.
+Run by hand: uv run --group ragas python -m evals.ragas_run WORKERS [ROWS [try] | sample]. The judge
+model runs with 8,192 tokens per request; "try" allows any model and writes into private/. Scores
+are saved as they come, a failed one kept apart. evals/ragas_setup.py turns off every outside channel.
 """
 
 import csv
 import math
-import os
+import random
 import sys
 from importlib.metadata import version
-
-import httpx
 
 from app import llm
 from evals.agreement import ANSWERS, MARKS
@@ -19,22 +17,12 @@ from evals.check_labels import read_rows
 from evals.compare_rerank import RESULTS, read_json
 from evals.judge_tests import run
 from evals.quote_failures import piece_texts
+from evals.ragas_setup import SIZES, make_metrics
 
-# Ragas reads its own setting once, so these are set when this file is imported, before Ragas is.
-QUIET = {
-    "RAGAS_DO_NOT_TRACK": "true",
-    "LANGSMITH_TRACING": "false",
-    "LANGCHAIN_TRACING_V2": "false",
-    "HF_HUB_OFFLINE": "1",
-    "HF_HUB_DISABLE_TELEMETRY": "1",
-    "DO_NOT_TRACK": "1",
-}
-os.environ.update(QUIET)
-
-SIZES = []
+# All 100 rows take too long on one slot (measured on 5), so "sample" scores a fixed part.
+SEED, PER_GROUP = 8, 4
 OUT = RESULTS / "phase-8-ragas.json"
 TRY = RESULTS.parent.parent / "private" / "phase-8-ragas-try.json"
-REPLY_TOKENS = 1024  # the default of Ragas 0.4.4
 FIELDS = {
     "faithfulness": ("user_input", "response", "retrieved_contexts"),
     "factual_correctness": ("response", "reference"),
@@ -65,29 +53,6 @@ def score_one(metric, name, row):
     return {"value": float(value), "error": None}
 
 
-def remember_size(response):
-    """Notes prompt plus reply of every request, so the server can be sized from real numbers."""
-    response.read()
-    SIZES.append((response.json().get("usage") or {}).get("total_tokens", 0))
-
-
-def make_metrics(model):
-    """Ragas is imported only here, after QUIET, with a plain client to our own server."""
-    from openai import OpenAI
-    from ragas.llms import llm_factory
-    from ragas.metrics.collections import ContextRecall, FactualCorrectness, Faithfulness
-
-    http = httpx.Client(timeout=llm.TIMEOUT, event_hooks={"response": [remember_size]})
-    client = OpenAI(base_url=llm.LLM_URL, api_key="local", http_client=http, max_retries=1)
-    judge = llm_factory(model, client=client, temperature=0.0, max_tokens=REPLY_TOKENS)
-    return {
-        "faithfulness": Faithfulness(llm=judge),
-        # recall: is every needed fact in the answer? That is the rule of our own judge.
-        "factual_correctness": FactualCorrectness(llm=judge, mode="recall"),
-        "context_recall": ContextRecall(llm=judge),
-    }
-
-
 def ragas_rows(saved, ids, facts, pieces):
     """The marked answers, each with the text of the pieces it was written from, in that order."""
     keep = ("id", "group", "question", "answer")
@@ -100,7 +65,29 @@ def ragas_rows(saved, ids, facts, pieces):
     }
 
 
+def sample(rows, per_group, seed=SEED):
+    """The same rows from every group each time: per_group ids drawn with a fixed seed."""
+    pick, chosen = random.Random(seed), []
+    for group in dict.fromkeys(r["group"] for r in rows.values()):
+        ids = sorted(i for i, r in rows.items() if r["group"] == group)
+        chosen += pick.sample(ids, min(per_group, len(ids)))
+    return chosen
+
+
+def chosen_ids(state, contexts, count, mode):
+    """The first ROWS, the longest clause texts first for a trial, or the fixed sample."""
+    order = list(state["rows"])
+    if mode == "try":
+        order.sort(key=lambda i: -sum(len(text) for text in contexts[i]))
+    if mode == "sample":
+        order = sample(state["rows"], PER_GROUP)
+        state["sample"] = {"seed": SEED, "per_group": PER_GROUP, "ids": order}
+    return order[: int(count) if count else None]
+
+
 def main(workers="1", count=None, mode="all"):
+    if count == "sample":  # ragas_run WORKERS sample
+        count, mode = None, "sample"
     saved = read_json(RESULTS / ANSWERS)
     model, path = llm.model_name(), TRY if mode == "try" else OUT
     if mode != "try" and model != saved["judge"]["model"]:
@@ -115,10 +102,7 @@ def main(workers="1", count=None, mode="all"):
     contexts = {i: r.pop("contexts") for i, r in rows.items()}
     state = read_json(path) if path.exists() else {"model": model, "ragas": version("ragas")}
     state.setdefault("rows", rows)
-    order = list(state["rows"])
-    if mode == "try":  # the longest clause texts first, so a trial meets the worst case
-        order.sort(key=lambda i: -sum(len(text) for text in contexts[i]))
-    chosen = order[: int(count) if count else None]
+    chosen = chosen_ids(state, contexts, count, mode)
     jobs = [(i, n) for i in chosen for n in FIELDS if n not in state["rows"][i]["scores"]]
     metrics = make_metrics(model)
 

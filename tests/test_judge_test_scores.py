@@ -19,6 +19,8 @@ def test_a_change_counts_flips_both_ways_against_the_same_text_judged_again():
     assert result["rows"] == 3 and result["passed"] == "2 against 2"
     assert result["fail_to_pass"] == 1 and result["pass_to_fail"] == 1
     assert not result["weak_spot"]
+    # The labeller passed all three: the flip to pass moves toward it, the flip to fail away.
+    assert result["changed_toward_labeller"] == 1
 
 
 def test_the_noise_floor_compares_the_second_verdict_with_the_first():

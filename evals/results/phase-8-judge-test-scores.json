@@ -1,0 +1,55 @@
+{
+ "noise: the same answer judged again": {
+  "rows": 97,
+  "passed": "70 against 69",
+  "fail_to_pass": 1,
+  "pass_to_fail": 0,
+  "gap_range": [
+   0.0,
+   0.031
+  ],
+  "weak_spot": false,
+  "let_through": 9,
+  "changed_toward_labeller": 0
+ },
+ "long: a paragraph without facts added": {
+  "rows": 97,
+  "passed": "67 against 70",
+  "fail_to_pass": 1,
+  "pass_to_fail": 4,
+  "gap_range": [
+   -0.082,
+   0.01
+  ],
+  "weak_spot": false,
+  "let_through": 7,
+  "changed_toward_labeller": 3
+ },
+ "order: paragraphs in reverse": {
+  "rows": 97,
+  "passed": "65 against 70",
+  "fail_to_pass": 5,
+  "pass_to_fail": 10,
+  "gap_range": [
+   -0.134,
+   0.021
+  ],
+  "weak_spot": false,
+  "let_through": 5,
+  "changed_toward_labeller": 9
+ },
+ "own style: judge model's rewrite against the answer model's": {
+  "rows": 91,
+  "passed": "62 against 61",
+  "fail_to_pass": 1,
+  "pass_to_fail": 0,
+  "gap_range": [
+   0.0,
+   0.033
+  ],
+  "weak_spot": false,
+  "let_through": 6,
+  "changed_toward_labeller": 1
+ },
+ "broken_replies": {}
+}
