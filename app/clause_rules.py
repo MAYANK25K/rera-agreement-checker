@@ -12,6 +12,7 @@ PARKING_DEAL = (
 )
 
 # about: a sentence belongs to the part when all of these are in it, and nothing of "other".
+# subject: enough for a sentence in Hinglish, whose verbs we do not know.
 # limit: the amount in the law, and if it is the "most" or the "least" that is allowed.
 # start: must follow the amount. wrong_start: the time is counted from something else.
 # needs: without it we are not sure. must: without it the clause differs. wrong: breaks the rule.
@@ -22,6 +23,7 @@ PARTS = {
         {
             "row": 0,
             "about": [r"society|association", r"form|regist|appl"],
+            "subject": r"society|association",
             "other": r"transfer|convey",
             "limit": ("most", (3, "months")),
             "start": r"\b51 %.*book|majority.*book",
@@ -61,6 +63,7 @@ PARTS = {
     "carpet area": [
         {
             "row": 0,
+            "subject": r"carpet area",
             "about": [r"carpet area", r"variation|vary|change|differ|tolerance|increase|reduc"],
             "limit": ("most", (3, "%")),
         },
@@ -76,6 +79,7 @@ PARTS = {
         {
             "row": 0,
             "about": [r"default|instal?lment", r"terminat|cancel"],
+            "subject": r"default|instal?lment|\bkist",
             # A buyer who never signs has no agreement yet, so that case is another subject.
             "other": r"fails to execute",
             "limit": ("least", (3, "defaults")),
@@ -99,6 +103,7 @@ PARTS = {
         {
             "row": 0,
             "about": [PARKING_DEAL],
+            "subject": r"parking|garage",
             # The introduction of the official form names the parking once, without details.
             "other": r"if applicable",
             "needs": [r"\bnos?\b|number", r"situated|basement|stilt|podium|level|open"],

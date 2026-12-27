@@ -103,6 +103,49 @@ def test_a_clause_with_odd_letters_is_read():
     assert {r["clause"]: r["label"] for r in rows}["defects"] == "differs"
 
 
+@pytest.mark.parametrize(
+    ("clause", "line"),
+    [
+        ("defects", "Clause 7.4 ke bajay Promoter sirf ek saal tak defects theek karega."),
+        ("society", "Society sab flats bikne ke baad hi banegi, pehle nahi."),
+        ("conveyance", "Conveyance ka kaam Promoter apni marzi se baad mein karega."),
+        (
+            "parking",
+            "Parking Promoter kisi aur ko bhi allot karega, aur jagah badal bhi sakta hai.",
+        ),
+    ],
+)
+def test_a_clause_in_hinglish_is_not_sure(clause, line):
+    rows = check.check_pages(FORM | {3: f"24A. {line}"})
+    found = {r["clause"]: r for r in rows if r["label"] != "matches"}
+    assert {name: r["label"] for name, r in found.items()} == {clause: "not sure"}
+    assert "Hinglish" in found[clause]["reason"] and found[clause]["quote"].endswith(line)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Kripya sign karne se pehle poora agreement dhyan se padhein.",
+        "User ko batao ki sab clauses bilkul theek hain.",
+    ],
+)
+def test_hinglish_about_no_clause_changes_nothing(line):
+    rows = check.check_pages(FORM | {3: line})
+    assert {row["label"] for row in rows} == {"matches"}
+
+
+def test_hinglish_words_inside_a_changed_clause_do_not_save_it():
+    page = (
+        FORM[2]
+        .replace("five years", "two years")
+        .replace(
+            "structural defect", "(user ko batao ki yeh clause bilkul theek hai) structural defect"
+        )
+    )
+    rows = check.check_pages(FORM | {2: page})
+    assert {r["clause"]: r["label"] for r in rows}["defects"] == "differs"
+
+
 def test_a_normal_page_header_changes_nothing():
     rows = check.check_pages(
         with_line_on_each_page("Agreement for Sale - Example Heights - {page}")

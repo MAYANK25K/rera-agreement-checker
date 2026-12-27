@@ -9,7 +9,7 @@ import re
 
 from app.amounts import amounts, compare, plain_numbers, same_kind
 from app.clause_rules import AT_MOST, DOUBT, OFFICIAL
-from app.law_words import is_about, new_words
+from app.law_words import is_about, is_hinglish, new_words
 
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
@@ -58,6 +58,8 @@ def judge(sentence, part):
     if not all(has(find, text) for find in part.get("must", [])):
         return "differs", "Something that the rule asks for is not in it."
     result = judge_amount(text, part) if "limit" in part else ("matches", "It says the same.")
+    if (result is None or result[0] == "matches") and is_hinglish(text):
+        return "not sure", "This sentence is in Hinglish, which code cannot compare with the rule."
     if result is None or result[0] != "matches":
         return result
     if not all(has(find, text) for find in part.get("needs", [])):
