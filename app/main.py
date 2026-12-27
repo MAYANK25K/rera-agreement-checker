@@ -92,6 +92,11 @@ def refuse(kind):
     if kind == "cannot open":
         message = "We could not open this PDF. It may be damaged or need a password."
         raise HTTPException(422, message)
+    if kind == "no text":
+        message = (
+            "We found no text in this PDF. It may be a scan or a photo, which we cannot read yet."
+        )
+        raise HTTPException(422, message)
     log.error("The check failed: %s", kind)
     message = "Something went wrong on our side. Your file was not kept. Please try again."
     raise HTTPException(500, message)

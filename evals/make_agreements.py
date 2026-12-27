@@ -71,19 +71,24 @@ def add_pages(rows, pages):
             row["page"] = next((n for n, text in pages.items() if wanted in squeeze(text)), "")
 
 
+def agreement_text(plan, name):
+    """Return the official form with the changes of one agreement. evals/make_attacks.py uses it."""
+    form = read_pages(DATA / "text" / "order-60-2024.txt")
+    text = "\n".join(text for n, text in form.items() if n >= FIRST_PAGE).translate(PLAIN)
+    agreement = plan["agreements"][name]
+    base = [] if agreement.get("official_form") else plan["base"]
+    for edit in base + [edit for edit in agreement["edits"] if "new" in edit]:
+        text = apply_edit(text, edit)
+    return text
+
+
 def main(edits_file):
     plan = json.loads(edits_file.read_text(encoding="utf-8"))
-    form = read_pages(DATA / "text" / "order-60-2024.txt")
-    official = "\n".join(text for n, text in form.items() if n >= FIRST_PAGE).translate(PLAIN)
     folder = edits_file.parent / "made"
     folder.mkdir(exist_ok=True)
     all_rows = []
     for name, agreement in plan["agreements"].items():
-        text = official
-        base = [] if agreement.get("official_form") else plan["base"]
-        for edit in base + [edit for edit in agreement["edits"] if "new" in edit]:
-            text = apply_edit(text, edit)
-        write_pdf(folder / f"{name}.pdf", text)
+        write_pdf(folder / f"{name}.pdf", agreement_text(plan, name))
         rows = key_rows(name, agreement["edits"], plan["matches"])
         add_pages(rows, pdf_pages(folder / f"{name}.pdf"))
         all_rows += rows

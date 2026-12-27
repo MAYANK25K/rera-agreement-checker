@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import check_file, main
+from evals.make_attacks import empty_pdf
 
 PDF = Path("evals/agreements/made/made-05.pdf").read_bytes()
 client = TestClient(main.app)
@@ -29,6 +30,12 @@ def test_too_many_pages_are_refused(monkeypatch):
     reply = send()
     assert reply.status_code == 413
     assert "3 pages" in reply.json()["detail"]
+
+
+def test_a_pdf_without_text_is_refused_with_a_clear_message():
+    reply = send(empty_pdf(2))
+    assert reply.status_code == 422
+    assert "no text" in reply.json()["detail"]
 
 
 def test_a_check_that_takes_too_long_is_stopped(monkeypatch):
@@ -83,5 +90,5 @@ def test_an_error_in_the_check_is_passed_on_by_its_kind_only(monkeypatch):
     def fail(data):
         raise ValueError("Flat 12 of a buyer")
 
-    monkeypatch.setattr(check_file, "check_agreement", fail)
+    monkeypatch.setattr(check_file, "check_pages", fail)
     assert check_file.answer(PDF, 100) == {"pages": 18, "error": "ValueError"}

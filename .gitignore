@@ -10,3 +10,6 @@ web/dist/
 # Downloaded documents. data/get_docs.py fetches them from their official page.
 data/docs/
 evals/agreements/docs/
+
+# Attack files. evals/make_attacks.py makes them again from evals/attacks/cases.json.
+evals/attacks/files/

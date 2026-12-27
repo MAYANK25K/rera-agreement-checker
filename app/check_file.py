@@ -12,7 +12,9 @@ from pathlib import Path
 
 import pypdfium2
 
-from app.check import check_agreement
+from app.check import check_pages
+from app.read_pdf import clean
+from data.get_docs import pdf_pages
 
 ROOT = Path(__file__).parent.parent
 
@@ -34,7 +36,10 @@ def answer(data, most_pages):
             pages = len(pdf)
         if pages > most_pages:
             return {"pages": pages, "error": "too many pages"}
-        return {"pages": pages, "clauses": check_agreement(data)}
+        texts = pdf_pages(data)
+        if not any(text.strip() for text in clean(texts).values()):
+            return {"pages": pages, "error": "no text"}
+        return {"pages": pages, "clauses": check_pages(texts)}
     except pypdfium2.PdfiumError:
         return {"pages": pages, "error": "cannot open"}
     except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
