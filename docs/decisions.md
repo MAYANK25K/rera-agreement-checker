@@ -263,3 +263,21 @@ in the table are not comparable: its search runs in Python, the others in the da
 **The PDF is the body of the request, not a form.** A form upload can be written to a temporary file first. This way the file is only in memory, so there is nothing to delete, also when the check fails.
 
 **One check at a time.** The PDF library may not run in two threads at once, so a second check waits for the first.
+
+## Phase 11: attacks, limits and Docker (checked on 27 December 2026)
+
+| Tool | Version | Where checked |
+|---|---|---|
+| Python image | 3.13.18-slim | https://hub.docker.com/_/python |
+| Node.js image | 24.24.0-slim | https://hub.docker.com/_/node |
+| uv in the image | 0.11.25, the version on the laptop. 0.14.0 is out | https://pypi.org/project/uv/ |
+
+**Each check runs in its own process.** A Python thread cannot be stopped from outside, so a time limit on a thread would only hide a check that still runs. A process can be ended. It costs about 0.2 seconds for each check. The PDF goes in through its input, so still nothing is written to the disk.
+
+**One limit for all users, not one for each.** The limit protects the laptop. Behind a tunnel all users can also have the same address.
+
+**A second check is refused, not queued.** A check takes less than a second, so "try again" is enough. This replaces the waiting of phase 9.
+
+**Hiding is the second safety net.** The first rule is that no text goes into the log. `app/hide.py` cannot find a name in free text, in small letters or in Marathi script, and it does not look for addresses.
+
+**The attack files are not in Git.** `evals/attacks/cases.json` is, and `evals/make_attacks.py` makes the files from it.

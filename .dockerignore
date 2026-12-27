@@ -1,0 +1,12 @@
+# Everything stays out of the image except these, so no password, private file or test set gets in.
+*
+!pyproject.toml
+!uv.lock
+!app
+!data
+!web
+data/docs
+web/node_modules
+web/dist
+**/__pycache__
+**/.env*

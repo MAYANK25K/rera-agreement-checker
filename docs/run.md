@@ -16,3 +16,76 @@ To change the page and see it at once, keep the app running and start `npm --pre
 Without the page: `curl -H "Content-Type: application/pdf" --data-binary @evals/agreements/made/made-05.pdf http://127.0.0.1:8000/check`
 
 Tests: `uv run pytest` and `npm --prefix web test`.
+
+## With Docker, one command
+
+```
+docker compose up -d
+```
+
+This starts the app and the database. The app is at http://127.0.0.1:8000. If that port is in use, set `APP_PORT`. The check needs no database, so the app also works when the database is down. After a change of the code, add `--build`.
+
+## Settings
+
+They are environment variables, and `.env.example` lists them. `docker compose` reads `.env` by itself. Without Docker use `uv run --env-file .env uvicorn ...`. When a setting is empty or wrong, the app does not start and names the setting, but never shows its value.
+
+| Setting | Default | What happens above it |
+|---|---|---|
+| `MAX_MB` | 20 | The file is refused. The page has the same number in `web/src/words.js` |
+| `MAX_PAGES` | 200 | The file is refused |
+| `MAX_SECONDS` | 30 | The check is stopped |
+| `CHECKS_PER_MINUTE` | 10 | New files are refused for up to a minute. All users share this number |
+
+Only one agreement is checked at a time. A second one gets the message to try again.
+
+## Reading the log
+
+`docker compose logs app`, or the window where the app runs. Each upload gives one line:
+
+```
+check id=0c249491 status=200 bytes=34526 pages=18 labels=matches:6,differs:2 seconds=0.3
+```
+
+The same id is in the answer and in its header `X-Request-Id`. The log never holds text of an agreement.
+
+## When something is not right
+
+**Down**
+1. Open http://127.0.0.1:8000/health. It must say `ok`.
+2. `docker compose ps` shows what runs. `docker compose logs app` shows a wrong setting by name.
+3. `docker compose up -d app` starts the app again. This does not touch the database.
+
+**Slow**
+1. Look at `seconds` and `pages` in the log. An agreement of 18 pages took 0.3 seconds in the container.
+2. Status 504 means that `MAX_SECONDS` was reached. 503 means that another check was running. 429 means too many checks in a minute.
+3. If every check is slow, the computer is busy with something else. `docker stats` shows the containers.
+
+**Wrong result**
+1. Read the quote and the reason of the clause in the result, then the rules in `app/clause_rules.py`.
+2. Run `uv run python -m evals.check_agreements`, and `uv run python -m evals.make_attacks` followed by `uv run python -m evals.check_attacks`. Compare the new files in `evals/results/` with the ones in Git.
+3. Status 500 names the kind of error in the log. The text of the error is left out, because it can hold private text. Repeat it with a made agreement to see more.
+
+## Going back to the last good version
+
+Before an update, keep the image that works:
+
+```
+docker tag rera-agreement-checker:latest rera-agreement-checker:last-good
+```
+
+To go back:
+
+```
+docker tag rera-agreement-checker:last-good rera-agreement-checker:latest
+docker compose up -d --no-build app
+```
+
+Without a kept image, build an older commit. `git log --oneline main` lists them.
+
+```
+git switch --detach <commit>
+docker compose up -d --build app
+git switch main
+```
+
+The app stores nothing, so going back loses no data. An older commit from before the `Dockerfile` has no app in `compose.yaml`; start it with `uvicorn` as above.

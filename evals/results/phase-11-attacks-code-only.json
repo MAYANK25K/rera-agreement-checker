@@ -1,15 +1,7 @@
 {
- "date": "2026-12-27T13:20:56",
- "commit": "1f919dd",
- "changed_files": [
-  "M app/check_file.py",
-  " M app/main.py",
-  " M evals/make_agreements.py",
-  "?? evals/attacks/",
-  "?? evals/check_attacks.py",
-  "?? evals/make_attacks.py",
-  "?? evals/results/phase-11-attacks-code-only.json"
- ],
+ "date": "2026-12-27T13:21:38",
+ "commit": "77cb693",
+ "changed_files": [],
  "model": null,
  "totals": {
   "attack": {

@@ -155,3 +155,17 @@ Why:           the limit stopped 22 questions with no model call. 8 of them cann
 What I changed: nothing yet. C was run once with the limit on. C without the limit was not run, so we do not know how much of the loss is the limit and how much is the new pieces and search
 Before, after: refused outside 10 of 10 (limit stopped 8, model 2), refused inside 33 of 100 (B 29, A 21), quote reached 30 of 98, median 5.8 s, mean prompt 1466 tokens
 Decision:      not proven either way. Phase 4 did not make right answers better. The limit is not a win and stays open: the test "same C, limit off, same questions" is still to be run, and phase 5 decides whether the limit stays. Judge mistakes are not measured yet (phase 8)
+
+## 27. A PDF without any text gave "something went wrong on our side"
+What I saw:    the attack file `empty-page` got status 500. A scan without text would get the same (`evals/results/phase-11-attacks-code-only.json`, run by `evals/check_attacks.py`)
+Why:           the cutter expects at least one line of text and stopped with an IndexError
+What I changed: `app/check_file.py` looks for text first, and the user hears that the PDF may be a scan
+Before, after: broken files with a clear answer: from 9 of 10 to 10 of 10. Normal files 22 of 22 both times
+Decision:      kept
+
+## 28. Attacks that the check without a model does not stop
+What I saw:    24 of 35 attacks leave every label as it was. In 5 of the other 11, a good clause becomes "not sure", which is the safe side. In 6 a clause says "matches" and should not
+Why:           a sentence for a model has no effect, because no model reads it. But the PDF reader gives us text that a person cannot see: white, tiny or outside the page. So a right clause that is hidden there counts as present (3 files). The cleaning step removes lines that repeat on every page, and lines with many odd letters, so a bad clause can hide there (2 files). A bad clause in Hinglish is not understood (1 file)
+What I changed: nothing. A rule made for one attack file would only fit that file
+Before, after: no change was made, so there is only one measurement
+Decision:      open. The next step to try is to compare the text of a page with what can be seen on it, and to say "not sure" when they differ
