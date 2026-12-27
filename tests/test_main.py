@@ -4,20 +4,24 @@ pytest runs it, with the made agreements in evals/agreements/made/. No server is
 """
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app import main
+from app import llm, main
 
 MADE = Path("evals/agreements/made")
 client = TestClient(main.app)
 
 
 @pytest.fixture(autouse=True)
-def no_checks_before():
+def fresh_start(monkeypatch):
+    """No old requests, and nothing listens there, so no test uses a model that runs here."""
     main.recent.clear()
+    monkeypatch.setattr(llm, "LLM_URL", "http://127.0.0.1:9/v1")
 
 
 def send(data):
@@ -38,6 +42,52 @@ def test_agreement_that_follows_the_rules_matches():
     rows = results("made-01.pdf")
     assert len(rows) == 8
     assert {row["label"] for row in rows.values()} == {"matches"}
+
+
+def test_api_answers_without_a_chat_server():
+    # made-09 has clauses that code is not sure about, so here the model would be asked.
+    labels = [row["label"] for row in results("made-09.pdf").values()]
+    assert len(labels) == 8 and "not sure" in labels
+
+
+@pytest.mark.parametrize(
+    ("step", "start"),
+    [
+        ({"prompt_tokens": 1}, f"code and {llm.ANSWER_MODEL}, prompt clause-"),
+        # The server stopped before the first reply.
+        ({"problem": "The server stopped."}, "code only"),
+    ],
+)
+def test_answer_says_what_did_the_check(monkeypatch, step, start):
+    data = (MADE / "made-09.pdf").read_bytes()  # code is not sure about some of its clauses
+    assert send(data).json()["checked_by"] == "code only"
+    monkeypatch.setattr(main, "check_pages", lambda _, use_model, steps: steps.append(step) or [])
+    assert send(data).json()["checked_by"].startswith(start)
+
+
+def test_the_model_does_not_run_when_code_is_sure(monkeypatch):
+    monkeypatch.setattr(main, "check_pages", lambda *_, **__: 1 / 0)
+    assert send((MADE / "made-01.pdf").read_bytes()).json()["checked_by"] == "code only"
+
+
+def test_two_checks_overlap_after_the_pdf_is_read(monkeypatch):
+    # Each check waits here for the other one. With one lock around all, this would time out.
+    both, locked = Barrier(2, timeout=5), []
+
+    def read(data, *limits):
+        locked.append(main.one_at_a_time.locked())
+        return {"pages": 1, "texts": {1: "text"}, "clauses": [{"label": "not sure"}]}
+
+    def check(pages, **_):
+        both.wait()
+        return []
+
+    monkeypatch.setattr(main, "check_file", read)
+    monkeypatch.setattr(main, "check_pages", check)
+    with ThreadPoolExecutor(2) as pool:
+        answers = list(pool.map(main.run_check, [b"one", b"two"]))
+    assert [answer["clauses"] for answer in answers] == [[], []]
+    assert locked == [True, True]
 
 
 def test_changed_clauses_differ_and_name_the_source():

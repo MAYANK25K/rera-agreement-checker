@@ -17,6 +17,9 @@ read = [
     "docling==2.159.2",
     "onnxruntime>=1.23",
 ]
+rerank = [
+    "sentence-transformers>=6.3",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

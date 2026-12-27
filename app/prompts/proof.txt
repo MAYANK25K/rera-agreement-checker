@@ -1,0 +1,4 @@
+proof-1
+Now prove your answer from the numbered texts. Fill the form in this order:
+- quotes: the words of the texts that prove your answer, at least one and at most five, each with the number of its text. Every rule, number, period and exception in your answer needs one. Copy one sentence or a part of it letter by letter. Do not correct, translate or join anything. Leave words out only with "...".
+- clauses_fit: true only if the quotes answer every part of the question, with the real number, period or rate where one is asked. False if a part stays open, or if a text only says "as prescribed" and the prescribed thing is not there.

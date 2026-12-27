@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 from app import answer, llm
+from app.ask import left_out
 from app.cut import fixed_pieces
 from app.search import TOP, embed_pieces, search
 from data.get_docs import DATA, read_pages
@@ -28,10 +29,7 @@ ROOM = 1500
 
 def documents():
     """Page text of every document, except those that a newer one replaces as a whole."""
-    parts = [
-        p.strip() for row in read_rows(DATA / "sources.csv") for p in row["replaces"].split(";")
-    ]
-    whole = {part for part in parts if part and ":" not in part}
+    whole = left_out()
     files = sorted((DATA / "text").glob("*.txt"))
     return {file.stem: read_pages(file) for file in files if file.stem not in whole}
 
@@ -53,9 +51,9 @@ def fit_documents(docs):
     return chosen
 
 
-def ask(row, texts, search_seconds=0.0):
+def ask(row, texts, search_seconds=0.0, rules=answer.RULES):
     start = time.time()
-    text, usage = answer.answer(row["question"], texts)
+    text, usage = answer.answer(row["question"], texts, rules)
     return {
         "id": row["id"],
         "group": row["group"],

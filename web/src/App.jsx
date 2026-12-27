@@ -6,7 +6,7 @@ import { useState } from "react";
 import { checkFile } from "./check.js";
 import { downloadReport } from "./report.js";
 import { Legend, Results } from "./Results.jsx";
-import { LABELS, MOST_BYTES, WARNING } from "./words.js";
+import { CHECKING, LABELS, MOST_BYTES, WARNING } from "./words.js";
 
 function count(rows) {
   return Object.entries(LABELS)
@@ -50,12 +50,13 @@ function Outcome({ busy, error, done }) {
     <>
       <div role="alert">{error && <p className="error">{error}</p>}</div>
       <p role="status" className="count">
-        {busy ? "Checking your agreement..." : done && count(done.rows)}
+        {busy ? CHECKING : done && count(done.rows)}
       </p>
       {done && (
         <>
+          <p className="small">Checked by: {done.checkedBy}</p>
           <Results rows={done.rows} />
-          <button type="button" onClick={() => downloadReport(done.rows, done.name)}>
+          <button type="button" onClick={() => downloadReport(done.rows, done.name, done.checkedBy)}>
             Download the report
           </button>
         </>
@@ -74,7 +75,8 @@ export function App() {
     setError("");
     setDone(null);
     try {
-      setDone({ name: file.name, rows: await checkFile(file) });
+      const answer = await checkFile(file);
+      setDone({ name: file.name, rows: answer.clauses, checkedBy: answer.checked_by });
     } catch (problem) {
       setError(problem.message);
     }

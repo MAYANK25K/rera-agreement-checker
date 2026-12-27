@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import check_file, main
+from app import check_file, llm, main
 from evals.make_attacks import empty_pdf
 
 PDF = Path("evals/agreements/made/made-05.pdf").read_bytes()
@@ -17,8 +17,10 @@ client = TestClient(main.app)
 
 
 @pytest.fixture(autouse=True)
-def no_checks_before():
+def fresh_start(monkeypatch):
+    """No old requests, and nothing listens there, so no test uses a model that runs here."""
     main.recent.clear()
+    monkeypatch.setattr(llm, "LLM_URL", "http://127.0.0.1:9/v1")
 
 
 def send(data=PDF):
@@ -60,11 +62,13 @@ def test_old_requests_do_not_count(monkeypatch):
     assert send().status_code == 200
 
 
-def test_a_second_check_at_the_same_time_gets_a_friendly_message():
+def test_a_second_check_waits_for_the_first_only_for_a_while(monkeypatch):
+    monkeypatch.setitem(main.SETTINGS, "MAX_SECONDS", 0.01)
     with main.one_at_a_time:
         reply = send()
     assert reply.status_code == 503
     assert "try again" in reply.json()["detail"]
+    monkeypatch.setitem(main.SETTINGS, "MAX_SECONDS", 30)
     assert send().status_code == 200
 
 

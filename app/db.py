@@ -18,17 +18,47 @@ from app.llm import embed
 from data.get_docs import DATA, read_pages
 
 SCHEMA = Path(__file__).parent / "schema.sql"
+# Next to pyproject.toml. The file is not in git (.gitignore); .env.example shows the names.
+ENV_FILE = Path(__file__).parent.parent / ".env"
 # Pieces sent to the embedding model in one request.
 BATCH = 32
 # The cut that makes the pieces. A new cut must change this, so every document is cut again.
 VERSION = "clause-1"
 
 
+def read_env_file(path=ENV_FILE):
+    """The settings of a .env file as a dict. A missing file gives {}. Nothing is printed."""
+    if not Path(path).exists():
+        return {}
+    settings = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        name, equals, value = line.partition("=")
+        if equals and not line.lstrip().startswith("#"):
+            settings[name.strip()] = value.strip().strip("'\"")
+    return settings
+
+
+def setting(name, default, path=ENV_FILE):
+    """The environment first, then the .env file, then the default. docker compose reads the same
+    file, so the app and the container use one password."""
+    return os.environ.get(name) or read_env_file(path).get(name) or default
+
+
 def connect():
-    password = os.environ.get("POSTGRES_PASSWORD", "change-me")
-    port = os.environ.get("POSTGRES_PORT", "15432")
-    url = os.environ.get("DATABASE_URL", f"postgresql://rera:{password}@127.0.0.1:{port}/rera")
-    return psycopg.connect(url, autocommit=True, connect_timeout=5)
+    """A whole DATABASE_URL wins. Otherwise the parts are passed one by one, because a password
+    with "@", ":" or "/" in it breaks an address string."""
+    options = {"autocommit": True, "connect_timeout": 5}
+    url = setting("DATABASE_URL", "")
+    if url:
+        return psycopg.connect(url, **options)
+    return psycopg.connect(
+        host="127.0.0.1",
+        port=int(setting("POSTGRES_PORT", "15432")),
+        user="rera",
+        password=setting("POSTGRES_PASSWORD", "change-me"),
+        dbname="rera",
+        **options,
+    )
 
 
 def create_tables(conn):

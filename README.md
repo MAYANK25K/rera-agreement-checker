@@ -73,7 +73,7 @@ A has +7 right answers against B. The likely range from resampling the questions
 C has +4 right answers against B. The likely range from resampling the questions is -6.4 to 13.6 points, so the gap is not proven.
 C has -3 right answers against A. The likely range from resampling the questions is -13.6 to 8.2 points, so the gap is not proven.
 
-The limit stopped 22 questions: 8 that the documents cannot answer (B refused those anyway) and 14 that they can answer. Of those 14, C has 1 right and B has 8. C without the limit has not been run, so the effect of the limit alone is not measured.
+The limit stopped 22 questions: 8 that the documents cannot answer (B refused those anyway) and 14 that they can answer. Of those 14, C has 1 right and B has 8. Phase 5 ran C without the limit (see the table in the phase 5 section), and the limit was removed.
 
 Causes in 20 failures of A that we read: 13 source left out, 4 wrong reading of a given text, 2 judge too strict, 1 conflict not named.
 Causes in 20 failures of B that we read: 15 search missed the right piece, 3 wrong reading of a given text, 1 piece cut the rule in half, 1 conflict not named.
@@ -199,8 +199,8 @@ What we found:
 - **Meaning search stays the default.** No other way beats it by more than luck on the questions with a source.
   Many ways were tried on the same questions, so the best of them looks better than it is. When a gap is not
   proven, we keep the simpler way. An independent judge scored five options for the default, and the best was
-  "meaning search now, word search kept as a tool, and a router for named papers tested in phase 6". No option
-  reached 9 of 10, so this is for the project owner to confirm.
+  "meaning search now, word search kept as a tool, and a router for named papers tested in phase 6". It scored 8 of
+  10, the best of the five, and it fits the plan and our numbers, so we took it.
 - **Word search fails on everyday words** ("builder" for "promoter") and wins on names. A question that is only
   a paper name, such as "Order 38/2022", finds that paper far more often by words than by meaning. Meaning search
   returns pieces of the FAQ and the rules, with a cosine close to what it gives any other question.
@@ -223,23 +223,202 @@ What we found:
 - **A BM25 index goes stale.** After rows were changed and rolled back, the same query gave other lists (see
   `docs/fixes.md`), until a `VACUUM`. `uv run python -m app.db` now ends with a `VACUUM`.
 
+## Putting the best clause on top
+
+<!-- phase 5: start -->
+Of 98 questions with a source, a right piece is in the first 5 pieces for 46, in places 6 to 50 for 42, and not in the 50 for 10. The whole label quote is in the first 5 pieces for 30 and in the 50 for 72.
+
+| Order | MRR | nDCG at 5 | Right piece in top 5 | Quote whole, 1 | Quote whole, 2 | Quote whole, 3 | Quote whole, 5 | Quote whole, 8 | Median tokens, 5 | Median seconds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Search order (no reranker) | 0.318 | 0.295 | 46/98 | 7 | 14 | 22 | 30 | 33 | 1565.5 | - |
+| bge-reranker-v2-m3 | 0.409 | 0.396 | 59/98 | 14 | 26 | 29 | 39 | 44 | 1996.5 | 1.37 |
+| Qwen3-Reranker-0.6B | 0.464 | 0.456 | 66/98 | 16 | 28 | 34 | 44 | 50 | 1251 | 1.36 |
+
+- bge-reranker-v2-m3 against the search order: MRR +0.020 to +0.163 (more than luck); whole quote with 3 pieces -1.0 to +15.3 points (not proven); whole quote with 5 pieces -1.0 to +19.4 points (not proven); whole quote with 8 pieces +1.0 to +21.4 points (more than luck).
+- Qwen3-Reranker-0.6B against the search order: MRR +0.079 to +0.219 (more than luck); whole quote with 3 pieces +3.1 to +21.4 points (more than luck); whole quote with 5 pieces +5.1 to +23.5 points (more than luck); whole quote with 8 pieces +9.2 to +26.5 points (more than luck).
+- Qwen3 against bge: MRR -0.020 to +0.134 (not proven); whole quote with 3 pieces -5.1 to +16.3 points (not proven); whole quote with 5 pieces -3.1 to +14.3 points (not proven); whole quote with 8 pieces +0.0 to +13.3 points (not proven).
+
+| Score | C, no limit, 1,500 tokens | Qwen3, top 5 | Qwen3, top 3 | Qwen3, top 8 | Qwen3, top 5, best last |
+|---|---|---|---|---|---|
+| Right answers | 58/110 | 65/110 | 59/110 | 76/110 | 68/110 |
+| Refused, answer not in the documents | 9/10 | 9/10 | 8/10 | 8/10 | 9/10 |
+| Refused, answer in the documents | 21/100 | 11/100 | 14/100 | 5/100 | 11/100 |
+| Whole quote in the text sent | 30/98 | 44/98 | 34/98 | 50/98 | 44/98 |
+| Mean prompt tokens | 1835 | 1597 | 1037 | 2507 | 1597 |
+
+| Group | C, no limit, 1,500 tokens | Qwen3, top 5 | Qwen3, top 3 | Qwen3, top 8 | Qwen3, top 5, best last |
+|---|---|---|---|---|---|
+| exact number | 10/20 | 17/20 | 12/20 | 15/20 | 17/20 |
+| normal words | 9/20 | 13/20 | 12/20 | 12/20 | 13/20 |
+| hinglish | 10/15 | 9/15 | 9/15 | 10/15 | 10/15 |
+| two documents | 6/15 | 6/15 | 3/15 | 10/15 | 7/15 |
+| old against new | 4/10 | 3/10 | 4/10 | 7/10 | 3/10 |
+| not in the documents | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| trick | 7/10 | 7/10 | 9/10 | 8/10 | 7/10 |
+| sources disagree | 2/10 | 0/10 | 0/10 | 4/10 | 1/10 |
+
+- C without the limit has +8 right answers against C with the limit. The likely range from resampling the questions is 1.8 to 12.7 points, so the gap is more than luck.
+- Qwen3, top 5 has +7 right answers against C, no limit, 1,500 tokens. The likely range from resampling the questions is -2.7 to 15.5 points, so the gap is not proven.
+- Qwen3, top 3 has +1 right answers against C, no limit, 1,500 tokens. The likely range from resampling the questions is -9.1 to 10.9 points, so the gap is not proven.
+- Qwen3, top 8 has +18 right answers against C, no limit, 1,500 tokens. The likely range from resampling the questions is 6.4 to 26.4 points, so the gap is more than luck.
+- Qwen3, top 5, best last has +3 right answers against Qwen3, top 5. The likely range from resampling the questions is -2.7 to 8.2 points, so the gap is not proven.
+- Qwen3, top 3 has -6 right answers against Qwen3, top 5. The likely range from resampling the questions is -12.7 to 1.8 points, so the gap is not proven.
+- Qwen3, top 8 has +11 right answers against Qwen3, top 5. The likely range from resampling the questions is 2.7 to 17.3 points, so the gap is more than luck.
+
+Time for one question alone (one question at a time, laptop on the charger, 10 questions, median of the answer step): 3 pieces 5.1 s, 5 pieces 5.1 s, 8 pieces 5.8 s. The reranker adds about 1.36 s for 50 pieces on the graphics card. The seconds inside the answer files are not used, because four questions ran at once.
+<!-- phase 5: end -->
+
+What we found:
+
+- **The right piece is often in the list but not on top.** Meaning search has a right piece in places 6 to 50 for 42
+  questions, and a reranker reads the question and a piece together, so it can move that piece up.
+- **Both rerankers beat plain search on MRR by more than luck. Qwen3-Reranker-0.6B is ahead of bge-reranker-v2-m3
+  but the gap is not proven.** We chose Qwen3 because it sends fewer tokens for the same pieces, and its gap to search is
+  more than luck at every K we tried. bge was never tested on answers, so this choice rests on search scores.
+- **How many pieces: 8 is the best we tried.** 8 pieces beat 5 by more than luck, and 5 beat 3 only by a gap that is not
+  proven. 8 is the largest number we tried and we chose it on the same 110 questions, so it looks a little better than it is.
+  We did not try 10 or 12.
+- **The order did not matter here.** Putting the best piece last moved the score by a gap that is not proven.
+- **The limit for "not found" is gone.** With the limit off, C gets more right answers (the gap in the table of the
+  limit is more than luck), and the model still refuses 9 of the 10 questions that the documents cannot answer. The two
+  that it did not refuse word for word (q-089, q-090) say that the texts do not give the answer.
+- **A bad file looked like a bad model.** The first Qwen3 file was a bad conversion and made the reranker look worse than
+  plain search (see `docs/fixes.md`). Check a new model file on a text whose answer you know.
+
+## Better questions, and old against new rules
+
+First the failure, from the judged phase 5 answers with 8 pieces, by group. Then seven ways to change the question
+before the search, each tried once with a prompt written before any result was seen. Then two ways to stop an old
+rule from winning, both made only when the prompt is built, so search sees the same text as before: a NOTE line above
+a piece that holds old words, and the new words put in the place of the old words.
+
+<!-- phase 6: start -->
+| Group | Questions | Whole quote in the 8 pieces | Right |
+|---|---|---|---|
+| exact number | 20 | 19/20 | 15 |
+| normal words | 20 | 10/20 | 12 |
+| hinglish | 15 | 6/15 | 10 |
+| two documents | 15 | 5/15 | 10 |
+| old against new | 10 | 2/10 | 7 |
+| not in the documents | 10 | - | 10 |
+| trick | 10 | 6/8 | 8 |
+| sources disagree | 10 | 2/10 | 4 |
+
+Whole quote in the first 8 pieces, of 98 questions. Without any way: 50 (in the 50: 72). With seven tries, the best one must reach more than 4 questions above that to beat luck.
+
+| Way | In the 8 | In the 50 | Won | Lost | Range, points | Gap |
+|---|---|---|---|---|---|---|
+| rewrite | 52 (+2) | 74 | 2 | 0 | 0.0 to 5.1 | not proven |
+| versions | 52 (+2) | 75 | 2 | 0 | 0.0 to 5.1 | not proven |
+| split | 50 (+0) | 71 | 3 | 3 | -5.1 to 5.1 | not proven |
+| step_back | 53 (+3) | 77 | 3 | 0 | 0.0 to 7.1 | not proven |
+| imagined_answer | 51 (+1) | 76 | 2 | 1 | -2.0 to 4.1 | not proven |
+| filters | 49 (-1) | 71 | 1 | 2 | -5.1 to 2.0 | not proven |
+| router | 50 (+0) | 72 | 0 | 0 | 0.0 to 0.0 | not proven |
+
+| Group | Phase 5, no old-rule help | NOTE above old words | New words in place of old words |
+|---|---|---|---|
+| All | 76/110 | 76/110 | 74/110 |
+| exact number | 15/20 | 16/20 | 14/20 |
+| normal words | 12/20 | 12/20 | 12/20 |
+| hinglish | 10/15 | 8/15 | 8/15 |
+| two documents | 10/15 | 10/15 | 8/15 |
+| old against new | 7/10 | 6/10 | 8/10 |
+| not in the documents | 10/10 | 10/10 | 10/10 |
+| trick | 8/10 | 9/10 | 10/10 |
+| sources disagree | 4/10 | 5/10 | 4/10 |
+
+- NOTE above old words has +0 right answers against Phase 5, no old-rule help. The likely range from resampling the questions is -6.4 to 6.4 points, so the gap is not proven.
+- New words in place of old words has -2 right answers against Phase 5, no old-rule help. The likely range from resampling the questions is -8.2 to 4.5 points, so the gap is not proven.
+- New words in place of old words has -2 right answers against NOTE above old words. The likely range from resampling the questions is -7.3 to 3.6 points, so the gap is not proven.
+- Rule set before the run: keep the new words if the total is at least 76 and old against new plus sources disagree is above 11. Result: 74 and 12, so removed.
+<!-- phase 6: end -->
+
+What we found:
+
+- **No way to change the question is kept.** None beats the plain question by more than luck, and with seven tries
+  the best one looks better than it is (the bar for the best of seven is in the table). The rewrite helped normal words
+  by one question and Hinglish by none. The router changed nothing: its model sent 103 of the 110 questions
+  to "law" (counted in `evals/results/phase-6-texts.json`).
+- **Neither way to mark an old rule is kept.** The NOTE line gave 76 right answers, the same as without it, and an old
+  rule still won in q-071, q-073 and q-074 with the note in front of the model. The new words in place of the old words
+  got 8 of 10 "old against new" questions right against 7, but 74 of 110 in all, so the rule written before the run
+  removed it. The app sends the pieces as they are again (prompt answer-1). `app/replaced.py`, `data/replaced.csv`
+  and `evals/run_e.py` stay, so the test can be repeated.
+
+## Answers I can trust
+
+The model writes its answer, then proves it: a list of quotes, each with the number of the clause it comes from.
+Code checks every quote word for word in its clause, and every quote inside the answer text too. If one is not
+there, the model gets one more try, and then the answer is "I am not sure". If the model says the clauses do not
+fit the question, it can write better search words, at most two times. Same 8 pieces as phase 5 for every version.
+"Right answers" and "quotes support the answer" are marked by the judge (Gemma 4 12B); everything else is counted
+by code (`evals/trust_scores.py`). A refusal is "not found" or "not sure".
+
+<!-- phase 7: start -->
+| Measure | Phase 5 default | Answer inside the form | Free answer, then proof | Proof and second search |
+|---|---|---|---|---|
+| Right answers (judge) | 76/110 | 68/110 | 73/110 | 76/110 |
+| Confident and wrong | 32 | 35 | 31 | 29 |
+| Quotes support the answer (judge) | 80/97 | 82/95 | 86/93 | 89/96 |
+| Answers with a statement without a quote | 25 | 6 | 28 | 30 |
+| Statements without a quote | 41 | 8 | 56 | 54 |
+| Answers with a quote in no clause | 7 | 0 | 0 | 0 |
+| Refused, answer not in the documents | 8/10 | 7/10 | 9/10 | 7/10 |
+| Refused, answer in the documents | 5/100 | 8/100 | 8/100 | 7/100 |
+| Of those refusals: not sure | 0 | 4 | 2 | 1 |
+| Searched again | 0 | 0 | 0 | 34 |
+
+- Free answer, then proof has -3 right answers against Phase 5 default. The likely range from resampling the questions is -10.0 to 4.5 points, so the gap is not proven.
+- Proof and second search has +3 right answers against Free answer, then proof. The likely range from resampling the questions is -0.9 to 7.3 points, so the gap is not proven.
+- Proof and second search has +0 right answers against Phase 5 default. The likely range from resampling the questions is -8.2 to 8.2 points, so the gap is not proven.
+- Rule set before the judge: keep the proof if confident and wrong is below 32, the likely range against phase 5 includes 0, and at most 10 of 100 answerable questions are refused. Result: 31, includes 0, 8, so kept.
+- Rule set before the judge: keep the second search if it has more right answers than the proof alone and not more confident wrong ones. Result: 76 against 73 right, 29 against 31 confident and wrong, so kept.
+<!-- phase 7: end -->
+
+What we found:
+
+- **Every quote that goes out is real now.** Code checks each one in its clause, so no answer of the new versions has a
+  quote that stands in no clause (7 answers in phase 5). The model often copied the right words under the wrong clause
+  number; code now gives the number of the clause that holds them, and never changes the words.
+- **Quotes first refused too much, and the answer inside the form lost facts.** With the quotes first the model refused
+  69 of the 100 questions that have an answer. With the answer inside the form it got 68 right, and only 2 of 10 "old
+  against new" (fixes 32 and 33). So the model now writes its answer freely and proves it afterwards.
+- **The default is the free answer, its proof, and a second search.** Both rules were written before the judge ran,
+  and both said keep. The second search gave 76 right answers and 29 confident wrong ones, against 76 and 32 in phase 5.
+  **Right answers did not go up**, and 32 to 29 can be luck. Phase 7 made the answers provable, not more often right.
+  The judge found that the quotes support 89 of 96 answers, against 80 of 97 in phase 5.
+- **More statements without a quote.** The free answers say more than their quotes prove: 54 such statements with the
+  second search, against 41 in phase 5. Code counts them, but it does not stop them.
+
 ## What is not good yet
 
+- **A real quote does not make an answer right.** Code checks that the words stand in the clause, not that they are
+  the right rule. A real quote of an old or a wrong rule passes the check.
+- A quote shortened with "..." can leave out the part that matters (q-034 of phase 5), and the check passes it.
+- The line about "as prescribed" in the proof prompt was written after reading two failures (q-056, q-064), so the 110
+  questions are not a blind test of it.
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
-- Search is still the biggest wall. Clause pieces hold the whole quote for most questions, but the search brings it
-  to the model for only about a third of them. Phase 5 adds a reranker, phase 6 better questions.
+- Search is still a wall. With 8 pieces after the reranker, the whole quote reaches the model for about half of the
+  questions with a source (see the table). The rest are lost before the model. None of the seven ways to change the
+  question in phase 6 moved this by more than luck.
+- "Sources disagree" stays the weakest group (4 of 10 with 8 pieces). The model has to name both texts and say which one wins.
+- The number of pieces (8) was chosen on the same 110 questions that it is scored on, and it is the largest we tried.
+  The reranker was chosen on search scores, not on answers, and the gap between Qwen3 and bge is not proven.
+- Phase 5 said that the reranker and the embedding model do not fit on the graphics card next to the chat model.
+  That was wrong: in phase 7 all three together used 7.7 of 8.2 GB (measured by hand, not in a results file).
 - Few questions name a paper, so the questions say little about name search, and the name test has few papers
   (the sizes are under the tables above).
-- The limit for "not found" rests on few questions that the documents cannot answer, and it is a rough guess.
-- The replaced documents are left out of search, as in phase 3. The old rules are what the "old against new" questions
-  ask about, so phase 6 must bring them back with dates and "replaced by".
+- **An old rule can still win.** Phase 6 was meant to stop that, and it did not. Both ways to mark an old rule were
+  removed. The new words in place of the old words won one more "old against new" question (8 of 10 against 7), which
+  is far too few questions to prove anything, and the total fell. Dates and "replaced by" are in `data/replaced.csv`
+  (20 rows written by hand), but search does not use them, and the replaced documents are still left out of search.
 - With 3,000 tokens, clause pieces are no better than fixed pieces. The gain is real only when the room is small.
 - C has 50 right answers of 110, against 46 for B and 53 for A. No gap is proven, so phase 4 did not make the answers better
   by a size that we can tell from luck. The judge for C is the same Gemma 4 12B, and its mistakes are not measured yet (phase 8).
-- The limit for "not found" has no win so far. B refused all 10 questions outside the documents without any limit. The limit stopped 14 questions
-  that the documents answer, and C got 1 of them right where B got 8. We did not run C without the limit, so we cannot say
-  how much of that is the limit and how much is the new pieces and search. Phase 5 decides whether the limit stays.
+- The limit for "not found" was removed in phase 5: it gave no win, and without it C has more right answers. The code and
+  the saved result of phase 4 stay, so the run can be repeated. It rested on only 10 questions that the documents cannot answer.
 - Hinglish fell from 8 of 15 (B) to 5 of 15 (C). The limit stopped five of the Hinglish questions, and four of them (q-041, q-042, q-043, q-049) were right in B.
 - Seven label quotes are longer than what fits in one clause piece at the 2,000-letter limit, so no piece holds them whole.
 - Docling drops the hyphen of "sub-section" at a line end, and its OCR cannot read Marathi. A Marathi page is
@@ -258,7 +437,12 @@ What we found:
 - `evals/good_answer.md`: what counts as a good answer
 - `evals/questions.csv` and `evals/agreements/`: the test cases
 - `app/read_pdf.py`, `app/cut.py`, `app/db.py`: clean the page text, cut it at clause numbers, store the pieces
-- `app/search.py`: search by meaning and by words, join two lists, the limit for "not found"
+- `app/search.py`: search by meaning and by words, join two lists, the old limit for "not found" (not used any more)
+- `app/rerank.py`: put the 50 closest pieces in a new order with a reranker (a server or a Hugging Face model)
+- `app/ask.py`: the one door: a question in, a checked answer out (search, reranker, answer, proof, quote check)
+- `app/checked.py`, `app/answer_form.py`, `app/quotes.py`, `app/cited.py`: the proof form, and the code that checks
+  every quote word for word in its clause
+- `app/replaced.py` and `data/replaced.csv`: old, wrong and outranked words and what counts instead (only the phase 6 test uses them)
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 

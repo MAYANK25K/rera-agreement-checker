@@ -21,7 +21,10 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from app import llm
+from app.check import check_pages
 from app.check_file import check_file
+from app.checked import prompt
 from app.hide import hide_record
 from app.settings import read_settings
 from data.get_docs import DATA
@@ -32,6 +35,7 @@ SETTINGS = read_settings()
 log = logging.getLogger("uvicorn.error")
 # A second safety net: our own lines hold no text, but a later change could forget that.
 log.addFilter(hide_record)
+# Reading a PDF is the heavy part for the processor, so only one is read at a time.
 one_at_a_time = Lock()
 recent = deque()  # the start times of the checks in the last minute
 app = FastAPI(title="RERA Agreement Checker")
@@ -70,10 +74,17 @@ async def read_upload(request):
     return bytes(data)
 
 
-def run_check(data):
-    """Check one agreement at a time and turn every problem into a clear message."""
-    if not one_at_a_time.acquire(blocking=False):
-        raise HTTPException(503, "Another agreement is being checked. Please try again soon.")
+def checked_by(steps):
+    """Who made the result, so that a complaint can be repeated. A model counts when it replied."""
+    if not any("prompt_tokens" in step for step in steps):
+        return "code only"
+    return f"code and {llm.ANSWER_MODEL}, prompt {prompt('clause')[0]}"
+
+
+def read_file(data):
+    """Read and check one PDF by code, in its own process. Every problem gets a clear message."""
+    if not one_at_a_time.acquire(timeout=SETTINGS["MAX_SECONDS"]):
+        raise HTTPException(503, "Another agreement is being read. Please try again soon.")
     try:
         return check_file(data, SETTINGS["MAX_PAGES"], SETTINGS["MAX_SECONDS"])
     except subprocess.TimeoutExpired:
@@ -82,6 +93,19 @@ def run_check(data):
         return {"pages": 0, "error": type(error).__name__}
     finally:
         one_at_a_time.release()
+
+
+def run_check(data):
+    """Code first. The model reads after that, so a second user does not wait for it."""
+    found, steps = read_file(data), []
+    texts = found.pop("texts", {})
+    try:
+        if any(row["label"] == "not sure" for row in found.get("clauses", [])):
+            # Without our answer model this gives the same rows again.
+            found["clauses"] = check_pages(texts, use_model=True, steps=steps)
+    except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
+        return {"pages": found["pages"], "error": type(error).__name__}
+    return found | {"checked_by": checked_by(steps)}
 
 
 def refuse(kind):
@@ -116,7 +140,7 @@ async def answer(request, note):
         row |= {"doc_title": source["title"], "doc_link": source["link"]}
     labels = Counter(row["label"].replace(" ", "-") for row in found["clauses"])
     note["labels"] = ",".join(f"{label}:{n}" for label, n in labels.most_common())
-    return {"clauses": found["clauses"]}
+    return {"clauses": found["clauses"], "checked_by": found["checked_by"]}
 
 
 @app.post("/check")

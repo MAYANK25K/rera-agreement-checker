@@ -1,0 +1,103 @@
+{
+ "source": "phase-5-answers-qwen3-gpu-k8.json",
+ "by_group": {
+  "exact number": {
+   "questions": 20,
+   "with_label": 20,
+   "reached": 19,
+   "right": 15
+  },
+  "normal words": {
+   "questions": 20,
+   "with_label": 20,
+   "reached": 10,
+   "right": 12
+  },
+  "hinglish": {
+   "questions": 15,
+   "with_label": 15,
+   "reached": 6,
+   "right": 10
+  },
+  "two documents": {
+   "questions": 15,
+   "with_label": 15,
+   "reached": 5,
+   "right": 10
+  },
+  "old against new": {
+   "questions": 10,
+   "with_label": 10,
+   "reached": 2,
+   "right": 7
+  },
+  "not in the documents": {
+   "questions": 10,
+   "with_label": 0,
+   "reached": 0,
+   "right": 10
+  },
+  "trick": {
+   "questions": 10,
+   "with_label": 8,
+   "reached": 6,
+   "right": 8
+  },
+  "sources disagree": {
+   "questions": 10,
+   "with_label": 10,
+   "reached": 2,
+   "right": 4
+  }
+ },
+ "twins": [
+  {
+   "first": "q-101",
+   "first_reached": false,
+   "first_right": true,
+   "second": "q-102",
+   "second_reached": false,
+   "second_right": false
+  },
+  {
+   "first": "q-104",
+   "first_reached": false,
+   "first_right": false,
+   "second": "q-103",
+   "second_reached": false,
+   "second_right": false
+  },
+  {
+   "first": "q-107",
+   "first_reached": true,
+   "first_right": false,
+   "second": "q-108",
+   "second_reached": false,
+   "second_right": false
+  }
+ ],
+ "two_in_one": {
+  "q-056": {
+   "reached": false,
+   "right": false
+  },
+  "q-063": {
+   "reached": false,
+   "right": false
+  },
+  "q-064": {
+   "reached": false,
+   "right": false
+  }
+ },
+ "one_half": {
+  "q-003": {
+   "reached": true,
+   "right": false
+  },
+  "q-004": {
+   "reached": true,
+   "right": true
+  }
+ }
+}

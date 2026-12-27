@@ -1,4 +1,4 @@
-// Sends the PDF to the web API and returns the eight results.
+// Sends the PDF to the web API and returns the eight results and what did the check.
 //
 // App.jsx calls it. Every error has a message that the user can understand.
 import { MOST_BYTES } from "./words.js";
@@ -16,5 +16,5 @@ export async function checkFile(file) {
   if (!reply.ok || !answer.clauses) {
     throw new Error(answer.detail ?? "Something went wrong. Please try again.");
   }
-  return answer.clauses;
+  return answer;
 }

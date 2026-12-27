@@ -25,23 +25,23 @@ function section(row) {
 </section>`;
 }
 
-export function buildReport(rows, fileName, date) {
+export function buildReport(rows, fileName, date, checkedBy) {
   const meanings = Object.values(LABELS).map((label) => `<li>${label.word}: ${label.means}</li>`);
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agreement check</title><style>${STYLE}</style></head><body>
 <h1>Agreement check</h1>
-<p>File: ${safe(fileName)}<br>Date: ${safe(date)}</p>
+<p>File: ${safe(fileName)}<br>Date: ${safe(date)}<br>Checked by: ${safe(checkedBy)}</p>
 <p class="warning">${WARNING}</p>
 <ul>${meanings.join("")}</ul>
 ${rows.map(section).join("\n")}
 </body></html>`;
 }
 
-export function downloadReport(rows, fileName) {
+export function downloadReport(rows, fileName, checkedBy) {
   const date = new Date().toLocaleDateString("en-IN", { dateStyle: "long" });
-  const file = new Blob([buildReport(rows, fileName, date)], { type: "text/html" });
+  const file = new Blob([buildReport(rows, fileName, date, checkedBy)], { type: "text/html" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(file);
   link.download = "agreement-check.html";
