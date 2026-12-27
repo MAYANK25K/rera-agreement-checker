@@ -1,0 +1,57 @@
+"""Tests for the training questions: a test question never gets in, and a cut-off reply is counted.
+
+pytest runs it. A fake chat gives the replies, so no server is needed.
+"""
+
+import json
+
+import pytest
+
+from evals import make_training_questions
+from evals.check_labels import read_rows
+from evals.run import EVALS
+from evals.training_data import CLOSE, clean, closest
+
+TEXT = "The registration granted under this rule shall be valid for a period of five years."
+PIECES = {7: {"id": 7, "text": TEXT}, 10: {"id": 10, "text": TEXT}}
+QUOTE = "shall be valid for a period of five years"
+TESTS = [r["question"] for r in read_rows(EVALS / "questions.csv")]
+
+
+def line(*questions, piece=7, quote=QUOTE):
+    return {"piece": piece, "questions": [{"question": q, "quote": quote} for q in questions]}
+
+
+@pytest.mark.parametrize("change", [str.upper, lambda q: f"Sir please tell me: {q}", str])
+def test_every_test_question_is_caught(change):
+    # Also with capitals and with words added in front.
+    assert all(closest(change(q), TESTS)[0] >= CLOSE for q in TESTS)
+    assert clean([line(change(TESTS[0]))], PIECES, TESTS)[1] == {"close to a test question": 1}
+
+
+def test_a_new_question_is_kept_once_and_with_its_side():
+    question = "For how many years does a broker stay on the register?"
+    lines = [line(question, question), line("Broker licence kab khatam hoti hai?", piece=10)]
+    kept, dropped = clean(lines, PIECES, TESTS)
+    assert [k["side"] for k in kept] == ["training", "validation"]
+    assert dropped == {"comes twice": 1}
+
+
+def test_a_quote_that_is_not_in_the_piece_drops_the_question():
+    made_up = line("How long is it valid?", quote="shall be valid for a period of nine years")
+    assert clean([made_up], PIECES, TESTS)[1] == {"quote not in the piece": 1}
+
+
+def test_replies_are_saved_as_they_come_and_a_cut_off_one_is_counted(monkeypatch, tmp_path):
+    pieces = [{"id": n, "text": TEXT * 3} for n in (1, 2, 3)]
+    replies = [json.dumps({"questions": []}), '{"questions": [{"que', json.dumps({"questions": []})]
+    monkeypatch.setattr(make_training_questions, "searched_pieces", lambda _: pieces)
+    monkeypatch.setattr(make_training_questions.llm, "model_name", lambda: "fake")
+    monkeypatch.setattr(make_training_questions.llm, "chat", lambda *_, **__: (replies.pop(0), {}))
+    out = tmp_path / "raw.jsonl"
+    make_training_questions.main("x", "1", "2", out)
+    assert len(replies) == 1
+    make_training_questions.main("x", "1", None, out)
+    lines = make_training_questions.read_lines(out)
+    assert [x["piece"] for x in lines] == [1, 2, 3]
+    assert clean(lines, {}, TESTS)[1] == {"reply cut off": 1}

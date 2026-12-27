@@ -1,8 +1,8 @@
 """Searches pictures of the pages: the question against page images, with no text reading at all.
 
-Run by hand: uv run --group rerank --with "sentence-transformers[image]" python -m evals.page_search
-PDFS [DEVICE] [SMALL]. PDFS is the folder of data/get_docs.py. SMALL takes only that many pages. Pages are
-saved as they come in phase-10-pages.json; evals/compare_pages.py scores them.
+Run by hand: uv run --group rerank --with "sentence-transformers[image]" --with peft python -m
+evals.page_search PDFS [DEVICE] [SMALL]. PDFS is the folder of data/get_docs.py, SMALL a number of pages.
+The scores are saved after every page in phase-10-pages.json; evals/compare_pages.py counts them.
 """
 
 import sys
