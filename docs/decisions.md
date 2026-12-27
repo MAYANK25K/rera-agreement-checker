@@ -249,3 +249,17 @@ transaction, makes the vectors again, and rolls back, so the stored pieces do no
 in the table are not comparable: its search runs in Python, the others in the database.
 
 **Starting point C is judged, and the limit is not a win.** C (clause pieces, meaning search, 1,500 tokens, no model call under cosine 0.566) was marked by the same judge and the same code checks as A and B. Right answers: C 50, B 46, A 53 of 110. C against B +4 (likely range -6.4 to 13.6 points) and C against A -3 (-13.6 to 8.2), so nothing is proven, and the pieces, the search and the limit together did not improve the answers by more than luck. The limit stopped 14 questions that the documents answer, and B got 8 of those right where C got 1. B refused all 10 outside questions without any limit. The test "C with the limit off" is open, so the limit stays only until phase 5 shows what it does alone. The limit was chosen on all questions, so its numbers on this run are too good, not too bad.
+
+## Phase 9: the web API and the page (checked on 27 December 2026)
+
+| Tool | Version | Where checked |
+|---|---|---|
+| FastAPI | 0.168.5 | https://pypi.org/project/fastapi/ |
+| Uvicorn | 0.58.0 | https://pypi.org/project/uvicorn/ |
+| React and React DOM | 19.3.1 | https://www.npmjs.com/package/react |
+| Vite | 8.4.6 | https://www.npmjs.com/package/vite |
+| React plugin for Vite | 6.4.0 | https://www.npmjs.com/package/@vitejs/plugin-react |
+
+**The PDF is the body of the request, not a form.** A form upload can be written to a temporary file first. This way the file is only in memory, so there is nothing to delete, also when the check fails.
+
+**One check at a time.** The PDF library may not run in two threads at once, so a second check waits for the first.
