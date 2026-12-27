@@ -88,3 +88,25 @@ words on record are swapped for `[replaced from DAY by SOURCE: "new words"]`, an
 line above the piece. It lost on the judged answers (fixes 29 and 30), so only `evals/run_e.py` uses it, to repeat
 the test. The pieces in the database never change. None of the seven ways to change the question is on either path
 (`docs/fixes.md`, fix 28).
+
+## How an answer is proven (since phase 7)
+
+```mermaid
+flowchart TD
+    Q[Question] --> S[Search: meaning 50,<br>reranker keeps 8<br>app/ask.py]
+    S --> A[Free answer<br>prompt answer-1]
+    A -->|not found| F[I did not find this]
+    A --> P[Proof form: quotes<br>with clause numbers<br>prompt proof-1]
+    P --> N[Code puts each quote under<br>a clause that holds its words]
+    N --> C{Every quote word for word<br>in its clause, and in the answer?<br>app/quotes.py}
+    C -->|yes| OUT[Answer with each quote,<br>its document and page]
+    C -->|no, first time| AG[List of faults,<br>one more try<br>prompt quote-again-2]
+    AG --> N
+    C -->|no, second time| NS[I am not sure]
+    P -.->|clauses do not fit,<br>at most two times| W[Better search words<br>prompt search-again-1]
+    W -.-> S
+```
+
+`app/ask.py` is the one door: the page of phase 9 and the attacks of phase 11 call `ask(question, conn)`. The dotted
+path is the second search; the constant `SEARCH_AGAIN` in `app/ask.py` says whether the default takes it (fix 37). The
+old and the new clauses of a second search take turns, and still 8 go to the model.

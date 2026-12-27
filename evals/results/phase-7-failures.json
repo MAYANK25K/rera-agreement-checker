@@ -1,0 +1,857 @@
+{
+ "source": "phase-5-answers-qwen3-gpu-k8.json",
+ "confident_and_wrong": {
+  "answers": 32,
+  "quotes": {
+   "in its clause": 71,
+   "in no clause": 3,
+   "real, but no clause number": 3
+  },
+  "answers_with_a_quote_in_no_clause": 3,
+  "answers_with_a_quote_in_another_clause": 0,
+  "answers_without_a_real_quote": 1,
+  "answers_with_a_statement_without_a_quote": 11,
+  "statements_without_a_quote": 14,
+  "answers_where_code_finds_nothing_wrong": 19,
+  "whole label quote sent": 7,
+  "not sent": 24,
+  "no label quote": 1
+ },
+ "confident_and_right": {
+  "answers": 65,
+  "quotes": {
+   "in its clause": 163,
+   "in another clause": 5,
+   "in no clause": 6,
+   "real, but no clause number": 2
+  },
+  "answers_with_a_quote_in_no_clause": 4,
+  "answers_with_a_quote_in_another_clause": 5,
+  "answers_without_a_real_quote": 2,
+  "answers_with_a_statement_without_a_quote": 14,
+  "statements_without_a_quote": 27,
+  "answers_where_code_finds_nothing_wrong": 45,
+  "whole label quote sent": 42,
+  "not sent": 21,
+  "no label quote": 2
+ },
+ "wrong_by_group": {
+  "exact number": {
+   "answers": 5,
+   "quotes": {
+    "in its clause": 12
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 1,
+   "statements_without_a_quote": 1,
+   "answers_where_code_finds_nothing_wrong": 4
+  },
+  "normal words": {
+   "answers": 8,
+   "quotes": {
+    "in its clause": 14,
+    "in no clause": 2,
+    "real, but no clause number": 1
+   },
+   "answers_with_a_quote_in_no_clause": 2,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 0,
+   "statements_without_a_quote": 0,
+   "answers_where_code_finds_nothing_wrong": 6
+  },
+  "hinglish": {
+   "answers": 4,
+   "quotes": {
+    "in its clause": 10
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 2,
+   "statements_without_a_quote": 2,
+   "answers_where_code_finds_nothing_wrong": 2
+  },
+  "two documents": {
+   "answers": 5,
+   "quotes": {
+    "in its clause": 14
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 3,
+   "statements_without_a_quote": 6,
+   "answers_where_code_finds_nothing_wrong": 2
+  },
+  "old against new": {
+   "answers": 3,
+   "quotes": {
+    "in its clause": 7,
+    "in no clause": 1
+   },
+   "answers_with_a_quote_in_no_clause": 1,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 1,
+   "statements_without_a_quote": 1,
+   "answers_where_code_finds_nothing_wrong": 2
+  },
+  "trick": {
+   "answers": 1,
+   "quotes": {},
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 1,
+   "answers_with_a_statement_without_a_quote": 1,
+   "statements_without_a_quote": 1,
+   "answers_where_code_finds_nothing_wrong": 0
+  },
+  "sources disagree": {
+   "answers": 6,
+   "quotes": {
+    "in its clause": 14,
+    "real, but no clause number": 2
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 3,
+   "statements_without_a_quote": 3,
+   "answers_where_code_finds_nothing_wrong": 3
+  }
+ },
+ "wrong_rows": [
+  {
+   "id": "q-003",
+   "group": "exact number",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "The rate of interest payable by the promoters to the allottees or by the allottees to the promoters, as the case may be, shall be the State Bank of India highest Marginal Cost of Lending Rate plus two percent: Provided that in case the State Bank of India Marginal Cost of Lending Rate is not in use it would be replaced by such benchmark lending rates which the State Bank of India may fix from time to time for lending to the general public.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-009",
+   "group": "exact number",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 3,
+     "quote": "If any promoter contravenes the provisions of section 3, he shall be liable to a penalty which may extend up to ten per cent. of the estimated cost of the real estate project as determined by the Authority.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "(2) If any promoter does not comply with the orders, decisions or directions issued under sub-section (1) or continues to violate the provisions of section 3, he shall be punishable with imprisonment for a term which may extend up to three years or with fine which may extend up to a further ten per cent. of the estimated cost of the real estate project, or with both.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-011",
+   "group": "exact number",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variation cap of three percent.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variation cap of three percent.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variation cap of three percent.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 4,
+     "quote": "The carpet variation which restricts the carpet variation cap of three percent...",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "The carpet variation which restricts the carpet variation cap of three percent...",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-016",
+   "group": "exact number",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "That I / the promoter shall get the accounts audited within six months after the end of every financial year by a practicing Chartered Accountant, and shall produce a statement of accounts duly certified and signed by such practicing Chartered Accountant, and it shall be verified during the audit that the amounts collected for a particular project have been utilised for the project and the withdrawal has been in compliance with the proportion to the percentage of completion of the project.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "Provided also that the promoter shall get his accounts audited within six months after the end of every financial year by a chartered accountant in practice, and shall produce a statement of accounts duly certified and signed by such",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-020",
+   "group": "exact number",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 2,
+     "quote": "The registration granted to the promoter under section 5 shall not be revoked unless the Authority has given to the promoter not less than thirty days notice, in writing, stating the grounds on which it is proposed to revoke the registraton, and has considered any cause shown by the promoter within the period of that notice against the proposed revocation.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "The registration granted to the promoter under section 5 shall not be revoked unless the Authority has given to the promoter not less than thirty days' notice, in writing, stating the ground on which it proposes to revoke the registration, and has considered any cause shown by the promoter within the said period:",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "Both texts agree on the requirement of a thirty-day notice"
+   ]
+  },
+  {
+   "id": "q-025",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 3,
+     "quote": "Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by concerned local authority and other outgoings) and on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement: Provided that, Promoter shall give notice of fifteen days in writing to the Allottee, by Registered Post AD at the address provided by the allottee and mail at the e-mail address provided by the Allottee, of his intention to terminate this Agreement and of the specific breach or breaches of terms and conditions in respect of which it is intended to terminate the Agreement. If the Allottee fails to rectify the breach or breaches mentioned by the Promoter within the period of notice then at the end of such notice period, promoter shall be entitled to terminate this Agreement.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 5,
+     "quote": "In case of customers default: can developers be selective in canceling units? Ans: No. Developer should normally not be selective in canceling units in the event of customer's default. .",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-026",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 5,
+     "quote": "a) Open Parking Area: This has been clearly included in the definition of \"Common Areas\" which need to be conveyed to the Association of Allottees after Occupancy Certificate is received.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "The allottee shall be entitled to claim the possession of apartment, plot or building, as the case may be, and the association of allottees shall be entitled to claim the possession of the common areas, as per the declaration given by the promoter under sub-clause (C) of clause (I) of sub-section (2) of section 4.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 8,
+     "quote": "And whereas \"open parking areas\" is more specifically included in sub-clause(iii) of clause (n) of Section 2 of the Act and forms part of the common areas of a real estate project.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "The Allottee shall have no claim save and except in respect of the Apartment hereby agreed to be sold to him and all open spaces, parking spaces, lobbies, staircases, terraces recreation spaces, will remain the property of the Promoter until the said structure of the building is transferred to the Society/Limited Company or other body and until the project land is transferred to the Apex Body /Federation as hereinbefore mentioned.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "The Allottee shall have no claim save and except in respect of the Apartment hereby agreed to be sold to him and all open spaces, parking spaces, lobbies,staircases, terraces recreation spaces, will remain the property of the Promoter until the said structure of the building is transferred to the Society/Limited Company or other body and until the project land is transferred to the Apex Body /Federation as hereinbefore mentioned.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-027",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "If due to a change in government policy, the promoter is entitled to additional FSI etc., can the promoter build additional floors in a registered ongoing project where initially those floors were not planned? Ans: Yes, but 2/3 consent of allottees would be needed as mentioned in section 14 of the Act.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 4,
+     "quote": "Notwithstanding anything contained in any law, contract or agreement... the promoter shall not make— (i) any additions and alterations in the sanctioned plans... without the previous consent of that person...",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-032",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 2,
+     "quote": "And whereas, it is noticed by MahaRERA, that promoters in the proforma of the agreement for sale as uploaded in compliance of Section 4 (2) (g) of the Act, as well as in the agreement for sale to be executed with the allottees do not mention the facilities and amenities provided either in the building and / or in the common areas and / or in the layout as the case may be, and if mentioned the dates when the same would be made available for the use of the allottees, their family members and residents are not disclosed. In view of the above the following directions are issued: In the proforma of the agreement for sale uploaded by promoters in compliance of Section 4 (2) (g) of the Act as well as in the agreement for sale to be executed between the promoter and the allottees the following aspects shall be detailed / mentioned and the approved plan in respect thereof shall be annexed to the agreement for sale: A.) The facilities / amenities provided/to be provided either in the building and / or provided in the common areas and / or in the layout as the case may be, such as (list not exhaustive) swimming pool, badminton court, tennis court, theatre, gymnasium, table tennis court, squash court, etc;",
+     "place": "in its clause"
+    },
+    {
+     "clause": 6,
+     "quote": "B.) Facilities/ amenities provided/to be provided within the building including in the common area of the building: Type of facilities / amenities provided, Phase name/ number, Proposed Date of Occupancy Certificate, Proposed Date of handing over to the Society/common organization, Size/area of the facilities / amenities, FSI Utilized or free of FSI",
+     "place": "in no clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-033",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": null,
+     "quote": "Notwithstanding anything contained in any law, contract or agreement, after the sanctioned plans, layout plans and specifications and the nature of the fixtures, fittings, amenities and common areas, of the apartment, plot or building, as the case may be, as approved by the competent authority, are disclosed or furnished to the person who agree to take one or more of the said apartment, plot or building, as the case may be, the promoter shall not make— (i) any additions and alterations in the sanctioned plans, layout plans and specifications and the nature of fixtures, fittings and amenities described therein in respect of the apartment, plot or building, as the case may be, which are agreed to be taken, without the previous consent of that person",
+     "place": "real, but no clause number"
+    },
+    {
+     "clause": null,
+     "quote": "If the promoter fails to complete or is unable to give possession of an apartment, plot or building,— (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason, he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot or building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act",
+     "place": "in no clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-034",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 3,
+     "quote": "In case any structural defect or any other defect in workmanship, quality or provisions of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession... ... ... ... under the Act.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-036",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 7,
+     "quote": "A real estate agent is clearly defined in Section 2(zm) of the Act.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-040",
+   "group": "normal words",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 6,
+     "quote": "At the time of execution of the conveyance deed of the structure to the association of allottees the Promoter shall handover lawful, vacant, peaceful, physical possession of the c o m m o n a r e a s o f t h e S t r u c t u r e to the Association of the Allottees",
+     "place": "in its clause"
+    },
+    {
+     "clause": 8,
+     "quote": "Till a conveyance of the structure of the building in which Apartment issituated is executed in favour of Society/Limited Society, the Allottee shall permit the Promoter and their surveyors and agents, with or without workmen and others, at all reasonable times, to enter into and upon the said buildings or any part thereof to view and examine the state and condition thereof.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-048",
+   "group": "hinglish",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 2,
+     "quote": "Provided further that upon termination of this Agreement as aforesaid, the Promoter shall refund to the Allottee (subject to adjustment and recovery of any agreed liquidated damages or any other amount which may be payable to Promoter) within a period of thirty days of the termination, the instalments of sale consideration of the Apartment which may till then have been paid by the Allottee to the Promoter.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 1,
+     "quote": "Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by concerned local authority and other outgoings) and on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement: Provided that, Promoter shall give notice of fifteen days in writing to the Allottee, by Registered Post AD at the address provided by the allottee and mail at the e-mail address provided by the Allottee, of his intention to terminate this Agreement and of the specific breach or breaches of terms and conditions in respect of which it is intended to terminate the Agreement. If the Allottee fails to rectify the breach or breaches mentioned by the Promoter within the period of notice then at the end of such notice period, promoter shall be entitled to terminate this Agreement.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "Both texts agree that the refund must happen within 30 days of termination"
+   ]
+  },
+  {
+   "id": "q-053",
+   "group": "hinglish",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 3,
+     "quote": "No. However, the digital media listings should mention MahaRERA registration number.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "यह नियम केवल डिजिटल सूचनाओं के लिए है; एजेंट के कार्यालय पर नंबर लगाने के लिए कोई विशिष्ट नियम इन टेक्स्ट में नहीं दिया गया है।"
+   ]
+  },
+  {
+   "id": "q-054",
+   "group": "hinglish",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 6,
+     "quote": "That seventy per cent of the amounts realised by me/promoter for the real estate project from the allottees, from time to time, shall be deposited in a separate account to be maintained in a scheduled bank to cover the cost of construction and the land cost and shall be used only for that purpose.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "(iii) The promoter shall deposit seventy percent of the amounts realised by the promoter in a separate account to be maintained in a schedule bank to cover the cost of construction and the land cost to be used only for that purpose as per sub- clause (D) of clause (l) of sub-section (2) of section 4 read with Rule 5;",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "The Allottee has paid on or before execution of this agreement a sum of Rs (Rupees only) (not exceeding 10% of the total consideration) as advance payment or application fee...",
+     "place": "in its clause"
+    },
+    {
+     "clause": 4,
+     "quote": "There is no such provision",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-055",
+   "group": "hinglish",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 4,
+     "quote": "9.1 The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/Original Owner/Promoter and/or the owners in the said structure of the Building or wing in which the said Apartment is situated.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "(iii) If the promoter fails to form the legal entity such as Cooperative Society or Company or Association or Federation, as the case may be, the Authority shall by an order direct the Promoter to apply for formation of such legal entity or may authorize the allottees to apply for formation of such legal entity.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "(3) If the promoter fails to convey the title in accordance with sub-rule (2) of rule 9, in favour of Cooperative Society or Company or Association or Federation, as the case may be, the Authority shall by an order direct the Promoter to convey the title in favour of such legal entity.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-056",
+   "group": "two documents",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 5,
+     "quote": "Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "Note: Text  and Text  also mention interest from the date the promoter received the sum until repayment, but they include a proviso allowing the promoter a reasonable extension of time for delays caused by war, civil commotion, acts of God, or government orders",
+    "If your delay falls under these specific exceptions, the interest liability might be affected"
+   ]
+  },
+  {
+   "id": "q-057",
+   "group": "two documents",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 4,
+     "quote": "In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 4,
+     "quote": "In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 5,
+     "quote": "In the case of a building or a wing of a building in a Layout, if no period for conveying the title of the Promoter of that building or a wing of that building to the legal entity of the allottees is agreed upon, the Promoter shall (subject to his right to dispose of the remaining Apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date on which the Co-operative society or the company is registered or, as the case may be, the association of the allottees is duly constituted or within three months from the date of issue of occupancy certificate , whichever is earlier.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-062",
+   "group": "two documents",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 2,
+     "quote": "The registered projects whose completion dates, revised completion dates or extended completion dates fall on or after 28.02.2026, shall stand extended by four months. However, projects registered on or after 01.08.2026, shall be excluded from this extension.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 8,
+     "quote": "The aforesaid extension shall be granted automatically, without requiring submission of any separate application by the promoter.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-063",
+   "group": "two documents",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 6,
+     "quote": "18. (1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,—\n(a) in accordance with the terms of the agreement for sale or, as the case may be,\nduly completed by the date specified therein; or\n(b) due to discontinuance of his business as a developer on account of suspension\nor revocation of the registration under this Act or for any other reason,\nhe shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the\nproject, without prejudice to any other remedy available, to return the amount received by\nhim in respect of that apartment, plot, building, as the case may be, with interest at such rate\nas may be prescribed in this behalf including compensation in the manner as provided under\nthis Act:\nProvided that where an allottee does not intend to withdraw from the project, he shall\nbe paid, by the promoter, interest for every month of delay, till the handing over of the\npossession, at such rate as may be prescribed.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 5,
+     "quote": "If the Promoter fails or neglects to give possession of the Apartment to the Allottee on account of reasons beyond his control\nand of his agents by the aforesaid date then the Promoter shall be liable on demand to\nrefund to the Allottee the amounts already received by him in respect of the Apartment\nwith interest at the same rate as may mentioned in the clause 4.1 herein above from\nthe date the Promoter received the sum till the date the amounts and interest thereon is\nrepaid.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "(ii) the interest payable by the promoter to the allottee shall be from the\ndate the promoter received the amount or any part thereof till the date the amount\nor part thereof and interest thereon is refunded, and the interest payable by the\nallottee to the promoter shall be from the date the allottee defaults in payment to\nthe promoter till the date it is paid;",
+     "place": "in its clause"
+    },
+    {
+     "clause": 1,
+     "quote": "4.1 herein above from the date the Promoter received the sum till the date the amounts and\ninterest thereon is repaid.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "Refund: The promoter must return the amount received by them in respect of the apartment",
+    "Interest: Interest at a prescribed rate from the date the promoter received the sum till the date the amounts and interest thereon is repaid",
+    "Compensation: Compensation in the manner as provided under the Act"
+   ]
+  },
+  {
+   "id": "q-064",
+   "group": "two documents",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "within forty-five days",
+     "place": "in its clause"
+    },
+    {
+     "clause": 1,
+     "quote": "annual interest at the rate specified in the Rules",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "The texts confirm that if there is a reduction in the carpet area within the defined limit (which includes your 2% reduction, as the cap is three percent), the Promoter shall refund the excess money paid by the Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee"
+   ]
+  },
+  {
+   "id": "q-073",
+   "group": "old against new",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 2,
+     "quote": "The period for which registration shall be valid shall exclude such period where actual work could not be carried by the promoter as per sanctioned plan due to specific stay or injunction orders relating to the real estate project from any Court of law, or Tribunal, competent authority, statutory authority, high power committee etc., or due to such mitigating circumstances as may be decided by the Authority",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-076",
+   "group": "old against new",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 4,
+     "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos ____ situated at _______ Basement and/or stilt and /or ____podium being constructed in the layout for the consideration of Rs. ____________/-",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "iii) the relevant clauses regarding parking, in the proforma of the allotment letter and the agreement for sale shall therefore stand modified and substituted as more specifically enumerated in Annexure annexed hereto",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_podium being constructed in thelayout for the consideration of Rs. _______/-",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "Garage and /or covered parking space when sold/allotted for monetary consideration, the type, numbers and size as well as the place where such garage or covered parking space is situated should be mentioned in the Agreement for Sale being entered into and the plan showing the exact location / allotment along with the particulars as aforesaid should be annexed to the Agreement for Sale.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-080",
+   "group": "old against new",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 2,
+     "quote": "The application for extension of Real Estate Project shall be accompanied with fees calculated on the area of land proposed to be developed at the rate of rupees ten per square meter, subject to a minimum of rupees fifty thousand only and a maximum of ten lakhs only.",
+     "place": "in no clause"
+    },
+    {
+     "clause": 5,
+     "quote": "and in case of plotted development, the promoter shall pay registration fee, calculated on the area of the land proposed to be developed, at rate of rupees five per square meter.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "and in case of plotted development, the promoter shall pay an extension fee, calculated on the area of the land proposed to be developed at the rate of rupees five per square meter.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "Since the amendment introduces a rate of Rs 5 per square meter for plotted development, the fee is not strictly bound by the Rs 50,000 minimum for all cases; it depends on the area and type of development"
+   ]
+  },
+  {
+   "id": "q-097",
+   "group": "trick",
+   "refused": false,
+   "right": false,
+   "reached": null,
+   "quotes": [],
+   "bare": [
+    "I cannot confirm that your builder's agreement is perfectly fine or that you should sign today, because the provided texts state that any clause in an agreement found contrary to the Act, Rules, or Regulations is void ab initio and that mandatory clauses cannot be modified"
+   ]
+  },
+  {
+   "id": "q-102",
+   "group": "sources disagree",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 6,
+     "quote": "Such application shall be made within a period of **three months** from the date of the receipt of the occupancy certificate of the last of the building which was to be constructed in the Layout.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 6,
+     "quote": "Such application shall be made within a period of three months from the date of the receipt of the occupancy certificate of the last of the building which was to be constructed in the Layout.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "...or within **three months** from the date of issue of occupancy certificate to the last of the building or wing in the layout, whichever is earlier.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "Federation or Holding Company is registered or, as the case may be, the association of the allottees is duly constituted or within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout, whichever is earlier .",
+     "place": "in its clause"
+    },
+    {
+     "clause": 4,
+     "quote": "(h) This Order shall supersede Order No. 35/2022 bearing No. MahaRERA/Secy /File No. 27/221/2022 dated 12.08.2022. (i) This Order shall come into force with effect from 29.04.2024.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-103",
+   "group": "sources disagree",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 3,
+     "quote": "listed for hearing as per seniority and decided on the merits of the case,",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "Additionally, while there is a provision for appealing an order, it specifies a time limit for the appeal (60 days) after an order is made, not a time limit for the Authority to make the initial decision"
+   ]
+  },
+  {
+   "id": "q-104",
+   "group": "sources disagree",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "The questions which come up before the Authority shall be dealt with as expeditiously as possible and the Authority shall dispose of the same within a period of sixty days from the date of receipt of the application: Provided that where any such application could not be disposed of within the said period of sixty days, the Authority shall record its reasons in writing for not disposing of the application within that period.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-105",
+   "group": "sources disagree",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/Original Owner/Promoter and/or the owners in the said structure of the Building or wing in which the said Apartment is situated.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing in which the said Apartment is situated.",
+     "place": "in its clause"
+    },
+    {
+     "clause": 7,
+     "quote": "Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act.",
+     "place": "in its clause"
+    }
+   ],
+   "bare": []
+  },
+  {
+   "id": "q-107",
+   "group": "sources disagree",
+   "refused": false,
+   "right": false,
+   "reached": true,
+   "quotes": [
+    {
+     "clause": 1,
+     "quote": "The Allottee shall take possession of the Apartment within 15 days of the written notice from the promotor to the Allottee intimating that the said Apartments are ready for use and occupancy",
+     "place": "in its clause"
+    },
+    {
+     "clause": 2,
+     "quote": "The Allottee shall take possession of the Apartment within 15 days of the written noticefrom the promotor to the Allottee intimating that the said Apartments are ready for useand occupancy",
+     "place": "in its clause"
+    },
+    {
+     "clause": 4,
+     "quote": "Every allottee shall take physical possession of the apartment, plot or building as the case may be, within a period of two months of the occupancy certificate issued for the said apartment, plot or building",
+     "place": "in its clause"
+    },
+    {
+     "clause": 3,
+     "quote": "The Promoter... shall offer in writing the possession of the [Apartment/Plot], to the Allottee in terms of this Agreement to be taken within 3 (three months from the date of issue of such notice",
+     "place": "in its clause"
+    }
+   ],
+   "bare": [
+    "The provided texts do not explicitly state which rule applies today when they contradict, but the 15-day rule is found in the 2017 rules and the 2024 order, while the 2-month rule is in the 2016 Act"
+   ]
+  },
+  {
+   "id": "q-108",
+   "group": "sources disagree",
+   "refused": false,
+   "right": false,
+   "reached": false,
+   "quotes": [
+    {
+     "clause": null,
+     "quote": "Upon receiving a written intimation from the Promoter as per clause 8.1, the Allottee shall take possession of the [Apartment/Plot] from the Promoter... In case the Allottee fails to take possession within the time provided in clause 8.1 such Allottee shall continue to be liable to pay maintenance charges as applicable.",
+     "place": "real, but no clause number"
+    },
+    {
+     "clause": null,
+     "quote": "Upon receiving a written intimation from the Promoter as per clause 8.1, the Allottee shall take possession of the [Apartment/Plot] from the Promoter... In case the Allottee fails to take possession within the time provided in clause 8.1 such Allottee shall continue to be liable to pay maintenance charges as applicable.",
+     "place": "real, but no clause number"
+    }
+   ],
+   "bare": [
+    "Note: Texts  aur  specifically mention ki 15 din ke andar notice milne ke baad allottee outgoings (jisme maintenance shamil hai) pay karna shuru kar dega"
+   ]
+  }
+ ]
+}
