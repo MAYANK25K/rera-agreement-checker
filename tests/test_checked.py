@@ -1,0 +1,126 @@
+"""Tests for the answer in a fixed form: the quote check, one more try, and the second search.
+
+pytest runs it. A fake model gives prepared replies in order, and a fake search gives prepared
+clauses, so the tests show what the code does with good and bad replies. No server is needed.
+"""
+
+import json
+
+import pytest
+
+from app import checked
+from app.answer import refused
+from app.answer_form import form_schema
+
+REFUND = "the promoter shall refund the amount within thirty days"
+RATE = "the rate of interest shall be the lending rate plus two percent"
+CLAUSES = [
+    {"id": 1, "doc": "act-2016", "page": 15, "text": f"18. (1) {REFUND}."},
+    {"id": 2, "doc": "act-2016", "page": 16, "text": "19. The allottee shall pay on time."},
+]
+NEW = [{"id": 3, "doc": "rules-2017", "page": 109, "text": f"18. {RATE}."}, CLAUSES[0]]
+
+
+def form(*quotes, answer="Within thirty days [1].", fit=True, not_found=False):
+    quotes = [{"clause": n, "quote": q} for n, q in quotes]
+    return {"quotes": quotes, "clauses_fit": fit, "not_found": not_found, "answer": answer}
+
+
+@pytest.fixture
+def model(monkeypatch):
+    """Give the replies; the fake returns them one by one and keeps what it was asked."""
+    asked = []
+
+    def start(*replies):
+        waiting = [r if isinstance(r, str) else json.dumps(r) for r in replies]
+
+        def chat(messages, **_):
+            asked.append(messages)
+            return waiting.pop(0), {"prompt_tokens": 10, "completion_tokens": 5}
+
+        monkeypatch.setattr(checked, "chat", chat)
+        return asked
+
+    return start
+
+
+def test_a_real_quote_goes_out_with_its_source(model):
+    asked = model(form((1, REFUND)))
+    result = checked.checked_answer("How fast is the refund?", CLAUSES)
+    assert result["status"] == "answered"
+    assert f'[1] act-2016, page 15: "{REFUND}"' in result["answer"]
+    assert result["answer"].endswith("A lawyer must confirm.")
+    assert len(asked) == 1
+
+
+def test_a_changed_quote_gets_one_more_try(model):
+    asked = model(form((1, REFUND.replace("thirty", "sixty"))), form((1, REFUND)))
+    result = checked.checked_answer("How fast is the refund?", CLAUSES)
+    assert result["status"] == "answered"
+    assert "within sixty days" in asked[1][-1]["content"]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        form((1, REFUND.replace("thirty", "sixty"))),
+        form((2, REFUND)),  # real words, wrong clause
+        form((9, REFUND)),  # there is no clause 9
+        form(),  # an answer without any quote
+        form((1, REFUND), (1, "the buyer may keep the flat for ever")),  # one of two is not real
+        '{"quotes": [{"clause": 1, "quo',  # cut off in the middle
+    ],
+)
+def test_two_bad_forms_end_in_not_sure(model, bad):
+    asked = model(bad, bad)
+    result = checked.checked_answer("How fast is the refund?", CLAUSES)
+    assert result["status"] == "not sure"
+    assert result["answer"] == checked.NOT_SURE
+    assert len(asked) == 2
+
+
+def test_not_found_needs_no_quote(model):
+    model(form(answer="", fit=False, not_found=True))
+    result = checked.checked_answer("What does a sofa cost?", CLAUSES)
+    assert result["status"] == "not found"
+    assert refused(result["answer"])
+
+
+def test_clauses_that_do_not_fit_start_a_second_search(model):
+    model(
+        form((1, REFUND), fit=False), {"search": "rate of interest"}, form((1, REFUND), (2, RATE))
+    )
+    searched = []
+    result = checked.checked_answer("Refund rate?", CLAUSES, lambda w: searched.append(w) or NEW)
+    assert searched == result["searches"] == ["rate of interest"]
+    # Best old piece, best new piece, and no piece twice.
+    assert [c["id"] for c in result["clauses"]] == [1, 3]
+    assert result["status"] == "answered"
+
+
+def test_the_search_is_repeated_at_most_two_times(model):
+    none = form(answer="", fit=False, not_found=True)
+    asked = model(none, {"search": "first"}, none, {"search": "second"}, none)
+    result = checked.checked_answer("What does a sofa cost?", CLAUSES, lambda _: NEW)
+    assert result["searches"] == ["first", "second"]
+    assert result["status"] == "not found"
+    # The model sees what was tried, so it does not repeat it.
+    assert "first" in asked[3][-1]["content"]
+
+
+def test_without_a_search_the_same_reply_is_final(model):
+    asked = model(form((1, REFUND), fit=False))
+    assert checked.checked_answer("Refund rate?", CLAUSES)["status"] == "answered"
+    assert len(asked) == 1
+
+
+def test_every_step_is_kept_with_its_tokens(model):
+    model(form((2, REFUND)), form((1, REFUND)))
+    steps = checked.checked_answer("How fast?", CLAUSES)["steps"]
+    assert [s["reply"]["quotes"][0]["clause"] for s in steps] == [2, 1]
+    assert sum(s["prompt_tokens"] for s in steps) == 20
+
+
+def test_the_quotes_come_before_the_answer_in_the_form():
+    fields = form_schema(8)["json_schema"]["schema"]["properties"]
+    assert list(fields) == ["quotes", "clauses_fit", "not_found", "answer"]
