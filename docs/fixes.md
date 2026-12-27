@@ -155,3 +155,115 @@ Why:           the limit stopped 22 questions with no model call. 8 of them cann
 What I changed: nothing yet. C was run once with the limit on. C without the limit was not run, so we do not know how much of the loss is the limit and how much is the new pieces and search
 Before, after: refused outside 10 of 10 (limit stopped 8, model 2), refused inside 33 of 100 (B 29, A 21), quote reached 30 of 98, median 5.8 s, mean prompt 1466 tokens
 Decision:      not proven either way. Phase 4 did not make right answers better. The limit is not a win and stays open: the test "same C, limit off, same questions" is still to be run, and phase 5 decides whether the limit stays. Judge mistakes are not measured yet (phase 8)
+
+## 23. The right piece is in the list, but not on top
+What I saw:    of the 98 questions with a source, meaning search puts a right piece in the first 5 for 46, in places 6 to 50 for 42, and outside the 50 for 10. A right piece is a piece that holds part of a label quote. Judged by "every label quote whole", the first 5 pieces reach 30 questions and the first 50 reach 72. By group, places 6 to 50 hold 9 of 20 normal-words questions, 9 of 20 exact-number questions and 7 of 15 Hinglish questions. (Part 1 first counted with 40 pieces: 38 and 14 and 67; the plan says 50, so the lists were made again)
+Why:           not measured yet. Search compares one vector for the question with one vector for each piece, each made alone. A reranker reads the question and a piece together, which is the cause part 2 tests
+What I changed: nothing in the answers yet. Part 1 added the reranker step (`app/rerank.py`), `ndcg_at_k`, the scores of an ordered list (`evals/rerank_scores.py`) and the comparison (`evals/compare_rerank.py`), with tests. `evals/make_pool.py` saved the 50 closest pieces per question (`phase-5-pool.json`) and `evals/rerank_failures.py` made the numbers above from them. Only the embedding model ran
+Before, after: before: 46 questions with a right piece in the first 5, whole quote reached 30 (5 pieces), search order MRR 0.317, nDCG at 5 0.296. After (Qwen3-Reranker-0.6B, on the card): MRR 0.464, nDCG at 5 0.456, a right piece in the first 5 for 66 questions, whole quote reached with 5 pieces 44 of 98 (bge: 0.409, 0.396, 59, 39). The most a reranker can reach on this list is 88 for a right piece in the first 5 and 72 for the whole quote. Both rerankers beat the search order on MRR by more than luck; the gap between them is not proven
+Decision:      kept: reranker Qwen3 on the 50 pieces, then 8 pieces to the model (fix 26 and `docs/decisions.md`). A check of the glue code with a fake scorer ("longest piece first") gave MRR 0.146 against 0.317 for search, so the scores can fall as well as rise. That run is not a result and is not saved
+
+## 24. A bad model file looked like a bad model
+What I saw:    the first Qwen3-Reranker-0.6B file (a community GGUF, 639,150,432 bytes) gave a plainly right text the score 0.00000007, the server warned that the file has no pooling type, and the reranker looked worse than plain search (MRR 0.199, 30 questions with a right piece in the first 5, against 0.318 and 46)
+Why:           the conversion of that file to GGUF was bad. The file from ggml-org (639,153,184 bytes) gives 0.906 for the same text
+What I changed: the good file is used (`qwen3-reranker-0.6b-q8_0-ggml-org.gguf`). The first file was never used for a result in this repository. These four numbers were noted by hand during the run and are not in a results file
+Before, after: MRR 0.199 and 30 questions with the first file, 0.464 and 66 with the good one
+Decision:      kept. Before a model file is trusted, score one text whose answer you know. The bad file is still in `~/models`; deleting it is the owner's decision
+
+## 25. Qwen3 on the processor took 662 seconds for one question
+What I saw:    Qwen3-Reranker-0.6B through `CrossEncoder` on the processor: one question took 662 s, and a run of 20 questions was stopped after 30 minutes with nothing saved. bge on the processor: median 26.9 s per question
+Why:           the model loads as bfloat16 by default, and the processor has no fast path for it. This is the reading of one measurement, not a separate test
+What I changed: `cross_encoder_scorer` in `app/rerank.py` loads float32. It was not timed again on the processor, because the graphics card does the work for the real runs
+Before, after: on the card both rerankers take about 1.4 s per question for 50 pieces (median 1.37 s bge, 1.36 s Qwen3, measured while another job used the processor, so slightly high)
+Decision:      the processor is not used for Qwen3. If the app must run without the card, the float32 setting has to be timed first
+
+## 26. The limit for "not found" is removed
+What I saw:    in phase 4 the limit stopped 22 questions, and 14 of them could be answered from the documents. With the limit off (same C, same prompt, only the 22 stopped rows asked again) C gets 58 right answers of 110 instead of 50
+Why:           the limit stopped questions that the model answers fine, and it was not needed to refuse the questions outside the documents: the model refuses 9 of those 10 by itself, and the other one (q-089) says in other words that the texts do not give the answer
+What I changed: the default no longer uses `NOT_FOUND_BELOW` and `nothing_fits`. Both stay in `app/search.py` so that `evals/run_c.py` repeats phase 4
+Before, after: right answers 50 and 58 of 110, gap +8, likely range 1.8 to 12.7 points (more than luck, same questions, resampled). Then reranker with 8 pieces and no limit: 76 of 110, +18 against C without the limit (6.4 to 26.4, more than luck). 5 pieces: 65; 3 pieces: 59; 5 pieces with the best one last: 68 (against 5 in the normal order +3, range -2.7 to 8.2, not proven, so the order did not matter here)
+Decision:      the default is the reranker Qwen3, 8 pieces, no limit. 8 is the largest number we tried and was chosen on the same 110 questions, so it looks a little better than it is. The judge for the answers is the same Gemma 4 12B as before, and its mistakes are not measured yet (phase 8). "Sources disagree" is still the weakest group (4 of 10 with 8 pieces)
+
+## 27. Everyday words, Hinglish, double questions and old rules fail
+What I saw:    with today's default (Qwen3 reranker, 8 pieces), every label quote reaches the model for 10 of 20 normal-words questions, 6 of 15 Hinglish, 5 of 15 two-document and 2 of 10 old-against-new questions, against 19 of 20 exact-number questions (`evals/results/phase-6-failures.json`). The three questions that ask two things at once (q-056, q-063, q-064) fail in both scores. Twins with the same label: q-101 in legal English is judged right, q-102 in Hinglish wrong
+Why:           our papers use the words of the law: in the documents that search uses (FAQ left out), "builder" stands once and "promoter" 741 times, while 62 of the 110 questions say "builder". For old rules, the new text is often not found at all: in q-072 the old fee is in the first pieces and the new one is not in the 50
+What I changed: nothing; this is the failure that fixes 28 and 29 test
+Before, after: -
+Decision:      -
+
+## 28. Seven ways to change the question before search: removed
+What I saw:    each way of the brief was run once, with its prompt as first written (`evals/prompts/`, texts made once in `phase-6-texts.json`): rewrite, three versions, split, step-back, imagined answer, filters, router. Every way gives the reranker 50 pieces, the original question always searches too, and the reranker reads the original question. Whole label quote in the first 8, of 98 (baseline 50): rewrite 52, versions 52, split 50, step-back 53, imagined answer 51, filters 49, router 50. In the pool of 50 (baseline 72): 74, 75, 71, 77, 76, 71, 72
+Why:           the gains are small and spread out: the best way, step-back, wins 3 questions and loses none. The best of seven useless ways reaches 4 by luck (`best_by_luck`, `evals/question_scores.py`), and every gap range touches or crosses 0 (step-back 0.0 to 7.1 points, split -5.1 to 5.1). The two guesses written before the run did not hold: rewrite won 1 normal-words and 0 Hinglish questions; split won 3 and lost 3. The router changed nothing, because the model said "law" for most questions and only 4 name a paper
+What I changed: none of them goes into the default. The code stays in `evals/` so the run can be repeated
+Before, after: 50 of 98 before; at best 53 after, not more than luck
+Decision:      removed. Not tested, and in "Later": the reranker reading the rewrite instead of the original, and a new set of everyday-word questions written after the prompts (the prompts were written by someone who had read all 110 questions)
+
+## 29. An old rule reaches the model without a warning
+What I saw:    in q-072, q-073 and q-080 the old rule of 2017 stands at place 1 or 2 after the reranker, and the 2019 rule that replaced it is not in the 50 pieces. The saved phase 5 answer to q-080 gives the old fee
+Why:           a date or a filter can only reorder pieces that were found. The 2019 amendment is stored as short pieces without a subject, so the new words are not found
+What I changed: `data/replaced.csv` (20 rows: 14 replaced, 4 wrong, 2 outranked) and `app/replaced.py`. When the prompt is built, a piece holding old words gets one NOTE line: the old words, the day the change counts from, and the words that count instead with their page. Prompt `answer-2` says how to read it. The note is not stored in the piece, so search and reranker do not change. With the phase 5 order a note reaches the first 8 pieces of 48 of 110 questions
+Before, after: right answers 76 and 76 of 110 (`phase-6-answers-baseline.json` against `phase-5-answers-qwen3-gpu-k8.json`), gap +0, likely range -6.4 to 6.4 points, not proven. Old against new 7 -> 6, sources disagree 4 -> 5, Hinglish 10 -> 8, trick 8 -> 9, exact number 15 -> 16. The 48 questions with a note: 34 right before, 33 after. An old rule still wins with the note in front of the model (q-071, q-073, q-074), and some answers copy the NOTE line as if it were a quote
+Decision:      the note alone does not win. One more try, one change only (fix 30): put the new words in the place of the old words. After fix 30 lost too, the note is removed from the default as well
+
+## 30. New words in the place of old words: removed
+What I saw:    the NOTE stood next to the old words, and the model still gave the old rule (fix 29)
+Why:           a guess, written before the run: if the old words are no longer in the text, the model cannot give them
+What I changed: for the 13 of 20 rows of `data/replaced.csv` that are kind "replaced" and have new words on record, the old words in the prompt became `[replaced from DAY by SOURCE: "new words"]`. The other 7 kept a NOTE. Prompt `answer-3` explains the brackets. Same 8 pieces, same order, nothing searched again. Rule written before the run: keep it if the total is at least 76 and old against new plus sources disagree is above 11
+Before, after: right answers 76 and 74 of 110 (`phase-6-answers-baseline-swap.json` against `phase-5-answers-qwen3-gpu-k8.json`), likely range -8.2 to 4.5 points, not proven. Old against new 7 -> 8, sources disagree 4 -> 4, together 12; two documents 10 -> 8, trick 8 -> 10, exact number 15 -> 14. Won 6 questions (q-026, q-032, q-080, q-097, q-099, q-102), lost 8 (q-007, q-024, q-035, q-049, q-051, q-059, q-066, q-109). The 48 questions with a mark: 34 right before, 32 after; the 62 without: 42 and 42. q-080 now gives the new fee. q-073 still gives the old rule: the new words of a deletion are the amending sentence itself ("the portion beginning with ... deleted"), and the model read past it. Three lost questions with a mark that I read (q-007, q-051, q-059) failed for other reasons: a missing start date, a missing duty, and an extra fact that the judge did not want
+Decision:      removed, by the rule written before the run (74 is below 76). The default prompt is `answer-1` again and the pieces go to the model as they are, so the default answers are those of phase 5. `app/replaced.py`, `data/replaced.csv`, `evals/prompts/answer-3.txt` and `evals/run_e.py` stay, so the test can be repeated. An old rule can still win. 8 of 10 against 7 of 10 is far too few questions to say anything about the swap itself
+
+## 31. Confident wrong answers, with real quotes
+What I saw:    32 of the 110 answers of phase 5 (8 pieces) are confident and wrong. 3 of them have a quote that stands in none of the 8 clauses, 11 have a statement without a quote, and in 19 code finds nothing wrong (`evals/results/phase-7-failures.json`, made by `evals/quote_failures.py`). The 65 right answers have the same faults: 4 with a quote in no clause, 14 with a statement without a quote
+Why:           compared by hand, the 3 quotes are not made up: q-080 leaves out one word, q-033 changes one word, q-032 joins the cells of a table with commas. For 24 of the 32 the whole label quote never reached the model
+What I changed: nothing; this is the failure that fixes 32 to 37 test
+Before, after: -
+Decision:      a quote check alone was not expected to remove many wrong answers
+
+## 32. Quotes first in the form refused too much
+What I saw:    in the first checked form the model gave its quotes first, then the answer (`checked-1`). It answered 31 questions, said "not found" for 65 and "not sure" for 14, so it refused 69 of the 100 questions that the documents answer (`phase-7-answers-quotes-first.json`). In 64 of the 65 "not found" the quote list was empty, and for 25 of them the whole label quote was in front of the model
+Why:           a guess, then tried on a few of the refused questions: with an empty list allowed first, the model takes the easy way out
+What I changed: the answer comes first in the form, then the quotes (`checked-2`, later `checked-3`)
+Before, after: refused, answer in the documents: 69 of 100 before, 8 of 100 after (`phase-7-answers-form.json`)
+Decision:      kept the order: answer first. The second try still writes the answer before its quotes
+
+## 33. The answer inside the form lost facts
+What I saw:    with the answer inside the form, every quote is real (0 answers with a quote in no clause, 7 before) and there are 8 statements without a quote (41 before). But right answers fell from 76 to 68 of 110 (likely range -14.5 to 0.0 points), and old against new from 7 to 2 of 10 (`evals/results/phase-7-scores.json`)
+Why:           the answers got shorter: median 113 words with the quotes, against 191 before. Not tested: the model writes for the form, not for the user
+What I changed: see fix 35
+Before, after: 76 and 68 right of 110
+Decision:      removed
+
+## 34. New words for old words inside the form: removed
+What I saw:    fix 30 had put the new words in the place of the old words once, without the form. Tried once more inside the form of fix 33, as phase 6 asked
+Why:           old against new was the group that fell most in fix 33
+What I changed: the swap of `app/replaced.py`, inside the form (`phase-7-answers-form-swap.json`, code at commit dc67d0a)
+Before, after: right answers 68 and 67 of 110 (likely range -5.5 to 3.6 points, not proven); old against new 2 and 3 of 10
+Decision:      removed, taken out of `evals/run_f.py` again. An old rule can still win
+
+## 35. Answer freely, then prove it: the clause numbers were wrong
+What I saw:    two steps: the model writes the answer with the default prompt `answer-1`, then proves it in a form (`proof-1`). Code checks the quotes of the form and the quotes inside the answer. The first run refused 16 of the 100 questions that have an answer, with 23 second tries and 8 "not sure" (`phase-7-answers-proof-numbers-wrong.json`). The rule written before the run allows at most 10
+Why:           read by script on the first tries: most failed quotes were real words under the wrong clause number
+What I changed: code puts each quote under the number of a clause that holds its words (`right_numbers` in `app/answer_form.py`). The words must still be word for word; only the number is corrected
+Before, after: refused, answer in the documents: 16 and 8 of 100; second tries 23 and 9; "not sure" 8 and 2 (`phase-7-answers-proof.json`)
+Decision:      kept; the judged result is in fix 36
+
+## 36. Answer freely, then prove it: kept
+What I saw:    with code giving the right clause numbers (`phase-7-answers-proof.json`): right answers 73 of 110 against 76 in phase 5, likely range -10.0 to 4.5 points, not proven. Confident and wrong 31 against 32. Answers with a quote in no clause 0 against 7. Refused, answer in the documents 8 of 100; refused, answer not in the documents 9 of 10. But statements without a quote went up: 56 in 28 answers, against 41 in 25 (`evals/results/phase-7-scores.json`)
+Why:           every quote that goes out is now real, because code checks it. The longer free answer says more than its quotes prove; not tested why
+What I changed: this is the default answer path now (`app/checked.py`, `app/ask.py`)
+Before, after: see above. Quotes support the answer (judge `support-1`): 86 of 93 answers, against 80 of 97 in phase 5
+Decision:      kept, by the rule written before the judge: confident and wrong below 32, the likely range against phase 5 includes 0, at most 10 of 100 answerable questions refused. Result 31, includes 0, 8. Fewer confident wrong answers by one is not a proven gain
+
+## 37. A second search when the clauses do not fit: kept
+What I saw:    for 24 of the 32 confident wrong answers of phase 5 the whole label quote was not sent (fix 31)
+Why:           one search with the words of the user misses the second half of a question, for example the rate behind "interest as prescribed"
+What I changed: when the model says the quotes do not answer every part, it writes one search line in the words of the law (`search-again-1`), at most two times. Old and new clauses take turns, and still 8 go to the model. The rows whose clauses fitted were taken over from fix 36, so only the search differs
+Before, after: 34 questions searched again, 27 of them twice. Whole label quote reached: 50 of 98 before and after (2 new: q-034, q-044; 2 lost: q-068, q-098). Right answers 73 and 76 of 110, likely range -0.9 to 7.3 points, not proven (won q-034, q-036, q-044, q-063; lost q-076). Confident and wrong 31 and 29. Refused, answer in the documents 8 and 7 of 100. Refused, answer not in the documents 9 and 7 of 10; the three it answered (q-082, q-089, q-090) say in other words that the texts do not give it, and the judge passes all three. Against phase 5: 76 and 76, likely range -8.2 to 8.2 points. Quotes support the answer: 89 of 96, against 86 of 93. 32 to 29 confident wrong answers can be luck; no luck check was made for that count
+Decision:      kept, by the rule written before the judge: more right answers than the proof alone, and not more confident wrong ones. `SEARCH_AGAIN = True` in `app/ask.py`. The gain is not proven, and a searched question took a median of 57.8 s with four questions at once, so the time is not measured fairly yet
+
+## 38. The support judge lost a whole file on one cut-off reply
+What I saw:    the "quotes support the answer" run on the two new files stopped with an error, and the marks of the whole file were lost. The new answers carry their quotes and are longer than before
+Why:           the judge server had 2,048 tokens of room per request, too little for the longest answers with their quotes, so a reply was cut off and could not be read
+What I changed: a reply that cannot be read now counts as a fail with the reason "the judge did not finish its reply", with a test (`evals/judge_quotes.py`, `tests/test_trust_scores.py`). The judge server now runs with 8,192 tokens in 2 slots, and both files were marked again
+Before, after: after the new run no judge reply is cut off. Quotes support the answer: 86 of 93 (proof) and 89 of 96 (second search). The 82 of 93 first written for the proof was made with too little room, so it is not used
+Decision:      kept. A judge mark that is a fail by code is counted, not hidden

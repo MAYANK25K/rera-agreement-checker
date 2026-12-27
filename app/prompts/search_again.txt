@@ -1,0 +1,8 @@
+search-again-1
+These clauses do not answer the whole question. Write one new search line for the part that is missing.
+- English, at most 25 words, in the words of the law: promoter, allottee, apartment, real estate agent, possession, conveyance, agreement for sale.
+- Search for the rule itself, not for the story of the user.
+- Do not add a number or a section that is not in the question or the clauses.
+- If the question is not about real estate rules, only put it into plain English.
+These searches were already made, so use other words:
+{searches}

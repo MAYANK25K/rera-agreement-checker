@@ -1,0 +1,237 @@
+{
+ "files": {
+  "phase-5-answers-qwen3-gpu-k8.json": {
+   "right": "76/110",
+   "confident_and_wrong": 32,
+   "quotes_support_the_answer": "80/97",
+   "refused_and_should": "8/10",
+   "refused_and_should_not": "5/100",
+   "not_sure": 0,
+   "searched_again": 0,
+   "answers": 97,
+   "quotes": {
+    "in its clause": 234,
+    "in another clause": 5,
+    "in no clause": 9,
+    "real, but no clause number": 5
+   },
+   "answers_with_a_quote_in_no_clause": 7,
+   "answers_with_a_quote_in_another_clause": 5,
+   "answers_without_a_real_quote": 3,
+   "answers_with_a_statement_without_a_quote": 25,
+   "statements_without_a_quote": 41,
+   "answers_where_code_finds_nothing_wrong": 64
+  },
+  "phase-7-answers-form.json": {
+   "right": "68/110",
+   "confident_and_wrong": 35,
+   "quotes_support_the_answer": "82/95",
+   "refused_and_should": "7/10",
+   "refused_and_should_not": "8/100",
+   "not_sure": 4,
+   "searched_again": 0,
+   "answers": 95,
+   "quotes": {
+    "in its clause": 186
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 0,
+   "answers_without_a_real_quote": 1,
+   "answers_with_a_statement_without_a_quote": 6,
+   "statements_without_a_quote": 8,
+   "answers_where_code_finds_nothing_wrong": 89
+  },
+  "phase-7-answers-proof.json": {
+   "right": "73/110",
+   "confident_and_wrong": 31,
+   "quotes_support_the_answer": "86/93",
+   "refused_and_should": "9/10",
+   "refused_and_should_not": "8/100",
+   "not_sure": 2,
+   "searched_again": 0,
+   "answers": 93,
+   "quotes": {
+    "in its clause": 428,
+    "in another clause": 7,
+    "real, but no clause number": 7
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 7,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 28,
+   "statements_without_a_quote": 56,
+   "answers_where_code_finds_nothing_wrong": 58
+  },
+  "phase-7-answers-search.json": {
+   "right": "76/110",
+   "confident_and_wrong": 29,
+   "quotes_support_the_answer": "89/96",
+   "refused_and_should": "7/10",
+   "refused_and_should_not": "7/100",
+   "not_sure": 1,
+   "searched_again": 34,
+   "answers": 96,
+   "quotes": {
+    "in its clause": 434,
+    "in another clause": 5,
+    "real, but no clause number": 6
+   },
+   "answers_with_a_quote_in_no_clause": 0,
+   "answers_with_a_quote_in_another_clause": 5,
+   "answers_without_a_real_quote": 0,
+   "answers_with_a_statement_without_a_quote": 30,
+   "statements_without_a_quote": 54,
+   "answers_where_code_finds_nothing_wrong": 60
+  }
+ },
+ "compared": {
+  "phase-5-answers-qwen3-gpu-k8.json -> phase-7-answers-form.json": {
+   "gap_range": [
+    -0.14545454545454545,
+    0.0
+   ],
+   "won": [
+    "q-009",
+    "q-020",
+    "q-025",
+    "q-033",
+    "q-099"
+   ],
+   "lost": [
+    "q-022",
+    "q-042",
+    "q-051",
+    "q-059",
+    "q-071",
+    "q-072",
+    "q-074",
+    "q-078",
+    "q-079",
+    "q-089",
+    "q-090",
+    "q-094",
+    "q-110"
+   ],
+   "net_by_group": {
+    "exact number": 2,
+    "normal words": 1,
+    "hinglish": -2,
+    "two documents": -1,
+    "old against new": -5,
+    "not in the documents": -2,
+    "trick": 0,
+    "sources disagree": -1
+   }
+  },
+  "phase-7-answers-form.json -> phase-7-answers-proof.json": {
+   "gap_range": [
+    -0.045454545454545456,
+    0.13636363636363635
+   ],
+   "won": [
+    "q-003",
+    "q-022",
+    "q-026",
+    "q-042",
+    "q-054",
+    "q-071",
+    "q-072",
+    "q-074",
+    "q-076",
+    "q-078",
+    "q-089",
+    "q-090",
+    "q-094",
+    "q-097",
+    "q-110"
+   ],
+   "lost": [
+    "q-007",
+    "q-020",
+    "q-024",
+    "q-033",
+    "q-035",
+    "q-041",
+    "q-049",
+    "q-058",
+    "q-098",
+    "q-099"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": -1,
+    "hinglish": 0,
+    "two documents": -1,
+    "old against new": 5,
+    "not in the documents": 2,
+    "trick": 0,
+    "sources disagree": 1
+   }
+  },
+  "phase-7-answers-proof.json -> phase-7-answers-search.json": {
+   "gap_range": [
+    -0.00909090909090909,
+    0.07272727272727272
+   ],
+   "won": [
+    "q-034",
+    "q-036",
+    "q-044",
+    "q-063"
+   ],
+   "lost": [
+    "q-076"
+   ],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 2,
+    "hinglish": 1,
+    "two documents": 1,
+    "old against new": -1,
+    "not in the documents": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  },
+  "phase-5-answers-qwen3-gpu-k8.json -> phase-7-answers-search.json": {
+   "gap_range": [
+    -0.08181818181818182,
+    0.08181818181818182
+   ],
+   "won": [
+    "q-003",
+    "q-009",
+    "q-025",
+    "q-026",
+    "q-034",
+    "q-036",
+    "q-044",
+    "q-054",
+    "q-063",
+    "q-097"
+   ],
+   "lost": [
+    "q-007",
+    "q-024",
+    "q-035",
+    "q-041",
+    "q-049",
+    "q-051",
+    "q-058",
+    "q-059",
+    "q-079",
+    "q-098"
+   ],
+   "net_by_group": {
+    "exact number": 1,
+    "normal words": 2,
+    "hinglish": -1,
+    "two documents": -1,
+    "old against new": -1,
+    "not in the documents": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  }
+ }
+}
