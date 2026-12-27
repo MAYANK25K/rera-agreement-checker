@@ -288,3 +288,17 @@ Why:           older files save the prompt version as one word, newer ones as a 
 What I changed: `stale_prompts` in `evals/gate.py` takes both, after a test that failed first
 Before, after: the gate now reports on the old file: prompts are not the current ones, fewer right answers (more than luck), and four groups lost more than 2 right answers
 Decision:      kept
+
+## 42. Ragas fails right answers, and passed one with a wrong rule
+What I saw:    on the same answers, Ragas faithfulness agrees with our support judge on 1 of 12 (kappa 0.0), and factual correctness with the labeller on 9 of 16 (kappa 0.2). It gave 0.0 for factual correctness to right answers whose quotes code had found in their clauses (q-006, q-013, q-044), and 1.0 to q-025, which the labeller failed (`evals/results/phase-8-ragas-compare.json`)
+Why:           read in Ragas's own steps, made again for 4 answers by `evals/ragas_why.py`; the steps give the saved scores for all 4. Faithfulness splits every line of the answer into claims, also the source lines and the lawyer line, which no clause holds: 15 of the 17 statements it did not find are such lines. Factual correctness in the mode recall is tp / (tp + fn), and tp counts the answer's claims that the facts alone hold. Our facts are short ("Five years"), so in 3 of the 4 tp is 0 and the score is 0.0, while fn is 0: no fact was missing. In this mode a wrong claim of the answer is never counted, so q-025 passed: its first sentence gives a wrong rule, and both needed facts stand in its quote
+What I changed: nothing in the answers or in our scores. Ragas stays in `evals/` as a second view, measured, and no decision uses it. Answers without the source lines, or facts written as whole sentences, would be a new test; it is on the list for later
+Before, after: not a change
+Decision:      kept as a second view only. The judge, measured against the labeller, stays the measure
+
+## 43. The Ragas run stopped at 18 of 32 answers, and 7 scores broke
+What I saw:    `phase-8-ragas.json` has scores for 18 of the 32 drawn answers. The groups "not in the documents", "trick" and "sources disagree" have none. 6 faithfulness scores and 1 factual correctness score broke with `IncompleteOutputException`. A note had called the file finished
+Why:           the run was ended from outside, before the sample was done; it saves as it goes, so nothing that was scored is lost. `IncompleteOutputException` is raised by the instructor library (1.18.0) when the reply stops at its token limit, here the Ragas default of 1,024 tokens. Long answers give many statements, and the list of verdicts did not fit
+What I changed: `evals/ragas_compare.py` now counts the drawn answers that Ragas reached and names the groups without a score, and the README says it (test first). `evals/ragas_why.py` saves each answer as soon as it is done and keeps a broken step by its name (test first). The run was not continued: the graphics card was planned for other work. `uv run --group ragas python -m evals.ragas_run 1 sample` continues it, because scores already saved are skipped
+Before, after: the README said "a fixed sample" and nothing of the cut. Now it names 18 of 32 and the three groups
+Decision:      kept as a cut-off sample, said plainly

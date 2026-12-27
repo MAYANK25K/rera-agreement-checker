@@ -444,7 +444,30 @@ Judge replies that did not parse, kept apart: 0.
 
 **Ragas on the same answers**
 
-Not run yet: Ragas has not scored the answers.
+| Ragas score against our mark | Answers | Agree | Kappa | Mean Ragas, ours pass | Mean Ragas, ours fail | Ragas failed |
+|---|---|---|---|---|---|---|
+| faithfulness against quotes support the answer (support judge) | 12 | 1/12 | 0.0 | 0.646 | 0.727 | 6 |
+| factual_correctness against right answer (labeller) | 16 | 9/16 | 0.2 | 0.544 | 0.414 | 1 |
+| factual_correctness against right answer (judge) | 16 | 9/16 | 0.243 | 0.588 | 0.133 | 1 |
+| context_recall against whole label quote reached (code) | 17 | 12/17 | 0.388 | 1.0 | 0.812 | 0 |
+
+Ragas 0.4.4, judge model gemma-4-12B-it-qat-UD-Q4_K_XL.gguf, a 1.0 counts as a pass. A fixed sample of the marked answers, 4 from each group, seed 8: all of them would take too long on one server slot. The run was cut off after 18 of the 32 drawn answers, so these groups have no Ragas score: not in the documents, trick, sources disagree. A score that broke is counted under "Ragas failed" and left out of the rest.
+
+**Why Ragas differs.** `evals/ragas_why.py` made the inside steps of Ragas again for 4 answers, chosen by hand among the differences (its statements and its verdict on each); they give the saved scores for 4 of the 4.
+
+| Answer | Faithfulness | Statements not in the clauses | Of them a source line, a text number or the lawyer line | Factual correctness | Answer claims the facts hold | Fact claims missing from the answer |
+|---|---|---|---|---|---|---|
+| q-006 | 0.14 | 6 of 7 | 6 | 0.0 | 0 of 7 | 0 |
+| q-013 | 0.6 | 2 of 5 | 2 | 0.0 | 0 of 5 | 0 |
+| q-025 | 0.73 | 3 of 11 | 2 | 1.0 | 2 of 14 | 0 |
+| q-044 | 0.4 | 6 of 10 | 5 | 0.0 | 0 of 6 | 0 |
+
+- Faithfulness reads every line of the answer as a claim, also the source lines and the lawyer line at the end, which no clause holds: 15 of the 17 statements it did not find in the clauses are such lines. So it can hardly give 1.0 to an answer in our form, even when code has found every quote in its clause.
+- Factual correctness in the mode recall is tp / (tp + fn), and tp counts the claims of the answer that the facts alone hold. Our facts are short (such as "Five years"), and a whole sentence of the answer says more than they do, so in 3 of the 4 answers tp is 0 and the score is 0.0, although no fact is missing from the answer (fn 0).
+- A claim of the answer that the facts do not hold is never counted in this mode. q-025 passed Ragas and failed the labeller, who found a wrong rule in the answer's own words; the needed facts stood in its quote.
+- Context recall passed 5 answers whose whole label quote did not reach the model (q-025, q-049, q-047, q-068, q-065). In 5 of them no piece of at least one label quote was sent at all, and Ragas found the facts in other pieces (for q-025 the same rule of three defaults is in the model form of Order 60/2024). Ours asks for the label's own quote, Ragas for the facts anywhere.
+
+So Ragas does not replace the judge and the labeller here: its scores follow the form of our answers and the length of our facts as much as the answers. No decision uses them.
 
 **Hidden set, first use** (the phase 7 version, once)
 
@@ -490,6 +513,9 @@ Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
   not reach the model (see the table). With 55 questions the gap is not proven to be more than luck.
 - The score gate reads saved files. It cannot tell whether an answer file was really made by the code that its
   fingerprint names; it trusts whoever made the run.
+- Ragas scored only a part of its fixed sample before the run was cut off, so three groups have no Ragas score, and
+  some of its scores broke on cut-off replies (see the table). The reasons were read on a few answers chosen by hand.
+  Its scores are not used for any decision.
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
 - Search is still a wall. With 8 pieces after the reranker, the whole quote reaches the model for about half of the
   questions with a source (see the table). The rest are lost before the model. None of the seven ways to change the

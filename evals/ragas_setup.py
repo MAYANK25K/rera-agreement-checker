@@ -36,7 +36,8 @@ def make_metrics(model):
     judge = llm_factory(model, client=client, temperature=0.0, max_tokens=REPLY_TOKENS)
     return {
         "faithfulness": Faithfulness(llm=judge),
-        # recall: is every needed fact in the answer? That is the rule of our own judge.
+        # recall is tp / (tp + fn) in the 0.4.4 source: tp = answer claims the facts support, fn =
+        # fact claims the answer does not support. Of the three modes it is the nearest to our rule.
         "factual_correctness": FactualCorrectness(llm=judge, mode="recall"),
         "context_recall": ContextRecall(llm=judge),
     }

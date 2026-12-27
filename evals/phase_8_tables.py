@@ -11,6 +11,7 @@ from evals.agreement import ANSWERS
 from evals.check_labels import read_rows
 from evals.compare_rerank import RESULTS
 from evals.phase_8_hidden_table import daily_totals, hidden_lines
+from evals.phase_8_ragas_table import ragas_lines
 from evals.score_ranges import MEASURES, VERSIONS
 
 P8_START, P8_END = "<!-- phase 8: start -->", "<!-- phase 8: end -->"
@@ -90,26 +91,6 @@ def range_lines(r):
         f"{cell(j['labeller'])}, gap {j['gap_range'][0]} to {j['gap_range'][1]} points."
     )
     return lines
-
-
-def ragas_lines(c):
-    if not c:
-        return ["Not run yet: Ragas has not scored the answers."]
-    lines = ["| Ragas score against our mark | Answers | Agree | Kappa | Mean Ragas, ours pass |"]
-    lines[0] += " Mean Ragas, ours fail | Ragas failed |"
-    lines.append("|---|---|---|---|---|---|---|")
-    for name, s in c.items():
-        if isinstance(s, dict) and name != "sample":
-            cells = [s["rows"], s["agree"], s["kappa"], s["mean_ragas_where_ours_pass"]]
-            cells += [s["mean_ragas_where_ours_fail"], s["ragas_failed"]]
-            lines.append(f"| {name} | " + " | ".join(map(str, cells)) + " |")
-    note = f"Ragas {c['ragas']}, judge model {c['judge_model']}, a 1.0 counts as a pass."
-    if c.get("sample"):
-        note += (
-            f" A fixed sample of the marked answers, {c['sample']['per_group']} from each group, "
-            f"seed {c['sample']['seed']}: all of them would take too long on one server slot."
-        )
-    return lines + ["", note]
 
 
 def gate_lines(g):
