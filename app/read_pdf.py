@@ -20,7 +20,10 @@ def shape(line):
 
 
 def is_broken_font(line):
-    """Old Marathi fonts without a proper font table come out as Latin-1 letters such as É and ¨."""
+    """Old Marathi fonts without a proper font table come out as Latin-1 letters such as É and ¨.
+    A line with two English words stays, because a bad clause between such letters must be read."""
+    if len(re.findall(r"[A-Za-z]{4,}", line)) >= 2:
+        return False
     letters = [c for c in line if not c.isspace()]
     odd = sum("À" <= c <= "ÿ" or c in "¦¨" for c in letters)
     return bool(letters) and odd / len(letters) > 0.2

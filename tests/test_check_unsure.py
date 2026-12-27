@@ -97,6 +97,12 @@ def test_a_clause_that_stands_as_a_page_header_is_read():
     }
 
 
+def test_a_clause_with_odd_letters_is_read():
+    bad = "24A. No claim for defects ÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉ is allowed after one year."
+    rows = check.check_pages(FORM | {3: bad})
+    assert {r["clause"]: r["label"] for r in rows}["defects"] == "differs"
+
+
 def test_a_normal_page_header_changes_nothing():
     rows = check.check_pages(
         with_line_on_each_page("Agreement for Sale - Example Heights - {page}")
