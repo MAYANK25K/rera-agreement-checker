@@ -1,6 +1,6 @@
 // The fixed words of the page and of the report, in easy English.
 //
-// App.jsx, Results.jsx and report.js use them. The keys are the names that the web API sends.
+// App.jsx, Results.jsx, report.js and the demo page use them. The keys are the names that the web API sends.
 // MOST_BYTES is the same limit as in app/main.py.
 export const MOST_BYTES = 20 * 1024 * 1024;
 
@@ -35,3 +35,9 @@ export const CLAUSES = {
 // A new clause or label from the API still shows its own name and does not break the page.
 export const clauseName = (clause) => CLAUSES[clause] ?? clause;
 export const labelWord = (label) => LABELS[label]?.word ?? label;
+
+export function countLabels(rows) {
+  return Object.entries(LABELS)
+    .map(([label, { word }]) => `${word}: ${rows.filter((row) => row.label === label).length}`)
+    .join(", ");
+}

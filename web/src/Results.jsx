@@ -1,12 +1,12 @@
 // The table with the eight clauses, and the two texts side by side when a row is opened.
 //
-// App.jsx shows it after a check. React puts all text in as text, so nothing from the PDF can
-// run as a part of the page.
+// App.jsx shows it after a check, and web/demo/ shows saved results with it. React puts all text
+// in as text, so nothing from the PDF can run as a part of the page.
 import { Fragment, useState } from "react";
 import { LABELS, NOT_FOUND, clauseName, labelWord } from "./words.js";
 
-const Badge = ({ label }) => (
-  <span className={`badge ${label.replace(" ", "-")}`}>{labelWord(label)}</span>
+const Badge = ({ label, word = labelWord(label) }) => (
+  <span className={`badge ${label.replace(" ", "-")}`}>{word}</span>
 );
 
 export function Legend() {
@@ -50,7 +50,7 @@ function BothTexts({ row }) {
   );
 }
 
-function Row({ row }) {
+export function Row({ name, label, word, reason, children }) {
   const [open, setOpen] = useState(false);
   // The click handler is on the whole row. The button inside makes it work with the keyboard.
   return (
@@ -58,18 +58,18 @@ function Row({ row }) {
       <tr className="clause" onClick={() => setOpen(!open)}>
         <th scope="row">
           <button type="button" aria-expanded={open}>
-            {clauseName(row.clause)}
+            {name}
           </button>
         </th>
         <td>
-          <Badge label={row.label} />
+          <Badge label={label} word={word} />
         </td>
-        <td className="reason">{row.reason}</td>
+        <td className="reason">{reason}</td>
       </tr>
       {open && (
         <tr>
           <td colSpan={3} className="detail">
-            <BothTexts row={row} />
+            {children}
           </td>
         </tr>
       )}
@@ -92,7 +92,9 @@ export function Results({ rows }) {
       </thead>
       <tbody>
         {rows.map((row) => (
-          <Row key={row.clause} row={row} />
+          <Row key={row.clause} name={clauseName(row.clause)} label={row.label} reason={row.reason}>
+            <BothTexts row={row} />
+          </Row>
         ))}
       </tbody>
     </table>

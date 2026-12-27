@@ -84,6 +84,7 @@ blockquote {
   border-left: 3px solid var(--line);
   overflow-wrap: anywhere;
 }
+.as-written { white-space: pre-wrap; overflow-wrap: anywhere; }
 .legend div { display: grid; grid-template-columns: 6.5rem 1fr; margin-bottom: 0.5rem; }
 .legend dd { margin: 0; }
 
