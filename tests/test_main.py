@@ -46,8 +46,10 @@ def test_agreement_that_follows_the_rules_matches():
 
 def test_api_answers_without_a_chat_server():
     # made-09 has clauses that code is not sure about, so here the model would be asked.
-    labels = [row["label"] for row in results("made-09.pdf").values()]
-    assert len(labels) == 8 and "not sure" in labels
+    rows = results("made-09.pdf").values()
+    assert len(rows) == 8 and "not sure" in {row["label"] for row in rows}
+    # The page texts came back from another process as JSON, where a page number is a word.
+    assert all(isinstance(row["page"], int) for row in rows if row["quote"])
 
 
 @pytest.mark.parametrize(
@@ -61,7 +63,7 @@ def test_api_answers_without_a_chat_server():
 def test_answer_says_what_did_the_check(monkeypatch, step, start):
     data = (MADE / "made-09.pdf").read_bytes()  # code is not sure about some of its clauses
     assert send(data).json()["checked_by"] == "code only"
-    monkeypatch.setattr(main, "check_pages", lambda _, use_model, steps: steps.append(step) or [])
+    monkeypatch.setattr(main, "check_pages", lambda _, steps, **__: steps.append(step) or [])
     assert send(data).json()["checked_by"].startswith(start)
 
 

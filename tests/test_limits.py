@@ -91,7 +91,7 @@ def test_the_log_line_has_size_pages_and_labels_but_no_text(caplog):
 
 
 def test_an_error_in_the_check_is_passed_on_by_its_kind_only(monkeypatch):
-    def fail(data):
+    def fail(data, **_):
         raise ValueError("Flat 12 of a buyer")
 
     monkeypatch.setattr(check_file, "check_pages", fail)

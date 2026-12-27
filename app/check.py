@@ -11,6 +11,7 @@ from app import llm, read_clause
 from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
+from app.hidden_text import UNSEEN, seen_pages, trust_only_seen
 from app.law_words import clauses, protected_rules, sentences
 from app.read_pdf import clean
 from data.get_docs import pdf_pages
@@ -42,19 +43,24 @@ def check_clause(clause, pieces, all_sentences):
     return worst([check_part(all_sentences, p, p is parts[0]) | {"row": p["row"]} for p in parts])
 
 
-def code_results(pieces, all_sentences, unread):
-    """What code alone says about each clause."""
+def code_results(pages):
+    """What code alone says about each clause, and the sentences that it read."""
+    pages = clean(pages)
+    pieces = clauses(pages)
+    all_sentences = sentences(pieces)
+    unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
     found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
     for result in found.values():
         if result["label"] == "missing" and unread:
             reason = f"Not found, but page {unread[0]} has no text."
             result |= {"label": "not sure", "reason": reason}
-    return found
+    return found, all_sentences
 
 
 def decide_not_sure(found, all_sentences, steps):
-    """The one place where a model reads, and only the clauses that code calls "not sure"."""
-    clauses = [clause for clause, result in found.items() if result["label"] == "not sure"]
+    """The one place where a model reads, and only the clauses that code calls "not sure". A clause
+    with hidden text stays as it is, because the model gets only the text that can be seen."""
+    clauses = [c for c, r in found.items() if r["label"] == "not sure" and r["reason"] != UNSEEN]
 
     def one(clause):
         rules = protected_rules()[clause]
@@ -64,21 +70,24 @@ def decide_not_sure(found, all_sentences, steps):
         return found | dict(zip(clauses, pool.map(one, clauses), strict=True))
 
 
-def check_pages(pages, use_model=False, steps=None):
-    """Return one result for each protected clause from the page texts of an agreement.
-    A list given as `steps` receives every reply of the model, for the tests in evals/."""
-    pages = clean(pages)
-    pieces = clauses(pages)
-    all_sentences = sentences(pieces)
-    unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
-    results = code_results(pieces, all_sentences, unread)
+def check_pages(pages, use_model=False, steps=None, seen=None):
+    """Return one result for each protected clause from the page texts of an agreement. `seen` has
+    the texts without hidden words, when there are any (app/hidden_text.py). A list given as `steps`
+    receives every reply of the model, for the tests in evals/."""
+    results, all_sentences = code_results(pages)
+    if seen:
+        seen_results, all_sentences = code_results(seen)
+        results = trust_only_seen(results, seen_results)
     # The name is checked here, so no caller can send a clause to a model that we did not measure.
     if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]
-        row = {"clause": clause} | found | {"page": page_of(found["quote"], pages)}
+        page = page_of(found["quote"], clean(seen or pages)) or page_of(
+            found["quote"], clean(pages)
+        )
+        row = {"clause": clause} | found | {"page": page}
         row |= {"rule": rule["rule"], "rule_quote": rule["quote"], "doc": rule["doc"]}
         rows.append(row | {"rule_page": int(rule["page"])})
     return rows
@@ -86,4 +95,4 @@ def check_pages(pages, use_model=False, steps=None):
 
 def check_agreement(file, use_model=False, steps=None):
     """Read the PDF with the simple text reader. Scans need the slow reader, which comes later."""
-    return check_pages(pdf_pages(file), use_model, steps)
+    return check_pages(pdf_pages(file), use_model, steps, seen_pages(file))

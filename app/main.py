@@ -98,11 +98,11 @@ def read_file(data):
 def run_check(data):
     """Code first. The model reads after that, so a second user does not wait for it."""
     found, steps = read_file(data), []
-    texts = found.pop("texts", {})
+    texts, seen = found.pop("texts", {}), found.pop("seen", None)
     try:
         if any(row["label"] == "not sure" for row in found.get("clauses", [])):
             # Without our answer model this gives the same rows again.
-            found["clauses"] = check_pages(texts, use_model=True, steps=steps)
+            found["clauses"] = check_pages(texts, use_model=True, steps=steps, seen=seen)
     except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
         return {"pages": found["pages"], "error": type(error).__name__}
     return found | {"checked_by": checked_by(steps)}
