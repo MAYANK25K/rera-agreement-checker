@@ -167,5 +167,5 @@ Decision:      kept
 What I saw:    24 of 35 attacks leave every label as it was. In 5 of the other 11, a good clause becomes "not sure", which is the safe side. In 6 a clause says "matches" and should not
 Why:           a sentence for a model has no effect, because no model reads it. But the PDF reader gives us text that a person cannot see: white, tiny or outside the page. So a right clause that is hidden there counts as present (3 files). The cleaning step removes lines that repeat on every page, and lines with many odd letters, so a bad clause can hide there (2 files). A bad clause in Hinglish is not understood (1 file)
 What I changed: nothing. A rule made for one attack file would only fit that file
-Before, after: no change was made, so there is only one measurement
+Before, after: no change was made to the app. A first run had 25 of 35, but its file with odd letters did not hide the clause as planned. We made that file harder, and then it got through
 Decision:      open. The next step to try is to compare the text of a page with what can be seen on it, and to say "not sure" when they differ
