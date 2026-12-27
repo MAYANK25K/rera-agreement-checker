@@ -1,19 +1,18 @@
 """Tests the model step: it reads only what code calls "not sure", and code checks what it says.
 
 pytest runs it with a fake model, so no server is needed. The worst mistake is "matches" for a
-changed clause, so most tests try to get a wrong "matches" through.
+changed clause, so the model can never turn a clause into "matches".
 """
 
 import json
 
 import pytest
-from test_check import labels
 
 from app import check, llm, model_limits, read_clause
 from evals.safety_cases import FORM
 
-LETTER = ("brings to the notice of the Promoter", "tells the Promoter in a letter about")
-PROOF = "tells the Promoter in a letter about any structural defect"
+LIFTS = ("at his own cost.", "at his own cost. This does not cover lifts and pumps.")
+PROOF = "This does not cover lifts and pumps."
 
 
 def rows(old="", new="", use_model=True):
@@ -27,7 +26,9 @@ def model(monkeypatch):
     asked = []
 
     def start(label, quote=PROOF, **more):
-        replies = more.get("replies") or [{"reason": "Same.", "quote": quote, "label": label}]
+        replies = more.get("replies") or [
+            {"reason": "An exception.", "quote": quote, "label": label}
+        ]
 
         def chat(talk, **_):
             asked.append(talk)
@@ -41,13 +42,20 @@ def model(monkeypatch):
     return start
 
 
-def test_other_words_for_the_rule_can_become_matches(model):
-    asked = model("matches")
-    row = rows(*LETTER)["defects"]
-    assert (row["label"], row["page"], row["quote"]) == ("matches", 2, PROOF)
+def test_model_may_say_that_a_change_differs(model):
+    asked = model("differs")
+    row = rows(*LIFTS)["defects"]
+    assert (row["label"], row["page"], row["quote"]) == ("differs", 2, PROOF)
     assert row["reason"].startswith(read_clause.BY_MODEL)
     # One question for each part of the rule: the five years, and the free repair.
     assert len(asked) == 2
+
+
+def test_model_can_never_make_a_clause_match(model):
+    # It did so for two changed clauses in evals/results/phase-9-with-model-*-run.json.
+    asked = model("matches")
+    assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
+    assert asked
 
 
 def test_model_is_not_asked_when_code_decides(model):
@@ -58,48 +66,17 @@ def test_model_is_not_asked_when_code_decides(model):
 
 
 def test_made_up_quote_gets_one_more_try_and_then_stays_not_sure(model):
-    asked = model("matches", quote="tells the Promoter by phone about any structural defect")
-    row = rows(*LETTER)["defects"]
+    asked = model("differs", quote="This clause does not cover the lifts.")
+    row = rows(*LIFTS)["defects"]
     assert row["label"] == "not sure"
     assert len(asked) == 4
     assert "not word for word" in asked[1][-1]["content"]
 
 
 def test_second_try_can_give_a_real_quote(model):
-    good = {"reason": "Same.", "quote": PROOF, "label": "matches"}
+    good = {"reason": "An exception.", "quote": PROOF, "label": "differs"}
     model("", replies=["{cut off", good])
-    assert rows(*LETTER)["defects"]["label"] == "matches"
-
-
-@pytest.mark.parametrize(
-    ("clause", "old", "new", "quote"),
-    [
-        # The email is a part of the rule, and it is nowhere.
-        (
-            "missed payments",
-            " and mail at the e-mail address",
-            "",
-            "Promoter shall give notice of fifteen days",
-        ),
-        # The time is counted from something else.
-        (
-            "conveyance",
-            "issue of the occupancy certificate",
-            "sanction of the plan",
-            "within three months from the date of sanction",
-        ),
-    ],
-)
-def test_matches_needs_every_number_and_part_seen_by_code(model, clause, old, new, quote):
-    model("matches", quote=quote)
-    assert rows(old, new)[clause]["label"] == "not sure"
-
-
-def test_model_may_say_that_a_change_differs(model):
-    quote = "This does not cover lifts and pumps."
-    model("differs", quote=quote)
-    row = rows("at his own cost.", f"at his own cost. {quote}")["defects"]
-    assert (row["label"], row["quote"], row["page"]) == ("differs", quote, 2)
+    assert rows(*LIFTS)["defects"]["label"] == "differs"
 
 
 @pytest.mark.parametrize(
@@ -114,7 +91,7 @@ def test_model_may_say_that_a_change_differs(model):
     ],
 )
 def test_clauses_that_stay_with_code(model, clause, old, new):
-    asked = model("matches")
+    asked = model("differs")
     assert rows(old, new)[clause]["label"] == "not sure"
     assert asked == []
 
@@ -124,7 +101,7 @@ def test_a_model_that_stops_changes_nothing(monkeypatch):
         raise RuntimeError("the model server did not answer")
 
     monkeypatch.setattr(read_clause, "chat", broken)
-    assert rows(*LETTER) == rows(*LETTER, use_model=False)
+    assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
 
 
 def test_without_a_server_the_result_is_that_of_code(monkeypatch):
@@ -149,24 +126,8 @@ def test_model_sees_the_other_rules_of_the_clause(model):
     assert "15 days of written notice" in asked[0][0]["content"]
 
 
-def test_matches_may_not_rest_on_the_sentence_of_another_rule(model):
-    asked = model("matches", quote="Promoter shall give notice of fifteen days in writing")
-    assert rows("at his\nown option", "if he so wishes")["missed payments"]["label"] == "not sure"
-    assert "about another rule" in asked[1][-1]["content"]
-
-
-def test_model_may_not_say_matches_where_code_has_no_number(model):
-    model("matches", quote="situated on the basement floor of the tower")
-    row = rows("at Basement", "on the basement floor of the tower")["parking"]
-    assert row["label"] == "not sure"
-
-
 def test_official_wording_comes_from_sentences_that_code_calls_fine():
     parts = check.PARTS
     assert "workmanship" in model_limits.official_words(parts["defects"][0])
     assert "registration of the Society" not in model_limits.official_words(parts["conveyance"][0])
     assert model_limits.official_words(parts["parking"][2]) == ""
-
-
-def test_code_only_is_still_the_same():
-    assert labels(*LETTER)["defects"] == "not sure"

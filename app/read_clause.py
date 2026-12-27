@@ -1,8 +1,8 @@
 """Lets the model read the parts of a clause that code calls "not sure", and checks what it says.
 
 app/check.py calls decide(). The model gives a reason, a quote and a label. The quote must stand word
-for word in the agreement. "matches" also needs every number, starting point and needed word of the
-rule to be seen by code, so the model only decides if the other words change the rule.
+for word in the agreement. The model may only turn "not sure" into "differs". It called two changed
+clauses "matches" in our tests, and that is the worst mistake, so its "matches" changes nothing.
 """
 
 import json
@@ -12,7 +12,7 @@ from app.checked import follow_up, prompt
 from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.llm import chat
-from app.model_limits import code_saw_the_rule, may_match, official_words, passages, stays_with_code
+from app.model_limits import official_words, passages, stays_with_code
 from app.quotes import quote_problem
 
 BY_MODEL = "A language model read this clause: "
@@ -26,22 +26,17 @@ MOST_TOKENS = 500
 STOPPED = "The server stopped."
 
 
-def problem_of(reply, texts, judged):
-    """What code can prove wrong in a reply, or "" when it may be used. `judged` are the
-    sentences with the rule. "matches" needs a quote from them, or it can rest on another rule."""
+def problem_of(reply, texts):
+    """What code can prove wrong in a reply, or "" when it may be used."""
     if reply is None:
         return "The form was cut off. Use a shorter reason and quote."
-    if reply["label"] == "not sure":
-        return ""
+    if reply["label"] != "differs":
+        return ""  # nothing changes then, so the quote is not used
     problems = [quote_problem(reply["quote"], text) for text in texts]
-    if "" not in problems:
-        return f'The quote "{reply["quote"]}" is {problems[0]}.'
-    if reply["label"] == "matches" and all(quote_problem(reply["quote"], s) for s in judged):
-        return "The quote is about another rule. Quote the sentence that holds this rule."
-    return ""
+    return "" if "" in problems else f'The quote "{reply["quote"]}" is {problems[0]}.'
 
 
-def ask(talk, texts, judged, steps):
+def ask(talk, texts, steps):
     """Ask, and ask once more when the quote is not real. None when both tries fail."""
     for _ in range(2):
         text, usage = chat(talk, max_tokens=MOST_TOKENS, response_format=FORM)
@@ -49,7 +44,7 @@ def ask(talk, texts, judged, steps):
             reply = json.loads(text)
         except ValueError:
             reply = None
-        problem = problem_of(reply, texts, judged)
+        problem = problem_of(reply, texts)
         tokens = {k: usage[k] for k in ("prompt_tokens", "completion_tokens")}
         steps.append({"reply": reply, "problem": problem} | tokens)
         if not problem:
@@ -75,17 +70,15 @@ def question(rules, part, doubt, texts):
 
 
 def read_part(result, clause, part, rules, all_sentences, steps):
-    """The result of code, or the one of the model when code can accept it."""
+    """The result of code, or "differs" when the model proves a change with a real quote."""
     about, more = passages(all_sentences, part, clause)
     # The next sentence is shown too, because an exception often follows the rule.
     texts = [f"{s['text']} {s['next']}".strip() for s in about + more]
     if not texts or stays_with_code(clause, result["reason"], texts):
         return result
     talk = [{"role": "user", "content": question(rules, part, result["reason"], texts)}]
-    reply = ask(talk, texts, [s["text"] for s in about], steps)
-    if reply is None or reply["label"] == "not sure":
-        return result
-    if reply["label"] == "matches" and not (may_match(clause) and code_saw_the_rule(about, part)):
+    reply = ask(talk, texts, steps)
+    if reply is None or reply["label"] != "differs":
         return result
     return reply | {"reason": BY_MODEL + reply["reason"]}
 
@@ -107,5 +100,4 @@ def decide(found, clause, rules, all_sentences, steps):
             finally:
                 steps += [{"clause": clause, "part": n} | step for step in mine]
         results.append(result | {"row": part["row"]})
-    # Of equal labels the one of the model comes first, so the reader sees that a model decided.
-    return worst(sorted(results, key=lambda r: not r["reason"].startswith(BY_MODEL)))
+    return worst(results)

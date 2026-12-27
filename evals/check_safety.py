@@ -22,7 +22,8 @@ def run_case(clause, old, new):
 
 def safety(first=None):
     """harmless: nothing may change. changed: exactly this clause differs. unclear: the clause may
-    not be called fine. other words: the same meaning in words that code does not know."""
+    not be called fine. other words: the same meaning in words that code does not know, so the
+    clause may be "not sure", but the model may not say that it differs."""
     lists = {
         "harmless": [(None, *case) for case in HARMLESS],
         "changed": CHANGED,
@@ -34,7 +35,7 @@ def safety(first=None):
         "harmless": lambda case: not case["not_matches"],
         "changed": lambda case: case["not_matches"] == {case["clause"]: "differs"},
         "unclear": lambda case: case["clause"] in case["not_matches"],
-        "other_words": lambda case: not case["not_matches"],
+        "other_words": lambda case: "differs" not in case["not_matches"].values(),
     }
     counts = {n: f"{sum(map(good[n], some))}/{len(some)}" for n, some in cases.items()}
     wrong = [case for case in cases["changed"] + cases["unclear"] if not good["unclear"](case)]

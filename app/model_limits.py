@@ -1,15 +1,11 @@
-"""Sets the limits of the model step: what it may read, and when it may say "matches".
+"""Chooses what the model may read of an agreement, and which doubts stay with code.
 
-app/read_clause.py calls it. Code compares every number, starting point and needed word itself. Only
-when all of them are right can the model say that the other words change nothing, because "matches"
-for a changed clause is the worst mistake.
+app/read_clause.py calls it. Code gives the model the sentences that it judged, more sentences on
+the same subject, and the words of the official form to compare with. Doubts about a number, and
+points where the law and the official form disagree, never go to the model.
 """
 
-import re
-
-from app.amounts import amounts, compare, plain_numbers, same_kind
-from app.clause_rules import PARTS
-from app.compare_clause import MANY, NEVER, NOT_READ, UNREAD, has, judge
+from app.compare_clause import MANY, NEVER, NOT_READ, has, judge
 from app.law_words import is_about, official_sentences
 
 # About 4,500 tokens. With the rules, a second try and two replies it fits into 8,192.
@@ -45,42 +41,9 @@ def official_words(part):
     return min(good, key=len, default="")
 
 
-def number_is_right(text, part):
-    """True or False for the amounts of one sentence, None when it has none to compare."""
-    side, limit = part["limit"]
-    text = re.sub(part.get("skip", NEVER), "", text, flags=re.IGNORECASE)
-    found = [a for a in amounts(text) if same_kind(a[1], limit[1])]
-    if has(UNREAD, text) or (not found and has("notwithstanding", text)):
-        return False
-    if not found:
-        return None
-    if any(compare(amount, side, limit) != "right" for amount in found):
-        return False
-    return has(part.get("start", ""), text) and not has(part.get("wrong_start", NEVER), text)
-
-
-def code_saw_the_rule(about, part):
-    """True when code found all that it can compare itself. Only then "matches" is possible."""
-    texts = [plain_numbers(s["text"]) for s in about]
-    if "limit" in part:
-        numbers = {number_is_right(text, part) for text in texts}
-        if False in numbers or True not in numbers:
-            return False
-    whole = " ".join(texts + [plain_numbers(s["next"]) for s in about])
-    return bool(about) and all(
-        has(w, whole) for w in [*part.get("needs", []), *part.get("must", [])]
-    )
-
-
-def may_match(clause):
-    """Parking has no number for code to compare, so nothing would stop a wrong "matches" there:
-    once the model overlooked that the buyer gives up every dispute about the space."""
-    return "limit" in PARTS[clause][0]
-
-
 def passages(all_sentences, part, clause):
     """The sentences that code judged, and more on the subject while there is room. Two empty lists
-    when the judged ones do not all fit, because an exception could be in the one left out."""
+    when the judged ones do not all fit, because the server has no room for more."""
     about = [s for s in all_sentences if is_about(s, part)]
     room = MOST_LETTERS - sum(len(s["text"] + s["next"]) for s in about)
     if room < 0:
