@@ -2,11 +2,13 @@
 
 Run by hand on the card: python -m evals.train_embedding search NAME PIECES | train PIECES [SMALL].
 "search" saves the first 50 pieces per test question for evals/compare_late.py; NAME is base or trained.
-SMALL trains on 200 rows for ten steps. Only a thin addition (LoRA) is trained, the model stays as it is.
+SMALL trains on the 200 longest rows for ten steps, to see the memory. Only a thin addition (LoRA) is
+trained, the model stays as it is.
 """
 
 import sys
 
+from app.quotes import quote_problem
 from app.search import TASK
 from evals.check_labels import read_rows
 from evals.compare_rerank import RESULTS, read_json, write_json
@@ -29,6 +31,8 @@ SETTINGS = {
     "warmup_steps": 0.1,
     "bf16": True,
     "logging_steps": 5,
+    # Up to three questions share a piece. In one batch, one would count as wrong for the other.
+    "batch_sampler": "no_duplicates",
     "seed": 0,
 }
 
@@ -67,23 +71,31 @@ def with_hard_wrong(model, rows, pieces, tests):
         if near >= CLOSE:
             continue
         order = first_pieces(line, list(by_id))
-        wrong = [i for i in order if i != row["piece"] and row["quote"] not in by_id[i]]
+        wrong = next(
+            i for i in order if i != row["piece"] and quote_problem(row["quote"], by_id[i])
+        )
         anchor, right = row["question"], by_id[row["piece"]]
-        out.append({"anchor": anchor, "positive": right, "negative": by_id[wrong[0]]})
+        out.append({"anchor": anchor, "positive": right, "negative": by_id[wrong]})
     print(
         f"{len(rows) - len(out)} of {len(rows)} questions dropped: too close to a test in meaning"
     )
     return out
 
 
+def longest_first(rows, pieces):
+    size = {p["id"]: len(p["text"]) for p in pieces}
+    return sorted(rows, key=lambda row: -size[row["piece"]])
+
+
 def training_sets(model, path, small):
     """The rows for training and validation, which come from different pieces."""
     pieces, saved = searched_pieces(path), read_json(DATA)["rows"]
     tests = [r["question"] for r in read_rows(EVALS / "questions.csv")]
-    most = 200 if small else None
     sides = {}
     for side in ("training", "validation"):
-        rows = [r for r in saved if r["side"] == side][:most]
+        rows = [r for r in saved if r["side"] == side]
+        if small:
+            rows = longest_first(rows, pieces)[:200]
         sides[side] = with_hard_wrong(model, rows, pieces, tests)
     print("one row:", sides["training"][0])
     return sides
@@ -107,6 +119,10 @@ def train(path, small=None):
     model = load("base")
     data = {k: Dataset.from_list(v) for k, v in training_sets(model, path, small).items()}
     model.add_adapter(LoraConfig(r=RANK, lora_alpha=2 * RANK, target_modules="all-linear"))
+    # The added numbers come as 16 bit, which rounds small training steps away without any error.
+    for numbers in model.parameters():
+        if numbers.requires_grad:
+            numbers.data = numbers.data.float()
     # The cached loss compares 32 questions at once but holds only 4 texts in memory at a time.
     loss = losses.CachedMultipleNegativesRankingLoss(model, mini_batch_size=4)
     SentenceTransformerTrainer(

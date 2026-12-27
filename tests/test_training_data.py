@@ -42,6 +42,15 @@ def test_a_quote_that_is_not_in_the_piece_drops_the_question():
     assert clean([made_up], PIECES, TESTS)[1] == {"quote not in the piece": 1}
 
 
+@pytest.mark.parametrize(
+    "label", ["valid for a period of five\nyears", f"Note. {QUOTE.upper()}, then more."]
+)
+def test_a_quote_that_shares_its_words_with_a_label_drops_the_question(label):
+    # The question sounds new, but its answer is the answer of a test question.
+    row = line("For how many years does a broker stay on the register?")
+    assert clean([row], PIECES, TESTS, [label])[1] == {"same quote as a test question": 1}
+
+
 def test_replies_are_saved_as_they_come_and_a_cut_off_one_is_counted(monkeypatch, tmp_path):
     pieces = [{"id": n, "text": TEXT * 3} for n in (1, 2, 3)]
     replies = [json.dumps({"questions": []}), '{"questions": [{"que', json.dumps({"questions": []})]
