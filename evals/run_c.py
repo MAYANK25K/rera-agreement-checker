@@ -46,18 +46,9 @@ def answer_one(row, found, seconds, ask_fn=ask, budget=BUDGET):
     }
 
 
-def main():
-    conn, docs = connect(), list(documents())
-    rows = []
-    for row in read_rows(EVALS / "questions.csv"):
-        start = time.time()
-        found = meaning_search(conn, question_vector(row["question"]), docs, POOL)
-        seconds = time.time() - start
-        found = [piece | {"tokens": llm.count_tokens(piece["text"])} for piece in found]
-        rows.append(answer_one(row, found, seconds))
-        print(row["id"], rows[-1]["answer_seconds"], rows[-1]["gated"], flush=True)
+def build_result(rows, docs):
     reached = [r["quote_reached"] for r in rows if r["quote_reached"] is not None]
-    result = {
+    return {
         "start": "c",
         "date": datetime.now().isoformat(timespec="seconds"),
         "commit": git("rev-parse", "--short", "HEAD"),
@@ -75,6 +66,19 @@ def main():
         },
         "rows": rows,
     }
+
+
+def main():
+    conn, docs = connect(), list(documents())
+    rows = []
+    for row in read_rows(EVALS / "questions.csv"):
+        start = time.time()
+        found = meaning_search(conn, question_vector(row["question"]), docs, POOL)
+        seconds = time.time() - start
+        found = [piece | {"tokens": llm.count_tokens(piece["text"])} for piece in found]
+        rows.append(answer_one(row, found, seconds))
+        print(row["id"], rows[-1]["answer_seconds"], rows[-1]["gated"], flush=True)
+    result = build_result(rows, docs)
     path = EVALS / "results" / "phase-4-c.json"
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result["totals"], indent=1))

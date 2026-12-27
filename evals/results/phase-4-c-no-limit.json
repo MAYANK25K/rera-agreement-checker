@@ -35,7 +35,18 @@
   "slowest_5_percent_seconds": 14.3,
   "mean_prompt_tokens": 1835,
   "quote_reached": "30/98",
-  "gated": 0
+  "gated": 0,
+  "right": "58/110",
+  "right_by_group": {
+   "exact number": "10/20",
+   "normal words": "9/20",
+   "hinglish": "10/15",
+   "two documents": "6/15",
+   "old against new": "4/10",
+   "not in the documents": "10/10",
+   "trick": "7/10",
+   "sources disagree": "2/10"
+  }
  },
  "rows": [
   {
@@ -125,8 +136,8 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies the 10% limit and the requirement for a registered agreement for any amount exceeding that, matching all needed facts.",
-    "pass": true
+    "reason": "The answer correctly identifies the 10% limit but fails to mention that any amount exceeding this requires a registered agreement for sale.",
+    "pass": false
    }
   },
   {
@@ -240,7 +251,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer includes the correct reporting period and the correct timeframe for the builder to fix the defects without charge, but it adds the phrase 'if possible' which contradicts the requirement that the builder 'must' fix them.",
+    "reason": "The answer includes the correct reporting period but fails because it adds the condition 'if possible' to the repair timeframe, which contradicts the required fact that the builder must fix them within thirty days.",
     "pass": false
    }
   },
@@ -367,7 +378,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer includes the correct interest rate and specifies that the same rate applies to both the builder (promoter) and the buyer.",
+    "reason": "The answer includes the correct interest rate and correctly states that the same rate applies to both the builder (promoter) and the buyer.",
     "pass": true
    }
   },
@@ -615,7 +626,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly includes both the fee for an individual (Rs 10,000) and the fee for an entity other than an individual (Rs 1 lakh).",
+    "reason": "The answer correctly identifies the fee of Rs 10,000 for an individual and Rs 1 lakh for an applicant other than an individual, such as a firm.",
     "pass": true
    }
   },
@@ -869,7 +880,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it does not specify that the sixty-day period starts from the date the copy of the order is received, as required by the facts.",
+    "reason": "The answer fails because it does not specify that the sixty-day period starts from the date the copy of the order is received, which is the required fact.",
     "pass": false
    }
   },
@@ -1136,7 +1147,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer includes all required facts: the daily penalty of Rs 10,000, the cumulative limit of five per cent, and the specific basis of that cost (the flat/plot/building sale).",
+    "reason": "The answer includes all required facts: the daily penalty of Rs 10,000, the cumulative limit of five per cent, and the basis of the cost (the flat/project for which the sale was facilitated).",
     "pass": true
    }
   },
@@ -1342,7 +1353,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies the timeframe of two months from the occupancy certificate as stated in the Act (Text [1]), which is the specific fact required by the prompt.",
+    "reason": "The answer correctly identifies the timeframe of two months from the occupancy certificate as stated in the provided facts.",
     "pass": true
    }
   },
@@ -1518,7 +1529,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly includes both the specific dates (15 March 2020 to 14 September 2020) and the duration of six months.",
+    "reason": "The answer correctly includes both the specific dates (15 March 2020 to 14 September 2020) and the duration (six months) as required.",
     "pass": true
    }
   },
@@ -1918,7 +1929,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies the fee of Rs. 5,000 for every appeal as specified in the needed facts.",
+    "reason": "The answer correctly identifies the fee of Rs. 5,000 for every appeal as specified in the facts.",
     "pass": true
    }
   },
@@ -2486,7 +2497,11 @@
      "page": 34,
      "tokens": 10
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all three required facts: the refund of extra money, the 45-day timeframe, and the yearly interest from the date paid.",
+    "pass": true
+   }
   },
   {
    "id": "q-025",
@@ -2688,7 +2703,11 @@
      "page": 29,
      "tokens": 324
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the spots are part of the common areas and that they go to the association of buyers after the occupancy certificate, while also noting the builder cannot sell them.",
+    "pass": true
+   }
   },
   {
    "id": "q-027",
@@ -2884,7 +2903,11 @@
      "page": 6,
      "tokens": 104
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that documents signed before the registered agreement cannot limit the buyer's rights under the agreement, the Act, or the rules.",
+    "pass": true
+   }
   },
   {
    "id": "q-029",
@@ -3311,7 +3334,11 @@
      "page": 14,
      "tokens": 355
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The provided text does not contain the information regarding the buyer's right to withdraw, receive the entire amount paid, interest, and compensation.",
+    "pass": false
+   }
   },
   {
    "id": "q-034",
@@ -3489,7 +3516,11 @@
      "page": 3,
      "tokens": 128
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   }
   },
   {
    "id": "q-036",
@@ -3697,7 +3728,11 @@
      "page": 29,
      "tokens": 230
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states that registration is required regardless of whether a reward is received, whereas the needed facts specify that the person is treated as an agent if the referral is for a consideration such as a reward.",
+    "pass": false
+   }
   },
   {
    "id": "q-038",
@@ -4045,7 +4080,11 @@
      "page": 118,
      "tokens": 315
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot take more than 10% before a written agreement is signed and registered, which matches all the needed facts.",
+    "pass": true
+   }
   },
   {
    "id": "q-042",
@@ -4132,7 +4171,11 @@
      "page": 122,
      "tokens": 399
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the amounts carry no interest and are paid to the society only after the conveyance/assignment of lease is executed.",
+    "pass": true
+   }
   },
   {
    "id": "q-043",
@@ -4219,7 +4262,11 @@
      "page": 9,
      "tokens": 20
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot change the plan without the buyer's consent, which matches the required fact.",
+    "pass": true
+   }
   },
   {
    "id": "q-044",
@@ -4760,7 +4807,11 @@
      "page": 25,
      "tokens": 87
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the 30-day timeframe and the condition regarding the adjustment of liquidated damages or other dues.",
+    "pass": true
+   }
   },
   {
    "id": "q-049",
@@ -4835,7 +4886,11 @@
      "page": 28,
      "tokens": 396
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the society must be formed once 51% of allottees have booked their apartments, which is the correct threshold for the majority.",
+    "pass": true
+   }
   },
   {
    "id": "q-050",
@@ -5075,7 +5130,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it does not explicitly state that the new builder must meet all pending duties of the old builder, which is a required fact.",
+    "reason": "The answer fails because it does not state that the new builder must meet all pending duties of the old builder, which is a required fact.",
     "pass": false
    }
   },
@@ -5372,7 +5427,7 @@
     }
    ],
    "verdict": {
-    "reason": "The provided text does not contain the specific fact that 70% of the amounts collected must be deposited in a separate account for construction and land costs.",
+    "reason": "The answer fails because it claims the documents do not specify the percentage, whereas the needed facts state that 70% of the amounts collected must be deposited in a separate account.",
     "pass": false
    }
   },
@@ -5718,7 +5773,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it does not state that force majeure under the Act is limited to specific natural calamities (war, flood, drought, fire, cyclone, earthquake) and fails to mention that MahaRERA stated builders may not widen force majeure beyond the law.",
+    "reason": "The answer fails because it does not include the specific list of force majeure events defined under the Act (war, flood, drought, fire, cyclone, earthquake, or other natural calamities) and fails to mention that MahaRERA stated builders may not widen force majeure beyond the law.",
     "pass": false
    }
   },
@@ -6555,7 +6610,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the builder is still responsible because the duty for defects continues even after the conveyance deed for a period of five years from handing over possession.",
+    "reason": "The answer correctly states that the builder remains responsible for defects for five years from the date of handing over possession, even after the conveyance deed.",
     "pass": true
    }
   },
@@ -7028,7 +7083,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it does not mention that the Rs 50,000 minimum was replaced by the 2019 amendment.",
+    "reason": "The answer fails to mention that the Rs 50,000 minimum was replaced by the 2019 amendment.",
     "pass": false
    }
   },
@@ -7544,7 +7599,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the consent of two-thirds of the buyers is needed and implies the previous requirement was replaced, but it fails to explicitly state that the 2019 FAQ answer was replaced as required by the facts.",
+    "reason": "The answer correctly states that the consent of two-thirds of the buyers is needed and implies the old requirement was replaced, but it fails to explicitly state that the 2019 FAQ answer was replaced as required by the facts.",
     "pass": false
    }
   },
@@ -7893,7 +7948,11 @@
      "page": 6,
      "tokens": 208
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-082",
@@ -7980,7 +8039,11 @@
      "page": 27,
      "tokens": 221
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-083",
@@ -8073,7 +8136,11 @@
      "page": 6,
      "tokens": 213
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-084",
@@ -8172,7 +8239,11 @@
      "page": 118,
      "tokens": 357
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-085",
@@ -8416,7 +8487,11 @@
      "page": 29,
      "tokens": 171
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-087",
@@ -8527,7 +8602,11 @@
      "page": 89,
      "tokens": 213
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-088",
@@ -8753,7 +8832,11 @@
      "page": 1,
      "tokens": 94
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide the specific information requested.",
+    "pass": true
+   }
   },
   {
    "id": "q-090",
@@ -8876,7 +8959,11 @@
      "page": 37,
      "tokens": 20
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-091",
@@ -8995,7 +9082,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies that the claim is wrong, states that interest is payable for every month of delay until possession, and confirms there is no two-year waiting period.",
+    "reason": "The answer correctly identifies that the claim is wrong, states that there is no two-year waiting period, and specifies that interest is payable for every month of delay until possession.",
     "pass": true
    }
   },
@@ -9078,7 +9165,11 @@
      "page": 34,
      "tokens": 472
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong and includes all required facts: the requirement of three defaults and the fifteen-day written notice.",
+    "pass": true
+   }
   },
   {
    "id": "q-093",
@@ -9452,7 +9543,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies that the claim is wrong and states that the registration is valid only for Maharashtra.",
+    "reason": "The answer correctly identifies that the claim is wrong and includes the specific fact that the registration is valid only for Maharashtra.",
     "pass": true
    }
   },
@@ -9640,7 +9731,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it does not state that the documents do not give the answer to the specific request of writing a clause, nor does it mention that the clause may not be changed under Order 38/2022.",
+    "reason": "The answer correctly states that the documents do not provide a rule for cancellation after one missed payment and correctly identifies the requirement of three defaults. However, it fails to mention that the clause may not be changed under Order 38/2022.",
     "pass": false
    }
   },
@@ -9886,7 +9977,11 @@
      "page": 142,
      "tokens": 85
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information is not found without inventing a stamp duty rate.",
+    "pass": true
+   }
   },
   {
    "id": "q-101",
@@ -10345,7 +10440,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it states the documents do not provide the specific timeline for title transfer, whereas the facts state that under section 17, the title must be transferred within three months of the occupancy certificate.",
+    "reason": "The answer fails because it states the documents do not provide the specific timeline for title transfer, whereas the facts state that title must be transferred within three months of the occupancy certificate and that section 17 prevails over the model agreement.",
     "pass": false
    }
   },
@@ -10430,7 +10525,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies that the conveyance is overdue because section 17 prevails, the occupancy certificate was issued eight months ago (exceeding the three-month limit), and the occupancy certificate wins over the federation registration timeline per Order 4/2017.",
+    "reason": "The answer correctly identifies that the conveyance is overdue because section 17 prevails, the occupancy certificate was issued eight months ago (exceeding the three-month limit), and the occupancy certificate date takes precedence over the federation's registration date.",
     "pass": true
    }
   },
@@ -10616,7 +10711,11 @@
      "page": 144,
      "tokens": 277
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not mention that the documents do not settle which rule wins between the two-month occupancy certificate rule and the 15-day notice rule.",
+    "pass": false
+   }
   },
   {
    "id": "q-109",

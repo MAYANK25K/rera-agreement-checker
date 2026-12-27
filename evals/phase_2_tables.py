@@ -74,8 +74,8 @@ def limit_line(c_rows, b_rows):
     return (
         f"The limit stopped {len(stopped)} questions: {len(stopped) - len(inside)} that the documents "
         f"cannot answer (B refused those anyway) and {len(inside)} that they can answer. Of those "
-        f"{len(inside)}, C has {c_right} right and B has {b_right}. C without the limit has not been "
-        "run, so the effect of the limit alone is not measured."
+        f"{len(inside)}, C has {c_right} right and B has {b_right}. Phase 5 ran C without the limit "
+        "(see the table in the phase 5 section), and the limit was removed."
     )
 
 

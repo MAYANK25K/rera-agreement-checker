@@ -24,10 +24,12 @@ def server_scorer(url):
 
 
 def cross_encoder_scorer(name, device="cpu"):
-    """A scorer for a Hugging Face model, with the model's own prompt. Loads on the first call."""
+    """A scorer for a Hugging Face model, with the model's own prompt. Loads on the first call.
+    float32 on purpose: Qwen3 loads as bfloat16 by default, and one question took 662 s that way."""
+    import torch
     from sentence_transformers import CrossEncoder
 
-    model = CrossEncoder(name, device=device)
+    model = CrossEncoder(name, device=device, model_kwargs={"dtype": torch.float32})
     return lambda question, texts: [float(s) for s in model.predict([(question, t) for t in texts])]
 
 

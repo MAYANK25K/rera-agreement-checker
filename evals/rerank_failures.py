@@ -1,9 +1,9 @@
-"""Shows the questions whose right piece is in the first 40 pieces but not in the first 5.
+"""Shows the questions whose right piece is in the first 50 pieces but not in the first 5.
 
 Run by hand: uv run python -m evals.rerank_failures. It needs only the database, no model: the
-lists of piece ids come from evals/results/phase-4-c.json (meaning search, 40 pieces per question).
-These are the questions a reranker can still win, because the right piece is in the list it would
-read. It never opens evals/hidden. The brief says top 50; our lists hold 40 (app.search.POOL).
+lists of piece ids come from evals/results/phase-5-pool.json (meaning search, 50 pieces per
+question, made by evals/make_pool.py). These are the questions a reranker can still win, because
+the right piece is in the list it would read. It never opens evals/hidden.
 """
 
 import json
@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from app.db import connect
-from app.search import POOL, TOP
+from app.search import RERANK_POOL, TOP
 from evals.check_labels import read_rows
 from evals.metrics import is_right, label_sources, quotes_reached
 
@@ -27,7 +27,7 @@ def first_right_place(ranked, sources):
 
 
 def place_class(place):
-    if place is None or place > POOL:
+    if place is None or place > RERANK_POOL:
         return LOST
     return IN_TOP if place <= TOP else LATER
 
@@ -59,7 +59,7 @@ def question_rows(saved, questions, pieces):
         out.append(
             {"id": row["id"], "group": row["group"], "place": first_right_place(ranked, sources)}
             | {"whole_in_5": quotes_reached(ranked[:TOP], sources)}
-            | {"whole_in_pool": quotes_reached(ranked[:POOL], sources)}
+            | {"whole_in_pool": quotes_reached(ranked[:RERANK_POOL], sources)}
         )
     return out
 
@@ -72,14 +72,14 @@ def by_group(rows):
 
 
 def main():
-    saved = json.loads((EVALS / "results" / "phase-4-c.json").read_text(encoding="utf-8"))
+    saved = json.loads((EVALS / "results" / "phase-5-pool.json").read_text(encoding="utf-8"))
     questions = {r["id"]: r for r in read_rows(EVALS / "questions.csv")}
     ids = {i for row in saved["rows"] for i in row["found"]}
     with connect() as conn:
         pieces = load_pieces(conn, ids)
     rows = question_rows(saved, questions, pieces)
     result = {
-        "source": "phase-4-c.json (meaning search, 40 pieces per question)",
+        "source": "phase-5-pool.json (meaning search, 50 pieces per question)",
         "questions_with_a_source": len(rows),
         **summarize_places(rows),
         "by_group": by_group(rows),

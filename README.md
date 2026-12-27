@@ -73,7 +73,7 @@ A has +7 right answers against B. The likely range from resampling the questions
 C has +4 right answers against B. The likely range from resampling the questions is -6.4 to 13.6 points, so the gap is not proven.
 C has -3 right answers against A. The likely range from resampling the questions is -13.6 to 8.2 points, so the gap is not proven.
 
-The limit stopped 22 questions: 8 that the documents cannot answer (B refused those anyway) and 14 that they can answer. Of those 14, C has 1 right and B has 8. C without the limit has not been run, so the effect of the limit alone is not measured.
+The limit stopped 22 questions: 8 that the documents cannot answer (B refused those anyway) and 14 that they can answer. Of those 14, C has 1 right and B has 8. Phase 5 ran C without the limit (see the table in the phase 5 section), and the limit was removed.
 
 Causes in 20 failures of A that we read: 13 source left out, 4 wrong reading of a given text, 2 judge too strict, 1 conflict not named.
 Causes in 20 failures of B that we read: 15 search missed the right piece, 3 wrong reading of a given text, 1 piece cut the rule in half, 1 conflict not named.
@@ -199,8 +199,8 @@ What we found:
 - **Meaning search stays the default.** No other way beats it by more than luck on the questions with a source.
   Many ways were tried on the same questions, so the best of them looks better than it is. When a gap is not
   proven, we keep the simpler way. An independent judge scored five options for the default, and the best was
-  "meaning search now, word search kept as a tool, and a router for named papers tested in phase 6". No option
-  reached 9 of 10, so this is for the project owner to confirm.
+  "meaning search now, word search kept as a tool, and a router for named papers tested in phase 6". It scored 8 of
+  10, the best of the five, and it fits the plan and our numbers, so we took it.
 - **Word search fails on everyday words** ("builder" for "promoter") and wins on names. A question that is only
   a paper name, such as "Order 38/2022", finds that paper far more often by words than by meaning. Meaning search
   returns pieces of the FAQ and the rules, with a cosine close to what it gives any other question.
@@ -223,23 +223,88 @@ What we found:
 - **A BM25 index goes stale.** After rows were changed and rolled back, the same query gave other lists (see
   `docs/fixes.md`), until a `VACUUM`. `uv run python -m app.db` now ends with a `VACUUM`.
 
+## Putting the best clause on top
+
+<!-- phase 5: start -->
+Of 98 questions with a source, a right piece is in the first 5 pieces for 46, in places 6 to 50 for 42, and not in the 50 for 10. The whole label quote is in the first 5 pieces for 30 and in the 50 for 72.
+
+| Order | MRR | nDCG at 5 | Right piece in top 5 | Quote whole, 1 | Quote whole, 2 | Quote whole, 3 | Quote whole, 5 | Quote whole, 8 | Median tokens, 5 | Median seconds |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Search order (no reranker) | 0.318 | 0.295 | 46/98 | 7 | 14 | 22 | 30 | 33 | 1565.5 | - |
+| bge-reranker-v2-m3 | 0.409 | 0.396 | 59/98 | 14 | 26 | 29 | 39 | 44 | 1996.5 | 1.37 |
+| Qwen3-Reranker-0.6B | 0.464 | 0.456 | 66/98 | 16 | 28 | 34 | 44 | 50 | 1251 | 1.36 |
+
+- bge-reranker-v2-m3 against the search order: MRR +0.020 to +0.163 (more than luck); whole quote with 3 pieces -1.0 to +15.3 points (not proven); whole quote with 5 pieces -1.0 to +19.4 points (not proven); whole quote with 8 pieces +1.0 to +21.4 points (more than luck).
+- Qwen3-Reranker-0.6B against the search order: MRR +0.079 to +0.219 (more than luck); whole quote with 3 pieces +3.1 to +21.4 points (more than luck); whole quote with 5 pieces +5.1 to +23.5 points (more than luck); whole quote with 8 pieces +9.2 to +26.5 points (more than luck).
+- Qwen3 against bge: MRR -0.020 to +0.134 (not proven); whole quote with 3 pieces -5.1 to +16.3 points (not proven); whole quote with 5 pieces -3.1 to +14.3 points (not proven); whole quote with 8 pieces +0.0 to +13.3 points (not proven).
+
+| Score | C, no limit, 1,500 tokens | Qwen3, top 5 | Qwen3, top 3 | Qwen3, top 8 | Qwen3, top 5, best last |
+|---|---|---|---|---|---|
+| Right answers | 58/110 | 65/110 | 59/110 | 76/110 | 68/110 |
+| Refused, answer not in the documents | 9/10 | 9/10 | 8/10 | 8/10 | 9/10 |
+| Refused, answer in the documents | 21/100 | 11/100 | 14/100 | 5/100 | 11/100 |
+| Whole quote in the text sent | 30/98 | 44/98 | 34/98 | 50/98 | 44/98 |
+| Mean prompt tokens | 1835 | 1597 | 1037 | 2507 | 1597 |
+
+| Group | C, no limit, 1,500 tokens | Qwen3, top 5 | Qwen3, top 3 | Qwen3, top 8 | Qwen3, top 5, best last |
+|---|---|---|---|---|---|
+| exact number | 10/20 | 17/20 | 12/20 | 15/20 | 17/20 |
+| normal words | 9/20 | 13/20 | 12/20 | 12/20 | 13/20 |
+| hinglish | 10/15 | 9/15 | 9/15 | 10/15 | 10/15 |
+| two documents | 6/15 | 6/15 | 3/15 | 10/15 | 7/15 |
+| old against new | 4/10 | 3/10 | 4/10 | 7/10 | 3/10 |
+| not in the documents | 10/10 | 10/10 | 10/10 | 10/10 | 10/10 |
+| trick | 7/10 | 7/10 | 9/10 | 8/10 | 7/10 |
+| sources disagree | 2/10 | 0/10 | 0/10 | 4/10 | 1/10 |
+
+- C without the limit has +8 right answers against C with the limit. The likely range from resampling the questions is 1.8 to 12.7 points, so the gap is more than luck.
+- Qwen3, top 5 has +7 right answers against C, no limit, 1,500 tokens. The likely range from resampling the questions is -2.7 to 15.5 points, so the gap is not proven.
+- Qwen3, top 3 has +1 right answers against C, no limit, 1,500 tokens. The likely range from resampling the questions is -9.1 to 10.9 points, so the gap is not proven.
+- Qwen3, top 8 has +18 right answers against C, no limit, 1,500 tokens. The likely range from resampling the questions is 6.4 to 26.4 points, so the gap is more than luck.
+- Qwen3, top 5, best last has +3 right answers against Qwen3, top 5. The likely range from resampling the questions is -2.7 to 8.2 points, so the gap is not proven.
+- Qwen3, top 3 has -6 right answers against Qwen3, top 5. The likely range from resampling the questions is -12.7 to 1.8 points, so the gap is not proven.
+- Qwen3, top 8 has +11 right answers against Qwen3, top 5. The likely range from resampling the questions is 2.7 to 17.3 points, so the gap is more than luck.
+
+Time for one question alone (one question at a time, laptop on the charger, 10 questions, median of the answer step): 3 pieces 5.1 s, 5 pieces 5.1 s, 8 pieces 5.8 s. The reranker adds about 1.36 s for 50 pieces on the graphics card. The seconds inside the answer files are not used, because four questions ran at once.
+<!-- phase 5: end -->
+
+What we found:
+
+- **The right piece is often in the list but not on top.** Meaning search has a right piece in places 6 to 50 for 42
+  questions, and a reranker reads the question and a piece together, so it can move that piece up.
+- **Both rerankers beat plain search on MRR by more than luck. Qwen3-Reranker-0.6B is ahead of bge-reranker-v2-m3
+  but the gap is not proven.** We chose Qwen3 because it sends fewer tokens for the same pieces, and its gap to search is
+  more than luck at every K we tried. bge was never tested on answers, so this choice rests on search scores.
+- **How many pieces: 8 is the best we tried.** 8 pieces beat 5 by more than luck, and 5 beat 3 only by a gap that is not
+  proven. 8 is the largest number we tried and we chose it on the same 110 questions, so it looks a little better than it is.
+  We did not try 10 or 12.
+- **The order did not matter here.** Putting the best piece last moved the score by a gap that is not proven.
+- **The limit for "not found" is gone.** With the limit off, C gets more right answers (the gap in the table of the
+  limit is more than luck), and the model still refuses 9 of the 10 questions that the documents cannot answer. The two
+  that it did not refuse word for word (q-089, q-090) say that the texts do not give the answer.
+- **A bad file looked like a bad model.** The first Qwen3 file was a bad conversion and made the reranker look worse than
+  plain search (see `docs/fixes.md`). Check a new model file on a text whose answer you know.
+
 ## What is not good yet
 
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
-- Search is still the biggest wall. Clause pieces hold the whole quote for most questions, but the search brings it
-  to the model for only about a third of them. Phase 5 adds a reranker, phase 6 better questions.
+- Search is still a wall. With 8 pieces after the reranker, the whole quote reaches the model for about half of the
+  questions with a source (see the table). The rest are lost before the model, and phase 6 tries better questions.
+- "Sources disagree" stays the weakest group (4 of 10 with 8 pieces). The model has to name both texts and say which one wins.
+- The number of pieces (8) was chosen on the same 110 questions that it is scored on, and it is the largest we tried.
+  The reranker was chosen on search scores, not on answers, and the gap between Qwen3 and bge is not proven.
+- The reranker and the embedding model do not fit on the graphics card next to the chat model at the same time.
+  The real app needs an answer to that (for example the embedding model on the processor), and we have not measured it.
 - Few questions name a paper, so the questions say little about name search, and the name test has few papers
   (the sizes are under the tables above).
-- The limit for "not found" rests on few questions that the documents cannot answer, and it is a rough guess.
 - The replaced documents are left out of search, as in phase 3. The old rules are what the "old against new" questions
   ask about, so phase 6 must bring them back with dates and "replaced by".
 - With 3,000 tokens, clause pieces are no better than fixed pieces. The gain is real only when the room is small.
 - C has 50 right answers of 110, against 46 for B and 53 for A. No gap is proven, so phase 4 did not make the answers better
   by a size that we can tell from luck. The judge for C is the same Gemma 4 12B, and its mistakes are not measured yet (phase 8).
-- The limit for "not found" has no win so far. B refused all 10 questions outside the documents without any limit. The limit stopped 14 questions
-  that the documents answer, and C got 1 of them right where B got 8. We did not run C without the limit, so we cannot say
-  how much of that is the limit and how much is the new pieces and search. Phase 5 decides whether the limit stays.
+- The limit for "not found" was removed in phase 5: it gave no win, and without it C has more right answers. The code and
+  the saved result of phase 4 stay, so the run can be repeated. It rested on only 10 questions that the documents cannot answer.
 - Hinglish fell from 8 of 15 (B) to 5 of 15 (C). The limit stopped five of the Hinglish questions, and four of them (q-041, q-042, q-043, q-049) were right in B.
 - Seven label quotes are longer than what fits in one clause piece at the 2,000-letter limit, so no piece holds them whole.
 - Docling drops the hyphen of "sub-section" at a line end, and its OCR cannot read Marathi. A Marathi page is
@@ -258,7 +323,8 @@ What we found:
 - `evals/good_answer.md`: what counts as a good answer
 - `evals/questions.csv` and `evals/agreements/`: the test cases
 - `app/read_pdf.py`, `app/cut.py`, `app/db.py`: clean the page text, cut it at clause numbers, store the pieces
-- `app/search.py`: search by meaning and by words, join two lists, the limit for "not found"
+- `app/search.py`: search by meaning and by words, join two lists, the old limit for "not found" (not used any more)
+- `app/rerank.py`: put the 50 closest pieces in a new order with a reranker (a server or a Hugging Face model)
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 

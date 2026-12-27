@@ -1,10 +1,10 @@
 {
- "source": "phase-4-c.json (meaning search, 40 pieces per question)",
+ "source": "phase-5-pool.json (meaning search, 50 pieces per question)",
  "questions_with_a_source": 98,
  "counts": {
-  "in the pool, not in the top 5": 38,
+  "in the pool, not in the top 5": 42,
   "in the top 5": 46,
-  "not in the pool": 14
+  "not in the pool": 10
  },
  "missed_by_five": [
   "q-001",
@@ -14,6 +14,7 @@
   "q-010",
   "q-013",
   "q-015",
+  "q-016",
   "q-020",
   "q-021",
   "q-031",
@@ -30,6 +31,7 @@
   "q-048",
   "q-052",
   "q-053",
+  "q-055",
   "q-056",
   "q-058",
   "q-065",
@@ -42,15 +44,17 @@
   "q-098",
   "q-099",
   "q-101",
+  "q-103",
+  "q-104",
   "q-105",
   "q-106",
   "q-108"
  ],
  "by_group": {
   "exact number": {
-   "in the pool, not in the top 5": 8,
+   "in the pool, not in the top 5": 9,
    "in the top 5": 10,
-   "not in the pool": 2
+   "not in the pool": 1
   },
   "normal words": {
    "in the pool, not in the top 5": 9,
@@ -59,8 +63,8 @@
   },
   "hinglish": {
    "in the top 5": 5,
-   "in the pool, not in the top 5": 6,
-   "not in the pool": 4
+   "in the pool, not in the top 5": 7,
+   "not in the pool": 3
   },
   "two documents": {
    "in the pool, not in the top 5": 5,
@@ -77,14 +81,14 @@
    "in the top 5": 3
   },
   "sources disagree": {
-   "in the pool, not in the top 5": 4,
-   "not in the pool": 3,
+   "in the pool, not in the top 5": 6,
+   "not in the pool": 1,
    "in the top 5": 3
   }
  },
  "whole_quote": {
   "top_5": 30,
-  "pool": 67
+  "pool": 72
  },
  "rows": [
   {
@@ -195,9 +199,9 @@
   {
    "id": "q-016",
    "group": "exact number",
-   "place": null,
+   "place": 48,
    "whole_in_5": false,
-   "whole_in_pool": false
+   "whole_in_pool": true
   },
   {
    "id": "q-017",
@@ -330,7 +334,7 @@
    "group": "normal words",
    "place": 16,
    "whole_in_5": false,
-   "whole_in_pool": false
+   "whole_in_pool": true
   },
   {
    "id": "q-036",
@@ -468,9 +472,9 @@
   {
    "id": "q-055",
    "group": "hinglish",
-   "place": null,
+   "place": 43,
    "whole_in_5": false,
-   "whole_in_pool": false
+   "whole_in_pool": true
   },
   {
    "id": "q-056",
@@ -540,7 +544,7 @@
    "group": "two documents",
    "place": 12,
    "whole_in_5": false,
-   "whole_in_pool": false
+   "whole_in_pool": true
   },
   {
    "id": "q-066",
@@ -554,7 +558,7 @@
    "group": "two documents",
    "place": 19,
    "whole_in_5": false,
-   "whole_in_pool": false
+   "whole_in_pool": true
   },
   {
    "id": "q-068",
@@ -720,14 +724,14 @@
   {
    "id": "q-103",
    "group": "sources disagree",
-   "place": null,
+   "place": 49,
    "whole_in_5": false,
    "whole_in_pool": false
   },
   {
    "id": "q-104",
    "group": "sources disagree",
-   "place": null,
+   "place": 45,
    "whole_in_5": false,
    "whole_in_pool": false
   },

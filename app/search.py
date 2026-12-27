@@ -15,8 +15,12 @@ TOP = 5
 BATCH = 32
 # How many pieces each list gives to the join, so a piece low in one list can still count.
 POOL = 40
+# How many pieces a reranker reads (phase 5). The brief says the top 50.
+RERANK_POOL = 50
 # The model card of Qwen3-Embedding asks for a one-line task before each question, not before pieces.
 TASK = "Given a question about real estate rules in Maharashtra, retrieve passages that answer it"
+# NOT USED BY THE DEFAULT since phase 5: with the limit off C answered more questions right (fix 26).
+# Kept only so evals/run_c.py repeats phase 4.
 # Below this best cosine we say "not found". Chosen on the 98 daily questions that the documents
 # answer and the 10 that they cannot (evals/results/phase-4-failures.json, limit_meaning.all).
 # Fitted to qwen3-embedding:0.6b with the line above; another model needs its own limit.

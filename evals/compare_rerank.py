@@ -1,12 +1,9 @@
-"""Runs a reranker on the 40 pieces of every question, saves the new order, and scores the orders.
+"""Runs a reranker on the 50 pieces of every question, saves the new order, and scores the orders.
 
-Run by hand, in three kinds of step. Only "run" needs a model, and only the reranker, never the chat model:
-  uv run python -m evals.compare_rerank run LABEL server URL
-  uv run python -m evals.compare_rerank run LABEL cross HF_NAME DEVICE [FIRST_N_QUESTIONS]
-  uv run python -m evals.compare_rerank tokens        (needs the chat server, once)
-  uv run python -m evals.compare_rerank score LABEL ...  (needs nothing, compares with the search order)
-The 40 pieces per question come from evals/results/phase-4-c.json, so no question is embedded again.
-It never opens evals/hidden. Every order is saved in evals/results/phase-5-order-LABEL.json.
+Run by hand: uv run python -m evals.compare_rerank STEP, where STEP is one of
+  run LABEL server URL | run LABEL cross HF_NAME DEVICE [N] | tokens (chat server) | score LABEL [LABEL]
+The pieces come from phase-5-pool.json (evals/make_pool.py), so no question is embedded again.
+Every order is saved in evals/results/phase-5-order-LABEL.json. It never opens evals/hidden.
 """
 
 import json
@@ -26,6 +23,7 @@ from evals.rerank_scores import KS, question_scores, summarize
 EVALS = Path(__file__).parent
 RESULTS = EVALS / "results"
 TOKENS = RESULTS / "phase-5-tokens.json"
+POOL_FILE = RESULTS / "phase-5-pool.json"
 
 
 def read_json(path):
@@ -41,8 +39,8 @@ def make_scorer(kind, target, device=None):
 
 
 def run_reranker(label, scorer, extra, limit=None):
-    """Order the saved 40 pieces of every question (or the first `limit`), with the seconds each took."""
-    saved = read_json(RESULTS / "phase-4-c.json")
+    """Order the saved 50 pieces of every question (or the first `limit`), with the seconds each took."""
+    saved = read_json(POOL_FILE)
     questions = {r["id"]: r["question"] for r in read_rows(EVALS / "questions.csv")}
     with connect() as conn:
         pieces = load_pieces(conn, {i for row in saved["rows"] for i in row["found"]})
@@ -59,17 +57,16 @@ def run_reranker(label, scorer, extra, limit=None):
 
 def count_tokens_once():
     """The tokens of every piece that any list holds, counted by the chat model's own tokenizer."""
-    saved = read_json(RESULTS / "phase-4-c.json")
+    saved = read_json(POOL_FILE)
     with connect() as conn:
         pieces = load_pieces(conn, {i for row in saved["rows"] for i in row["found"]})
     write_json(TOKENS, {str(i): llm.count_tokens(p["text"]) for i, p in pieces.items()})
 
 
 def score_label(label):
-    """Question scores for the order saved under `label`, or for the search order ("search")."""
-    saved = read_json(RESULTS / "phase-4-c.json")
+    """Question scores for a saved order, or for "search" (saved as `found`, new orders as `order`)."""
+    saved = read_json(POOL_FILE)
     tokens = read_json(TOKENS)
-    # The search order is saved as "found" in the starting point C file, the new orders as "order".
     orders = {r["id"]: r["found"] for r in saved["rows"]}
     if label != "search":
         orders = {
@@ -88,7 +85,7 @@ def score_label(label):
 
 
 def seconds_summary(label):
-    """Seconds per question for 40 pieces. The first question is listed apart: it pays for warm-up."""
+    """Seconds per question for 50 pieces. The first question is listed apart: it pays for warm-up."""
     seconds = [r["seconds"] for r in read_json(RESULTS / f"phase-5-order-{label}.json")["rows"]]
     rest = sorted(seconds[1:])
     return {
@@ -98,28 +95,34 @@ def seconds_summary(label):
     }
 
 
+def gaps(mine, base, ks=KS):
+    """The likely range (95 in 100) of mine minus base, for MRR and for "whole quote reached" at each K."""
+    ids = list(base)
+    return {
+        "mrr_gap": bootstrap_gap([mine[i]["rr"] for i in ids], [base[i]["rr"] for i in ids]),
+        "reached_gap": {
+            k: bootstrap_gap(
+                [int(mine[i]["reached"][k]) for i in ids], [int(base[i]["reached"][k]) for i in ids]
+            )
+            for k in ks
+        },
+    }
+
+
 def compare(labels):
-    """Each label against the search order: the scores, and the likely range of the gap (luck check)."""
+    """Each label against the search order, and the first label against the second (luck check)."""
     base = score_label("search")
     out = {"search": summarize(list(base.values()))}
-    for label in labels:
-        mine = score_label(label)
-        ids = list(base)
+    mines = {label: score_label(label) for label in labels}
+    for label, mine in mines.items():
         out[label] = (
-            summarize([mine[i] for i in ids])
+            summarize([mine[i] for i in base])
             | {"seconds": seconds_summary(label)}
-            | {
-                "mrr_gap": bootstrap_gap(
-                    [mine[i]["rr"] for i in ids], [base[i]["rr"] for i in ids]
-                ),
-                "reached_gap": {
-                    k: bootstrap_gap(
-                        [mine[i]["reached"][k] for i in ids], [base[i]["reached"][k] for i in ids]
-                    )
-                    for k in KS
-                },
-            }
+            | gaps(mine, base)
         )
+    if len(labels) == 2:
+        first, second = labels
+        out[f"{first}_against_{second}"] = gaps(mines[first], mines[second])
     return out
 
 

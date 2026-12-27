@@ -34,14 +34,15 @@ def test_the_class_says_where_the_first_right_piece_stands():
     assert place_class(1) == "in the top 5"
     assert place_class(5) == "in the top 5"
     assert place_class(6) == "in the pool, not in the top 5"
-    assert place_class(40) == "in the pool, not in the top 5"
-    assert place_class(41) == "not in the pool"
+    # The reranker pool is 50 pieces, as the brief says.
+    assert place_class(50) == "in the pool, not in the top 5"
+    assert place_class(51) == "not in the pool"
     assert place_class(None) == "not in the pool"
 
 
 def test_the_summary_counts_each_class_once_per_question():
-    # Places 2, 7, 40, None, 12: one in the top 5, three later in the pool, one missing.
-    rows = [{"id": f"q{n}", "group": "g", "place": p} for n, p in enumerate([2, 7, 40, None, 12])]
+    # Places 2, 7, 50, None, 12: one in the top 5, three later in the pool, one missing.
+    rows = [{"id": f"q{n}", "group": "g", "place": p} for n, p in enumerate([2, 7, 50, None, 12])]
     out = summarize_places(rows)
     assert out["counts"] == {
         "in the top 5": 1,
