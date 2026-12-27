@@ -1,0 +1,94 @@
+/* The look of the page: calm, large text, dark letters on light colours.
+   Each result has a colour and always its word too, because some people cannot see the colours.
+   On a phone the two texts stand below each other. */
+:root {
+  --ink: #1d2733;
+  --soft: #4a5663;
+  --line: #c9d1d9;
+  --main: #1f4e79;
+  color: var(--ink);
+  background: #f6f7f9;
+  font: 1.0625rem/1.55 system-ui, sans-serif;
+}
+body { margin: 0; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.5rem; }
+h2 { font-size: 1.25rem; margin: 2.5rem 0 0.75rem; }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+a { color: var(--main); }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+
+.warning { border-left: 4px solid var(--ink); padding-left: 0.75rem; font-weight: 600; }
+.error { background: #fde8e6; border: 1px solid #8f1d14; border-radius: 6px; padding: 0.75rem; }
+.small { color: var(--soft); font-size: 0.9375rem; margin: 0; }
+.count { font-weight: 600; min-height: 1.55em; }
+
+form {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+label { font-weight: 600; }
+input[type="file"] { font: inherit; max-width: 100%; }
+form button, main > button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--main);
+  border: 0;
+  border-radius: 6px;
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+}
+button:disabled { background: var(--soft); cursor: wait; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1.25rem; }
+caption { text-align: left; color: var(--soft); padding-bottom: 0.5rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.625rem; border: 1px solid var(--line); }
+.clause { cursor: pointer; }
+.clause:hover { background: #eef3f8; }
+.clause button {
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: var(--main);
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+.clause button::before { content: "+ "; }
+.clause button[aria-expanded="true"]::before { content: "\2212\a0"; }
+
+.badge {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 0.125rem 0.5rem;
+}
+.matches { color: #14532d; background: #e3f4e8; }
+.differs { color: #8f1d14; background: #fde8e6; }
+.missing { color: #6b4000; background: #fdf0d2; }
+.not-sure { color: #37415c; background: #e6e9f2; }
+
+.both { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+blockquote {
+  margin: 0 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.legend div { display: grid; grid-template-columns: 6.5rem 1fr; margin-bottom: 0.5rem; }
+.legend dd { margin: 0; }
+
+@media (max-width: 40rem) {
+  .both { grid-template-columns: 1fr; }
+  /* The reason is also at the top of the opened row, so nothing is lost on a phone. */
+  .reason { display: none; }
+}

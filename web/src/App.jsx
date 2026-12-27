@@ -1,0 +1,93 @@
+// The whole page: choose a PDF, start the check, see the table, download the report.
+//
+// main.jsx shows it. check.js talks to the web API, Results.jsx draws the table and report.js
+// makes the report.
+import { useState } from "react";
+import { checkFile } from "./check.js";
+import { downloadReport } from "./report.js";
+import { Legend, Results } from "./Results.jsx";
+import { LABELS, MOST_BYTES, WARNING } from "./words.js";
+
+function count(rows) {
+  return Object.entries(LABELS)
+    .map(([label, { word }]) => `${word}: ${rows.filter((row) => row.label === label).length}`)
+    .join(", ");
+}
+
+function Upload({ busy, onCheck }) {
+  const send = (event) => {
+    event.preventDefault();
+    onCheck(event.target.elements.file.files[0]);
+  };
+  return (
+    <form onSubmit={send}>
+      <label htmlFor="file">Your agreement for sale (PDF, up to {MOST_BYTES / 1024 ** 2} MB)</label>
+      <input id="file" name="file" type="file" accept="application/pdf,.pdf" required />
+      <button type="submit" disabled={busy}>
+        {busy ? "Checking..." : "Check my agreement"}
+      </button>
+      <p className="small">Your file is not saved. It is gone as soon as the check ends.</p>
+    </form>
+  );
+}
+
+function Intro() {
+  return (
+    <>
+      <h1>Check your flat agreement</h1>
+      <p>
+        For flat buyers in Maharashtra. We compare eight clauses that protect you with the RERA
+        rules.
+      </p>
+      <p className="warning">{WARNING}</p>
+    </>
+  );
+}
+
+// The empty status and alert boxes stay on the page, so a screen reader reads each new text.
+function Outcome({ busy, error, done }) {
+  return (
+    <>
+      <div role="alert">{error && <p className="error">{error}</p>}</div>
+      <p role="status" className="count">
+        {busy ? "Checking your agreement..." : done && count(done.rows)}
+      </p>
+      {done && (
+        <>
+          <Results rows={done.rows} />
+          <button type="button" onClick={() => downloadReport(done.rows, done.name)}>
+            Download the report
+          </button>
+        </>
+      )}
+    </>
+  );
+}
+
+export function App() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(null);
+
+  async function start(file) {
+    setBusy(true);
+    setError("");
+    setDone(null);
+    try {
+      setDone({ name: file.name, rows: await checkFile(file) });
+    } catch (problem) {
+      setError(problem.message);
+    }
+    setBusy(false);
+  }
+
+  return (
+    <main>
+      <Intro />
+      <Upload busy={busy} onCheck={start} />
+      <Outcome busy={busy} error={error} done={done} />
+      <h2>What the four results mean</h2>
+      <Legend />
+    </main>
+  );
+}
