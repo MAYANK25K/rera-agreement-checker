@@ -25,7 +25,12 @@ def ask(question, answer, quotes):
     listed = "\n".join(f'- "{quote}"' for quote in quotes)
     text = f"Question: {question}\n\nAnswer:\n{answer}\n\nQuotes:\n{listed}"
     messages = [{"role": "system", "content": RULES}, {"role": "user", "content": text}]
-    return json.loads(llm.chat(messages, max_tokens=300, response_format=FORM)[0])
+    reply = llm.chat(messages, max_tokens=600, response_format=FORM)[0]
+    try:
+        return json.loads(reply)
+    except ValueError:
+        # A reason that never ends. One such reply must not lose the other 109 marks.
+        return {"reason": "Code: the judge did not finish its reply.", "pass": False}
 
 
 def support(row, pieces, rows):

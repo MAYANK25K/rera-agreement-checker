@@ -17,7 +17,6 @@ BASE = "phase-5-answers-qwen3-gpu-k8.json"
 FILES = {
     BASE: "Phase 5 default",
     "phase-7-answers-form.json": "Answer inside the form",
-    "phase-7-answers-form-swap.json": "Same, new words for old",
     "phase-7-answers-proof.json": "Free answer, then proof",
     "phase-7-answers-search.json": "Proof and second search",
 }

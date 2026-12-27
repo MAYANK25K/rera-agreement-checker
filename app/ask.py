@@ -15,8 +15,8 @@ from data.get_docs import DATA
 
 KEEP = 8
 RERANK_URL = setting("RERANK_URL", "http://127.0.0.1:8081/rerank")
-# Phase 7 decided this by a rule written before the judge ran (docs/fixes.md).
-SEARCH_AGAIN = False
+# Kept by the rule written before the judge ran: more right answers, fewer confident wrong (fix 37).
+SEARCH_AGAIN = True
 
 
 def left_out():

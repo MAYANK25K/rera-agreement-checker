@@ -1,9 +1,8 @@
 """Writes an answer, asks the model to prove it with quotes and clause numbers, and checks each quote.
 
-evals/run_f.py calls it. The answer is written freely first (app/answer.py), because an answer written
-inside the form left out needed facts. Every quote must stand word for word in its clause (app/answer_form.py).
-If one does not, the model gets one more try, and then we say "not sure". If the clauses do not fit
-the question, the model writes better search words and we search again, at most two times.
+app/ask.py and evals/run_f.py call it. The answer is written freely first (app/answer.py), because an
+answer written inside the form left out facts. A quote not word for word in its clause gets one more
+try, then "not sure". If the clauses do not fit, we search again with better words, at most two times.
 """
 
 import json

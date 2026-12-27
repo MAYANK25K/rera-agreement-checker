@@ -1,9 +1,9 @@
 """Answers every daily question in the fixed form of phase 7 and saves the answers for the judge.
 
 Run by hand: uv run python -m evals.run_f START NAME WORKERS PIECES|db [RERANK_URL]. START is a saved
-answer file; each question gets the same 8 pieces as there. NAME goes into phase-7-answers-NAME.json.
-RERANK_URL turns the second search on (needs the database and Ollama). Then a START made by this script
-gives its rows unchanged where the clauses did fit, so only the search differs. Never opens evals/hidden.
+answer file; each question gets its 8 pieces from there. NAME goes into phase-7-answers-NAME.json.
+RERANK_URL turns the second search on (database, Ollama); rows of START whose clauses fitted are then
+kept, so only the search differs. Never opens evals/hidden.
 """
 
 import sys

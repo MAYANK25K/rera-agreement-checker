@@ -19,8 +19,6 @@ CLAUSES = [
     {"id": 2, "doc": "act-2016", "page": 16, "text": "19. The allottee shall pay on time."},
 ]
 NEW = [{"id": 3, "doc": "rules-2017", "page": 109, "text": f"18. {RATE}."}, CLAUSES[0]]
-
-
 FREE = "Within thirty days [1]."
 NONE = "I did not find this."
 

@@ -51,3 +51,8 @@ def test_two_files_are_compared_question_by_question():
     result = compare(old, new)
     assert (result["won"], result["lost"]) == (["q-2", "q-3"], ["q-1"])
     assert result["net_by_group"] == {"trick": 1}
+
+
+def test_a_judge_reply_that_was_cut_off_is_a_fail_and_not_a_crash(monkeypatch):
+    monkeypatch.setattr(judge_quotes.llm, "chat", lambda *_, **__: ('{"reason": "The', {}))
+    assert judge_quotes.ask("Fee?", "Rs 5", ["the fee is"])["pass"] is False

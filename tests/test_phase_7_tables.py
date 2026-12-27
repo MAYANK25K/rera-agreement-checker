@@ -1,4 +1,8 @@
-"""Tests the phase 7 README part: the table of measures and the two rules written before the judge."""
+"""Tests the phase 7 README part: the table of measures and the two rules written before the judge.
+
+pytest runs it on made-up scores. Each rule must say "removed" as soon as one of its parts fails,
+so a rule can never be bent after the judge has spoken.
+"""
 
 from evals.phase_7_tables import measures_table, proof_rule, search_rule
 
