@@ -1,16 +1,27 @@
 """Shows what is wrong with the confident wrong answers, as far as code can see: the start of phase 7.
 
-Run by hand: uv run python -m evals.quote_failures ANSWERS PIECES. ANSWERS is a judged answer file in
-evals/results/, PIECES a file with the text of every piece. No model and no database. The right answers
-are counted too: a check that finds as much in them would not tell right from wrong.
+Run by hand: uv run python -m evals.quote_failures ANSWERS [PIECES]. ANSWERS is a judged answer file in
+evals/results/, PIECES a file with the text of every piece; without it the database is read. No model.
+The right answers are counted too: a check that finds as much in them would not tell right from wrong.
 """
 
 import sys
 from pathlib import Path
 
+from app.db import connect
 from app.replaced import load_rows
 from evals.compare_rerank import RESULTS, read_json, write_json
 from evals.quote_measures import answer_facts, count_answers
+from evals.rerank_failures import load_pieces
+
+
+def piece_texts(saved, source="db"):
+    """The pieces that the answers were written from, keyed by id: from the database or from a file
+    with the text of every piece, for a machine without the database."""
+    if source != "db":
+        return {p["id"]: p for p in read_json(source)}
+    with connect() as conn:
+        return load_pieces(conn, {t["id"] for r in saved["rows"] for t in r["texts"]})
 
 
 def facts_of(saved, pieces, rows=None):
@@ -42,9 +53,9 @@ def report(saved, pieces, rows=None):
     }
 
 
-def main(answers, pieces_file):
-    pieces = {p["id"]: p for p in read_json(pieces_file)}
-    result = {"source": Path(answers).name} | report(read_json(answers), pieces)
+def main(answers, source="db"):
+    saved = read_json(answers)
+    result = {"source": Path(answers).name} | report(saved, piece_texts(saved, source))
     write_json(RESULTS / "phase-7-failures.json", result)
     for key in ("confident_and_wrong", "confident_and_right"):
         print(key, result[key])
