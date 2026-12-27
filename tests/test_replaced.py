@@ -10,7 +10,7 @@ import pytest
 
 from app import answer
 from app.cut import clause_pieces
-from app.replaced import load_rows, squeeze, with_notes
+from app.replaced import load_rows, squeeze, swap_old_words, swaps, with_notes
 from data.get_docs import DATA, read_pages
 from evals import check_labels
 
@@ -46,25 +46,52 @@ def test_faq_registration_answers_get_a_note():
     assert "note" not in piece("faq-website", "3", 1)
 
 
-@pytest.mark.parametrize("old", ["rupees ten lakhs;", "rupees ten lakhs only."])
-def test_old_fee_brings_the_new_fee(old):
+FEES = [r for r in ROWS if r["doc"] == "rules-2017" and r["page"] in ("94", "101")]
+
+
+@pytest.mark.parametrize("row", FEES, ids=lambda row: row["page"])
+def test_old_fee_gives_way_to_the_new_fee(row):
     # Rule 3(5) and rule 7(3): the saved answer of q-080 still said fifty thousand.
-    fee = piece("rules-2017", holds=f"minimum of rupees fifty thousand only and a maximum of {old}")
-    assert "ten thousand" in fee["note"] and "2019-06-06" in fee["note"]
+    fee = piece("rules-2017", holds=row["better_quote"])
+    assert squeeze(row["quote"]) not in squeeze(fee["text"])
+    assert "[replaced from 2019-06-06" in fee["text"] and "ten thousand" in fee["text"]
+    assert "note" not in fee
+
+
+def test_wrong_words_stay_and_keep_their_note():
+    order_38 = piece("order-38-2022", holds="within one month from the date of issue")
+    assert "WRONG TODAY" in order_38["note"]
+
+
+def test_old_words_without_new_words_keep_their_note():
+    assert "OLD WORDS" in piece("faq-2019", page=8, holds="obligation on a promoter")["note"]
+
+
+def test_new_words_are_found_over_line_breaks_and_odd_marks():
+    row = {"kind": "replaced", "quote": "the “old” rule", "since": "", "better": "x page 1"}
+    row["better_quote"] = "the new rule"
+    text = "Before the  “old”\nrule, after."
+    swapped = swap_old_words(text, row)
+    assert swapped == 'Before [replaced by x page 1: "the new rule"], after.'
 
 
 def test_valid_rule_beside_an_old_one_stays():
     rule_9_2 = piece("rules-2017", "9(2)")
     valid = "allottees in such plot have paid full consideration to the promoter"
     assert squeeze(valid) in squeeze(rule_9_2["text"])
-    assert squeeze(valid) not in squeeze(rule_9_2["note"])
+    assert "[replaced from 2019-06-06" in rule_9_2["text"]
 
 
 @pytest.mark.parametrize("row", ROWS, ids=lambda row: f"{row['doc']}-{row['page']}")
 def test_every_row_marks_a_piece(row):
     # A quote cut over two pieces marks nothing, so such a row must be split in two.
     quote = squeeze(row["quote"])
-    assert any(quote in squeeze(p.get("note", "")) for p in pieces(row["doc"]))
+    if swaps(row):
+        new = squeeze(row["better_quote"])
+        assert any(new in squeeze(p["text"]) for p in pieces(row["doc"]))
+        assert not any(quote in squeeze(p["text"]) for p in pieces(row["doc"]))
+    else:
+        assert any(quote in squeeze(p.get("note", "")) for p in pieces(row["doc"]))
 
 
 @pytest.mark.parametrize(

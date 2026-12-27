@@ -1,8 +1,8 @@
-"""Old, wrong and outranked words, and the NOTE line that goes in front of a piece holding them.
+"""Old, wrong and outranked words in the texts the answer model reads, and what counts instead.
 
-data/replaced.csv lists them by hand, each with the words that count instead. app/answer.py prints
-the note between the head line and the text of a piece. The note is made when the prompt is built
-and never stored in the piece, so vectors, BM25 and the reranker see the same text as before.
+data/replaced.csv lists them by hand. Replaced words with their new words on record are swapped
+for "[replaced from DAY by SOURCE: "new words"]"; the others get a NOTE line above the text.
+Both are made when the prompt is built and never stored, so search sees the same text as before.
 """
 
 import csv
@@ -34,6 +34,25 @@ def old_note(row):
     return f'NOTE, {WORDS[row["kind"]]}: "{row["quote"]}" Instead{since}, {better}'
 
 
+def swaps(row):
+    # Only replaced words with the new words on record can be swapped; the rest keep a NOTE,
+    # because wrong or outranked words are still printed in a valid paper.
+    return row["kind"] == "replaced" and bool(row["better_quote"])
+
+
+def swap_old_words(text, row):
+    """The text with the old words cut out and the new words in brackets in their place."""
+    kept = [(i, squeeze(ch)) for i, ch in enumerate(text) if squeeze(ch)]
+    flat, quote = "".join(ch for _, ch in kept), squeeze(row["quote"])
+    start = flat.find(quote)
+    if start < 0:
+        return text
+    first, last = kept[start][0], kept[start + len(quote) - 1][0] + 1
+    since = f" from {row['since']}" if row["since"] else ""
+    new = f'[replaced{since} by {row["better"]}: "{row["better_quote"]}"]'
+    return text[:first] + new + text[last:]
+
+
 def notes_for(doc, text, rows):
     """The notes of one piece: one line for each old rule whose words stand in it."""
     text = squeeze(text)
@@ -42,10 +61,14 @@ def notes_for(doc, text, rows):
 
 
 def with_notes(pieces, rows=None):
-    """Copies of the pieces. A piece that holds old words gets a "note"; the others get nothing."""
+    """Copies of the pieces: replaced words swapped for the new ones, a "note" for the others."""
     rows = load_rows() if rows is None else rows
     marked = []
     for piece in pieces:
-        note = notes_for(piece["doc"], piece["text"], rows)
-        marked.append(piece | {"note": note} if note else dict(piece))
+        text = piece["text"]
+        for row in rows:
+            if row["doc"] == piece["doc"] and swaps(row):
+                text = swap_old_words(text, row)
+        note = notes_for(piece["doc"], text, [row for row in rows if not swaps(row)])
+        marked.append(piece | {"text": text} | ({"note": note} if note else {}))
     return marked

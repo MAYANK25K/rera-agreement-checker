@@ -39,3 +39,9 @@ def test_only_rows_whose_clauses_did_not_fit_are_asked_again():
     assert not run_f.fitted({"id": "a row of phase 6 has no steps"})
     # A form that was cut off never searched, so the second search changes nothing for it.
     assert run_f.fitted({"steps": [{"reply": None}]})
+
+
+def test_only_rows_with_old_words_are_redone_for_the_swap():
+    fee = "subject to a minimum of rupees fifty thousand only and a maximum of rupees ten lakhs;"
+    assert run_f.old_words_inside([PIECE, PIECE | {"doc": "rules-2017", "text": fee}])
+    assert not run_f.old_words_inside([PIECE])

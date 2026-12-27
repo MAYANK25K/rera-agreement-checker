@@ -1,8 +1,9 @@
-"""Answers every daily question from the order of one phase 6 way: 8 pieces, prompt with old-rule notes.
+"""Answers every daily question from the order of one phase 6 way: 8 pieces, prompt with old-rule marks.
 
-Run by hand: uv run python -m evals.run_e WAY [WORKERS], for example `baseline 4`. The order comes from
-phase-6-pools.json and phase-6-pairs.json, so nothing is searched again. app/answer.py adds the notes.
-It needs the chat server and the database, never opens evals/hidden. WORKERS > 1 makes seconds invalid.
+Run by hand: uv run python -m evals.run_e WAY [WORKERS] [TAG], e.g. `baseline 4 swap`. The order comes from
+phase-6-pools.json and phase-6-pairs.json, so nothing is searched again. The marks lost (fix 30), so only
+this test adds them, with prompt answer-3. It needs the chat server and the database, never opens
+evals/hidden. WORKERS > 1 makes seconds invalid.
 """
 
 import json
@@ -10,7 +11,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
-from app import answer, llm
+from app import llm
 from app.db import connect
 from app.replaced import with_notes
 from evals.check_labels import read_rows
@@ -22,6 +23,9 @@ from evals.question_scores import MAIN_K, way_orders
 from evals.rerank_failures import load_pieces
 from evals.run import EVALS, ask, git, totals
 
+NOTED_FILE = EVALS / "prompts" / "answer-3.txt"
+NOTED_VERSION, NOTED_RULES = NOTED_FILE.read_text(encoding="utf-8").split("\n", 1)
+
 
 def sent_texts(ranked):
     """The first 8 pieces, the default since phase 5."""
@@ -31,10 +35,11 @@ def sent_texts(ranked):
 def answer_row(row, ranked):
     texts = sent_texts(ranked)
     sources = label_sources(row)
-    return ask(row, texts) | {
+    marked = with_notes(texts)
+    return ask(row, marked, rules=NOTED_RULES) | {
         "texts": [{k: p[k] for k in ("id", "doc", "page", "tokens")} for p in texts],
-        # Which pieces got a NOTE in the prompt; app/answer.py adds them the same way.
-        "noted": [p["id"] for p in with_notes(texts) if p.get("note")],
+        # Which pieces got new words or a NOTE in the prompt.
+        "noted": [p["id"] for p, q in zip(texts, marked) if q != p],
         "quote_reached": quotes_reached(texts, sources) if sources else None,
     }
 
@@ -49,7 +54,12 @@ def ranked_lists(way):
     return {q: [pieces[i] | {"tokens": tokens[str(i)]} for i in o] for q, o in orders.items()}
 
 
-def main(way, workers=1):
+def answer_file(way, tag=""):
+    # A tag gives a second try its own file, so the file of the first try stays.
+    return RESULTS / f"phase-6-answers-{way}{'-' + tag if tag else ''}.json"
+
+
+def main(way, workers=1, tag=""):
     ranked = ranked_lists(way)
     questions = read_rows(EVALS / "questions.csv")
     with ThreadPoolExecutor(workers) as pool:
@@ -61,16 +71,16 @@ def main(way, workers=1):
         "commit": git("rev-parse", "--short", "HEAD"),
         "changed_files": git("status", "--porcelain", "app", "evals").splitlines(),
         "model": llm.model_name(),
-        "prompt": answer.VERSION,
+        "prompt": NOTED_VERSION,
         "way": way,
         "workers": workers,
         "totals": totals(rows) | {"quote_reached": f"{sum(reached)}/{len(reached)}"},
         "rows": rows,
     }
-    path = RESULTS / f"phase-6-answers-{way}.json"
+    path = answer_file(way, tag)
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result["totals"], indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1, *sys.argv[3:4])
