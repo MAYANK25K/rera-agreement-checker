@@ -1,7 +1,7 @@
 """The fixed form of an answer: its fields, what code can prove wrong in it, and how it is printed.
 
-app/checked.py calls it. The model fills in quotes with their clause numbers, says whether the
-clauses fit the question, and then writes the answer. A form with one unproven quote may not go out.
+app/checked.py calls it. The model writes the answer, then the quotes with their clause numbers, and
+says whether the clauses fit the question. A form with one unproven quote may not go out.
 """
 
 from app.quotes import quote_problem, source_of
@@ -16,16 +16,17 @@ def schema(name, fields):
 
 
 def form_schema(clause_count):
-    """Quotes come first, so the answer is written from the quotes and not the other way round."""
+    """The answer comes first. With the quotes first, the model left them empty and then said
+    "not found" for 55 of 100 questions that the documents answer (docs/fixes.md)."""
     number = {"type": "integer", "minimum": 1, "maximum": clause_count}
     quote = schema("quote", {"clause": number, "quote": {"type": "string"}})
     return schema(
         "answer",
         {
+            "answer": {"type": "string"},
             "quotes": {"type": "array", "maxItems": 4, "items": quote["json_schema"]["schema"]},
             "clauses_fit": {"type": "boolean"},
             "not_found": {"type": "boolean"},
-            "answer": {"type": "string"},
         },
     )
 

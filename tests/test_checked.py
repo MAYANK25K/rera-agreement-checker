@@ -121,6 +121,7 @@ def test_every_step_is_kept_with_its_tokens(model):
     assert sum(s["prompt_tokens"] for s in steps) == 20
 
 
-def test_the_quotes_come_before_the_answer_in_the_form():
+def test_the_answer_comes_before_the_quotes_in_the_form():
+    # With the quotes first, the model left them empty and said "not found" far too often.
     fields = form_schema(8)["json_schema"]["schema"]["properties"]
-    assert list(fields) == ["quotes", "clauses_fit", "not_found", "answer"]
+    assert list(fields) == ["answer", "quotes", "clauses_fit", "not_found"]
