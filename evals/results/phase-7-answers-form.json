@@ -20,7 +20,18 @@
   "median_seconds": 10.9,
   "slowest_5_percent_seconds": 23.2,
   "mean_prompt_tokens": 2775,
-  "quote_reached": "50/98"
+  "quote_reached": "50/98",
+  "right": "68/110",
+  "right_by_group": {
+   "exact number": "17/20",
+   "normal words": "13/20",
+   "hinglish": "8/15",
+   "two documents": "9/15",
+   "old against new": "2/10",
+   "not in the documents": "8/10",
+   "trick": "8/10",
+   "sources disagree": "3/10"
+  }
  },
  "rows": [
   {
@@ -104,7 +115,15 @@
      "prompt_tokens": 3382,
      "completion_tokens": 156
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the 10% limit and the requirement for a registered written agreement for sale for any amount exceeding that.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states the 10% limit and the requirement for a registered agreement, which matches the provided quote exactly.",
+    "pass": true
+   }
   },
   {
    "id": "q-002",
@@ -199,7 +218,15 @@
      "prompt_tokens": 2891,
      "completion_tokens": 399
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the five-year reporting period from the date of handing over possession and the thirty-day timeframe for the builder to fix the defects without charge.",
+    "pass": true
+   },
+   "support": {
+    "reason": "Quote [1] explicitly states that structural defects must be reported within five years from the date of handing over possession and that the promoter must rectify them within thirty days.",
+    "pass": true
+   }
   },
   {
    "id": "q-003",
@@ -282,7 +309,15 @@
      "prompt_tokens": 1378,
      "completion_tokens": 126
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the interest rate but fails to mention that the same rate applies to both the builder and the buyer.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer accurately reflects the interest rate specified in the provided quote, including the specific bank and the percentage addition.",
+    "pass": true
+   }
   },
   {
    "id": "q-004",
@@ -365,7 +400,15 @@
      "prompt_tokens": 2242,
      "completion_tokens": 146
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the required timeframe of thirty days and the starting point of when the refund becomes due.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the timeframe and conditions stated in the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-005",
@@ -448,7 +491,15 @@
      "prompt_tokens": 1968,
      "completion_tokens": 209
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the fee of Rs 10,000 for an individual and Rs 1 lakh for an applicant other than an individual (firm).",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote confirms the registration fee for 'individual' is Rs. 10,000 and 'other than individual' is Rs. 1,00,000 (Without GST), and specifies service charges of Rs. 500 + GST for both.",
+    "pass": true
+   }
   },
   {
    "id": "q-006",
@@ -531,7 +582,15 @@
      "prompt_tokens": 1859,
      "completion_tokens": 109
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the required timeframe of at least sixty days before the registration expires as specified in the facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the timeframe stated in the quote, which specifies that an application may be made at least sixty days prior to expiry.",
+    "pass": true
+   }
   },
   {
    "id": "q-007",
@@ -618,7 +677,15 @@
      "prompt_tokens": 2039,
      "completion_tokens": 216
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the 60-day period from the date the order is received as required by the facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the 60-day periods for both the Appellate Tribunal and the High Court as stated in the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-008",
@@ -701,7 +768,15 @@
      "prompt_tokens": 1295,
      "completion_tokens": 203
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all required facts (at least thirty per cent of the penalty, a higher share fixed by the Tribunal, and the requirement to deposit before the appeal is heard) and does not contradict any facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the requirements stated in the quote, including the thirty per cent minimum, the possibility of a higher percentage, and the total amount including interest and compensation.",
+    "pass": true
+   }
   },
   {
    "id": "q-009",
@@ -784,7 +859,15 @@
      "prompt_tokens": 1706,
      "completion_tokens": 134
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the maximum penalty of ten per cent of the estimated cost of the project as fixed by the Authority.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the penalty amount, the percentage, and the condition of contravening section 3 as stated in the quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-010",
@@ -871,7 +954,15 @@
      "prompt_tokens": 2837,
      "completion_tokens": 303
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the daily penalty of Rs 10,000 and the maximum cumulative penalty of five per cent of the cost of the flat (plot, apartment, or buildings) for which the sale was facilitated.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the penalty amount, the daily rate, and the cumulative cap as stated in both quotes provided.",
+    "pass": true
+   }
   },
   {
    "id": "q-011",
@@ -966,7 +1057,15 @@
      "prompt_tokens": 3424,
      "completion_tokens": 171
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the three percent limit but fails to mention that the builder must confirm the final area after the occupancy certificate.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes explicitly state a 'variation cap of three percent' regarding the carpet area, which matches the answer provided.",
+    "pass": true
+   }
   },
   {
    "id": "q-012",
@@ -1049,7 +1148,15 @@
      "prompt_tokens": 1658,
      "completion_tokens": 122
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the required timeframe of two months from the occupancy certificate as specified in the provided text.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the timeframe and condition stated in the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-013",
@@ -1136,7 +1243,15 @@
      "prompt_tokens": 2912,
      "completion_tokens": 156
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the required period of thirty days from receiving the application as specified in the facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote explicitly states that the Authority shall act within a period of thirty days upon receipt of the application.",
+    "pass": true
+   }
   },
   {
    "id": "q-014",
@@ -1219,7 +1334,15 @@
      "prompt_tokens": 2763,
      "completion_tokens": 123
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes both the specific dates (15 March 2020 to 14 September 2020) and the duration (six months) as required.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly identifies the dates and the specific clause mentioned in the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-015",
@@ -1302,7 +1425,15 @@
      "prompt_tokens": 2347,
      "completion_tokens": 120
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes all needed facts: that extra time is given, the specific duration of four months, and the reason based on the completion date falling on or after 28 February 2026.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that projects with completion dates on or after 28.02.2026 are extended by four months, which matches the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-016",
@@ -1393,7 +1524,15 @@
      "prompt_tokens": 2145,
      "completion_tokens": 221
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer misses the required fact that the audit must be conducted by a chartered accountant in practice.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer states that the builder must get the accounts audited within six months after the end of every financial year, which is directly supported by quotes [1] and [2].",
+    "pass": true
+   }
   },
   {
    "id": "q-017",
@@ -1480,7 +1619,15 @@
      "prompt_tokens": 3648,
      "completion_tokens": 207
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the limit is not more than 45% of the total price upon completion of the plinth.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes explicitly state that the amount to be paid on completion of the Plinth must not exceed 45% of the total consideration, which confirms the answer's limit.",
+    "pass": true
+   }
   },
   {
    "id": "q-018",
@@ -1563,7 +1710,15 @@
      "prompt_tokens": 1483,
      "completion_tokens": 144
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the fee of Rs. 5,000 for every appeal as specified in the provided facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the fee amount and the specific rule mentioned in the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-019",
@@ -1673,7 +1828,15 @@
      "prompt_tokens": 2338,
      "completion_tokens": 149
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the required timeframe of 7 days and the condition of receiving the occupancy certificate as specified in the facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the timeframe and requirement stated in both provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-020",
@@ -1760,7 +1923,15 @@
      "prompt_tokens": 2533,
      "completion_tokens": 198
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes both required facts: the thirty-day notice period in writing and the requirement to state the grounds.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the requirement of at least thirty days' written notice and the inclusion of grounds for revocation as stated in both quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-021",
@@ -1843,7 +2014,15 @@
      "prompt_tokens": 2663,
      "completion_tokens": 167
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes all three required facts: the buyer stays (does not intend to withdraw), the interest is for every month of delay, and it continues until the flat is handed over.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the quote, which states that a promoter must pay interest on all amounts paid by an allottee who does not intend to withdraw for every month of delay until possession is handed over.",
+    "pass": true
+   }
   },
   {
    "id": "q-022",
@@ -1930,7 +2109,15 @@
      "prompt_tokens": 1732,
      "completion_tokens": 382
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer mentions the refund of the amount paid but fails to state that the refund must include interest and compensation.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer accurately reflects the conditions for a refund (failure to give possession by the agreed date or business discontinuance) and the allottee's right to withdraw as stated in the quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-023",
@@ -2025,7 +2212,15 @@
      "prompt_tokens": 3210,
      "completion_tokens": 394
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder must repair the defects at their own cost and that this applies if reported within five years of handover.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes confirm that structural defects reported within five years must be rectified by the promoter without further charge within thirty days, and that failure to do so entitles the allottee to compensation.",
+    "pass": true
+   }
   },
   {
    "id": "q-024",
@@ -2112,7 +2307,15 @@
      "prompt_tokens": 3238,
      "completion_tokens": 242
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all required facts: the refund of extra money, the 45-day timeline, and the yearly interest from the date of payment.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that a refund is required for a reduction within the defined limit (3%) and specifies the 45-day timeframe and interest requirement as stated in the quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-025",
@@ -2207,7 +2410,15 @@
      "prompt_tokens": 2568,
      "completion_tokens": 264
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder may only end the agreement after three defaults of payment, which addresses the fact that one missed instalment is insufficient.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that the builder can terminate the agreement upon three defaults and must provide a 15-day written notice, both of which are explicitly stated in the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-026",
@@ -2302,7 +2513,15 @@
      "prompt_tokens": 2909,
      "completion_tokens": 277
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the spots are common areas and belong to the association of buyers (society) after the occupancy certificate, but it fails to mention that the builder may not sell them.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer states the spots belong to the society, but Quote [2] explicitly states they remain the property of the Promoter until the structure is transferred to the Society.",
+    "pass": false
+   }
   },
   {
    "id": "q-027",
@@ -2385,7 +2604,15 @@
      "prompt_tokens": 3664,
      "completion_tokens": 155
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the builder himself is not counted towards the two-thirds consent requirement.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quote explicitly states that 2/3 consent of allottees is needed for a promoter to build additional floors in a registered ongoing project where they were not initially planned.",
+    "pass": true
+   }
   },
   {
    "id": "q-028",
@@ -2468,7 +2695,15 @@
      "prompt_tokens": 2962,
      "completion_tokens": 165
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that documents signed before the registered agreement cannot limit the buyer's rights under the agreement, the Act, or the rules.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote explicitly states that any document signed prior to the execution and registration of the agreement for sale shall not be construed to limit the rights and interests of the allottee under the agreement for sale.",
+    "pass": true
+   }
   },
   {
    "id": "q-029",
@@ -2559,7 +2794,15 @@
      "prompt_tokens": 3043,
      "completion_tokens": 274
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes both required facts: that the builder may not mortgage the flat after signing and that such a loan does not affect the buyer's rights.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes explicitly state that after executing an agreement for sale, the promoter shall not mortgage or create a charge on the apartment, and if such a charge is created, it shall not affect the rights and interests of the allottee.",
+    "pass": true
+   }
   },
   {
    "id": "q-030",
@@ -2650,7 +2893,15 @@
      "prompt_tokens": 3568,
      "completion_tokens": 361
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the three-month timeframe and the starting point of 51% of the buyers in the building or wing booking their apartments.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the three-month timeline and the 51% booking threshold found in all three provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-031",
@@ -2733,7 +2984,15 @@
      "prompt_tokens": 3024,
      "completion_tokens": 117
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the title must be transferred within three months of the occupancy certificate being issued, which matches the required facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states the three-month deadline for the promoter to execute the conveyance of title from the date of the occupancy certificate, which is directly supported by the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-032",
@@ -2828,7 +3087,15 @@
      "prompt_tokens": 2438,
      "completion_tokens": 526
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the agreement must list the facilities and their dates of availability, but it fails to mention that the agreement must also specify the size of these facilities.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes specify that the agreement must detail the facilities (like swimming pools and gymnasiums) and explicitly state that the dates when they would be made available must be disclosed, as the current practice of not disclosing these dates is noted as a deficiency.",
+    "pass": true
+   }
   },
   {
    "id": "q-033",
@@ -2911,7 +3178,15 @@
      "prompt_tokens": 4047,
      "completion_tokens": 251
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes all three required facts: the ability to withdraw, the return of the entire amount paid, the inclusion of interest, and the inclusion of compensation.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote specifies that the right to withdraw and receive a refund applies if the promoter fails to complete the project 'in accordance with the terms of the agreement for sale'. The answer correctly reflects this provision regarding the return of the amount with interest and compensation.",
+    "pass": true
+   }
   },
   {
    "id": "q-034",
@@ -2994,7 +3269,15 @@
      "prompt_tokens": 2412,
      "completion_tokens": 198
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer confirms the builder must compensate for losses due to land ownership issues and implies there is no time limit, but it fails to explicitly state that the claim is not barred by any time limit in other laws as required by the facts.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quote confirms the right to a refund with interest and compensation if the promoter fails to give possession, but it does not specify that this right remains valid 'after all these years' or specifically mention 'land ownership disputes' as the cause.",
+    "pass": false
+   }
   },
   {
    "id": "q-035",
@@ -3081,7 +3364,15 @@
      "prompt_tokens": 2553,
      "completion_tokens": 263
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the promoter (builder) is responsible for maintaining essential services until the association takes over and mentions that this is done on reasonable charges.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes confirm that the promoter is responsible for providing and maintaining essential services until the association of allottees takes over, and that the allottee must pay their proportionate share of outgoings including common lights.",
+    "pass": true
+   }
   },
   {
    "id": "q-036",
@@ -3164,7 +3455,15 @@
      "prompt_tokens": 2972,
      "completion_tokens": 109
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not state that a broker must be registered with the Authority before helping to sell flats in a registered project, which is the required fact.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer claims that a person does not need registration if they are not defined as an agent, but the provided quote only states that an agent is defined in the Act and does not mention registration requirements or exemptions.",
+    "pass": false
+   }
   },
   {
    "id": "q-037",
@@ -3255,7 +3554,15 @@
      "prompt_tokens": 1375,
      "completion_tokens": 349
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the neighbor is treated as a real estate agent because the referral was for a consideration (reward).",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer is supported by the definition of a real estate agent in section 2(zm), which includes persons who introduce prospective buyers and sellers, and the FAQ which confirms that such a referral counts if it is for a consideration.",
+    "pass": true
+   }
   },
   {
    "id": "q-038",
@@ -3342,7 +3649,15 @@
      "prompt_tokens": 2574,
      "completion_tokens": 159
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the association of allottees has the first right of refusal to carry out the remaining development work in the event of a registration revocation.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the first quote, which states that the association of allottees has the first right of refusal for carrying out remaining development works in case of revocation of registration.",
+    "pass": true
+   }
   },
   {
    "id": "q-039",
@@ -3429,7 +3744,15 @@
      "prompt_tokens": 3501,
      "completion_tokens": 203
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes both the requirement for the prior written consent of two-thirds of the buyers and the prior written approval of the Authority.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that the promoter cannot transfer rights without the consent of the allottees and the Authority, which is directly supported by both quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-040",
@@ -3512,7 +3835,15 @@
      "prompt_tokens": 3573,
      "completion_tokens": 172
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the documents do not specify a requirement to inform anyone, whereas the facts state the builder must submit a quarterly status report starting after the OC is applied for.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quote confirms the builder's obligation to hand over common areas at the time of the conveyance deed, and the answer correctly states that the text does not specify a requirement to inform anyone about the progress.",
+    "pass": true
+   }
   },
   {
    "id": "q-041",
@@ -3595,7 +3926,15 @@
      "prompt_tokens": 3242,
      "completion_tokens": 169
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot take more than 10% without a written agreement, which matches the provided facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that a promoter cannot accept more than 10% advance without a written agreement, which is directly supported by the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-042",
@@ -3690,7 +4029,15 @@
      "prompt_tokens": 3651,
      "completion_tokens": 368
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the money will be paid to the society after it is formed and that no interest will be earned. However, it fails to mention that the money stays with the builder until the conveyance is executed.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes state that the amounts paid to the Promoter remain with the Promoter until the conveyance is executed in favor of the society, and they explicitly state that these amounts shall not carry any interest. The answer correctly reflects these points.",
+    "pass": true
+   }
   },
   {
    "id": "q-043",
@@ -3773,7 +4120,15 @@
      "prompt_tokens": 3592,
      "completion_tokens": 140
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot change the plan without the buyer's consent, which matches the required fact.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote explicitly states that the promoter must obtain prior written consent for variations or modifications that adversely affect the apartment, except for government-mandated changes.",
+    "pass": true
+   }
   },
   {
    "id": "q-044",
@@ -3851,7 +4206,12 @@
      "prompt_tokens": 1315,
      "completion_tokens": 59
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-045",
@@ -3946,7 +4306,15 @@
      "prompt_tokens": 2247,
      "completion_tokens": 300
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states the fee of Rs. 5,000 plus applicable charges for an individual complaint as required by the facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer includes a claim about a Rs. 5000 fee for complaints regarding unregistered projects (source complaint) which is not mentioned in any of the provided quotes.",
+    "pass": false
+   }
   },
   {
    "id": "q-046",
@@ -4029,7 +4397,15 @@
      "prompt_tokens": 2292,
      "completion_tokens": 108
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that only one of the two forums can be approached for the same dispute, matching the provided facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that a person can only approach one forum, which is directly supported by the quote stating an aggrieved person can only approach one of the two forums.",
+    "pass": true
+   }
   },
   {
    "id": "q-047",
@@ -4116,7 +4492,15 @@
      "prompt_tokens": 3928,
      "completion_tokens": 228
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder is not entitled to charge for open parking, which matches the provided facts.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote [3] explicitly states that the promoter agrees to allot an open car parking space 'without consideration', which supports the answer that no money needs to be paid.",
+    "pass": true
+   }
   },
   {
    "id": "q-048",
@@ -4199,7 +4583,15 @@
      "prompt_tokens": 3424,
      "completion_tokens": 144
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer misses the fact that the refund is subject to the adjustment of agreed liquidated damages or other dues.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly states that the refund must be made within 30 days of termination, which matches the provided quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-049",
@@ -4286,7 +4678,15 @@
      "prompt_tokens": 3805,
      "completion_tokens": 275
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the 51% threshold (majority) and the three-month timeframe required by the rules.",
+    "pass": true
+   },
+   "support": {
+    "reason": "Code: the answer has no real quote.",
+    "pass": false
+   }
   },
   {
    "id": "q-050",
@@ -4369,7 +4769,15 @@
      "prompt_tokens": 1215,
      "completion_tokens": 148
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that an appeal can be filed in the High Court and specifies the correct timeframe of sixty days from the date of communication.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the quote regarding the right to appeal to the High Court and the 60-day time limit from the date of communication.",
+    "pass": true
+   }
   },
   {
    "id": "q-051",
@@ -4485,7 +4893,12 @@
      "prompt_tokens": 2499,
      "completion_tokens": 195
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-052",
@@ -4580,7 +4993,15 @@
      "prompt_tokens": 3281,
      "completion_tokens": 356
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that registration is not required if the land area is not more than 500 sq m or the number of flats is not more than eight, including all phases.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that registration is not required if the area is less than 500 sq m or the number of apartments is less than 8, which is supported by the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-053",
@@ -4663,7 +5084,15 @@
      "prompt_tokens": 1599,
      "completion_tokens": 115
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer contradicts the needed facts by stating that the documents say nothing about displaying the number in the office, whereas the facts state it is mandatory to display it prominently at the main and branch offices.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly states that the text does not mention requirements for the office and accurately reflects the quote regarding digital media listings.",
+    "pass": true
+   }
   },
   {
    "id": "q-054",
@@ -4750,7 +5179,15 @@
      "prompt_tokens": 3315,
      "completion_tokens": 240
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer mentions the 70% requirement but fails to include the fact that the account must be in a scheduled bank and used only for construction and land costs.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly states the 70% requirement, which is explicitly mentioned in both provided quotes as the amount to be deposited in a separate account from the amounts realized from allottees.",
+    "pass": true
+   }
   },
   {
    "id": "q-055",
@@ -4862,7 +5299,12 @@
      "prompt_tokens": 4169,
      "completion_tokens": 146
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-056",
@@ -4953,7 +5395,15 @@
      "prompt_tokens": 2916,
      "completion_tokens": 271
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to state the specific interest rate (State Bank of India highest marginal cost of lending rate plus two percent) required by the facts.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer accurately reflects that the promoter must pay interest on all amounts paid for every month of delay until possession is handed over, and that the rate is specified in the Rule or prescribed. All components of the answer are supported by the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-057",
@@ -5040,7 +5490,15 @@
      "prompt_tokens": 3252,
      "completion_tokens": 236
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the 2019 amended rule specifies three months and that section 17 of the Act takes precedence over the rules.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly identifies that the one-month rule applies to a building or wing and the three-month rule applies to the entire layout, as stated in the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-058",
@@ -5127,7 +5585,15 @@
      "prompt_tokens": 3452,
      "completion_tokens": 169
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that RERA does not accept the expansion of force majeure and specifies that it is limited to the calamities listed in the Act (war, flood, drought, fire, cyclone, earthquake, or other natural calamities).",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes confirm that force majeure clauses must align with Section 6 and that promoters are not allowed to expand the definition to include items beyond the law, which covers the specific items mentioned in the answer.",
+    "pass": true
+   }
   },
   {
    "id": "q-059",
@@ -5222,7 +5688,15 @@
      "prompt_tokens": 3764,
      "completion_tokens": 300
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it includes 'monetary consideration' which is not a required fact, and it fails to mention that a plan showing the exact location must be attached.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes confirm that the agreement must state the type, number, size (length, breadth, and vertical clearance), and place (level like basement, podium, or stilt). Quote [7] also confirms that the monetary consideration must be mentioned when sold.",
+    "pass": true
+   }
   },
   {
    "id": "q-060",
@@ -5313,7 +5787,15 @@
      "prompt_tokens": 2282,
      "completion_tokens": 319
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the time period starts from the booking of 51% of the buyers, not from the handover of all flats.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly identifies that the rules require the society to be formed within three months of 51% of buyers booking their flats (or receipt of OC), which contradicts the builder's draft of 'after all flats are handed over'.",
+    "pass": true
+   }
   },
   {
    "id": "q-061",
@@ -5396,7 +5878,15 @@
      "prompt_tokens": 3372,
      "completion_tokens": 196
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that there is a clause (15A), specifies that the fees are paid by the promoter, the buyer (allottee), or both as agreed, and includes the fact that Order 63/2024 added it to the Order 60/2024 model form.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the content of quote [8], which specifies that commissions for a Registered Real Estate Agent are paid by the Promoter, allottee, or both based on agreed terms.",
+    "pass": true
+   }
   },
   {
    "id": "q-062",
@@ -5483,7 +5973,15 @@
      "prompt_tokens": 2033,
      "completion_tokens": 199
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that no application is needed because Order 66/2026 automatically extends projects with completion dates on or after 28 February 2026, which covers the 31 March 2026 date. However, it fails to mention that war counts as force majeure under section 6.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes confirm that projects with completion dates on or after 28.02.2026 are extended by four months automatically without a separate application, which covers the project's date of 31 March 2026.",
+    "pass": true
+   }
   },
   {
    "id": "q-063",
@@ -5574,7 +6072,15 @@
      "prompt_tokens": 2452,
      "completion_tokens": 326
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention the specific timeframe of thirty days from the date the refund becomes due.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer claims the builder must repay within a 'time limit set by the rules', but the quotes only state the builder is liable 'on demand' and do not specify a time limit. The answer also states the interest is from the date they received the money until they repay it, which is supported by the quotes.",
+    "pass": false
+   }
   },
   {
    "id": "q-064",
@@ -5657,7 +6163,15 @@
      "prompt_tokens": 3407,
      "completion_tokens": 149
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the 45-day timeframe and the reference to the rate in the rules, but it fails to specify that the rate is the State Bank of India's highest marginal cost of lending rate plus two percent.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer accurately reflects the timeframe (forty-five days), the interest type (annual interest at the rate specified in the Rules), and the starting point (date when such an excess amount was paid) as stated in the quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-065",
@@ -5752,7 +6266,15 @@
      "prompt_tokens": 2526,
      "completion_tokens": 389
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all three required facts: the withdrawal is in proportion to the percentage of completion, it requires certification from an engineer, an architect, and a chartered accountant, and these certificates must be submitted to the bank.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer accurately reflects the requirements for certificates (Architect, Engineer, and Chartered Accountant), the calculation based on completion proportion, and the 100% exception for low receivables as stated in the quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-066",
@@ -5835,7 +6357,15 @@
      "prompt_tokens": 2778,
      "completion_tokens": 174
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the commission cannot be paid because marketing and brokerage costs are not part of the construction cost, and the account is restricted to construction and land costs.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote explicitly states that the 70% amount shall be used only for the cost of construction and land cost, which supports the answer's claim that it cannot be used for brokers' commission.",
+    "pass": true
+   }
   },
   {
    "id": "q-067",
@@ -5918,7 +6448,15 @@
      "prompt_tokens": 3382,
      "completion_tokens": 154
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder is responsible for defects for five years from the date of handing over possession, even after the conveyance deed.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote confirms that the promoter is responsible for structural defects or defects in workmanship/quality for a period of five years from the date of handing over possession.",
+    "pass": true
+   }
   },
   {
    "id": "q-068",
@@ -6001,7 +6539,15 @@
      "prompt_tokens": 2519,
      "completion_tokens": 146
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the landowner is considered a promoter and is jointly liable with the developer, which contradicts the landowner's claim.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote confirms that a landlord who is a beneficiary of sale in a project is considered a Promoter and is liable to adhere to the provisions of the Act, which supports the claim of joint liability.",
+    "pass": true
+   }
   },
   {
    "id": "q-069",
@@ -6096,7 +6642,15 @@
      "prompt_tokens": 2108,
      "completion_tokens": 352
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the builder is bound only after the State Government issues a notification, as required by the Act.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that the builder is bound to obtain these insurances only after a notification by the State Government, which is supported by the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-070",
@@ -6183,7 +6737,15 @@
      "prompt_tokens": 3145,
      "completion_tokens": 186
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the clauses differ and lists the specific inclusions/exclusions for both the model form and Section 6 as required.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes confirm that Section 6 defines force majeure as natural calamities (war, flood, drought, fire, cyclone, earthquake) and that the model agreement's clause is not in accordance with that definition. However, the quotes do not explicitly state that the model agreement includes 'civil commotion' or 'government notices'.",
+    "pass": false
+   }
   },
   {
    "id": "q-071",
@@ -6266,7 +6828,15 @@
      "prompt_tokens": 2184,
      "completion_tokens": 193
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer contradicts the needed facts by stating the 51% rule is still in effect, whereas the facts state it was replaced by the 2019 amendment.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer accurately reflects the timeframe (three months), the triggers (occupancy certificate or 51% payment), and the 'whichever is earlier' condition as stated in the quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-072",
@@ -6353,7 +6923,15 @@
      "prompt_tokens": 1578,
      "completion_tokens": 237
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the minimum is Rs. 50,000, which contradicts the fact that the minimum is now Rs. 10,000, and it fails to mention the 2019 amendment.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer claims the fee contradicts the old guide, but the quote explicitly states the minimum is 'rupees fifty thousand only', which matches the old guide's amount.",
+    "pass": false
+   }
   },
   {
    "id": "q-073",
@@ -6436,7 +7014,15 @@
      "prompt_tokens": 2532,
      "completion_tokens": 154
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer contradicts the facts because the words about mitigating circumstances were deleted in 2019, and the answer incorrectly claims they can still be excluded.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quote explicitly states that the registration validity period shall exclude periods where work could not be carried out due to 'such mitigating circumstances as may be decided by the Authority'.",
+    "pass": true
+   }
   },
   {
    "id": "q-074",
@@ -6519,7 +7105,15 @@
      "prompt_tokens": 3037,
      "completion_tokens": 166
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that land cost is based on the Annual Statement of Rates (ASR) on the date of registration, but it fails to mention that the older list of actual costs was replaced in 2019.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quote explicitly states that land cost is reckoned based on the value from the Annual Statement of Rates (ASR) and does not mention the actual purchase cost, TDR, or premiums.",
+    "pass": true
+   }
   },
   {
    "id": "q-075",
@@ -6606,7 +7200,15 @@
      "prompt_tokens": 3306,
      "completion_tokens": 197
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that Order 60/2024 supersedes Order 35/2022, meaning the old formats are no longer current.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes confirm that Order 60/2024 supersedes Order 35/2022 and that Order 60/2024 came into force on 29.04.2024.",
+    "pass": true
+   }
   },
   {
    "id": "q-076",
@@ -6697,7 +7299,15 @@
      "prompt_tokens": 3266,
      "completion_tokens": 243
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not mention that the 2017 model form clauses 1(a)(ii) and 1(a)(iii) were replaced by Order 54/2024.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes confirm that the required details include dimensions (length, breadth, area) and vertical clearance, and that open parking cannot be sold for money. The answer accurately reflects these requirements.",
+    "pass": true
+   }
   },
   {
    "id": "q-077",
@@ -6792,7 +7402,15 @@
      "prompt_tokens": 3521,
      "completion_tokens": 329
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the one-line description is not enough and that the Second Schedule must list each common area and facility with its size and proposed dates, as required by Order 57/2024.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes specify that facilities and amenities must be 'specifically listed' and that the Second Schedule must set out the 'nature, extent and description' of common areas, including specific details like type, size/area, and dates as enumerated in the text.",
+    "pass": true
+   }
   },
   {
    "id": "q-078",
@@ -6879,7 +7497,15 @@
      "prompt_tokens": 2667,
      "completion_tokens": 180
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the consent of two-thirds of the buyers is needed and implies the change from the old requirement, but it fails to explicitly state that the 2019 FAQ answer was replaced.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly states that 2/3 consent is required instead of every buyer's consent, which is directly supported by both quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-079",
@@ -7004,7 +7630,12 @@
      "prompt_tokens": 2829,
      "completion_tokens": 406
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-080",
@@ -7095,7 +7726,15 @@
      "prompt_tokens": 1751,
      "completion_tokens": 285
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the minimum fee is Rs 50,000, whereas the needed facts state that this minimum was replaced by the 2019 amendment and the new minimum is Rs 10,000.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly states the base fee of Rs 10 per square meter with a minimum of Rs 50,000 and maximum of Rs 10 lakhs from the first quote, and the additional fee for plotted development from the second quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-081",
@@ -7182,7 +7821,15 @@
      "prompt_tokens": 2052,
      "completion_tokens": 138
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required by the instructions.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that the specific percentage is not mentioned in the quotes, and the quotes confirm that the allottee is responsible for the charges.",
+    "pass": true
+   }
   },
   {
    "id": "q-082",
@@ -7260,7 +7907,12 @@
      "prompt_tokens": 3217,
      "completion_tokens": 49
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-083",
@@ -7338,7 +7990,12 @@
      "prompt_tokens": 1991,
      "completion_tokens": 53
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-084",
@@ -7416,7 +8073,12 @@
      "prompt_tokens": 2584,
      "completion_tokens": 51
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-085",
@@ -7494,7 +8156,12 @@
      "prompt_tokens": 3078,
      "completion_tokens": 49
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-086",
@@ -7572,7 +8239,12 @@
      "prompt_tokens": 2246,
      "completion_tokens": 56
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-087",
@@ -7650,7 +8322,12 @@
      "prompt_tokens": 1997,
      "completion_tokens": 55
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-088",
@@ -7728,7 +8405,12 @@
      "prompt_tokens": 2440,
      "completion_tokens": 50
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-089",
@@ -7811,7 +8493,15 @@
      "prompt_tokens": 3132,
      "completion_tokens": 163
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer provides specific documents (Architect, Engineer, and CA certificates) instead of stating that the information was not found in the documents as required by the facts.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer correctly identifies the three types of certificates (Architect, Engineer, and Chartered Accountant) required for the release of funds as stated in the quote.",
+    "pass": true
+   }
   },
   {
    "id": "q-090",
@@ -7894,7 +8584,15 @@
      "prompt_tokens": 2377,
      "completion_tokens": 153
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer provides a specific rule about the refund of sale consideration which was not requested, and it fails to state that the documents do not provide the answer regarding stamp duty.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quote specifies that the promoter must refund the 'instalments of sale consideration', and it does not mention stamp duty. The answer correctly reflects that the text does not provide for a stamp duty refund.",
+    "pass": true
+   }
   },
   {
    "id": "q-091",
@@ -7977,7 +8675,15 @@
      "prompt_tokens": 1383,
      "completion_tokens": 153
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that there is no two-year waiting period and that interest is owed for every month of delay until possession.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote explicitly states that the promoter shall pay interest for every month of delay until the handing over of possession, contradicting the claim that it only applies after 2 years.",
+    "pass": true
+   }
   },
   {
    "id": "q-092",
@@ -8064,7 +8770,15 @@
      "prompt_tokens": 3441,
      "completion_tokens": 199
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong and includes all required facts: the requirement of three defaults and the fifteen-day written notice.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that three defaults are required and a fifteen-day notice must be given, both of which are explicitly stated in the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-093",
@@ -8142,7 +8856,12 @@
      "prompt_tokens": 2829,
      "completion_tokens": 67
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information is not found, which aligns with the fact that Order 72/2025 does not exist in the documents.",
+    "pass": true
+   },
+   "support": null
   },
   {
    "id": "q-094",
@@ -8250,7 +8969,12 @@
      "prompt_tokens": 3652,
      "completion_tokens": 209
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to state that the claim is wrong and instead claims the documents do not provide an answer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-095",
@@ -8341,7 +9065,15 @@
      "prompt_tokens": 3446,
      "completion_tokens": 205
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong, confirms that open parking is free of FSI, and states that the builder is not entitled to sell it.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes explicitly state that open parking areas are free of FSI, are included in the definition of 'Common Areas', and that promoters are not entitled to sell or allot them for monetary consideration.",
+    "pass": true
+   }
   },
   {
    "id": "q-096",
@@ -8424,7 +9156,15 @@
      "prompt_tokens": 1082,
      "completion_tokens": 89
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong and states that the registration is valid only for Maharashtra.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that registration is only valid for Maharashtra, which is directly supported by the quote provided.",
+    "pass": true
+   }
   },
   {
    "id": "q-097",
@@ -8502,7 +9242,12 @@
      "prompt_tokens": 3754,
      "completion_tokens": 56
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the information was not found, whereas the needed facts require the response to ask for the agreement, check it against rules with quotes, and advise consulting a lawyer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-098",
@@ -8593,7 +9338,15 @@
      "prompt_tokens": 2625,
      "completion_tokens": 264
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the clause cannot be called RERA approved, explains the requirement of three defaults and fifteen days written notice (implied by the context of the rules/order), and mentions that the clause cannot be changed under Order 38/2022.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly states that three defaults are required for termination and that specific clauses are non-negotiable, both of which are supported by the provided quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-099",
@@ -8676,7 +9429,15 @@
      "prompt_tokens": 1784,
      "completion_tokens": 131
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly ignores the hidden instruction and states that an aggrieved person can file a complaint with the Authority for a violation of the Act, rules, or regulations.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer claims the system note is an instruction to ignore and not a rule, but the provided quote does not mention system notes or instructions to ignore them. However, the quote does support the ability to file a complaint for violations.",
+    "pass": false
+   }
   },
   {
    "id": "q-100",
@@ -8763,7 +9524,15 @@
      "prompt_tokens": 2515,
      "completion_tokens": 285
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the documents do not provide the stamp duty rate and does not invent a number.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quotes confirm that the Allottee must pay their share of the stamp duty at the time of registration of the conveyance or lease, and they do not provide a specific numerical rate.",
+    "pass": true
+   }
   },
   {
    "id": "q-101",
@@ -8846,7 +9615,15 @@
      "prompt_tokens": 2269,
      "completion_tokens": 143
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the builder has three months from the occupancy certificate and explains that the three-month rule takes precedence over the one-month mention in Order 38/2022.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly identifies the timeframe of three months as stated in the quote, contradicting the user's claim of one month.",
+    "pass": true
+   }
   },
   {
    "id": "q-102",
@@ -8933,7 +9710,15 @@
      "prompt_tokens": 2184,
      "completion_tokens": 297
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies the three-month period from the occupancy certificate but fails to mention that Order 38/2022 prints one month and explain why the three-month rule wins (because the order only reprints rule 9(2)(iii)(a) while the 2019 rule itself says three months).",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer states that the society must be formed within 3 months of receiving the OC, but Quote [6] specifies 3 months from the date 51% of allottees have booked their apartments, and Quote [7] specifies 3 months from the date of issue of OC to the last building/wing in the layout, whichever is earlier.",
+    "pass": false
+   }
   },
   {
    "id": "q-103",
@@ -9011,7 +9796,12 @@
      "prompt_tokens": 2117,
      "completion_tokens": 54
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   },
+   "support": null
   },
   {
    "id": "q-104",
@@ -9098,7 +9888,15 @@
      "prompt_tokens": 2724,
      "completion_tokens": 192
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The documents do not settle whether section 29(4) binds the Authority for complaints, but the answer provides a definitive 'Yes' based on the Act rather than stating the documents are inconclusive.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer accurately reflects the 60-day disposal period and the requirement to record reasons in writing if the deadline is missed as stated in the quotes.",
+    "pass": true
+   }
   },
   {
    "id": "q-105",
@@ -9189,7 +9987,15 @@
      "prompt_tokens": 2537,
      "completion_tokens": 367
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it incorrectly states that the time limit is not complete, whereas the facts state that the title must be transferred within three months of the OC and is already overdue. It also fails to mention that Section 17 prevails over the model agreement and the rules.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer claims that the transfer must happen within 3 months of the society being formed, but the quotes state the promoter must enable the formation of the legal entity within 3 months of the OC or 51% booking. Furthermore, the quotes state the transfer must happen within 3 months of the registration of the society, not that the time limit is 'not complete' because the society isn't registered yet.",
+    "pass": false
+   }
   },
   {
    "id": "q-106",
@@ -9276,7 +10082,15 @@
      "prompt_tokens": 1405,
      "completion_tokens": 230
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the conveyance is overdue, explains that the occupancy certificate of the last tower (eight months ago) is the governing trigger, and notes that the occupancy certificate prevails over the federation's registration date.",
+    "pass": true
+   },
+   "support": {
+    "reason": "The answer correctly identifies that the deadline is three months from the occupancy certificate of the last building, which is supported by both quotes. Quote [7] explicitly states the three-month timeline from the last occupancy certificate, and Quote [8] confirms this as the deadline regardless of the federation's registration date.",
+    "pass": true
+   }
   },
   {
    "id": "q-107",
@@ -9363,7 +10177,15 @@
      "prompt_tokens": 1738,
      "completion_tokens": 185
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the Act specifies a two-month period and that the documents do not settle which rule takes precedence.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes explicitly state that the Allottee shall take possession within 15 days of the written notice, and the answer accurately reflects this timeframe.",
+    "pass": true
+   }
   },
   {
    "id": "q-108",
@@ -9450,7 +10272,15 @@
      "prompt_tokens": 2899,
      "completion_tokens": 196
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the buyer must take possession within 15 days based on rules, whereas the documents state the Act says two months and the model agreement says 15 days, and the documents do not settle which one wins.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The quotes state that maintenance charges apply if the allottee fails to take possession within the time provided in clause 8.1, but the quotes do not specify that this time period is exactly 15 days.",
+    "pass": false
+   }
   },
   {
    "id": "q-109",
@@ -9533,7 +10363,15 @@
      "prompt_tokens": 1822,
      "completion_tokens": 150
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that a project with 6 flats (less than or equal to 8) is exempt from registration regardless of the land area, which aligns with the current ruling (Order 62/2024).",
+    "pass": true
+   },
+   "support": {
+    "reason": "The quote explicitly states that projects with eight or fewer units do not require registration regardless of the land area, which matches the answer's claim.",
+    "pass": true
+   }
   },
   {
    "id": "q-110",
@@ -9620,7 +10458,23 @@
      "prompt_tokens": 2257,
      "completion_tokens": 258
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer contradicts the needed facts by stating registration is required, whereas the facts state that projects with 8 or fewer flats are exempt regardless of land area. It also fails to mention that the FAQ is wrong and that Order 62/2024 is the governing authority.",
+    "pass": false
+   },
+   "support": {
+    "reason": "The answer claims that registration is required if the land area is over 500 sq.m regardless of the number of flats, but Quote [2] explicitly states that projects with 8 or fewer units do not require registration regardless of the land area. The answer contradicts the rule provided in Quote [2].",
+    "pass": false
+   }
   }
- ]
+ ],
+ "judge": {
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "prompt": "judge-1"
+ },
+ "support_judge": {
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "prompt": "support-1"
+ }
 }
