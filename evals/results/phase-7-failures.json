@@ -3,7 +3,7 @@
  "confident_and_wrong": {
   "answers": 32,
   "quotes": {
-   "in its clause": 72,
+   "in its clause": 71,
    "in no clause": 3,
    "real, but no clause number": 3
   },
@@ -20,17 +20,17 @@
  "confident_and_right": {
   "answers": 65,
   "quotes": {
-   "in its clause": 164,
-   "in another clause": 6,
+   "in its clause": 163,
+   "in another clause": 5,
    "in no clause": 6,
    "real, but no clause number": 2
   },
   "answers_with_a_quote_in_no_clause": 4,
-  "answers_with_a_quote_in_another_clause": 6,
+  "answers_with_a_quote_in_another_clause": 5,
   "answers_without_a_real_quote": 2,
-  "answers_with_a_statement_without_a_quote": 15,
-  "statements_without_a_quote": 29,
-  "answers_where_code_finds_nothing_wrong": 43,
+  "answers_with_a_statement_without_a_quote": 14,
+  "statements_without_a_quote": 27,
+  "answers_where_code_finds_nothing_wrong": 45,
   "whole label quote sent": 42,
   "not sent": 21,
   "no label quote": 2
@@ -51,7 +51,7 @@
   "normal words": {
    "answers": 8,
    "quotes": {
-    "in its clause": 15,
+    "in its clause": 14,
     "in no clause": 2,
     "real, but no clause number": 1
    },
@@ -265,12 +265,7 @@
    "quotes": [
     {
      "clause": 5,
-     "quote": "a) Open Parking Area: This has been clearly included in the definition of ",
-     "place": "in its clause"
-    },
-    {
-     "clause": 5,
-     "quote": " which need to be conveyed to the Association of Allottees after Occupancy Certificate is received.",
+     "quote": "a) Open Parking Area: This has been clearly included in the definition of \"Common Areas\" which need to be conveyed to the Association of Allottees after Occupancy Certificate is received.",
      "place": "in its clause"
     },
     {
@@ -280,7 +275,7 @@
     },
     {
      "clause": 8,
-     "quote": " is more specifically included in sub-clause(iii) of clause (n) of Section 2 of the Act and forms part of the common areas of a real estate project.",
+     "quote": "And whereas \"open parking areas\" is more specifically included in sub-clause(iii) of clause (n) of Section 2 of the Act and forms part of the common areas of a real estate project.",
      "place": "in its clause"
     },
     {

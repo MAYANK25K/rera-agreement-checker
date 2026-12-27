@@ -12,17 +12,37 @@ from app.quotes import SHORTEST_QUOTE, source_of
 
 IN_CLAUSE, OTHER, NOWHERE = "in its clause", "in another clause", "in no clause"
 NO_NUMBER = "real, but no clause number"
-QUOTE = re.compile(r'"([^"]+)"')
+# A paragraph, or one quote mark inside it.
+MARK = re.compile(r'\n\n|"')
 NUMBER = re.compile(r"\[(\d+)\]")
 # A new sentence starts with a capital letter. So "No. 54" and "per cent. of" are not cut.
 SENTENCE = re.compile(r"(?<=[^\W_][.!?]|[\])*][.!?])\s+(?=[*\[]*[A-Z])|(?<=।)\s+")
-LAWYER = re.compile(r"not legal advice|lawyer must confirm", re.IGNORECASE)
+LAWYER = re.compile(r"not legal advice|lawyer must confirm|कानूनी सलाह|वकील की पुष्टि", re.IGNORECASE)
 # "The rule states" and shorter only leads to a quote.
 SHORTEST_STATEMENT = 4
 
 
 def straight(text):
     return re.sub("[“”„]", '"', text)
+
+
+def quote_spans(text):
+    """(start, end) of each outer quote, without its marks. A mark after a space opens, any other
+    closes. An answer that copies a whole NOTE line counts by the quotes inside it, because the
+    NOTE is our own text and not a quote. A blank line ends a quote that was never closed."""
+    spans, open_at = [], []
+    for mark in MARK.finditer(text):
+        at = mark.start()
+        if mark[0] != '"':
+            open_at = []
+        elif at == 0 or text[at - 1] in " \n\t(*[":
+            open_at.append(at + 1)
+        elif open_at:
+            start = open_at.pop()
+            outer = all(text.startswith("NOTE", place) for place in open_at)
+            if outer and not text.startswith("NOTE", start):
+                spans.append((start, at))
+    return spans
 
 
 def named_clause(text, start, end):
@@ -40,9 +60,9 @@ def cited_quotes(answer):
     """(clause number or None, quote) for each quote that is long enough to prove something."""
     text = straight(answer)
     return [
-        (named_clause(text, m.start(), m.end()), m[1])
-        for m in QUOTE.finditer(text)
-        if len(re.sub(r"\s", "", m[1])) >= SHORTEST_QUOTE
+        (named_clause(text, start - 1, end + 1), text[start:end])
+        for start, end in quote_spans(text)
+        if len(re.sub(r"\s", "", text[start:end])) >= SHORTEST_QUOTE
     ]
 
 
@@ -71,7 +91,10 @@ def bare_statements(answer, texts, rows):
     real = {q for (_, q), place in places.items() if place != NOWHERE}
     proven = {n for (n, _), place in places.items() if place == IN_CLAUSE}
     # A quote can run over several lines, so it is swapped for a mark before the lines are cut.
-    text = QUOTE.sub(lambda m: " <real> " if m[1] in real else " ", straight(answer))
+    text = straight(answer)
+    for start, end in reversed(quote_spans(text)):
+        mark = " <real> " if text[start:end] in real else " "
+        text = text[: start - 1] + mark + text[end + 1 :]
     bare, first = [], True
     for line in text.replace("*", "").splitlines():
         for words, numbers in statements(line):

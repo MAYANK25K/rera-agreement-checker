@@ -68,3 +68,17 @@ def test_the_counts_leave_out_refusals():
     assert counts["answers"] == 1
     assert counts["quotes"] == {"in its clause": 1}
     assert counts["answers_with_a_statement_without_a_quote"] == 0
+
+
+def test_a_quote_inside_a_quote_does_not_cut_the_outer_one():
+    outer = 'the promoter shall repair every "defect" without further charge'
+    assert cited_quotes(f'[1] "{outer}" and he pays.') == [(1, outer)]
+
+
+def test_a_copied_note_counts_by_the_quotes_inside_it():
+    note = f'"NOTE, OLD WORDS: "{A}" Instead from 2019-06-06, rules page 5: "{B}""'
+    assert cited_quotes(f"[1] {note}") == [(1, A), (1, B)]
+
+
+def test_a_quote_that_never_ends_spoils_only_its_paragraph():
+    assert cited_quotes(f'He said "no.\n\n[1] "{A}"') == [(1, A)]
