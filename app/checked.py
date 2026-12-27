@@ -12,7 +12,7 @@ from pathlib import Path
 from app.answer import NOT_FOUND, numbered
 from app.answer_form import answer_text, form_schema, problems, schema
 from app.llm import chat
-from app.replaced import load_rows, with_notes
+from app.replaced import with_notes
 
 PROMPTS = Path(__file__).parent / "prompts"
 NOT_SURE = "I am not sure. I found no exact words in the documents that prove an answer."
@@ -38,8 +38,8 @@ def ask(talk, form, steps):
     return talk + [{"role": "assistant", "content": text}], reply
 
 
-def ask_form(question, clauses, steps):
-    system = f"{prompt('checked')[1]}\nClauses:\n\n{numbered(with_notes(clauses))}"
+def ask_form(question, clauses, rows, steps):
+    system = f"{prompt('checked')[1]}\nClauses:\n\n{numbered(with_notes(clauses, rows))}"
     talk = [{"role": "system", "content": system}, {"role": "user", "content": question}]
     return ask(talk, form_schema(len(clauses)), steps)
 
@@ -65,11 +65,11 @@ def better_words(talk, tried, steps):
     return reply["search"].strip() if reply else ""
 
 
-def search_until_it_fits(question, clauses, search, steps):
+def search_until_it_fits(question, clauses, search, rows, steps):
     """Ask, and while the clauses do not fit, search with better words and ask again.
     `search` takes the words and gives clauses, best first. None means no second search."""
     lists, searches = [clauses], []
-    talk, reply = ask_form(question, clauses, steps)
+    talk, reply = ask_form(question, clauses, rows, steps)
     while search and reply and len(searches) < MOST_SEARCHES:
         if reply["clauses_fit"] and not reply["not_found"]:
             break
@@ -79,14 +79,15 @@ def search_until_it_fits(question, clauses, search, steps):
         searches.append(words)
         lists.append(search(words))
         clauses = mix(lists, len(clauses))
-        talk, reply = ask_form(question, clauses, steps)
+        talk, reply = ask_form(question, clauses, rows, steps)
     return talk, reply, clauses, searches
 
 
-def checked_answer(question, clauses, search=None):
-    """The answer with its status, the clauses of the last round, the searches and every step."""
-    steps, rows = [], load_rows()
-    talk, reply, clauses, searches = search_until_it_fits(question, clauses, search, steps)
+def checked_answer(question, clauses, search=None, rows=()):
+    """The answer with its status, the clauses of the last round, the searches and every step.
+    `rows` are old rules to mark. None are marked by default: in phase 6 the marks did not win."""
+    steps = []
+    talk, reply, clauses, searches = search_until_it_fits(question, clauses, search, rows, steps)
     wrong = problems(reply, clauses, rows)
     if wrong:
         talk = follow_up(talk, "quote_again", problems="\n".join(wrong))

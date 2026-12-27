@@ -16,7 +16,6 @@ from pathlib import Path
 from app import llm
 from app.checked import checked_answer, prompt
 from app.db import connect
-from app.replaced import with_notes
 from app.rerank import rerank, server_scorer
 from app.search import RERANK_POOL, meaning_search, question_vector
 from evals.check_labels import read_rows
@@ -59,7 +58,7 @@ def answer_row(row, texts, search, tokens):
             {k: p[k] for k in ("id", "doc", "page")} | {"tokens": tokens[str(p["id"])]}
             for p in sent
         ],
-        "noted": [p["id"] for p in with_notes(sent) if p.get("note")],
+        "noted": [],  # no old-rule marks since phase 6 removed them
         "quote_reached": quotes_reached(sent, sources) if sources else None,
         "searches": result["searches"],
         "problems": result["problems"],
