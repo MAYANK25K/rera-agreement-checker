@@ -316,7 +316,22 @@ Whole quote in the first 8 pieces, of 98 questions. Without any way: 50 (in the 
 | filters | 49 (-1) | 71 | 1 | 2 | -5.1 to 2.0 | not proven |
 | router | 50 (+0) | 72 | 0 | 0 | 0.0 to 0.0 | not proven |
 
-The answer files are not all marked by the judge yet, so there is no table of right answers.
+| Group | Phase 5, no old-rule help | NOTE above old words | New words in place of old words |
+|---|---|---|---|
+| All | 76/110 | 76/110 | 74/110 |
+| exact number | 15/20 | 16/20 | 14/20 |
+| normal words | 12/20 | 12/20 | 12/20 |
+| hinglish | 10/15 | 8/15 | 8/15 |
+| two documents | 10/15 | 10/15 | 8/15 |
+| old against new | 7/10 | 6/10 | 8/10 |
+| not in the documents | 10/10 | 10/10 | 10/10 |
+| trick | 8/10 | 9/10 | 10/10 |
+| sources disagree | 4/10 | 5/10 | 4/10 |
+
+- NOTE above old words has +0 right answers against Phase 5, no old-rule help. The likely range from resampling the questions is -6.4 to 6.4 points, so the gap is not proven.
+- New words in place of old words has -2 right answers against Phase 5, no old-rule help. The likely range from resampling the questions is -8.2 to 4.5 points, so the gap is not proven.
+- New words in place of old words has -2 right answers against NOTE above old words. The likely range from resampling the questions is -7.3 to 3.6 points, so the gap is not proven.
+- Rule set before the run: keep the new words if the total is at least 76 and old against new plus sources disagree is above 11. Result: 74 and 12, so removed.
 <!-- phase 6: end -->
 
 What we found:
@@ -325,13 +340,19 @@ What we found:
   the best one looks better than it is (the bar for the best of seven is in the table). The rewrite helped normal words
   by one question and Hinglish by none. The router changed nothing: its model sent 103 of the 110 questions
   to "law" (counted in `evals/results/phase-6-texts.json`).
+- **Neither way to mark an old rule is kept.** The NOTE line gave 76 right answers, the same as without it, and an old
+  rule still won in q-071, q-073 and q-074 with the note in front of the model. The new words in place of the old words
+  got 8 of 10 "old against new" questions right against 7, but 74 of 110 in all, so the rule written before the run
+  removed it. The app sends the pieces as they are again (prompt answer-1). `app/replaced.py`, `data/replaced.csv`
+  and `evals/run_e.py` stay, so the test can be repeated.
 
 ## What is not good yet
 
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
 - Search is still a wall. With 8 pieces after the reranker, the whole quote reaches the model for about half of the
-  questions with a source (see the table). The rest are lost before the model, and phase 6 tries better questions.
+  questions with a source (see the table). The rest are lost before the model. None of the seven ways to change the
+  question in phase 6 moved this by more than luck.
 - "Sources disagree" stays the weakest group (4 of 10 with 8 pieces). The model has to name both texts and say which one wins.
 - The number of pieces (8) was chosen on the same 110 questions that it is scored on, and it is the largest we tried.
   The reranker was chosen on search scores, not on answers, and the gap between Qwen3 and bge is not proven.
@@ -339,8 +360,10 @@ What we found:
   The real app needs an answer to that (for example the embedding model on the processor), and we have not measured it.
 - Few questions name a paper, so the questions say little about name search, and the name test has few papers
   (the sizes are under the tables above).
-- The replaced documents are left out of search, as in phase 3. The old rules are what the "old against new" questions
-  ask about, so phase 6 must bring them back with dates and "replaced by".
+- **An old rule can still win.** Phase 6 was meant to stop that, and it did not. Both ways to mark an old rule were
+  removed. The new words in place of the old words won one more "old against new" question (8 of 10 against 7), which
+  is far too few questions to prove anything, and the total fell. Dates and "replaced by" are in `data/replaced.csv`
+  (20 rows written by hand), but search does not use them, and the replaced documents are still left out of search.
 - With 3,000 tokens, clause pieces are no better than fixed pieces. The gain is real only when the room is small.
 - C has 50 right answers of 110, against 46 for B and 53 for A. No gap is proven, so phase 4 did not make the answers better
   by a size that we can tell from luck. The judge for C is the same Gemma 4 12B, and its mistakes are not measured yet (phase 8).
@@ -366,6 +389,7 @@ What we found:
 - `app/read_pdf.py`, `app/cut.py`, `app/db.py`: clean the page text, cut it at clause numbers, store the pieces
 - `app/search.py`: search by meaning and by words, join two lists, the old limit for "not found" (not used any more)
 - `app/rerank.py`: put the 50 closest pieces in a new order with a reranker (a server or a Hugging Face model)
+- `app/replaced.py` and `data/replaced.csv`: old, wrong and outranked words and what counts instead (only the phase 6 test uses them)
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 
