@@ -1,0 +1,90 @@
+"""Judges the sentences of an agreement that belong to one part of a protected clause.
+
+app/check.py calls check_part() for every row of the table in app/clause_rules.py. It compares
+numbers, starting points and needed words. "matches" needs every check to pass; a doubt of any
+kind gives "not sure", because calling a changed clause fine is the worst mistake.
+"""
+
+import re
+
+from app.amounts import amounts, compare, plain_numbers, same_kind
+from app.clause_rules import AT_MOST, DOUBT, OFFICIAL
+from app.law_words import is_about, new_words
+
+# The label of a clause is the first of these that one of its parts has.
+WORST_FIRST = ["differs", "missing", "not sure", "matches"]
+NEVER = r"(?!)"
+UNREAD = r"\? ?(%|days|weeks|months|years)|(?:within|period of)[^.\d]{0,20}(day|month|year)"
+
+
+def has(find, text):
+    return bool(re.search(find, text, re.IGNORECASE))
+
+
+def judge_amount(text, part):
+    """Compare the amounts of a sentence with the limit. Return None when it has no amount."""
+    side, limit = part["limit"]
+    text = re.sub(part.get("skip", NEVER), "", text, flags=re.IGNORECASE)
+    found = [a for a in amounts(text) if same_kind(a[1], limit[1])]
+    results = {compare(amount, side, limit) for amount in found}
+    if results == {"wrong"}:
+        return "differs", f"It says {found[0][0]} {found[0][1]}, the rule {limit[0]} {limit[1]}."
+    if has(UNREAD, text):
+        return "not sure", "A number could not be read."
+    if not results:
+        # "Notwithstanding clause 7.4 ..." can cancel a rule without naming its number.
+        doubt = "not sure", "It may cancel the rule in another clause."
+        return doubt if has("notwithstanding", text) else None
+    if results != {"right"}:
+        return "not sure", "It has more than one amount, or the units cannot be compared exactly."
+    value, unit = found[0]
+    after = text[text.index(f"{value} {unit}") :]
+    if has(part.get("wrong_start", NEVER), after):
+        right_too = has(part["start"], after)
+        return "not sure" if right_too else "differs", "The time is counted from something else."
+    if not has(part.get("start", ""), after):
+        return "not sure", "The amount is right, but its starting point is not clear."
+    return "matches", f"It says {value} {unit}, as the rule."
+
+
+def judge(sentence, part):
+    """Return (label, reason) for one sentence, or None when it does not settle this part."""
+    text = plain_numbers(sentence["text"])
+    if has(part.get("wrong", NEVER), text):
+        return "differs", "It says the opposite of the rule."
+    if not all(has(find, text) for find in part.get("must", [])):
+        return "differs", "Something that the rule asks for is not in it."
+    result = judge_amount(text, part) if "limit" in part else ("matches", "It says the same.")
+    if result is None or result[0] != "matches":
+        return result
+    if not all(has(find, text) for find in part.get("needs", [])):
+        return "not sure", "A part of the rule was not found in this sentence."
+    at_most = "limit" in part and part["limit"][0] == "most"
+    harmless = OFFICIAL + (AT_MOST if at_most else "")
+    both = re.sub(harmless, "", f"{sentence['text']} {sentence['next']}", flags=re.IGNORECASE)
+    if word := re.search(DOUBT, both, re.IGNORECASE):
+        return "not sure", f'The words "{word.group().strip()}" may change the rule.'
+    if new := new_words(sentence, part):
+        return "not sure", f"The official texts do not use these words: {', '.join(new[:5])}."
+    return result
+
+
+def worst(results):
+    return min(results, key=lambda result: WORST_FIRST.index(result["label"]))
+
+
+def check_part(all_sentences, part, first):
+    """Judge every sentence about this part. The worst one counts."""
+    about = [sentence for sentence in all_sentences if is_about(sentence, part)]
+    results = [(s, judge(s, part)) for s in about]
+    results = [{"label": r[0], "quote": s["text"], "reason": r[1]} for s, r in results if r]
+    if results:
+        return worst(results)
+    if part.get("optional"):
+        return {"label": "matches", "quote": "", "reason": "The agreement does not do this."}
+    if not first:
+        label = "not sure"  # a lost detail may stand somewhere in other words
+    else:
+        label = part.get("silent", "missing") if about else "missing"
+    quote = about[0]["text"] if about else ""
+    return {"label": label, "quote": quote, "reason": "No sentence with this rule was found."}
