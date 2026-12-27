@@ -13,10 +13,15 @@ VERSION, RULES = PROMPT_FILE.read_text(encoding="utf-8").split("\n", 1)
 NOT_FOUND = "I did not find this"
 
 
+def block(n, t):
+    # A note from app/replaced.py stands right above the text it is about, under the head line.
+    note = f"{t['note']}\n" if t.get("note") else ""
+    return f"[{n}] {t['doc']}, page {t['page']}\n{note}{t['text']}"
+
+
 def numbered(texts):
     """Turn pieces into "[1] act-2016, page 14" blocks that the answer can point to."""
-    blocks = [f"[{n}] {t['doc']}, page {t['page']}\n{t['text']}" for n, t in enumerate(texts, 1)]
-    return "\n\n".join(blocks)
+    return "\n\n".join(block(n, t) for n, t in enumerate(texts, 1))
 
 
 def messages(question, texts):
