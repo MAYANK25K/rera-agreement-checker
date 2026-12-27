@@ -356,10 +356,48 @@ fit the question, it can write better search words, at most two times. Same 8 pi
 by code (`evals/trust_scores.py`). A refusal is "not found" or "not sure".
 
 <!-- phase 7: start -->
+| Measure | Phase 5 default | Answer inside the form | Free answer, then proof | Proof and second search |
+|---|---|---|---|---|
+| Right answers (judge) | 76/110 | 68/110 | 73/110 | 76/110 |
+| Confident and wrong | 32 | 35 | 31 | 29 |
+| Quotes support the answer (judge) | 80/97 | 82/95 | 86/93 | 89/96 |
+| Answers with a statement without a quote | 25 | 6 | 28 | 30 |
+| Statements without a quote | 41 | 8 | 56 | 54 |
+| Answers with a quote in no clause | 7 | 0 | 0 | 0 |
+| Refused, answer not in the documents | 8/10 | 7/10 | 9/10 | 7/10 |
+| Refused, answer in the documents | 5/100 | 8/100 | 8/100 | 7/100 |
+| Of those refusals: not sure | 0 | 4 | 2 | 1 |
+| Searched again | 0 | 0 | 0 | 34 |
+
+- Free answer, then proof has -3 right answers against Phase 5 default. The likely range from resampling the questions is -10.0 to 4.5 points, so the gap is not proven.
+- Proof and second search has +3 right answers against Free answer, then proof. The likely range from resampling the questions is -0.9 to 7.3 points, so the gap is not proven.
+- Proof and second search has +0 right answers against Phase 5 default. The likely range from resampling the questions is -8.2 to 8.2 points, so the gap is not proven.
+- Rule set before the judge: keep the proof if confident and wrong is below 32, the likely range against phase 5 includes 0, and at most 10 of 100 answerable questions are refused. Result: 31, includes 0, 8, so kept.
+- Rule set before the judge: keep the second search if it has more right answers than the proof alone and not more confident wrong ones. Result: 76 against 73 right, 29 against 31 confident and wrong, so kept.
 <!-- phase 7: end -->
+
+What we found:
+
+- **Every quote that goes out is real now.** Code checks each one in its clause, so no answer of the new versions has a
+  quote that stands in no clause (7 answers in phase 5). The model often copied the right words under the wrong clause
+  number; code now gives the number of the clause that holds them, and never changes the words.
+- **Quotes first refused too much, and the answer inside the form lost facts.** With the quotes first the model refused
+  69 of the 100 questions that have an answer. With the answer inside the form it got 68 right, and only 2 of 10 "old
+  against new" (fixes 32 and 33). So the model now writes its answer freely and proves it afterwards.
+- **The default is the free answer, its proof, and a second search.** Both rules were written before the judge ran,
+  and both said keep. The second search gave 76 right answers and 29 confident wrong ones, against 76 and 32 in phase 5.
+  **Right answers did not go up**, and 32 to 29 can be luck. Phase 7 made the answers provable, not more often right.
+  The judge found that the quotes support 89 of 96 answers, against 80 of 97 in phase 5.
+- **More statements without a quote.** The free answers say more than their quotes prove: 54 such statements with the
+  second search, against 41 in phase 5. Code counts them, but it does not stop them.
 
 ## What is not good yet
 
+- **A real quote does not make an answer right.** Code checks that the words stand in the clause, not that they are
+  the right rule. A real quote of an old or a wrong rule passes the check.
+- A quote shortened with "..." can leave out the part that matters (q-034 of phase 5), and the check passes it.
+- The line about "as prescribed" in the proof prompt was written after reading two failures (q-056, q-064), so the 110
+  questions are not a blind test of it.
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).
 - A cannot see the Act, the 2017 rules or the FAQ, and most of its failures come from that.
 - Search is still a wall. With 8 pieces after the reranker, the whole quote reaches the model for about half of the
@@ -368,8 +406,8 @@ by code (`evals/trust_scores.py`). A refusal is "not found" or "not sure".
 - "Sources disagree" stays the weakest group (4 of 10 with 8 pieces). The model has to name both texts and say which one wins.
 - The number of pieces (8) was chosen on the same 110 questions that it is scored on, and it is the largest we tried.
   The reranker was chosen on search scores, not on answers, and the gap between Qwen3 and bge is not proven.
-- The reranker and the embedding model do not fit on the graphics card next to the chat model at the same time.
-  The real app needs an answer to that (for example the embedding model on the processor), and we have not measured it.
+- Phase 5 said that the reranker and the embedding model do not fit on the graphics card next to the chat model.
+  That was wrong: in phase 7 all three together used 7.7 of 8.2 GB (measured by hand, not in a results file).
 - Few questions name a paper, so the questions say little about name search, and the name test has few papers
   (the sizes are under the tables above).
 - **An old rule can still win.** Phase 6 was meant to stop that, and it did not. Both ways to mark an old rule were
@@ -401,6 +439,9 @@ by code (`evals/trust_scores.py`). A refusal is "not found" or "not sure".
 - `app/read_pdf.py`, `app/cut.py`, `app/db.py`: clean the page text, cut it at clause numbers, store the pieces
 - `app/search.py`: search by meaning and by words, join two lists, the old limit for "not found" (not used any more)
 - `app/rerank.py`: put the 50 closest pieces in a new order with a reranker (a server or a Hugging Face model)
+- `app/ask.py`: the one door: a question in, a checked answer out (search, reranker, answer, proof, quote check)
+- `app/checked.py`, `app/answer_form.py`, `app/quotes.py`, `app/cited.py`: the proof form, and the code that checks
+  every quote word for word in its clause
 - `app/replaced.py` and `data/replaced.csv`: old, wrong and outranked words and what counts instead (only the phase 6 test uses them)
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit

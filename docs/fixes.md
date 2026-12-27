@@ -251,19 +251,19 @@ Decision:      kept; the judged result is in fix 36
 What I saw:    with code giving the right clause numbers (`phase-7-answers-proof.json`): right answers 73 of 110 against 76 in phase 5, likely range -10.0 to 4.5 points, not proven. Confident and wrong 31 against 32. Answers with a quote in no clause 0 against 7. Refused, answer in the documents 8 of 100; refused, answer not in the documents 9 of 10. But statements without a quote went up: 56 in 28 answers, against 41 in 25 (`evals/results/phase-7-scores.json`)
 Why:           every quote that goes out is now real, because code checks it. The longer free answer says more than its quotes prove; not tested why
 What I changed: this is the default answer path now (`app/checked.py`, `app/ask.py`)
-Before, after: see above; QUOTES_SUPPORT_PROOF
+Before, after: see above. Quotes support the answer (judge `support-1`): 86 of 93 answers, against 80 of 97 in phase 5
 Decision:      kept, by the rule written before the judge: confident and wrong below 32, the likely range against phase 5 includes 0, at most 10 of 100 answerable questions refused. Result 31, includes 0, 8. Fewer confident wrong answers by one is not a proven gain
 
 ## 37. A second search when the clauses do not fit: kept
 What I saw:    for 24 of the 32 confident wrong answers of phase 5 the whole label quote was not sent (fix 31)
 Why:           one search with the words of the user misses the second half of a question, for example the rate behind "interest as prescribed"
 What I changed: when the model says the quotes do not answer every part, it writes one search line in the words of the law (`search-again-1`), at most two times. Old and new clauses take turns, and still 8 go to the model. The rows whose clauses fitted were taken over from fix 36, so only the search differs
-Before, after: 34 questions searched again, 27 of them twice. Whole label quote reached: 50 of 98 before and after (2 new: q-034, q-044; 2 lost: q-068, q-098). Right answers 73 and 76 of 110, likely range -0.9 to 7.3 points, not proven (won q-034, q-036, q-044, q-063; lost q-076). Confident and wrong 31 and 29. Refused, answer in the documents 8 and 7 of 100. Refused, answer not in the documents 9 and 7 of 10; the three it answered (q-082, q-089, q-090) say in other words that the texts do not give it, and the judge passes all three. Against phase 5: 76 and 76, likely range -8.2 to 8.2 points. QUOTES_SUPPORT_SEARCH
+Before, after: 34 questions searched again, 27 of them twice. Whole label quote reached: 50 of 98 before and after (2 new: q-034, q-044; 2 lost: q-068, q-098). Right answers 73 and 76 of 110, likely range -0.9 to 7.3 points, not proven (won q-034, q-036, q-044, q-063; lost q-076). Confident and wrong 31 and 29. Refused, answer in the documents 8 and 7 of 100. Refused, answer not in the documents 9 and 7 of 10; the three it answered (q-082, q-089, q-090) say in other words that the texts do not give it, and the judge passes all three. Against phase 5: 76 and 76, likely range -8.2 to 8.2 points. Quotes support the answer: 89 of 96, against 86 of 93. 32 to 29 confident wrong answers can be luck; no luck check was made for that count
 Decision:      kept, by the rule written before the judge: more right answers than the proof alone, and not more confident wrong ones. `SEARCH_AGAIN = True` in `app/ask.py`. The gain is not proven, and a searched question took a median of 57.8 s with four questions at once, so the time is not measured fairly yet
 
 ## 38. The support judge lost a whole file on one cut-off reply
 What I saw:    the "quotes support the answer" run on the two new files stopped with an error, and the marks of the whole file were lost. The new answers carry their quotes and are longer than before
 Why:           the judge server had 2,048 tokens of room per request, too little for the longest answers with their quotes, so a reply was cut off and could not be read
 What I changed: a reply that cannot be read now counts as a fail with the reason "the judge did not finish its reply", with a test (`evals/judge_quotes.py`, `tests/test_trust_scores.py`). The judge server now runs with 8,192 tokens in 2 slots, and both files were marked again
-Before, after: SUPPORT_RERUN
+Before, after: after the new run no judge reply is cut off. Quotes support the answer: 86 of 93 (proof) and 89 of 96 (second search). The 82 of 93 first written for the proof was made with too little room, so it is not used
 Decision:      kept. A judge mark that is a fail by code is counted, not hidden
