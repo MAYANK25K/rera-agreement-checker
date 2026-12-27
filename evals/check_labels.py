@@ -6,12 +6,13 @@ so it can check the hidden set without showing it. A row that fails is made agai
 """
 
 import csv
-import re
 import sys
 from collections import Counter
 from functools import cache
 from pathlib import Path
 
+# squeeze lives in the app, which must not import from evals; other evals files import it from here.
+from app.replaced import squeeze
 from data.get_docs import DATA, pdf_pages, read_pages
 
 GROUPS = {
@@ -21,12 +22,6 @@ GROUPS = {
 ANSWERS = {"matches", "differs", "missing", "not sure"}
 # Shorter quotes such as "three months" are on many pages and prove nothing.
 SHORTEST_QUOTE = 20
-
-
-def squeeze(text):
-    """Drop spaces and use one kind of quote mark and dash, because the PDFs mix them."""
-    text = re.sub(r"[“”„]", '"', re.sub(r"[‘’`]", "'", text))
-    return re.sub(r"\s", "", re.sub(r"[‐‑–—]", "-", text))
 
 
 def quote_problem(pages, page, quote):
@@ -65,6 +60,15 @@ def replaced_problem(row):
         if quote and row["doc"] == old["doc"] and (quote in text or text in quote):
             return f"the main source is replaced text, use {old['better']}"
     return ""
+
+
+def better_problem(row):
+    """The words that count instead must be on the page that `better` names, like "act-2016 page 7"."""
+    doc, has_page, page = row["better"].partition(" page ")
+    if not has_page:  # "act-2016 section 14" names no page to check, so no quote either
+        return "better_quote needs a page in better" if row["better_quote"] else ""
+    problem = quote_problem(source_pages(doc.strip()), page.strip(), row["better_quote"])
+    return f"better_quote: {problem}" if problem else ""
 
 
 def question_problems(row):
@@ -109,8 +113,11 @@ def check_row(row, folder):
         return row["id"], question_problems(row)
     if "agreement" in row:
         return f"{row['agreement']} {row['clause']}", agreement_problems(row, folder)
-    problem = quote_problem(source_pages(row["doc"]), row["page"], row["quote"])
-    return f"{row.get('clause', 'replaced')} {row['doc']}", [problem] if problem else []
+    problems = [quote_problem(source_pages(row["doc"]), row["page"], row["quote"])]
+    if "better" in row:
+        problems.append(better_problem(row))
+    name = row.get("clause", f"replaced page {row['page']}")
+    return f"{name} {row['doc']}", [problem for problem in problems if problem]
 
 
 def check_file(file):
