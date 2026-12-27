@@ -1,6 +1,6 @@
 # How to run it
 
-You need `uv` and Node.js. Run these in the project folder. The check itself needs no database, no model and no graphics card.
+You need `uv` and Node.js. Run these in the project folder. The check itself needs no database, no model and no graphics card. If a chat server answers at `LLM_URL` (standard: http://127.0.0.1:8080/v1), a language model also reads the clauses that code is not sure about. Then a check takes longer.
 
 ```
 uv sync

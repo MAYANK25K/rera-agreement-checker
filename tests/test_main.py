@@ -9,10 +9,16 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import main
+from app import llm, main
 
 MADE = Path("evals/agreements/made")
 client = TestClient(main.app)
+
+
+@pytest.fixture(autouse=True)
+def no_chat_server(monkeypatch):
+    """Nothing listens there, so the tests never use a model that happens to run here."""
+    monkeypatch.setattr(llm, "LLM_URL", "http://127.0.0.1:9/v1")
 
 
 def send(data):
@@ -33,6 +39,12 @@ def test_agreement_that_follows_the_rules_matches():
     rows = results("made-01.pdf")
     assert len(rows) == 8
     assert {row["label"] for row in rows.values()} == {"matches"}
+
+
+def test_api_answers_without_a_chat_server():
+    # made-09 has clauses that code is not sure about, so here the model would be asked.
+    labels = [row["label"] for row in results("made-09.pdf").values()]
+    assert len(labels) == 8 and "not sure" in labels
 
 
 def test_changed_clauses_differ_and_name_the_source():
@@ -69,7 +81,7 @@ def test_a_too_large_file_is_refused(monkeypatch):
 
 
 def test_a_failed_check_never_shows_or_logs_the_text(monkeypatch, caplog):
-    def fail(data):
+    def fail(data, **_):
         raise ValueError("Flat 12 of a buyer")
 
     monkeypatch.setattr(main, "check_agreement", fail)
@@ -85,7 +97,7 @@ def test_the_upload_is_never_written_to_disk(monkeypatch, tmp_path, works):
     # The check gets the bytes, so there is no file to delete, also when it fails.
     seen = []
 
-    def check(data):
+    def check(data, **_):
         seen.append(type(data))
         return [] if works else 1 / 0
 

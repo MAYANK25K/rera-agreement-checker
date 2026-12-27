@@ -56,7 +56,8 @@ def run_check(data):
     """Check the agreement. An error is logged by its kind only, because it can hold the text."""
     try:
         with one_at_a_time:
-            rows = check_agreement(data)
+            # Without a chat server the check is made by code alone.
+            rows = check_agreement(data, use_model=True)
     except pypdfium2.PdfiumError:
         message = "We could not open this PDF. It may be damaged or need a password."
         raise HTTPException(422, message) from None
