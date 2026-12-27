@@ -14,6 +14,9 @@ from fastapi.testclient import TestClient
 from app import llm, main
 
 MADE = Path("evals/agreements/made")
+# One empty page, as a scan looks to a program that reads only text.
+NO_TEXT = b"""%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]
+/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R>>endobj trailer<</Root 1 0 R>>\n%%EOF"""
 client = TestClient(main.app)
 
 
@@ -102,6 +105,7 @@ def test_changed_clauses_differ_and_name_the_source():
         (b"", 400, "empty"),
         (b"Dear Sir, this is a letter.", 415, "not a PDF"),
         (b"%PDF-1.7 and then nothing useful", 422, "could not open"),
+        (NO_TEXT, 422, "no text"),
     ],
 )
 def test_a_bad_file_gets_a_clear_message(data, status, words):

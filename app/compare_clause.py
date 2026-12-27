@@ -24,6 +24,12 @@ def has(find, text):
     return bool(re.search(find, text, re.IGNORECASE))
 
 
+def say(amount):
+    """The units are plural in our tables, so one year needs its own form."""
+    value, unit = amount
+    return f"{value} {unit.removesuffix('s') if value == 1 else unit}"
+
+
 def judge_amount(text, part):
     """Compare the amounts of a sentence with the limit. Return None when it has no amount."""
     side, limit = part["limit"]
@@ -31,7 +37,7 @@ def judge_amount(text, part):
     found = [a for a in amounts(text) if same_kind(a[1], limit[1])]
     results = {compare(amount, side, limit) for amount in found}
     if results == {"wrong"}:
-        return "differs", f"It says {found[0][0]} {found[0][1]}, the rule {limit[0]} {limit[1]}."
+        return "differs", f"It says {say(found[0])}, the rule {say(limit)}."
     if has(UNREAD, text):
         return "not sure", NOT_READ
     if not results:
@@ -47,7 +53,7 @@ def judge_amount(text, part):
         return "not sure" if right_too else "differs", "The time is counted from something else."
     if not has(part.get("start", ""), after):
         return "not sure", "The amount is right, but its starting point is not clear."
-    return "matches", f"It says {value} {unit}, as the rule."
+    return "matches", f"It says {say(found[0])}, as the rule."
 
 
 def judge(sentence, part):

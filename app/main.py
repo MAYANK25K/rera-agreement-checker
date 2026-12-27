@@ -17,7 +17,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 
 from app import llm
-from app.check import check_pages
+from app.check import NoText, check_pages
 from app.checked import prompt
 from data.get_docs import DATA, pdf_pages
 
@@ -71,6 +71,9 @@ def run_check(data):
         rows = check_pages(pages, use_model=True, steps=steps)
     except pypdfium2.PdfiumError:
         message = "We could not open this PDF. It may be damaged or need a password."
+        raise HTTPException(422, message) from None
+    except NoText:
+        message = "This PDF has no text, so it may be a scan. We can only read a PDF with text."
         raise HTTPException(422, message) from None
     except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
         log.error("The check failed: %s", type(error).__name__)

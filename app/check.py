@@ -21,6 +21,10 @@ LEAST_LETTERS = 50
 WORKERS = 4
 
 
+class NoText(ValueError):
+    """No page has text to read, so every result would be a guess."""
+
+
 def page_of(quote, pages):
     """The page where a quote starts. A sentence can run over a page end, so we count letters."""
     wanted = "".join(quote.split())
@@ -68,9 +72,11 @@ def check_pages(pages, use_model=False, steps=None):
     """Return one result for each protected clause from the page texts of an agreement.
     A list given as `steps` receives every reply of the model, for the tests in evals/."""
     pages = clean(pages)
+    unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
+    if len(unread) == len(pages):
+        raise NoText
     pieces = clauses(pages)
     all_sentences = sentences(pieces)
-    unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
     results = code_results(pieces, all_sentences, unread)
     # The name is checked here, so no caller can send a clause to a model that we did not measure.
     if use_model and llm.answer_model_is_on():

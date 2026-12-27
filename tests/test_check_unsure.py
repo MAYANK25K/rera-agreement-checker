@@ -40,6 +40,19 @@ def test_nothing_is_missing_when_a_page_has_no_text():
     assert {row["label"] for row in check.check_pages(pages)} == {"not sure"}
 
 
+def test_a_file_without_any_text_is_not_checked():
+    # The first page has only a stamp, as many scans have.
+    with pytest.raises(check.NoText):
+        check.check_pages({1: "MahaRERA", 2: ""})
+
+
+def test_one_is_not_written_as_many():
+    old, new = "period of five years", "period of one year"
+    form = {n: page.replace(old, new) for n, page in FORM.items()}
+    row = next(r for r in check.check_pages(form) if r["clause"] == "defects")
+    assert row["reason"] == "It says 1 year, the rule 5 years."
+
+
 def test_result_quotes_both_sides_with_the_page():
     row = next(r for r in check.check_pages(FORM) if r["clause"] == "defects")
     assert (row["page"], row["doc"], row["rule_page"]) == (2, "act-2016", 15)
