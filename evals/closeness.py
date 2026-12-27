@@ -6,37 +6,9 @@ evals/training_data.py uses it to keep training questions away from the test que
 
 MARKS = ".,;:?!()[]\"'"
 # Words that every question has. Without them "What is the ... for the ..." makes strangers look close.
-SMALL = {
-    "a",
-    "an",
-    "and",
-    "are",
-    "be",
-    "by",
-    "can",
-    "do",
-    "does",
-    "for",
-    "from",
-    "has",
-    "have",
-    "how",
-    "i",
-    "in",
-    "is",
-    "it",
-    "my",
-    "of",
-    "on",
-    "or",
-    "the",
-    "to",
-    "what",
-    "when",
-    "which",
-    "who",
-    "with",
-}
+SMALL_WORDS = """a an and are be by can do does for from has have how i in is it my of on or the to
+what when which who with"""
+SMALL = set(SMALL_WORDS.split())
 
 
 def words(text):
