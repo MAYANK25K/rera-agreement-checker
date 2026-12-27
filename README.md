@@ -285,6 +285,47 @@ What we found:
 - **A bad file looked like a bad model.** The first Qwen3 file was a bad conversion and made the reranker look worse than
   plain search (see `docs/fixes.md`). Check a new model file on a text whose answer you know.
 
+## Better questions, and old against new rules
+
+First the failure, from the judged phase 5 answers with 8 pieces, by group. Then seven ways to change the question
+before the search, each tried once with a prompt written before any result was seen. Then two ways to stop an old
+rule from winning, both made only when the prompt is built, so search sees the same text as before: a NOTE line above
+a piece that holds old words, and the new words put in the place of the old words.
+
+<!-- phase 6: start -->
+| Group | Questions | Whole quote in the 8 pieces | Right |
+|---|---|---|---|
+| exact number | 20 | 19/20 | 15 |
+| normal words | 20 | 10/20 | 12 |
+| hinglish | 15 | 6/15 | 10 |
+| two documents | 15 | 5/15 | 10 |
+| old against new | 10 | 2/10 | 7 |
+| not in the documents | 10 | - | 10 |
+| trick | 10 | 6/8 | 8 |
+| sources disagree | 10 | 2/10 | 4 |
+
+Whole quote in the first 8 pieces, of 98 questions. Without any way: 50 (in the 50: 72). With seven tries, the best one must reach more than 4 questions above that to beat luck.
+
+| Way | In the 8 | In the 50 | Won | Lost | Range, points | Gap |
+|---|---|---|---|---|---|---|
+| rewrite | 52 (+2) | 74 | 2 | 0 | 0.0 to 5.1 | not proven |
+| versions | 52 (+2) | 75 | 2 | 0 | 0.0 to 5.1 | not proven |
+| split | 50 (+0) | 71 | 3 | 3 | -5.1 to 5.1 | not proven |
+| step_back | 53 (+3) | 77 | 3 | 0 | 0.0 to 7.1 | not proven |
+| imagined_answer | 51 (+1) | 76 | 2 | 1 | -2.0 to 4.1 | not proven |
+| filters | 49 (-1) | 71 | 1 | 2 | -5.1 to 2.0 | not proven |
+| router | 50 (+0) | 72 | 0 | 0 | 0.0 to 0.0 | not proven |
+
+The answer files are not all marked by the judge yet, so there is no table of right answers.
+<!-- phase 6: end -->
+
+What we found:
+
+- **No way to change the question is kept.** None beats the plain question by more than luck, and with seven tries
+  the best one looks better than it is (the bar for the best of seven is in the table). The rewrite helped normal words
+  by one question and Hinglish by none. The router changed nothing: its model sent 103 of the 110 questions
+  to "law" (counted in `evals/results/phase-6-texts.json`).
+
 ## What is not good yet
 
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Nobody has measured the judge against the labels yet (phase 8).

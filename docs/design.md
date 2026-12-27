@@ -68,3 +68,21 @@ flowchart LR
 The solid path is what starting point C runs. The dotted path is the join of the two lists. It is measured, but it
 is not on the default path, because it did not beat meaning search alone (`docs/decisions.md`, phase 4).
 Word search stays as a tool, and phase 6 tests a router that sends a question naming a paper to it.
+
+## How the pieces reach the model (since phase 6)
+
+```mermaid
+flowchart LR
+    Q[Question] --> M[Meaning search<br>50 pieces]
+    M --> R[Reranker<br>app/rerank.py]
+    R --> E[First 8 pieces]
+    E --> O[Old-rule step<br>app/replaced.py]
+    C[data/replaced.csv] --> O
+    O --> A[Prompt and answer<br>app/answer.py]
+```
+
+Phase 5 removed the limit for "not found" and added the reranker. Phase 6 adds the old-rule step: it reads
+`data/replaced.csv` while the prompt is built. Replaced words with their new words on record are swapped for
+`[replaced from DAY by SOURCE: "new words"]`; wrong and outranked words keep a NOTE line above the piece. The pieces in
+the database never change, so the vectors, BM25 and the reranker see the same text as before. None of the seven ways
+to change the question is on this path (`docs/fixes.md`, fix 28).
