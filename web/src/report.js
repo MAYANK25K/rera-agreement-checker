@@ -4,10 +4,11 @@
 // through safe(), so it is shown as text and can never run as a part of the page.
 import { LABELS, NOT_FOUND, WARNING, clauseName, labelWord } from "./words.js";
 
-const STYLE = `body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}
+const STYLE = `body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;
+overflow-wrap:anywhere}
 section{border-top:1px solid #777;padding:.5rem 0;break-inside:avoid}
-h2{font-size:1.1rem;margin:.5rem 0}blockquote{margin:.25rem 0 1rem;white-space:pre-wrap;
-overflow-wrap:anywhere}.warning{border:2px solid #222;padding:.5rem 1rem;font-weight:bold}`;
+h2{font-size:1.1rem;margin:.5rem 0}blockquote{margin:.25rem 0 1rem;white-space:pre-wrap}
+.warning{border:2px solid #222;padding:.5rem 1rem;font-weight:bold}`;
 
 const MARKS = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const safe = (text) => String(text).replace(/[&<>"']/g, (mark) => MARKS[mark]);
