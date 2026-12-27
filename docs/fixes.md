@@ -183,3 +183,24 @@ Why:           the limit stopped questions that the model answers fine, and it w
 What I changed: the default no longer uses `NOT_FOUND_BELOW` and `nothing_fits`. Both stay in `app/search.py` so that `evals/run_c.py` repeats phase 4
 Before, after: right answers 50 and 58 of 110, gap +8, likely range 1.8 to 12.7 points (more than luck, same questions, resampled). Then reranker with 8 pieces and no limit: 76 of 110, +18 against C without the limit (6.4 to 26.4, more than luck). 5 pieces: 65; 3 pieces: 59; 5 pieces with the best one last: 68 (against 5 in the normal order +3, range -2.7 to 8.2, not proven, so the order did not matter here)
 Decision:      the default is the reranker Qwen3, 8 pieces, no limit. 8 is the largest number we tried and was chosen on the same 110 questions, so it looks a little better than it is. The judge for the answers is the same Gemma 4 12B as before, and its mistakes are not measured yet (phase 8). "Sources disagree" is still the weakest group (4 of 10 with 8 pieces)
+
+## 27. Everyday words, Hinglish, double questions and old rules fail
+What I saw:    with today's default (Qwen3 reranker, 8 pieces), every label quote reaches the model for 10 of 20 normal-words questions, 6 of 15 Hinglish, 5 of 15 two-document and 2 of 10 old-against-new questions, against 19 of 20 exact-number questions (`evals/results/phase-6-failures.json`). The three questions that ask two things at once (q-056, q-063, q-064) fail in both scores. Twins with the same label: q-101 in legal English is judged right, q-102 in Hinglish wrong
+Why:           our papers use the words of the law: in the documents that search uses (FAQ left out), "builder" stands once and "promoter" 741 times, while 62 of the 110 questions say "builder". For old rules, the new text is often not found at all: in q-072 the old fee is in the first pieces and the new one is not in the 50
+What I changed: nothing; this is the failure that fixes 28 and 29 test
+Before, after: -
+Decision:      -
+
+## 28. Seven ways to change the question before search: removed
+What I saw:    each way of the brief was run once, with its prompt as first written (`evals/prompts/`, texts made once in `phase-6-texts.json`): rewrite, three versions, split, step-back, imagined answer, filters, router. Every way gives the reranker 50 pieces, the original question always searches too, and the reranker reads the original question. Whole label quote in the first 8, of 98 (baseline 50): rewrite 52, versions 52, split 50, step-back 53, imagined answer 51, filters 49, router 50. In the pool of 50 (baseline 72): 74, 75, 71, 77, 76, 71, 72
+Why:           the gains are small and spread out: the best way, step-back, wins 3 questions and loses none. The best of seven useless ways reaches 4 by luck (`best_by_luck`, `evals/question_scores.py`), and every gap range touches or crosses 0 (step-back 0.0 to 7.1 points, split -5.1 to 5.1). The two guesses written before the run did not hold: rewrite won 1 normal-words and 0 Hinglish questions; split won 3 and lost 3. The router changed nothing, because the model said "law" for most questions and only 4 name a paper
+What I changed: none of them goes into the default. The code stays in `evals/` so the run can be repeated
+Before, after: 50 of 98 before; at best 53 after, not more than luck
+Decision:      removed. Not tested, and in "Later": the reranker reading the rewrite instead of the original, and a new set of everyday-word questions written after the prompts (the prompts were written by someone who had read all 110 questions)
+
+## 29. An old rule reaches the model without a warning
+What I saw:    in q-072, q-073 and q-080 the old rule of 2017 stands at place 1 or 2 after the reranker, and the 2019 rule that replaced it is not in the 50 pieces. The saved phase 5 answer to q-080 gives the old fee
+Why:           a date or a filter can only reorder pieces that were found. The 2019 amendment is stored as short pieces without a subject, so the new words are not found
+What I changed: `data/replaced.csv` (20 rows: 14 replaced, 4 wrong, 2 outranked) and `app/replaced.py`. When the prompt is built, a piece holding old words gets one NOTE line: the old words, the day the change counts from, and the words that count instead with their page. Prompt `answer-2` says how to read it. The note is not stored in the piece, so search and reranker do not change. With the phase 5 order a note reaches the first 8 pieces of 48 of 110 questions
+Before, after: pending: the judged answers of the final version (`phase-6-answers-baseline.json`) against the 76 of 110 of phase 5
+Decision:      pending the judge

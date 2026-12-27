@@ -2,11 +2,13 @@
 
 evals/run.py calls it for both starting points: A gives whole documents, B gives five
 found pieces. The prompt is the same for both, so only the texts differ between them.
+Since phase 6 every prompt marks old and wrong rules with a NOTE line (app/replaced.py).
 """
 
 from pathlib import Path
 
 from app.llm import chat
+from app.replaced import with_notes
 
 PROMPT_FILE = Path(__file__).parent / "prompts" / "answer.txt"
 VERSION, RULES = PROMPT_FILE.read_text(encoding="utf-8").split("\n", 1)
@@ -27,8 +29,9 @@ def numbered(texts):
 def messages(question, texts):
     # The texts come first and the question last. For A the long start of the prompt is then
     # the same for every question, and the server can reuse its work on it.
+    # Since phase 6 an old or wrong rule carries a NOTE with today's words (app/replaced.py).
     return [
-        {"role": "system", "content": f"{RULES}\nTexts:\n\n{numbered(texts)}"},
+        {"role": "system", "content": f"{RULES}\nTexts:\n\n{numbered(with_notes(texts))}"},
         {"role": "user", "content": question},
     ]
 

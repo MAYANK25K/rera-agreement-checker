@@ -1,0 +1,189 @@
+{
+ "questions": 98,
+ "main_k": 8,
+ "baseline": {
+  "reached": 50,
+  "reached_in_pool": 72,
+  "by_group": {
+   "exact number": 19,
+   "normal words": 10,
+   "hinglish": 6,
+   "two documents": 5,
+   "old against new": 2,
+   "trick": 6,
+   "sources disagree": 2
+  }
+ },
+ "baseline_first_8_differ_from_phase_5": [],
+ "luck_best": 4,
+ "ways": {
+  "rewrite": {
+   "reached": 52,
+   "reached_in_pool": 74,
+   "median_tokens": 2187.5,
+   "gap": [
+    0.0,
+    0.05102040816326531
+   ],
+   "won": [
+    "q-036",
+    "q-104"
+   ],
+   "lost": [],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 1,
+    "hinglish": 0,
+    "two documents": 0,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 1
+   }
+  },
+  "versions": {
+   "reached": 52,
+   "reached_in_pool": 75,
+   "median_tokens": 2076.0,
+   "gap": [
+    0.0,
+    0.05102040816326531
+   ],
+   "won": [
+    "q-034",
+    "q-036"
+   ],
+   "lost": [],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 2,
+    "hinglish": 0,
+    "two documents": 0,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  },
+  "split": {
+   "reached": 50,
+   "reached_in_pool": 71,
+   "median_tokens": 2100.5,
+   "gap": [
+    -0.05102040816326531,
+    0.05102040816326531
+   ],
+   "won": [
+    "q-021",
+    "q-072",
+    "q-101"
+   ],
+   "lost": [
+    "q-026",
+    "q-050",
+    "q-098"
+   ],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 0,
+    "hinglish": -1,
+    "two documents": 0,
+    "old against new": 1,
+    "trick": -1,
+    "sources disagree": 1
+   }
+  },
+  "step_back": {
+   "reached": 53,
+   "reached_in_pool": 77,
+   "median_tokens": 2153.0,
+   "gap": [
+    0.0,
+    0.07142857142857142
+   ],
+   "won": [
+    "q-034",
+    "q-036",
+    "q-104"
+   ],
+   "lost": [],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 2,
+    "hinglish": 0,
+    "two documents": 0,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 1
+   }
+  },
+  "imagined_answer": {
+   "reached": 51,
+   "reached_in_pool": 76,
+   "median_tokens": 2205.0,
+   "gap": [
+    -0.02040816326530612,
+    0.04081632653061224
+   ],
+   "won": [
+    "q-034",
+    "q-036"
+   ],
+   "lost": [
+    "q-061"
+   ],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 2,
+    "hinglish": 0,
+    "two documents": -1,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  },
+  "filters": {
+   "reached": 49,
+   "reached_in_pool": 71,
+   "median_tokens": 2171.0,
+   "gap": [
+    -0.05102040816326531,
+    0.02040816326530612
+   ],
+   "won": [
+    "q-073"
+   ],
+   "lost": [
+    "q-013",
+    "q-061"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 0,
+    "hinglish": 0,
+    "two documents": -1,
+    "old against new": 1,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  },
+  "router": {
+   "reached": 50,
+   "reached_in_pool": 72,
+   "median_tokens": 2141.0,
+   "gap": [
+    0.0,
+    0.0
+   ],
+   "won": [],
+   "lost": [],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 0,
+    "hinglish": 0,
+    "two documents": 0,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   }
+  }
+ }
+}
