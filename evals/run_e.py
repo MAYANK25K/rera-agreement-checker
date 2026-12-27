@@ -1,6 +1,6 @@
 """Answers every daily question from the order of one phase 6 way: 8 pieces, prompt with old-rule notes.
 
-Run by hand: uv run python -m evals.run_e WAY [WORKERS], for example `baseline 4`. The order comes from
+Run by hand: uv run python -m evals.run_e WAY [WORKERS] [TAG], e.g. `baseline 4 swap`. The order comes from
 phase-6-pools.json and phase-6-pairs.json, so nothing is searched again. app/answer.py adds the notes.
 It needs the chat server and the database, never opens evals/hidden. WORKERS > 1 makes seconds invalid.
 """
@@ -33,8 +33,8 @@ def answer_row(row, ranked):
     sources = label_sources(row)
     return ask(row, texts) | {
         "texts": [{k: p[k] for k in ("id", "doc", "page", "tokens")} for p in texts],
-        # Which pieces got a NOTE in the prompt; app/answer.py adds them the same way.
-        "noted": [p["id"] for p in with_notes(texts) if p.get("note")],
+        # Which pieces got new words or a NOTE in the prompt; app/answer.py does it the same way.
+        "noted": [p["id"] for p, q in zip(texts, with_notes(texts)) if q != p],
         "quote_reached": quotes_reached(texts, sources) if sources else None,
     }
 
@@ -49,7 +49,12 @@ def ranked_lists(way):
     return {q: [pieces[i] | {"tokens": tokens[str(i)]} for i in o] for q, o in orders.items()}
 
 
-def main(way, workers=1):
+def answer_file(way, tag=""):
+    # A tag gives a second try its own file, so the file of the first try stays.
+    return RESULTS / f"phase-6-answers-{way}{'-' + tag if tag else ''}.json"
+
+
+def main(way, workers=1, tag=""):
     ranked = ranked_lists(way)
     questions = read_rows(EVALS / "questions.csv")
     with ThreadPoolExecutor(workers) as pool:
@@ -67,10 +72,10 @@ def main(way, workers=1):
         "totals": totals(rows) | {"quote_reached": f"{sum(reached)}/{len(reached)}"},
         "rows": rows,
     }
-    path = RESULTS / f"phase-6-answers-{way}.json"
+    path = answer_file(way, tag)
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result["totals"], indent=1))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1, *sys.argv[3:4])
