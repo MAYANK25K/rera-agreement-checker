@@ -6,6 +6,9 @@ export const MOST_BYTES = 20 * 1024 * 1024;
 
 export const WARNING = "This is not legal advice. A lawyer must confirm.";
 
+// A language model reads the clauses that code is not sure about, and that is slow.
+export const CHECKING = "Checking your agreement. This can take up to a minute.";
+
 export const NOT_FOUND = "We did not find this in your agreement.";
 
 export const LABELS = {

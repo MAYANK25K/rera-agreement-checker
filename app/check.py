@@ -72,7 +72,8 @@ def check_pages(pages, use_model=False, steps=None):
     all_sentences = sentences(pieces)
     unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
     results = code_results(pieces, all_sentences, unread)
-    if use_model:
+    # The name is checked here, so no caller can send a clause to a model that we did not measure.
+    if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
     rows = []
     for clause, found in results.items():
@@ -85,4 +86,4 @@ def check_pages(pages, use_model=False, steps=None):
 
 def check_agreement(file, use_model=False, steps=None):
     """Read the PDF with the simple text reader. Scans need the slow reader, which comes later."""
-    return check_pages(pdf_pages(file), use_model and llm.chat_is_on(), steps)
+    return check_pages(pdf_pages(file), use_model, steps)

@@ -70,8 +70,8 @@ def compare(code, model):
 
 
 def main():
-    if not llm.chat_is_on():
-        raise SystemExit("The chat server is not running.")
+    if not llm.answer_model_is_on():
+        raise SystemExit(f"The chat server does not run {llm.ANSWER_MODEL}.")
     code, model = check_sets(), check_sets(use_model=True)
     result = about_run(llm.model_name()) | {"prompts": [prompt("clause")[0]]}
     result |= {"keep": keep(code, model), "safety": safety()}

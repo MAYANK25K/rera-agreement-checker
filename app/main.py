@@ -16,15 +16,17 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 
-from app.check import check_agreement
-from data.get_docs import DATA
+from app import llm
+from app.check import check_pages
+from app.checked import prompt
+from data.get_docs import DATA, pdf_pages
 
 # web/src/words.js has the same limit, so the page can say it before it sends the file.
 MOST_BYTES = 20 * 1024 * 1024
 PAGE = Path(__file__).parent.parent / "web" / "dist"
 
 log = logging.getLogger("uvicorn.error")
-# The PDF library may not run in two threads at the same time, so checks wait for each other.
+# The PDF library may not run in two threads at the same time, so only the reading waits.
 one_at_a_time = Lock()
 app = FastAPI(title="RERA Agreement Checker")
 
@@ -52,12 +54,21 @@ async def read_upload(request):
     return bytes(data)
 
 
+def checked_by(steps):
+    """Who made the result, so that a complaint can be repeated. A model counts when it replied."""
+    if not any("prompt_tokens" in step for step in steps):
+        return "code only"
+    return f"code and {llm.ANSWER_MODEL}, prompt {prompt('clause')[0]}"
+
+
 def run_check(data):
     """Check the agreement. An error is logged by its kind only, because it can hold the text."""
     try:
         with one_at_a_time:
-            # Without a chat server the check is made by code alone.
-            rows = check_agreement(data, use_model=True)
+            pages = pdf_pages(data)
+        # Without our answer model the check is made by code alone.
+        steps = []
+        rows = check_pages(pages, use_model=True, steps=steps)
     except pypdfium2.PdfiumError:
         message = "We could not open this PDF. It may be damaged or need a password."
         raise HTTPException(422, message) from None
@@ -68,14 +79,14 @@ def run_check(data):
     for row in rows:
         source = sources()[row["doc"]]
         row |= {"doc_title": source["title"], "doc_link": source["link"]}
-    return rows
+    return {"clauses": rows, "checked_by": checked_by(steps)}
 
 
 @app.post("/check")
 async def check(request: Request):
     """The body is the PDF itself. A form upload would first be written to a file on the disk."""
     data = await read_upload(request)
-    return {"clauses": await run_in_threadpool(run_check, data)}
+    return await run_in_threadpool(run_check, data)
 
 
 @app.get("/health")

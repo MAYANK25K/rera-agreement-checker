@@ -20,6 +20,11 @@ def rows(old="", new="", use_model=True):
     return {row["clause"]: row for row in check.check_pages(text, use_model)}
 
 
+@pytest.fixture(autouse=True)
+def server_is_on(monkeypatch):
+    monkeypatch.setattr(llm, "answer_model_is_on", lambda: True)
+
+
 @pytest.fixture
 def model(monkeypatch):
     """A fake model that gives the same reply each time and keeps what it was asked."""
@@ -104,10 +109,11 @@ def test_a_model_that_stops_changes_nothing(monkeypatch):
     assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
 
 
-def test_without_a_server_the_result_is_that_of_code(monkeypatch):
-    monkeypatch.setattr(llm, "LLM_URL", "http://127.0.0.1:9/v1")
-    file = "evals/agreements/made/made-09.pdf"
-    assert check.check_agreement(file, use_model=True) == check.check_agreement(file, False)
+def test_clauses_never_go_to_another_model(monkeypatch, model):
+    asked = model("differs")
+    monkeypatch.setattr(llm, "answer_model_is_on", lambda: False)
+    assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
+    assert asked == []
 
 
 def test_long_passages_never_fill_the_room_of_the_model():

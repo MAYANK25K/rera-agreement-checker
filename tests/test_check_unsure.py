@@ -84,6 +84,7 @@ def test_official_form_is_never_called_fine_where_it_breaks_the_law():
 
 def test_only_not_sure_goes_to_the_model(monkeypatch):
     asked = []
+    monkeypatch.setattr(check.llm, "answer_model_is_on", lambda: True)
     monkeypatch.setattr(
         check.read_clause, "decide", lambda found, clause, *_: asked.append(clause) or found
     )

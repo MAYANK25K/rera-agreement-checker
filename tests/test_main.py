@@ -4,7 +4,9 @@ pytest runs it, with the made agreements in evals/agreements/made/. No server is
 """
 
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 from fastapi.testclient import TestClient
@@ -47,6 +49,41 @@ def test_api_answers_without_a_chat_server():
     assert len(labels) == 8 and "not sure" in labels
 
 
+@pytest.mark.parametrize(
+    ("step", "start"),
+    [
+        ({"prompt_tokens": 1}, f"code and {llm.ANSWER_MODEL}, prompt clause-"),
+        # The server stopped before the first reply.
+        ({"problem": "The server stopped."}, "code only"),
+    ],
+)
+def test_answer_says_what_did_the_check(monkeypatch, step, start):
+    data = (MADE / "made-01.pdf").read_bytes()
+    assert send(data).json()["checked_by"] == "code only"
+    monkeypatch.setattr(main, "check_pages", lambda _, use_model, steps: steps.append(step) or [])
+    assert send(data).json()["checked_by"].startswith(start)
+
+
+def test_two_checks_overlap_after_the_pdf_is_read(monkeypatch):
+    # Each check waits here for the other one. With one lock around all, this would time out.
+    both, locked = Barrier(2, timeout=5), []
+
+    def read(data):
+        locked.append(main.one_at_a_time.locked())
+        return {1: "text"}
+
+    def check(pages, **_):
+        both.wait()
+        return []
+
+    monkeypatch.setattr(main, "pdf_pages", read)
+    monkeypatch.setattr(main, "check_pages", check)
+    with ThreadPoolExecutor(2) as pool:
+        answers = list(pool.map(main.run_check, [b"one", b"two"]))
+    assert [answer["clauses"] for answer in answers] == [[], []]
+    assert locked == [True, True]
+
+
 def test_changed_clauses_differ_and_name_the_source():
     rows = results("made-05.pdf")
     assert [name for name, row in rows.items() if row["label"] == "differs"] == [
@@ -81,10 +118,10 @@ def test_a_too_large_file_is_refused(monkeypatch):
 
 
 def test_a_failed_check_never_shows_or_logs_the_text(monkeypatch, caplog):
-    def fail(data, **_):
+    def fail(pages, **_):
         raise ValueError("Flat 12 of a buyer")
 
-    monkeypatch.setattr(main, "check_agreement", fail)
+    monkeypatch.setattr(main, "check_pages", fail)
     with caplog.at_level(logging.DEBUG):
         reply = send((MADE / "made-01.pdf").read_bytes())
     assert reply.status_code == 500
@@ -97,12 +134,12 @@ def test_the_upload_is_never_written_to_disk(monkeypatch, tmp_path, works):
     # The check gets the bytes, so there is no file to delete, also when it fails.
     seen = []
 
-    def check(data, **_):
+    def read(data):
         seen.append(type(data))
-        return [] if works else 1 / 0
+        return {} if works else 1 / 0
 
     monkeypatch.setattr("tempfile.tempdir", str(tmp_path))
-    monkeypatch.setattr(main, "check_agreement", check)
+    monkeypatch.setattr(main, "pdf_pages", read)
     send((MADE / "made-01.pdf").read_bytes())
     assert seen == [bytes]
     assert list(tmp_path.iterdir()) == []
