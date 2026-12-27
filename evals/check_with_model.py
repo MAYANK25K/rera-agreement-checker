@@ -10,9 +10,13 @@ import json
 from app import llm
 from app.checked import prompt
 from app.read_clause import STOPPED
-from evals.check_agreements import EVALS, about_run, check_sets
+from evals.check_agreements import EVALS, FOLDER, about_run, check_set, check_sets
+from evals.check_labels import read_rows
 from evals.check_safety import safety
 
+# Lists of changes that builders published. Not agreements, so they do not count for the rule, but
+# nobody changed the model step after reading them: a wrong "matches" there would be a warning.
+REPORTS = "deviation_labels.csv"
 PATH = EVALS / "results" / "phase-9-with-model.json"
 # The public agreements are not ours, so the file in Git keeps only the start of a long quote.
 MOST_QUOTE = 300
@@ -54,26 +58,29 @@ def keep(code, model):
     )
 
 
+def compare(code, model):
+    """Both scores of one set, the changed rows, and every row and reply."""
+    steps = [step for some in model["steps"].values() for step in some]
+    changed = changed_rows(code, model)
+    for row in model["rows"]:
+        row["quote"] = row["quote"][:MOST_QUOTE]
+    scores = {"code_only": code["totals"], "with_model": model["totals"], "changed": changed}
+    more = {k: model[k] for k in ("seconds", "skipped", "rows", "steps")}
+    return scores | {"replies": replies(steps)} | more
+
+
 def main():
     if not llm.chat_is_on():
         raise SystemExit("The chat server is not running.")
     code, model = check_sets(), check_sets(use_model=True)
     result = about_run(llm.model_name()) | {"prompts": [prompt("clause")[0]]}
     result |= {"keep": keep(code, model), "safety": safety()}
-    for name in model:
-        steps = [step for some in model[name]["steps"].values() for step in some]
-        result[name] = {
-            "code_only": code[name]["totals"],
-            "with_model": model[name]["totals"],
-            "changed": changed_rows(code[name], model[name]),
-            "replies": replies(steps),
-        }
-        for row in model[name]["rows"]:
-            row["quote"] = row["quote"][:MOST_QUOTE]
-        result[name] |= {k: model[name][k] for k in ("seconds", "skipped", "rows", "steps")}
+    result |= {name: compare(code[name], model[name]) for name in model}
+    reports = [check_set(FOLDER / "docs", read_rows(FOLDER / REPORTS), on) for on in (False, True)]
+    result["reports"] = compare(*reports)
     PATH.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("keep:", result["keep"], result["safety"]["passed"])
-    for name in model:
+    for name in [*model, "reports"]:
         short = ("code_only", "with_model", "changed", "replies", "seconds", "skipped")
         print(name, json.dumps({k: result[name][k] for k in short}, indent=1))
 

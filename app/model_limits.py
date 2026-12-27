@@ -8,6 +8,7 @@ for a changed clause is the worst mistake.
 import re
 
 from app.amounts import amounts, compare, plain_numbers, same_kind
+from app.clause_rules import PARTS
 from app.compare_clause import MANY, NEVER, NOT_READ, UNREAD, has, judge
 from app.law_words import is_about, official_sentences
 
@@ -69,6 +70,12 @@ def code_saw_the_rule(about, part):
     return bool(about) and all(
         has(w, whole) for w in [*part.get("needs", []), *part.get("must", [])]
     )
+
+
+def may_match(clause):
+    """Parking has no number for code to compare, so nothing would stop a wrong "matches" there:
+    once the model overlooked that the buyer gives up every dispute about the space."""
+    return "limit" in PARTS[clause][0]
 
 
 def passages(all_sentences, part, clause):

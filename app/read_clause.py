@@ -12,7 +12,7 @@ from app.checked import follow_up, prompt
 from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.llm import chat
-from app.model_limits import code_saw_the_rule, official_words, passages, stays_with_code
+from app.model_limits import code_saw_the_rule, may_match, official_words, passages, stays_with_code
 from app.quotes import quote_problem
 
 BY_MODEL = "A language model read this clause: "
@@ -85,7 +85,7 @@ def read_part(result, clause, part, rules, all_sentences, steps):
     reply = ask(talk, texts, [s["text"] for s in about], steps)
     if reply is None or reply["label"] == "not sure":
         return result
-    if reply["label"] == "matches" and not code_saw_the_rule(about, part):
+    if reply["label"] == "matches" and not (may_match(clause) and code_saw_the_rule(about, part)):
         return result
     return reply | {"reason": BY_MODEL + reply["reason"]}
 

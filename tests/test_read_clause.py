@@ -155,6 +155,12 @@ def test_matches_may_not_rest_on_the_sentence_of_another_rule(model):
     assert "about another rule" in asked[1][-1]["content"]
 
 
+def test_model_may_not_say_matches_where_code_has_no_number(model):
+    model("matches", quote="situated on the basement floor of the tower")
+    row = rows("at Basement", "on the basement floor of the tower")["parking"]
+    assert row["label"] == "not sure"
+
+
 def test_official_wording_comes_from_sentences_that_code_calls_fine():
     parts = check.PARTS
     assert "workmanship" in model_limits.official_words(parts["defects"][0])
