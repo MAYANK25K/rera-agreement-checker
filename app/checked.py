@@ -11,7 +11,7 @@ from itertools import zip_longest
 from pathlib import Path
 
 from app.answer import NOT_FOUND, messages, refused
-from app.answer_form import answer_text, form_schema, problems, schema
+from app.answer_form import answer_text, form_schema, problems, right_numbers, schema
 from app.llm import chat
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -99,10 +99,12 @@ def checked_answer(question, clauses, search=None):
     """The answer with its status, the clauses of the last round, the searches and every step."""
     steps = []
     talk, reply, clauses, searches = search_until_it_fits(question, clauses, search, steps)
+    reply = right_numbers(reply, clauses)
     wrong = problems(reply, clauses)
     if wrong:
         talk = follow_up(talk, "quote_again", problems="\n".join(wrong))
         reply = ask(talk, form_schema(len(clauses), whole=True), steps)[1]
+        reply = right_numbers(reply, clauses)
         wrong = problems(reply, clauses)
     if wrong:
         status, text = "not sure", NOT_SURE

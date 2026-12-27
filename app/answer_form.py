@@ -28,6 +28,20 @@ def form_schema(clause_count, whole=False):
     return schema("answer", fields)
 
 
+def right_numbers(reply, clauses):
+    """The form with each quote under the number of a clause that really holds it. The model often
+    copies the words right and gives the wrong number, and code can see where the words stand."""
+
+    def place(quote):
+        named = [n for n in [quote["clause"]] if 1 <= n <= len(clauses)]
+        for number in [*named, *range(1, len(clauses) + 1)]:
+            if source_of(quote["quote"], clauses[number - 1], ()):
+                return quote | {"clause": number}
+        return quote
+
+    return reply and reply | {"quotes": [place(quote) for quote in reply["quotes"]]}
+
+
 def problems(reply, clauses):
     """What code can prove wrong in a form, one line each. An empty list means it may go out."""
     if reply is None:

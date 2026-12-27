@@ -82,8 +82,6 @@ def test_a_changed_quote_inside_the_answer_is_caught_too(model):
     "bad",
     [
         form((1, REFUND.replace("thirty", "sixty"))),
-        form((2, REFUND)),  # real words, wrong clause
-        form((9, REFUND)),  # there is no clause 9
         form(),  # an answer without any quote
         form((1, REFUND), (1, "the buyer may keep the flat for ever")),  # one of two is not real
         '{"quotes": [{"clause": 1, "quo',  # cut off in the middle
@@ -96,6 +94,14 @@ def test_two_bad_forms_end_in_not_sure(model, bad):
     assert result["status"] == "not sure"
     assert result["answer"] == checked.NOT_SURE
     assert len(asked) == 3
+
+
+@pytest.mark.parametrize("number", [2, 9])
+def test_real_words_under_a_wrong_number_get_the_right_one(model, number):
+    asked = model(FREE, form((number, REFUND)))
+    result = checked.checked_answer("How fast is the refund?", CLAUSES)
+    assert f'[1] act-2016, page 15: "{REFUND}"' in result["answer"]
+    assert len(asked) == 2
 
 
 def test_not_found_needs_no_quote(model):
@@ -133,7 +139,7 @@ def test_without_a_search_the_same_reply_is_final(model):
 
 
 def test_every_step_is_kept_with_its_tokens(model):
-    model(FREE, form((2, REFUND)), whole((1, REFUND)))
+    model(FREE, form((2, "no such words in any text")), whole((1, REFUND)))
     steps = checked.checked_answer("How fast?", CLAUSES)["steps"]
     assert [s["reply"]["quotes"][0]["clause"] for s in steps] == [2, 1]
     assert sum(s["completion_tokens"] for s in steps) == 15
