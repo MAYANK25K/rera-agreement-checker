@@ -9,7 +9,7 @@ import csv
 import re
 from functools import cache
 
-from app.amounts import UNITS, plain_numbers
+from app.amounts import UNITS, amounts, in_months, plain_numbers, same_kind
 from app.clause_rules import SAME_WORDS
 from app.cut import is_clause, structured_pieces
 from data.get_docs import DATA, read_pages
@@ -71,7 +71,13 @@ def is_about(sentence, part):
 
 def words(sentence):
     text = plain_numbers(f"{sentence['text']} {sentence['next']}").lower()
-    return {word.rstrip("s") for word in re.findall(r"[a-z]{2,}", text)}
+    # Devanagari counts too: a Marathi line after a rule can take it back (review A9).
+    return {word.rstrip("s") for word in re.findall(r"[a-z]{2,}|[ऀ-ॿ]+", text)}
+
+
+def amounts_of(text):
+    """Each amount once, years as months, so "sixty months" and "five years" are the same."""
+    return {f"{value:g} {unit}" for value, unit in map(in_months, amounts(plain_numbers(text)))}
 
 
 def new_words(sentence, part):
@@ -81,3 +87,16 @@ def new_words(sentence, part):
         if is_about(official, part):
             known |= words(official)
     return sorted(words(sentence) - known)
+
+
+def new_amounts(sentence, part):
+    """Amounts of another kind than the limit that no official sentence about the part has.
+    "refund fifty per cent" has only known words (review A2). The limit's own kind is compared
+    with the limit. Only the sentence itself counts: the next one is about something else."""
+    known = set()
+    for official in official_sentences():
+        if is_about(official, part):
+            known |= amounts_of(f"{official['text']} {official['next']}")
+    kind = part["limit"][1][1] if "limit" in part else None
+    found = amounts_of(sentence["text"]) - known
+    return sorted(a for a in found if not kind or not same_kind(a.split()[1], kind))

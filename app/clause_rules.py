@@ -10,6 +10,8 @@ PARKING_DEAL = (
     r"\b(?:sell|allot|allots|allotted)\b.{0,80}(?:parking|garage)"
     r"|(?:parking|garage).{0,80}\b(?:sold|allotted)\b"
 )
+# A refund counted from a later event, such as the sale of the flat to someone else (review A3).
+REFUND_LATE = r"possession|hand(?:ing|ed)? ?over|\bsale of the|\bsold\b|resale|booking|allotment"
 
 # about: a sentence belongs to the part when all of these are in it, and nothing of "other".
 # limit: the amount in the law, and if it is the "most" or the "least" that is allowed.
@@ -68,6 +70,9 @@ PARTS = {
             "row": 1,
             "about": [r"refund|return|pay back", r"excess|carpet area"],
             "limit": ("most", (45, "days")),
+            # The law names no start, so a start here is only a doubt, never "differs".
+            "start": "",
+            "wrong_start": REFUND_LATE,
             "needs": [r"interest"],
             "wrong": r"without (?:any )?interest",
         },
@@ -79,6 +84,8 @@ PARTS = {
             # A buyer who never signs has no agreement yet, so that case is another subject.
             "other": r"fails to execute",
             "limit": ("least", (3, "defaults")),
+            # Ending the agreement on one default is the opposite of the rule (review A2).
+            "wrong": r"(?<!without )\bany (?:one |single )?default\b",
             "silent": "not sure",
         },
         {
@@ -93,6 +100,8 @@ PARTS = {
             "about": [r"refund|return|pay back", r"terminat|cancel"],
             "other": r"fails to execute",
             "limit": ("most", (30, "days")),
+            "start": r"terminat|cancel",
+            "wrong_start": REFUND_LATE,
         },
     ],
     "parking": [
@@ -112,7 +121,8 @@ PARTS = {
         {
             "row": 3,
             "about": [PARKING_DEAL, r"open (?:car )?parking"],
-            "wrong": r"(?<!without )(?<!without any )consideration|\bprice\b|\bRs\b",
+            # A price in any form: "Rs", "₹" or "INR" (review A4).
+            "wrong": r"(?<!without )(?<!without any )consideration|\bprice\b|\bRs\b|₹|\bINR\b",
             "optional": True,
         },
     ],

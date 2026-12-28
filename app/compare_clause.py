@@ -9,7 +9,7 @@ import re
 
 from app.amounts import amounts, compare, plain_numbers, same_kind
 from app.clause_rules import AT_MOST, DOUBT, OFFICIAL
-from app.law_words import is_about, new_words
+from app.law_words import is_about, new_amounts, new_words
 
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
@@ -17,7 +17,10 @@ NEVER = r"(?!)"
 # Doubts about a number stay with code. app/read_clause.py does not ask the model about them.
 NOT_READ = "A number could not be read."
 MANY = "It has more than one amount, or the units cannot be compared exactly."
+OTHER_AMOUNT = "It has an amount that the official texts do not use for this rule."
 UNREAD = r"\? ?(%|days|weeks|months|years)|(?:within|period of)[^.\d]{0,20}(day|month|year)"
+# "2 to 5 years" is a range, and only its last number stands next to the unit (review A1).
+UNREAD += r"|\d ?(?:to|or|and|-|–|/) ?\d+(?:\.\d+)? (?:%|days|weeks|months|years|defaults)"
 
 
 def has(find, text):
@@ -71,6 +74,8 @@ def judge(sentence, part):
     at_most = "limit" in part and part["limit"][0] == "most"
     harmless = OFFICIAL + (AT_MOST if at_most else "")
     both = re.sub(harmless, "", f"{sentence['text']} {sentence['next']}", flags=re.IGNORECASE)
+    if new_amounts(sentence, part):
+        return "not sure", OTHER_AMOUNT
     if word := re.search(DOUBT, both, re.IGNORECASE):
         return "not sure", f'The words "{word.group().strip()}" may change the rule.'
     if new := new_words(sentence, part):

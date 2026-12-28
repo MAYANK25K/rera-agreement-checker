@@ -77,6 +77,9 @@ CHANGED = [
         "all are sold",
     ),
     ("conveyance", "issue of the occupancy certificate", "completion of the layout"),
+    # These two were "not sure" until code learned the start of a refund and "any default".
+    ("missed payments", "days of the termination", "days after resale"),
+    ("missed payments", "three defaults", "three defaults or any single default for 15 days"),
 ]
 
 # Code cannot judge these, so nobody may say that they are fine.
@@ -101,8 +104,6 @@ NEW_WORDS = [
     ("defects", "at his own cost.", "at his own cost, limited to Rs. 10,000."),
     ("defects", "structural defect,", "structural defect (leakage is outside this clause),"),
     ("carpet area", "three percent", "three percent on each floor plus two percent"),
-    ("missed payments", "days of the termination", "days after resale"),
-    ("missed payments", "three defaults", "three defaults or any single default for 15 days"),
     ("society", "which fifty one", "which the Promoter decides that fifty one"),
     ("conveyance", "occupancy certificate,", "occupancy certificate of the whole township,"),
     ("conveyance", "occupancy certificate,", "occupancy certificate and payment of all dues,"),

@@ -46,9 +46,14 @@ def check_clause(clause, pieces, all_sentences):
     return worst([check_part(all_sentences, p, p is parts[0]) | {"row": p["row"]} for p in parts])
 
 
-def code_results(pieces, all_sentences, unread):
+def code_results(pieces, all_sentences):
     """What code alone says about each clause."""
-    found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
+    return {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
+
+
+def mind_unread(found, unread):
+    """A clause may stand on a page without text, so it is not "missing". This comes after the
+    model step, which judges the parts again and would lose it (review B1)."""
     for result in found.values():
         if result["label"] == "missing" and unread:
             reason = f"Not found, but page {unread[0]} has no text."
@@ -77,10 +82,11 @@ def check_pages(pages, use_model=False, steps=None):
         raise NoText
     pieces = clauses(pages)
     all_sentences = sentences(pieces)
-    results = code_results(pieces, all_sentences, unread)
+    results = code_results(pieces, all_sentences)
     # The name is checked here, so no caller can send a clause to a model that we did not measure.
     if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
+    results = mind_unread(results, unread)
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]

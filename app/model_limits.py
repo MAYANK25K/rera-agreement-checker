@@ -5,7 +5,7 @@ the same subject, and the words of the official form to compare with. Doubts abo
 points where the law and the official form disagree, never go to the model.
 """
 
-from app.compare_clause import MANY, NEVER, NOT_READ, has, judge
+from app.compare_clause import MANY, NEVER, NOT_READ, OTHER_AMOUNT, has, judge
 from app.law_words import is_about, official_sentences
 
 # About 4,500 tokens. With the rules, a second try and two replies it fits into 8,192.
@@ -28,7 +28,9 @@ OPEN_POINT = {
 
 def stays_with_code(clause, doubt, texts):
     """True for a doubt about a number, and where the law and the official form disagree."""
-    return doubt in (NOT_READ, MANY) or has(OPEN_POINT.get(clause, NEVER), " ".join(texts))
+    return doubt in (NOT_READ, MANY, OTHER_AMOUNT) or has(
+        OPEN_POINT.get(clause, NEVER), " ".join(texts)
+    )
 
 
 def official_words(part):
