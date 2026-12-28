@@ -27,6 +27,7 @@ def test_a_setting_wins_over_the_default():
         ("LLM_URL", "secret-host:8080"),
         ("EMBED_URL", "[secret"),
         ("DATABASE_URL", "secret-word"),
+        ("RERANK_URL", "secret-word"),
     ],
 )
 def test_a_wrong_setting_is_named_but_not_shown(name, value):
@@ -34,6 +35,12 @@ def test_a_wrong_setting_is_named_but_not_shown(name, value):
         read_settings({name: value})
     assert name in str(stop.value)
     assert value not in str(stop.value).replace(name, "")
+
+
+def test_a_model_name_may_not_be_empty():
+    # Without a name no model would ever count as ours, and nobody would see why.
+    with pytest.raises(SystemExit, match="ANSWER_MODEL is empty"):
+        read_settings({"ANSWER_MODEL": ""})
 
 
 def test_all_problems_are_named_at_once_and_empty_means_missing():

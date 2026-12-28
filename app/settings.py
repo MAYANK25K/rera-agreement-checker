@@ -1,8 +1,8 @@
 """Reads the settings once at the start and stops with a clear message when one is wrong.
 
-app/main.py calls it. All settings are environment variables (the list is in .env.example), and
-each one has a default. A message names the setting and what it must be, but never its value,
-because the value can be a password.
+app/upload.py calls it when the app starts. All settings are environment variables (the list is in
+.env.example), and each one has a default. A message names the setting and what it must be, but
+never its value, because the value can be a password.
 """
 
 import os
@@ -14,8 +14,9 @@ NUMBERS = {
     "MAX_SECONDS": (30, 1, 600),
     "CHECKS_PER_MINUTE": (10, 1, 1000),
 }
-# app/db.py and app/llm.py read these themselves and hold their defaults.
+# app/db.py, app/llm.py and app/ask.py read these themselves and hold their defaults.
 OTHERS = ["POSTGRES_PORT", "POSTGRES_PASSWORD", "DATABASE_URL", "LLM_URL", "EMBED_URL"]
+OTHERS += ["RERANK_URL", "ANSWER_MODEL", "EMBED_MODEL"]
 
 
 def problem(name, value):
