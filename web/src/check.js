@@ -1,7 +1,14 @@
-// Sends the PDF to the web API and returns the eight results and what did the check.
+// Sends the PDF, and later the thumbs up or down, to the web API.
 //
-// App.jsx calls it. Every error has a message that the user can understand.
+// App.jsx and Vote.jsx call it. Every error has a message that the user can understand.
 import { MOST_BYTES } from "./words.js";
+
+export async function sendVote(vote) {
+  const headers = { "Content-Type": "application/json" };
+  const body = JSON.stringify(vote);
+  const reply = await fetch("/feedback", { method: "POST", headers, body }).catch(() => null);
+  return Boolean(reply?.ok);
+}
 
 export async function checkFile(file) {
   // The server checks this too. Here the user hears it before a long upload.

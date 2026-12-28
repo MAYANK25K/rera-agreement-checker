@@ -13,3 +13,6 @@ evals/agreements/docs/
 
 # Attack files. evals/make_attacks.py makes them again from evals/attacks/cases.json.
 evals/attacks/files/
+
+# The votes of users stay on this computer (app/feedback.py).
+/feedback*.csv

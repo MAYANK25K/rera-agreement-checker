@@ -16,7 +16,7 @@ NUMBERS = {
 }
 # app/db.py, app/llm.py and app/ask.py read these themselves and hold their defaults.
 OTHERS = ["POSTGRES_PORT", "POSTGRES_PASSWORD", "DATABASE_URL", "LLM_URL", "EMBED_URL"]
-OTHERS += ["RERANK_URL", "ANSWER_MODEL", "EMBED_MODEL"]
+OTHERS += ["RERANK_URL", "ANSWER_MODEL", "EMBED_MODEL", "FEEDBACK_FILE"]
 
 
 def problem(name, value):

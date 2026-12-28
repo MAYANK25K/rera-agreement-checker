@@ -6,6 +6,7 @@ import { useState } from "react";
 import { checkFile } from "./check.js";
 import { downloadReport } from "./report.js";
 import { Legend, Results } from "./Results.jsx";
+import { Vote } from "./Vote.jsx";
 import { CHECKING, LABELS, MOST_BYTES, WARNING } from "./words.js";
 
 function count(rows) {
@@ -59,6 +60,7 @@ function Outcome({ busy, error, done }) {
           <button type="button" onClick={() => downloadReport(done.rows, done.name, done.checkedBy)}>
             Download the report
           </button>
+          <Vote key={done.id} id={done.id} rows={done.rows} />
         </>
       )}
     </>
@@ -76,7 +78,7 @@ export function App() {
     setDone(null);
     try {
       const answer = await checkFile(file);
-      setDone({ name: file.name, rows: answer.clauses, checkedBy: answer.checked_by });
+      setDone({ id: answer.id, name: file.name, rows: answer.clauses, checkedBy: answer.checked_by });
     } catch (problem) {
       setError(problem.message);
     }

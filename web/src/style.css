@@ -92,3 +92,6 @@ blockquote {
   /* The reason is also at the top of the opened row, so nothing is lost on a phone. */
   .reason { display: none; }
 }
+
+.vote { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; }
+.vote button, select { font: inherit; padding: 0.5rem 1rem; border: 1px solid var(--main); border-radius: 6px; background: #fff; color: var(--main); max-width: 100%; }

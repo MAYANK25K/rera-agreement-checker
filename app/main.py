@@ -25,6 +25,7 @@ from app import llm
 from app.check import check_pages
 from app.check_file import check_file
 from app.checked import prompt
+from app.feedback import Vote, store
 from app.hide import hide_record
 from app.trace import trace
 from app.upload import SETTINGS, count_request, read_upload, refuse
@@ -116,6 +117,12 @@ async def check(request: Request):
     log.info("check %s", " ".join(f"{name}={value}" for name, value in note.items()))
     headers = {"X-Request-Id": note["id"]} | (more or {})
     return JSONResponse({"id": note["id"]} | body, note["status"], headers)
+
+
+@app.post("/feedback")
+def feedback(vote: Vote):
+    store(vote)
+    return {"status": "stored"}
 
 
 @app.get("/health")

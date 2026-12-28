@@ -9,6 +9,14 @@ export const WARNING = "This is not legal advice. A lawyer must confirm.";
 // A language model reads the clauses that code is not sure about, and that is slow.
 export const CHECKING = "Checking your agreement. This can take up to a minute.";
 
+// The same words as in app/feedback.py. No free text, because it could hold a name.
+export const REASONS = [
+  "The result is wrong.",
+  "The quote or the page is wrong.",
+  "I do not understand the reason.",
+  "Something else.",
+];
+
 export const NOT_FOUND = "We did not find this in your agreement.";
 
 export const LABELS = {

@@ -16,7 +16,8 @@ RUN uv sync --locked --no-default-groups --no-cache
 COPY app/ app/
 COPY data/ data/
 COPY --from=page /web/dist web/dist
-# The app writes nothing, so it does not need the rights of the main user.
+# The app writes only the votes of users, so it does not need the rights of the main user.
+RUN mkdir /feedback && chown nobody /feedback
 USER nobody
 ENV PATH="/app/.venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
 EXPOSE 8000
