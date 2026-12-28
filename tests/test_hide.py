@@ -4,6 +4,7 @@ pytest runs it. The last tests show what the code cannot catch, so nobody trusts
 """
 
 import logging
+import sys
 
 import pytest
 
@@ -27,6 +28,8 @@ from app.hide import hide, hide_record
         ("PAN AAAPA0000A", "AAAPA0000A"),
         ("PAN aaapa 0000 a", "0000"),
         ("Aadhaar 0000 1111 2222", "1111"),
+        ("voter card ABC0000001", "0000001"),
+        ("passport A0000001", "0000001"),
         ("Aadhaar 000011112222", "000011112222"),
     ],
 )
@@ -51,6 +54,18 @@ def test_other_text_stays(text):
 def test_the_log_filter_hides_the_values_too():
     record = logging.LogRecord("x", logging.INFO, "", 0, "failed: %s", ("Mr. Ravi Sample",), None)
     assert "Ravi" not in hide_record(record).getMessage()
+
+
+def test_an_unexpected_error_is_logged_without_its_message():
+    # The web server logs such an error with its message, and the message can hold the text.
+    private = "Flat 12, the buyer met Ravi Sample"
+    try:
+        raise ValueError(private)
+    except ValueError:
+        record = logging.LogRecord("x", logging.ERROR, "", 0, "Exception", (), sys.exc_info())
+    line = logging.Formatter().format(hide_record(record))
+    assert "ValueError" in line and "test_hide.py" in line
+    assert "Flat 12" not in line and "Ravi" not in line
 
 
 @pytest.mark.parametrize("text", ["I met Ravi Sample there", "mr ravi sample", "श्री रवि"])
