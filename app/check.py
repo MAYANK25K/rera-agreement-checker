@@ -5,7 +5,7 @@ missing or not sure, and quotes the agreement and the law, each with its page. T
 app/clause_rules.py. The model may read only the "not sure" clauses (app/read_clause.py).
 """
 
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 
 from app import llm, read_clause
 from app.clause_rules import PARTS
@@ -20,6 +20,8 @@ from data.get_docs import pdf_pages
 LEAST_LETTERS = 50
 # The chat server has four slots.
 WORKERS = 4
+# The longest check in our tests took about a minute. After this time the result of code counts.
+MODEL_SECONDS = 120
 
 
 def page_of(quote, pages):
@@ -67,8 +69,13 @@ def decide_not_sure(found, all_sentences, steps):
         rules = protected_rules()[clause]
         return read_clause.decide(found[clause], clause, rules, all_sentences, steps)
 
-    with ThreadPoolExecutor(WORKERS) as pool:
-        return found | dict(zip(clauses, pool.map(one, clauses), strict=True))
+    pool = ThreadPoolExecutor(WORKERS)
+    jobs = {clause: pool.submit(one, clause) for clause in clauses}
+    in_time = wait(jobs.values(), timeout=MODEL_SECONDS).done
+    pool.shutdown(wait=False, cancel_futures=True)
+    late = [clause for clause, job in jobs.items() if job not in in_time]
+    steps += [{"clause": c, "reply": None, "problem": read_clause.STOPPED} for c in late]
+    return found | {clause: job.result() for clause, job in jobs.items() if job in in_time}
 
 
 def check_pages(pages, use_model=False, steps=None, seen=None):

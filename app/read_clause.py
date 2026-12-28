@@ -6,6 +6,7 @@ clauses "matches" in our tests, and that is the worst mistake, so its "matches" 
 """
 
 import json
+import time
 
 from app.answer_form import schema
 from app.checked import follow_up, prompt
@@ -39,6 +40,7 @@ def problem_of(reply, texts):
 def ask(talk, texts, steps):
     """Ask, and ask once more when the quote is not real. None when both tries fail."""
     for _ in range(2):
+        start = time.monotonic()
         text, usage = chat(talk, max_tokens=MOST_TOKENS, response_format=FORM)
         try:
             reply = json.loads(text)
@@ -46,6 +48,7 @@ def ask(talk, texts, steps):
             reply = None
         problem = problem_of(reply, texts)
         tokens = {k: usage[k] for k in ("prompt_tokens", "completion_tokens")}
+        tokens["seconds"] = round(time.monotonic() - start, 2)
         steps.append({"reply": reply, "problem": problem} | tokens)
         if not problem:
             return reply

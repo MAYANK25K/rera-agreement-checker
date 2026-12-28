@@ -11,7 +11,7 @@ from threading import Barrier
 import pytest
 from fastapi.testclient import TestClient
 
-from app import llm, main
+from app import llm, main, upload
 
 MADE = Path("evals/agreements/made")
 client = TestClient(main.app)
@@ -20,7 +20,7 @@ client = TestClient(main.app)
 @pytest.fixture(autouse=True)
 def fresh_start(monkeypatch):
     """No old requests, and nothing listens there, so no test uses a model that runs here."""
-    main.recent.clear()
+    upload.recent.clear()
     monkeypatch.setattr(llm, "LLM_URL", "http://127.0.0.1:9/v1")
 
 
@@ -55,9 +55,12 @@ def test_api_answers_without_a_chat_server():
 @pytest.mark.parametrize(
     ("step", "start"),
     [
-        ({"prompt_tokens": 1}, f"code and {llm.ANSWER_MODEL}, prompt clause-"),
+        (
+            {"prompt_tokens": 1, "reply": {}, "problem": ""},
+            f"code and {llm.ANSWER_MODEL}, prompt clause-",
+        ),
         # The server stopped before the first reply.
-        ({"problem": "The server stopped."}, "code only"),
+        ({"reply": None, "problem": "The server stopped."}, "code only"),
     ],
 )
 def test_answer_says_what_did_the_check(monkeypatch, step, start):

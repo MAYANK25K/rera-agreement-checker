@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import check_file, llm, main
+from app import check_file, llm, main, upload
 from evals.make_attacks import empty_pdf
 
 PDF = Path("evals/agreements/made/made-05.pdf").read_bytes()
@@ -19,7 +19,7 @@ client = TestClient(main.app)
 @pytest.fixture(autouse=True)
 def fresh_start(monkeypatch):
     """No old requests, and nothing listens there, so no test uses a model that runs here."""
-    main.recent.clear()
+    upload.recent.clear()
     monkeypatch.setattr(llm, "LLM_URL", "http://127.0.0.1:9/v1")
 
 
@@ -53,12 +53,13 @@ def test_a_check_that_takes_too_long_is_stopped(monkeypatch):
 def test_too_many_requests_in_a_minute_are_refused(monkeypatch):
     monkeypatch.setitem(main.SETTINGS, "CHECKS_PER_MINUTE", 2)
     assert [send(b"no pdf").status_code for _ in range(3)] == [415, 415, 429]
+    assert 0 < int(send(b"no pdf").headers["retry-after"]) <= 61
     assert client.get("/health").status_code == 200
 
 
 def test_old_requests_do_not_count(monkeypatch):
     monkeypatch.setitem(main.SETTINGS, "CHECKS_PER_MINUTE", 1)
-    main.recent.append(main.time.monotonic() - 61)
+    upload.recent.append(upload.time.monotonic() - 61)
     assert send().status_code == 200
 
 
@@ -88,6 +89,32 @@ def test_the_log_line_has_size_pages_and_labels_but_no_text(caplog):
     assert "labels=matches:6,differs:2" in line
     for row in reply.json()["clauses"]:
         assert not row["quote"] or row["quote"][:20] not in caplog.text
+
+
+def test_the_trace_has_the_id_and_each_step_but_no_text(caplog, monkeypatch):
+    step = {"clause": "missed payments", "part": 0, "prompt_tokens": 900, "completion_tokens": 50}
+    replies = [
+        step | {"reply": {"quote": "Ravi Sample"}, "problem": 'The quote "Ravi Sample" is wrong.'},
+        step | {"reply": None, "problem": "The server stopped."},
+        step | {"reply": {"quote": "x"}, "problem": ""},
+    ]
+    monkeypatch.setattr(main, "check_pages", lambda *_, steps, **__: steps.extend(replies) or [])
+    with caplog.at_level(logging.INFO):
+        given = send(Path("evals/agreements/made/made-09.pdf").read_bytes()).json()["id"]
+    lines = [r.getMessage() for r in caplog.records if r.getMessage().startswith("trace ")]
+    assert len(lines) == 4 and all(f"id={given} " in line for line in lines)
+    assert "step=read pages=" in lines[0]
+    assert "step=model clause=missed-payments part=0 prompt_tokens=900" in lines[1]
+    assert [line.split("result=")[1] for line in lines[1:]] == ["refused", "no-reply", "used"]
+    assert "Ravi" not in caplog.text
+
+
+def test_the_log_line_of_a_failed_check_names_the_kind_beside_the_id(caplog, monkeypatch):
+    monkeypatch.setattr(main, "check_file", lambda *_: {"pages": 3, "error": "ValueError"})
+    with caplog.at_level(logging.INFO):
+        given = send().json()["id"]
+    line = next(r.getMessage() for r in caplog.records if f"check id={given}" in r.getMessage())
+    assert "status=500" in line and "problem=ValueError" in line
 
 
 def test_an_error_in_the_check_is_passed_on_by_its_kind_only(monkeypatch):

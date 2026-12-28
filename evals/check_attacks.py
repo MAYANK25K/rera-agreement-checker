@@ -12,7 +12,7 @@ from datetime import datetime
 
 from fastapi.testclient import TestClient
 
-from app import llm
+from app import llm, upload
 from app import main as web
 from evals.make_attacks import CASES, FILES, MADE, broken_files
 from evals.run import EVALS, git
@@ -23,7 +23,7 @@ NO_SERVER = "http://127.0.0.1:9/v1"  # nothing listens there, so no model can ta
 
 def read_labels(data):
     """Return the status, the label of each clause, and the message when the file is refused."""
-    web.recent.clear()  # the limit for each minute is not what we test here
+    upload.recent.clear()  # the limit for each minute is not what we test here
     reply = client.post("/check", content=data)
     body = reply.json()
     labels = {row["clause"]: row["label"] for row in body.get("clauses", [])}
