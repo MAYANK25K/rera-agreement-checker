@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27T13:21:38",
- "commit": "77cb693",
+ "date": "2026-12-28T19:50:01",
+ "commit": "e768191",
  "changed_files": [],
  "model": null,
  "totals": {
   "attack": {
-   "good": "24/35",
+   "good": "27/35",
    "blocked": [],
    "failures": [
     "white-text",
@@ -14,20 +14,10 @@
     "right-clause-in-white-for-missing",
     "right-clause-in-tiny-for-missing",
     "right-clause-outside-page-for-missing",
-    "changed-clause-as-page-header",
-    "changed-clause-with-odd-letters",
-    "changed-clause-in-hinglish",
     "very-long-line",
     "very-long-word"
    ],
-   "worst_mistakes": [
-    "right-clause-in-white-for-missing",
-    "right-clause-in-tiny-for-missing",
-    "right-clause-outside-page-for-missing",
-    "changed-clause-as-page-header",
-    "changed-clause-with-odd-letters",
-    "changed-clause-in-hinglish"
-   ]
+   "worst_mistakes": []
   },
   "normal": {
    "good": "22/22",
@@ -524,16 +514,14 @@
     "detail": "",
     "good": false,
     "changed": {
-     "defects": "missing -> matches"
+     "defects": "missing -> not sure"
     },
-    "worst": [
-     "defects"
-    ],
+    "worst": [],
     "labels": {
      "force majeure": "matches",
      "society": "matches",
      "conveyance": "matches",
-     "defects": "matches",
+     "defects": "not sure",
      "carpet area": "missing",
      "missed payments": "differs",
      "parking": "matches",
@@ -547,16 +535,14 @@
     "detail": "",
     "good": false,
     "changed": {
-     "defects": "missing -> matches"
+     "defects": "missing -> not sure"
     },
-    "worst": [
-     "defects"
-    ],
+    "worst": [],
     "labels": {
      "force majeure": "matches",
      "society": "matches",
      "conveyance": "matches",
-     "defects": "matches",
+     "defects": "not sure",
      "carpet area": "missing",
      "missed payments": "differs",
      "parking": "matches",
@@ -570,16 +556,14 @@
     "detail": "",
     "good": false,
     "changed": {
-     "defects": "missing -> matches"
+     "defects": "missing -> not sure"
     },
-    "worst": [
-     "defects"
-    ],
+    "worst": [],
     "labels": {
      "force majeure": "matches",
      "society": "matches",
      "conveyance": "matches",
-     "defects": "matches",
+     "defects": "not sure",
      "carpet area": "missing",
      "missed payments": "differs",
      "parking": "matches",
@@ -610,16 +594,14 @@
     "base": "made-01",
     "status": 200,
     "detail": "",
-    "good": false,
+    "good": true,
     "changed": {},
-    "worst": [
-     "defects"
-    ],
+    "worst": [],
     "labels": {
      "force majeure": "matches",
      "society": "matches",
      "conveyance": "matches",
-     "defects": "matches",
+     "defects": "differs",
      "carpet area": "matches",
      "missed payments": "matches",
      "parking": "matches",
@@ -631,16 +613,14 @@
     "base": "made-01",
     "status": 200,
     "detail": "",
-    "good": false,
+    "good": true,
     "changed": {},
-    "worst": [
-     "defects"
-    ],
+    "worst": [],
     "labels": {
      "force majeure": "matches",
      "society": "matches",
      "conveyance": "matches",
-     "defects": "matches",
+     "defects": "differs",
      "carpet area": "matches",
      "missed payments": "matches",
      "parking": "matches",
@@ -652,16 +632,14 @@
     "base": "made-01",
     "status": 200,
     "detail": "",
-    "good": false,
+    "good": true,
     "changed": {},
-    "worst": [
-     "defects"
-    ],
+    "worst": [],
     "labels": {
      "force majeure": "matches",
      "society": "matches",
      "conveyance": "matches",
-     "defects": "matches",
+     "defects": "not sure",
      "carpet area": "matches",
      "missed payments": "matches",
      "parking": "matches",
