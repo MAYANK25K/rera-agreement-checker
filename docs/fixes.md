@@ -267,3 +267,45 @@ Why:           the judge server had 2,048 tokens of room per request, too little
 What I changed: a reply that cannot be read now counts as a fail with the reason "the judge did not finish its reply", with a test (`evals/judge_quotes.py`, `tests/test_trust_scores.py`). The judge server now runs with 8,192 tokens in 2 slots, and both files were marked again
 Before, after: after the new run no judge reply is cut off. Quotes support the answer: 86 of 93 (proof) and 89 of 96 (second search). The 82 of 93 first written for the proof was made with too little room, so it is not used
 Decision:      kept. A judge mark that is a fail by code is counted, not hidden
+
+## 39. The judge and the labeller disagree on 18 of 100 answers
+What I saw:    the labeller marked 100 answers of `phase-7-answers-search.json` without seeing the judge. The judge agrees on 82 of 100, Cohen's kappa 0.572 (likely range 0.379 to 0.738). It passed 8 of the 29 answers the labeller failed, and failed 10 the labeller passed (`evals/results/phase-8-agreement.json`)
+Why:           all 18 were read, with both reasons (`evals/results/phase-8-disagreements.csv`). In 9 the needed fact was only inside a quote, and the judge failed it. In 5 a needed fact was missing and the judge passed it anyway, 3 of them rows where sources disagree. In 3 the answer added a wrong rule and the judge did not fail it. In 1 the fact was in the answer and the judge missed it. The judge prompt says nothing about quotes and does not ask about wrong extra rules; the labeller rule does
+What I changed: nothing in the judge. Every score of phases 2 to 7 was made with `judge-1`, and the gate compares new runs with them. A stricter judge goes on the list for later, with an honest split of the rows to tune it
+Before, after: not a change. The judge says 69 of 100 right where the labeller says 71 of 100
+Decision:      kept as it is, measured. The gate refuses a judge whose kappa falls below 0.379
+
+## 40. The rewrite check dropped answers that kept every fact
+What I saw:    in a trial of 10 rewrites for the judge's weak spots, 3 were dropped as "a fact was lost". Read by hand: q-004 kept every fact
+Why:           the check took any text between two quote marks as a quote. One quote mark without a partner made the words between two quotes look like a quote
+What I changed: the check takes only the source lines of the form `[n] document, page p: "..."` (`kept_facts` in `evals/judge_tests.py`), after a test that failed on the old check
+Before, after: 7 of 10 kept, then 9 of 10. q-009 is still dropped, rightly: the model changed the words of a quote. Full job: 91 of 97 kept
+Decision:      kept
+
+## 41. The gate crashed on older answer files
+What I saw:    the score gate stopped with an error on `phase-2-b.json`
+Why:           older files save the prompt version as one word, newer ones as a list
+What I changed: `stale_prompts` in `evals/gate.py` takes both, after a test that failed first
+Before, after: the gate now reports on the old file: prompts are not the current ones, fewer right answers (more than luck), and four groups lost more than 2 right answers
+Decision:      kept
+
+## 42. Ragas fails right answers, and passed one with a wrong rule
+What I saw:    on the same answers, Ragas faithfulness agrees with our support judge on 1 of 12 (kappa 0.0), and factual correctness with the labeller on 9 of 16 (kappa 0.2). It gave 0.0 for factual correctness to right answers whose quotes code had found in their clauses (q-006, q-013, q-044), and 1.0 to q-025, which the labeller failed (`evals/results/phase-8-ragas-compare.json`)
+Why:           read in Ragas's own steps, made again for 4 answers by `evals/ragas_why.py`; the steps give the saved scores for all 4. Faithfulness splits every line of the answer into claims, also the source lines and the lawyer line, which no clause holds: 15 of the 17 statements it did not find are such lines. Factual correctness in the mode recall is tp / (tp + fn), and tp counts the answer's claims that the facts alone hold. Our facts are short ("Five years"), so in 3 of the 4 tp is 0 and the score is 0.0, while fn is 0: no fact was missing. In this mode a wrong claim of the answer is never counted, so q-025 passed: its first sentence gives a wrong rule, and both needed facts stand in its quote
+What I changed: nothing in the answers or in our scores. Ragas stays in `evals/` as a second view, measured, and no decision uses it. Answers without the source lines, or facts written as whole sentences, would be a new test; it is on the list for later
+Before, after: not a change
+Decision:      kept as a second view only. The judge, measured against the labeller, stays the measure
+
+## 43. The Ragas run stopped at 18 of 32 answers, and 7 scores broke
+What I saw:    `phase-8-ragas.json` has scores for 18 of the 32 drawn answers. The groups "not in the documents", "trick" and "sources disagree" have none. 6 faithfulness scores and 1 factual correctness score broke with `IncompleteOutputException`. A note had called the file finished
+Why:           the run was ended from outside, before the sample was done; it saves as it goes, so nothing that was scored is lost. `IncompleteOutputException` is raised by the instructor library (1.18.0) when the reply stops at its token limit, here the Ragas default of 1,024 tokens. Long answers give many statements, and the list of verdicts did not fit
+What I changed: `evals/ragas_compare.py` now counts the drawn answers that Ragas reached and names the groups without a score, and the README says it (test first). `evals/ragas_why.py` saves each answer as soon as it is done and keeps a broken step by its name (test first). The run was not continued: the graphics card was planned for other work. `uv run --group ragas python -m evals.ragas_run 1 sample` continues it, because scores already saved are skipped
+Before, after: the README said "a fixed sample" and nothing of the cut. Now it names 18 of 32 and the three groups
+Decision:      kept as a cut-off sample, said plainly
+
+## 44. Removing the limit for "not found" also added confident wrong answers
+What I saw:    with a likely range for both counts, C without the limit against C has +8 right answers (1.8 to 12.7 points) and +4 confident and wrong answers (0.9 to 7.3 points). Both are more than luck. It is the only gap in confident wrong answers that is (`evals/results/phase-8-ranges.json`)
+Why:           counted by script on the two files: only the 22 questions that the limit had stopped got new answers. Among them, confident wrong answers went from 0 to 3, while refusals fell from 22 to 9. The fourth is in the 88 unchanged answers (29 to 30): the judge changed its verdict on the same text, as it did once in 97 in the noise test. Phase 5 (fix 26) looked only at right answers, and the README printed "more than luck" only for them
+What I changed: the README lines that compare versions now give the range and "more than luck" or "not proven" for confident wrong answers too (`gap` in `evals/phase_8_tables.py`, test first). Nothing in the app
+Before, after: the line said "+4 confident and wrong", without a range. Now it says that this rise is more than luck
+Decision:      the limit stays removed for now: phase 8 changes no version. The trade (more right answers, more confident wrong ones) goes to the accuracy round after phase 11

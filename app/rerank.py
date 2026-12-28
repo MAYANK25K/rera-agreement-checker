@@ -1,9 +1,9 @@
 """Puts the best pieces on top: a reranker reads the question together with each piece and scores the pair.
 
 Search (app/search.py) compares two separate vectors, so it can only guess. A reranker reads both
-texts at once, which is slower but sharper. It runs only on the 40 pieces that search returned.
-rerank() is plain Python and takes any scorer. Two scorers: a llama-server started with
---reranking (bge-reranker-v2-m3 as a GGUF file), and sentence-transformers CrossEncoder (both models).
+texts at once, which is slower but sharper. It runs only on the 50 pieces that search returned.
+rerank() is plain Python and takes any scorer. Two scorers: a llama-server started with --reranking
+(a GGUF file; Qwen3-Reranker-0.6B is the default since phase 5), and sentence-transformers CrossEncoder.
 """
 
 from app.llm import post

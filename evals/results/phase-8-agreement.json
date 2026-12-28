@@ -1,0 +1,55 @@
+{
+ "answers": "phase-7-answers-search.json",
+ "marks": "answer_marks.csv",
+ "judge_model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+ "judge_prompt": "judge-1",
+ "unsure_left_out": 0,
+ "marked": 100,
+ "right_by_labeller": "71/100",
+ "right_by_judge": "69/100",
+ "agree": "82/100",
+ "kappa": 0.572,
+ "kappa_range": [
+  0.379,
+  0.738
+ ],
+ "decided_by_code": "3/3",
+ "decided_by_model": {
+  "agree": "79/97",
+  "kappa": 0.538
+ },
+ "agree_by_group": {
+  "exact number": "14/19",
+  "normal words": "15/19",
+  "hinglish": "11/13",
+  "two documents": "12/13",
+  "old against new": "7/9",
+  "not in the documents": "10/10",
+  "trick": "7/8",
+  "sources disagree": "6/9"
+ },
+ "both_pass": 61,
+ "both_fail": 21,
+ "judge_too_strict": [
+  "q-007",
+  "q-011",
+  "q-016",
+  "q-020",
+  "q-024",
+  "q-032",
+  "q-035",
+  "q-048",
+  "q-049",
+  "q-076"
+ ],
+ "judge_let_through": [
+  "q-009",
+  "q-025",
+  "q-065",
+  "q-077",
+  "q-097",
+  "q-101",
+  "q-106",
+  "q-109"
+ ]
+}

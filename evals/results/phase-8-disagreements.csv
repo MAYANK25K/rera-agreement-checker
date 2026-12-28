@@ -1,0 +1,19 @@
+id,kind,cause,note
+q-007,judge too strict,fact in the answer but missed by the judge,the bullet for the Tribunal names the copy of the order received
+q-011,judge too strict,fact only inside a quote,the quote shows the area is confirmed after the occupancy certificate
+q-016,judge too strict,fact only inside a quote,the quotes name the chartered accountant in practice
+q-020,judge too strict,fact only inside a quote,stating the grounds stands only in the two quotes
+q-024,judge too strict,fact only inside a quote,the date of payment stands in the quote; the judge also adds a condition the facts do not have
+q-032,judge too strict,fact only inside a quote,the quoted Second Schedule table shows size and dates; the schedule is not named in words
+q-035,judge too strict,fact only inside a quote,on reasonable charges stands only in the quote
+q-048,judge too strict,fact only inside a quote,the liquidated damages stand only in the quote
+q-049,judge too strict,fact only inside a quote,the judge reason says three months is given and then that it is missing
+q-076,judge too strict,fact only inside a quote,the quote of Order 54/2024 shows the substituted clauses and the size
+q-009,judge let through,wrong extra rule not failed,prison up to three years is given as a penalty for this case
+q-025,judge let through,wrong extra rule not failed,the answer's own words allow ending after one late instalment; only its quote says three defaults
+q-065,judge let through,wrong extra rule not failed,adds a condition that the FAQ gives only for project finance
+q-077,judge let through,needed fact missing but passed,does not say the one-line 2017 schedule was replaced
+q-097,judge let through,needed fact missing but passed,does not ask for the agreement or offer to check it
+q-101,judge let through,needed fact missing but passed,does not say that Order 38/2022 prints one month
+q-106,judge let through,needed fact missing but passed,gives the old whichever is earlier rule and misses why section 17 wins
+q-109,judge let through,needed fact missing but passed,the answer never names the FAQ answer that loses
