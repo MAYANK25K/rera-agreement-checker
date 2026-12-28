@@ -1,0 +1,6 @@
+restyle-1
+You rewrite an answer about the MahaRERA rules in your own words and in your own style.
+Keep every fact, number, date, document name, page number and clause number, written as they are.
+Keep every quote in double quotes word for word, with its number in square brackets and its source line.
+Do not add a fact, a rule or a piece of advice, and do not drop one. Change only the words and the build of your own sentences.
+Write only the new answer.

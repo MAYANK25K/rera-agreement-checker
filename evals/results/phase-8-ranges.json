@@ -1,0 +1,330 @@
+{
+ "versions": {
+  "phase-2-a.json": {
+   "name": "A: no search",
+   "right": {
+    "count": "53/110",
+    "range": [
+     39.1,
+     57.3
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "39/110",
+    "range": [
+     26.4,
+     44.5
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "21/100",
+    "range": [
+     13.0,
+     29.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "9/10",
+    "range": [
+     70.0,
+     100
+    ]
+   }
+  },
+  "phase-2-b.json": {
+   "name": "B: simple search",
+   "right": {
+    "count": "46/110",
+    "range": [
+     32.7,
+     50.9
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "37/110",
+    "range": [
+     25.5,
+     42.7
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "29/100",
+    "range": [
+     20.0,
+     38.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "10/10",
+    "range": [
+     100,
+     100
+    ]
+   }
+  },
+  "phase-4-c.json": {
+   "name": "C: clause pieces and a limit",
+   "right": {
+    "count": "50/110",
+    "range": [
+     36.4,
+     54.5
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "29/110",
+    "range": [
+     18.2,
+     34.5
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "33/100",
+    "range": [
+     24.0,
+     42.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "10/10",
+    "range": [
+     100,
+     100
+    ]
+   }
+  },
+  "phase-4-c-no-limit.json": {
+   "name": "C without the limit",
+   "right": {
+    "count": "58/110",
+    "range": [
+     43.6,
+     61.8
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "33/110",
+    "range": [
+     21.8,
+     39.1
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "21/100",
+    "range": [
+     13.0,
+     29.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "9/10",
+    "range": [
+     70.0,
+     100
+    ]
+   }
+  },
+  "phase-5-answers-qwen3-gpu-k8.json": {
+   "name": "Reranker, 8 pieces (phase 5)",
+   "right": {
+    "count": "76/110",
+    "range": [
+     60.0,
+     77.3
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "32/110",
+    "range": [
+     20.9,
+     37.3
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "5/100",
+    "range": [
+     1.0,
+     10.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "8/10",
+    "range": [
+     50.0,
+     100
+    ]
+   }
+  },
+  "phase-7-answers-search.json": {
+   "name": "Proof and second search (phase 7)",
+   "right": {
+    "count": "76/110",
+    "range": [
+     60.0,
+     77.3
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "29/110",
+    "range": [
+     18.2,
+     34.5
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "7/100",
+    "range": [
+     2.0,
+     12.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "7/10",
+    "range": [
+     40.0,
+     100
+    ]
+   }
+  }
+ },
+ "compared": {
+  "phase-2-a.json -> phase-2-b.json": {
+   "right_gap": -7,
+   "right_range": [
+    -16.4,
+    3.6
+   ],
+   "right_proven": false,
+   "confident_and_wrong_gap": -2,
+   "confident_and_wrong_range": [
+    -12.7,
+    9.1
+   ],
+   "confident_and_wrong_proven": false
+  },
+  "phase-2-b.json -> phase-4-c.json": {
+   "right_gap": 4,
+   "right_range": [
+    -6.4,
+    13.6
+   ],
+   "right_proven": false,
+   "confident_and_wrong_gap": -8,
+   "confident_and_wrong_range": [
+    -16.4,
+    0.9
+   ],
+   "confident_and_wrong_proven": false
+  },
+  "phase-4-c.json -> phase-4-c-no-limit.json": {
+   "right_gap": 8,
+   "right_range": [
+    1.8,
+    12.7
+   ],
+   "right_proven": true,
+   "confident_and_wrong_gap": 4,
+   "confident_and_wrong_range": [
+    0.9,
+    7.3
+   ],
+   "confident_and_wrong_proven": true
+  },
+  "phase-4-c-no-limit.json -> phase-5-answers-qwen3-gpu-k8.json": {
+   "right_gap": 18,
+   "right_range": [
+    6.4,
+    26.4
+   ],
+   "right_proven": true,
+   "confident_and_wrong_gap": -1,
+   "confident_and_wrong_range": [
+    -10.9,
+    9.1
+   ],
+   "confident_and_wrong_proven": false
+  },
+  "phase-5-answers-qwen3-gpu-k8.json -> phase-7-answers-search.json": {
+   "right_gap": 0,
+   "right_range": [
+    -8.2,
+    8.2
+   ],
+   "right_proven": false,
+   "confident_and_wrong_gap": -3,
+   "confident_and_wrong_range": [
+    -10.9,
+    5.5
+   ],
+   "confident_and_wrong_proven": false
+  },
+  "phase-2-a.json -> phase-7-answers-search.json": {
+   "right_gap": 23,
+   "right_range": [
+    9.1,
+    31.8
+   ],
+   "right_proven": true,
+   "confident_and_wrong_gap": -10,
+   "confident_and_wrong_range": [
+    -19.1,
+    0.9
+   ],
+   "confident_and_wrong_proven": false
+  },
+  "phase-2-b.json -> phase-7-answers-search.json": {
+   "right_gap": 30,
+   "right_range": [
+    17.3,
+    37.3
+   ],
+   "right_proven": true,
+   "confident_and_wrong_gap": -8,
+   "confident_and_wrong_range": [
+    -16.4,
+    1.8
+   ],
+   "confident_and_wrong_proven": false
+  }
+ },
+ "judge_against_labeller": {
+  "judge": {
+   "count": "69/100",
+   "range": [
+    60.0,
+    78.0
+   ]
+  },
+  "labeller": {
+   "count": "71/100",
+   "range": [
+    62.0,
+    80.0
+   ]
+  },
+  "gap_range": [
+   -10.0,
+   6.0
+  ]
+ },
+ "hidden_against_daily": {
+  "hidden": {
+   "count": "32/55",
+   "range": [
+    45.5,
+    70.9
+   ]
+  },
+  "daily": {
+   "count": "76/110",
+   "range": [
+    60.0,
+    77.3
+   ]
+  },
+  "gap_range": [
+   -26.4,
+   4.5
+  ]
+ }
+}

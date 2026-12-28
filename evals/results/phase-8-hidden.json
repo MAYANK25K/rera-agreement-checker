@@ -1,0 +1,26 @@
+{
+ "questions": 55,
+ "unsure_left_out": 0,
+ "answered": 55,
+ "judged": 55,
+ "broken_verdicts": 0,
+ "right": "32/55",
+ "right_by_group": {
+  "exact number": "7/10",
+  "normal words": "7/10",
+  "hinglish": "4/8",
+  "two documents": "2/7",
+  "old against new": "3/5",
+  "not in the documents": "5/5",
+  "trick": "3/5",
+  "sources disagree": "1/5"
+ },
+ "confident_and_wrong": 19,
+ "refused_and_should": "5/5",
+ "refused_and_should_not": "4/50",
+ "not_sure": 1,
+ "searched_again": 15,
+ "quote_reached": "28/49",
+ "right_when_quote_reached": "22/28",
+ "right_when_quote_not_reached": "5/21"
+}
