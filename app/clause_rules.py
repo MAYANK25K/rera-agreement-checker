@@ -41,7 +41,11 @@ PARTS = {
     "conveyance": [
         {
             "row": 0,
-            "about": [r"conveyance|transferred|convey\b", r"title|convey"],
+            # "The land shall be handed to the society" is a conveyance in plain words (review A10).
+            "about": [
+                r"conveyance|transferred|convey\b|hand(?:ed)? (?:over )?to the (?:society|association)",
+                r"title|convey|\bland\b",
+            ],
             "limit": ("most", (3, "months")),
             "start": r"occupancy certificate",
             "wrong_start": r"possession|completion|\bsold\b|unsold|last (?:flat|apartment|unit)|full payment",
