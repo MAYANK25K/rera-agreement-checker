@@ -110,10 +110,10 @@ def run_question(words):
         raise HTTPException(503, NO_MODEL)
     try:
         with connect() as conn:
-            # Without this look, an empty database would end in an untrue "I did not find this".
-            filled = "SELECT EXISTS (SELECT 1 FROM pieces WHERE embedding IS NOT NULL)"
+            # An empty or half filled database would end in an untrue "I did not find this".
+            filled = "SELECT bool_and(embedding IS NOT NULL) FROM pieces"
             if not conn.execute(filled).fetchone()[0]:
-                raise psycopg.DataError("no rules are stored")
+                raise psycopg.DataError("the rules are not stored yet")
             return for_page(ask(words, conn))
     except psycopg.Error as error:
         raise problem(503, NO_RULES, error) from None

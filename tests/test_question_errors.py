@@ -60,6 +60,16 @@ def test_no_database_or_an_empty_one_is_not_called_not_found(monkeypatch, connec
     assert "rules" in reply.json()["detail"]
 
 
+def test_half_stored_rules_count_as_none(monkeypatch):
+    """docker compose up stores the rules while the app runs. An answer from a half of them would
+    be an untrue "I did not find this", so the question to the database is about every piece."""
+    asked = []
+    monkeypatch.setattr(Rules, "execute", lambda self, query: asked.append(query) or self)
+    monkeypatch.setattr(question, "connect", lambda: nullcontext(Rules(loaded=None)))
+    assert send().status_code == 503
+    assert asked == ["SELECT bool_and(embedding IS NOT NULL) FROM pieces"]
+
+
 @pytest.mark.parametrize("part", ["question_vector", "rerank", "checked_answer"])
 def test_a_server_that_does_not_reply_gives_a_friendly_error(monkeypatch, part):
     monkeypatch.setattr(ask, part, fail(RuntimeError("the model server did not answer")))
