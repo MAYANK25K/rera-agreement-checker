@@ -464,6 +464,22 @@ Pages: https://huggingface.co/ followed by the model name.
 
 **Recorded results on the demo page.** It is static and made by script from saved files, so it needs no model and takes no upload. The agreements are picked by a fixed rule, the questions too, so nobody can choose the good ones. Nothing is online; that is asked for each time.
 
-**The page tests on GitHub use only Node.** `node --test` needs no package, so nothing is installed for it. The check does not build the page and does not build the Docker image.
+**The page tests on GitHub use only Node.** `node --test` needs no package, so nothing is installed for it. The checks on GitHub do not build the page or the Docker image.
 
 **A time rule for computers without a graphics card.** Fast enough means a median of at most 5 seconds and no question over 10. It was written into `evals/time_rerank_cpu.py` before the first time was measured.
+
+**Secret scan: gitleaks 8.30.1.** One program, fixed by version and hash, MIT licence (https://github.com/gitleaks/gitleaks, read 1 January 2027). Its page says that it is feature complete and gets only security patches. It reads every commit, because a deleted key stays in Git. `.github/gitleaks.toml` leaves out one line of our result files: the name of a model in "token_model" looked like a key.
+
+**No Phoenix.** It was planned for traces. Its strength is to show each step with its input and output, and here these are private. Without the text, size, time and use of each step are left, and one log line of our own shows them. What we lose: no page to click through and no charts, and a wrong answer must be asked again to see its text. It was not tried or measured.
+
+**The models stay outside Docker.** They need the graphics card and already run on the computer. Containers reach them at `host.docker.internal` (https://docs.docker.com/desktop/features/networking/networking-how-tos/, read 1 January 2027). The page does not say if this works for a server that listens only on 127.0.0.1. Tried on 1 January 2027 on this laptop (Docker Desktop, Windows): it reached the chat server and Ollama, so nothing has to be open to the network. On Linux without Docker Desktop this may not work.
+
+**The rules are stored by a step that runs once.** So one command is enough. The app does not wait for it, because the check needs no database.
+
+**300 seconds for a question.** The longest of the 110 saved answers took 249.7 seconds and half of them 23.1 (`phase-7-answers-search.json`).
+
+**The memory for equal questions is not used by the app.** `app/cache.py` also keeps a "not sure", and it is not made for several questions at the same time: an answer made before a change of the documents could stay after it. It needs a change and a test before it may be used.
+
+**A second score gate for the agreement check.** The gate of phase 8 reads saved answers. `evals/agreement_gate.py` checks the nine made agreements again by code, because that needs no model. The public ones are left out, because their PDFs are not in Git.
+
+**The honest attack number stands first.** The new attacks were written by somebody who had not seen the code. Every number after a change made for the same files is called tuned.

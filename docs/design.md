@@ -113,8 +113,8 @@ flowchart TD
 path is the second search; the constant `SEARCH_AGAIN` in `app/ask.py` says whether the default takes it (fix 37). The
 old and the new clauses of a second search take turns, and still 8 go to the model.
 Since phase 10 the second search also stops when the model repeats a line or the question itself, or writes a line
-without a letter or number (fix 54). None of the extras of phase 10 is on this path; `app/cache.py` can wrap `ask()`,
-but no page uses it yet.
+without a letter or number (fix 54). None of the extras of phase 10 is on this path, and the app does not use
+`app/cache.py`.
 
 ## How a score is guarded (since phase 8)
 
@@ -128,7 +128,8 @@ flowchart LR
     G -->|none of these| OK[Pass]
 ```
 
-The same GitHub check runs the tests of the page with Node. It does not build the page or the Docker image.
+The same GitHub check also looks for secrets in every commit, checks the made agreements again by code
+(`evals/agreement_gate.py`) and runs the tests of the page with Node. It does not build the page or the Docker image.
 The gate has no model, so it reads the saved answer files named in `evals/gate.json`. A change to a file on the
 answer path (16 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
 the code: run the answers and the judge again, then `python -m evals.gate fingerprint`. A new phase that wins names
@@ -181,24 +182,39 @@ with the seen text, and hidden words can make a result worse, never better. The 
 If every page is empty for a person, the user hears that the file may be a scan (422). One way around this is known: a
 false letter table, where the drawn "1" is a "5" in the text.
 
-## What stays after a check (since phase 11)
+## What stays after a check or a question (since phase 11)
 
 ```mermaid
 flowchart LR
     R[Request] --> I[One id, 8 signs]
     I --> AN[Answer and its header]
-    I --> L[Log: size, pages, labels, seconds<br>app/main.py]
+    I --> L[Log: one line with sizes,<br>result and seconds]
     I --> T[Trace: one line for each step<br>app/trace.py]
     L --> H[Hide private details<br>app/hide.py]
     T --> H
     AN --> V[Vote with this id<br>app/feedback.py]
     V --> C[(feedback.csv)]
     C --> K[A person checks each thumbs down<br>evals/check_feedback.py]
-    K -->|real| E[New test case with<br>a made agreement]
+    K -->|real| E[New test case]
 ```
 
-Only log lines and votes stay. A vote has fixed words, so no text of a person can get in, and it needs the id of a check
-that this app finished.
+Only log lines and votes stay. A vote has fixed words, so no text of a person can get in, and it needs the id of a
+check or an answer that this app finished. The question is not stored, so a thumbs down for an answer does not say which
+question it was.
+
+## What runs in Docker (since phase 11)
+
+```mermaid
+flowchart LR
+    U[Browser] --> A[app]
+    A --> D[(db)]
+    R[rules: stores the rules<br>once, then ends] --> D
+    A --> H[On the computer itself:<br>answer model 8080, reranker 8081,<br>Ollama 11434]
+    R --> H
+```
+
+The app and the step `rules` reach the models at `host.docker.internal`. The check works without the database and the
+models; questions need all of them.
 
 ## The demo page (since phase 11, not online)
 
