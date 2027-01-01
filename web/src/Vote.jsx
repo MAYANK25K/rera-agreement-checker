@@ -1,18 +1,14 @@
-// Asks if the result was right: thumbs up, or thumbs down with a clause and a reason.
+// Asks if a result or an answer was right: thumbs up, or thumbs down with a reason.
 //
-// App.jsx shows it under the table. Only fixed words can be picked, so no private text is sent.
+// App.jsx shows it under the table, with the clauses to pick from, and Ask.jsx under an
+// answer. Only fixed words can be picked, so no private text is sent.
 import { useState } from "react";
 import { sendVote } from "./check.js";
-import { REASONS, clauseName } from "./words.js";
+import { VOTES, clauseName } from "./words.js";
 
-function Reason({ rows, onSend }) {
-  const send = (event) => {
-    event.preventDefault();
-    const { clause, reason } = event.target.elements;
-    onSend({ up: false, clause: clause.value, reason: reason.value });
-  };
+function Clause({ rows }) {
   return (
-    <form onSubmit={send}>
+    <>
       <label htmlFor="clause">Which clause?</label>
       <select id="clause" name="clause">
         <option value="">All or none of them</option>
@@ -22,9 +18,22 @@ function Reason({ rows, onSend }) {
           </option>
         ))}
       </select>
-      <label htmlFor="reason">What is wrong?</label>
-      <select id="reason" name="reason">
-        {REASONS.map((reason) => (
+    </>
+  );
+}
+
+function Reason({ about, rows, onSend }) {
+  const send = (event) => {
+    event.preventDefault();
+    const { clause, reason } = event.target.elements;
+    onSend({ up: false, clause: clause?.value, reason: reason.value });
+  };
+  return (
+    <form onSubmit={send}>
+      {rows && <Clause rows={rows} />}
+      <label htmlFor={`${about}-reason`}>What is wrong?</label>
+      <select id={`${about}-reason`} name="reason">
+        {VOTES[about].reasons.map((reason) => (
           <option key={reason}>{reason}</option>
         ))}
       </select>
@@ -33,12 +42,14 @@ function Reason({ rows, onSend }) {
   );
 }
 
-export function Vote({ id, rows }) {
+export function Vote({ id, about, rows }) {
   const [step, setStep] = useState("ask");
   const send = async (vote) => setStep((await sendVote({ id, ...vote })) ? "sent" : "failed");
+  // An answer stands under the heading of its own part of the page.
+  const Title = rows ? "h2" : "h3";
   return (
     <section>
-      <h2>Was this result right?</h2>
+      <Title>{VOTES[about].title}</Title>
       {step !== "sent" && (
         <p className="vote">
           <button type="button" onClick={() => send({ up: true })}>
@@ -49,9 +60,9 @@ export function Vote({ id, rows }) {
           </button>
         </p>
       )}
-      {step === "why" && <Reason rows={rows} onSend={send} />}
+      {step === "why" && <Reason about={about} rows={rows} onSend={send} />}
       <p role="status" className="small">
-        {step === "sent" && "Thank you. We store only your choice, not your file."}
+        {step === "sent" && VOTES[about].thanks}
         {step === "failed" && "We could not store your answer. Please try again."}
       </p>
     </section>

@@ -60,7 +60,7 @@ function Outcome({ busy, error, done }) {
           <button type="button" onClick={() => downloadReport(done)}>
             Download the report
           </button>
-          <Vote key={done.id} id={done.id} rows={done.rows} />
+          <Vote key={done.id} id={done.id} about="check" rows={done.rows} />
         </>
       )}
     </>

@@ -9,8 +9,8 @@ import time
 
 import pytest
 
-from app import llm, question
-from tests.fake_question import WORDS, model_says, parts, proof, send  # noqa: F401 - parts is used by pytest
+from app import feedback, llm, question
+from tests.fake_question import WORDS, client, model_says, parts, proof, send  # noqa: F401 - parts is used by pytest
 
 
 def log_lines(caplog, start):
@@ -54,6 +54,15 @@ def test_the_kind_of_an_error_stands_beside_the_id(monkeypatch, caplog):
     assert reply.status_code == 500
     (line,) = log_lines(caplog, f"ask id={reply.json()['id']}")
     assert "problem=ZeroDivisionError" in line
+
+
+def test_only_a_given_answer_can_get_a_vote(monkeypatch, tmp_path):
+    monkeypatch.setattr(feedback, "FILE", tmp_path / "votes.csv")
+    model_says(monkeypatch, "45 days [2].", proof())
+    given, refused = send("Ravi ka refund?").json()["id"], send(" ").json()["id"]
+    votes = [client.post("/feedback", json={"id": i, "up": True}) for i in (given, refused)]
+    assert [vote.status_code for vote in votes] == [200, 409]
+    assert "Ravi" not in feedback.FILE.read_text(encoding="utf-8")
 
 
 def test_an_answer_that_takes_too_long_is_given_up(monkeypatch):

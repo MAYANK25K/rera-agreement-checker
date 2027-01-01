@@ -4,7 +4,7 @@
 // and Source for an answer. React puts all text in as text, so nothing from the PDF can run as a
 // part of the page.
 import { Fragment, useState } from "react";
-import { LABELS, NOT_FOUND, READ_ALL, clauseName, labelWord } from "./words.js";
+import { BESIDE, LABELS, NOT_FOUND, clauseName, labelWord } from "./words.js";
 
 export const Badge = ({ label, word = labelWord(label) }) => (
   <span className={`badge ${label.replace(" ", "-")}`}>{word}</span>
@@ -85,7 +85,7 @@ export function Row({ name, label, word, reason, children }) {
 export function Results({ rows }) {
   return (
     <>
-      <p>A clause can say what the rules ask for. {READ_ALL}</p>
+      <p>{BESIDE}</p>
       <table>
         <caption>Click a clause to see your agreement and the rule side by side.</caption>
         <thead>

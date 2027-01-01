@@ -106,7 +106,14 @@ def test_a_full_file_takes_no_more_votes(votes, monkeypatch):
 
 def test_the_page_offers_the_same_reasons():
     words = Path("web/src/words.js").read_text(encoding="utf-8")
-    assert all(f'"{reason}"' in words for reason in feedback.REASONS)
+    for reason in feedback.REASONS + feedback.ANSWER_REASONS:
+        assert words.count(f'"{reason}"') == 1
+
+
+def test_a_vote_about_an_answer_is_known_by_its_reason(votes):
+    vote = DOWN | {"clause": "", "reason": "The answer is wrong."}
+    assert client.post("/feedback", json=vote).status_code == 200
+    assert rows(votes)[0]["reason"] == "The answer is wrong."
 
 
 def test_only_a_checked_thumbs_down_becomes_a_case(votes, capsys):

@@ -17,6 +17,7 @@ from app import llm
 from app.answer_page import for_page
 from app.ask import ask
 from app.db import connect
+from app.feedback import open_votes
 from app.trace import numbered, trace
 from app.upload import asked, count_request, read_at_most
 
@@ -66,6 +67,7 @@ def find_answer(words, conn, note):
     trace(log, note["id"], {"step": "search"} | counts, result["steps"])
     page = for_page(result)
     note |= {"result": page["status"].replace(" ", "-"), "quotes": len(page["quotes"])}
+    open_votes(note["id"])
     return page
 
 
