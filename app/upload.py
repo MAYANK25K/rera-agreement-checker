@@ -1,6 +1,6 @@
 """Takes one uploaded PDF or refuses it, always with a message that the user understands.
 
-app/main.py calls it. The limits are in app/settings.py: size of the file, checks per minute, pages.
+app/main.py calls it, and app/question.py uses its count. The limits are in app/settings.py.
 They protect the computer, so they count all users together and not one by one.
 """
 
@@ -13,17 +13,19 @@ from app.settings import read_settings
 
 SETTINGS = read_settings()
 recent = deque()  # the start times of the checks in the last minute
+asked = deque()  # the same for the questions
 
 
-def count_request():
+def count_request(times=recent, what="checks"):
+    """Refuse when the last minute is full. A question and a check have their own count."""
     now = time.monotonic()
-    while recent and now - recent[0] > 60:
-        recent.popleft()
-    if len(recent) >= SETTINGS["CHECKS_PER_MINUTE"]:
-        message = "Too many checks in the last minute. Please try again soon."
+    while times and now - times[0] > 60:
+        times.popleft()
+    if len(times) >= SETTINGS[f"{what.upper()}_PER_MINUTE"]:
+        message = f"Too many {what} in the last minute. Please try again soon."
         # The page or a script can read there how many seconds to wait.
-        raise HTTPException(429, message, {"Retry-After": str(int(recent[0] + 61 - now))})
-    recent.append(now)
+        raise HTTPException(429, message, {"Retry-After": str(int(times[0] + 61 - now))})
+    times.append(now)
 
 
 async def read_upload(request):

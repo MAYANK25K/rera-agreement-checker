@@ -19,6 +19,7 @@ from app.ask import ask
 from app.cited import NUMBER
 from app.db import connect
 from app.sources import sources
+from app.upload import asked, count_request
 
 # web/src/words.js has the same limit. The longest question of the evals has about 300 letters.
 MOST_LETTERS = 500
@@ -126,4 +127,5 @@ def run_question(words):
 async def answer_question(request: Request):
     """The body is JSON: {"question": "..."}."""
     words = await read_question(request)
+    count_request(asked, "questions")
     return await run_in_threadpool(run_question, words)

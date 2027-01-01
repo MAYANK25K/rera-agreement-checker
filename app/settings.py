@@ -13,6 +13,7 @@ NUMBERS = {
     "MAX_PAGES": (200, 1, 1000),
     "MAX_SECONDS": (30, 1, 600),
     "CHECKS_PER_MINUTE": (10, 1, 1000),
+    "QUESTIONS_PER_MINUTE": (10, 1, 1000),
 }
 # app/db.py, app/llm.py and app/ask.py read these themselves and hold their defaults.
 OTHERS = ["POSTGRES_PORT", "POSTGRES_PASSWORD", "DATABASE_URL", "LLM_URL", "EMBED_URL"]

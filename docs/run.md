@@ -47,6 +47,7 @@ They are environment variables, and `.env.example` lists them. `docker compose` 
 | `MAX_PAGES` | 200 | The file is refused |
 | `MAX_SECONDS` | 30 | The check is stopped |
 | `CHECKS_PER_MINUTE` | 10 | New files are refused for up to a minute, and the header `Retry-After` says how long. A refused file does not count. All users share this number |
+| `QUESTIONS_PER_MINUTE` | 10 | The same for questions to the page, with their own count. An empty question does not count |
 | `FEEDBACK_FILE` | `feedback.csv` | Not a limit: where the votes of users are stored. In Docker it is a volume |
 
 The model step has its own limit, `MODEL_SECONDS` in `app/check.py` (120 seconds). After that the user gets the result of code.

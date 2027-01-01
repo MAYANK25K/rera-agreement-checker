@@ -11,7 +11,7 @@ from contextlib import nullcontext
 import psycopg
 import pytest
 
-from app import ask, llm, question
+from app import ask, llm, question, upload
 from tests.fake_question import Rules, client, model_says, parts, proof, send  # noqa: F401 - parts is used by pytest
 
 
@@ -76,3 +76,14 @@ def test_a_failed_question_never_shows_or_logs_the_text(monkeypatch, caplog, err
     assert reply.status_code in (500, 503)
     assert "Flat 12" not in reply.text + caplog.text
     assert error.__name__ in caplog.text
+
+
+def test_too_many_questions_in_a_minute_are_refused(monkeypatch):
+    monkeypatch.setitem(upload.SETTINGS, "QUESTIONS_PER_MINUTE", 2)
+    monkeypatch.setattr(llm, "answer_model_is_on", lambda: False)
+    # An empty question costs nothing, so it does not count.
+    assert [send(" ").status_code for _ in range(3)] == [400, 400, 400]
+    assert [send().status_code for _ in range(3)] == [503, 503, 429]
+    assert 0 < int(send().headers["retry-after"]) <= 61
+    assert "questions" in send().json()["detail"]
+    assert not upload.recent  # the checks of agreements have their own count

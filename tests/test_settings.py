@@ -10,7 +10,8 @@ from app.settings import read_settings
 
 def test_without_settings_the_defaults_are_used():
     settings = read_settings({})
-    assert settings == {"MAX_MB": 20, "MAX_PAGES": 200, "MAX_SECONDS": 30, "CHECKS_PER_MINUTE": 10}
+    limits = {"MAX_MB": 20, "MAX_PAGES": 200, "MAX_SECONDS": 30}
+    assert settings == limits | {"CHECKS_PER_MINUTE": 10, "QUESTIONS_PER_MINUTE": 10}
 
 
 def test_a_setting_wins_over_the_default():
