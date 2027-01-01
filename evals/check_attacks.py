@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 
 from app import llm, upload
 from app import main as web
+from evals import fresh_files, fresh_honest
 from evals import make_drawn as drawn
 from evals.make_attacks import CASES, FILES, MADE, broken_files
 from evals.run import EVALS, git
@@ -77,6 +78,7 @@ def main(mode, file_name=None):
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     cases["broken"] = [{"name": name, "broken": True} for name in broken_files()]
     cases |= {"drawn": drawn.attacks(), "drawn_normal": drawn.normal()}
+    cases |= {"fresh": fresh_files.attacks(), "fresh_honest": fresh_honest.honest()}
     bases = {case["base"] for found in cases.values() for case in found if "base" in case}
     clean = {base: read_labels((MADE / f"{base}.pdf").read_bytes())[1] for base in bases}
     rows = {kind: [run(case, clean) for case in found] for kind, found in cases.items()}
