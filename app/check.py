@@ -13,6 +13,7 @@ from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
 from app.law_words import clauses, protected_rules, sentences
+from app.quotes import plain, quote_parts
 from app.read_pdf import clean
 from data.get_docs import pdf_pages
 
@@ -27,9 +28,10 @@ class NoText(ValueError):
 
 
 def page_of(quote, pages):
-    """The page where a quote starts. A sentence can run over a page end, so we count letters."""
-    wanted = "".join(quote.split())
-    texts = {n: "".join(text.split()) for n, text in pages.items()}
+    """The page where a quote starts. A sentence can run over a page end, so we count letters.
+    The quote check allows other capitals and "...", so the search uses its plain form (B4)."""
+    wanted = next(iter(quote_parts(quote)), "")
+    texts = {n: "".join(plain(text).split()) for n, text in pages.items()}
     place = "".join(texts.values()).find(wanted) if wanted else -1
     for n, text in texts.items():
         if 0 <= place < len(text):
@@ -89,10 +91,13 @@ def check_pages(pages, use_model=False, steps=None):
     if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
     results = mind_unread(results, unread)
+    # The pieces were cleaned twice (here and in app/cut.py), so the pages are too, or a quote
+    # that runs over a removed "Page 3 of 41" line is not found (review B4).
+    twice = clean(pages)
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]
-        row = {"clause": clause} | found | {"page": page_of(found["quote"], pages)}
+        row = {"clause": clause} | found | {"page": page_of(found["quote"], twice)}
         row |= {"rule": rule["rule"], "rule_quote": rule["quote"], "doc": rule["doc"]}
         rows.append(row | {"rule_page": int(rule["page"])})
     return rows

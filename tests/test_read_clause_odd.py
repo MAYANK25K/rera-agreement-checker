@@ -27,3 +27,14 @@ def test_an_odd_reply_keeps_the_result_of_code(monkeypatch, text, usage):
     monkeypatch.setattr(llm, "answer_model_is_on", lambda: True)
     monkeypatch.setattr(read_clause, "chat", lambda *_, **__: (text, usage))
     assert rows(True) == rows(False)
+
+
+def test_a_quote_in_other_capitals_keeps_its_page(monkeypatch):
+    """Review B4: the quote check allows other capitals and "...", the page search did not."""
+    reply = (
+        '{"reason": "x", "quote": "THIS does not cover ... lifts and pumps.", "label": "differs"}'
+    )
+    monkeypatch.setattr(llm, "answer_model_is_on", lambda: True)
+    monkeypatch.setattr(read_clause, "chat", lambda *_, **__: (reply, USAGE))
+    found = rows(True)["defects"]
+    assert (found["label"], found["page"]) == ("differs", 2)
