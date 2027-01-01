@@ -1,6 +1,6 @@
 # Runs on every pull request: style check first, then the tests, with the same database image
-# as compose.yaml, then the score gate (evals/gate.py) on the saved answers. NEED_DB makes the
-# database tests fail, not skip, when it is missing here.
+# as compose.yaml, then the score gates (evals/gate.py on the saved answers, evals/agreement_gate.py
+# on a fresh check). NEED_DB makes the database tests fail, not skip, when it is missing here.
 name: checks
 on:
   pull_request:
@@ -37,6 +37,8 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest
       - run: uv run python -m evals.gate
+      # The check of the made agreements, run again by code alone.
+      - run: uv run python -m evals.agreement_gate
       # The tests of the page use only what Node itself brings, so nothing is installed.
       - run: node --test
         working-directory: web
