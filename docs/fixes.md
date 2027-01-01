@@ -1,6 +1,7 @@
 # Fixes
 
 Each entry says what was wrong, why, and what we did. Numbers come from a run of the code.
+Where an older entry names a table in the README, that table is now in [scores.md](scores.md).
 
 ## 1. A right quote was reported as wrong
 What I saw:    real sentences were "not in the document" when a word was split at the end of a line
