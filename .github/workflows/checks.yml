@@ -1,6 +1,7 @@
-# Runs on every pull request: the secret scan and the style check first, then the tests, with the same database image
-# as compose.yaml, then the score gates (evals/gate.py on the saved answers, evals/agreement_gate.py
-# on a fresh check). NEED_DB makes the database tests fail, not skip, when it is missing here.
+# Runs on every pull request: the secret scan and the style check first, then the tests, with the
+# same database image as compose.yaml, then the score gates (evals/gate.py on the saved answers,
+# evals/agreement_gate.py on a fresh check). NEED_DB makes the database tests fail, not skip, when
+# it is missing here.
 name: checks
 on:
   pull_request:

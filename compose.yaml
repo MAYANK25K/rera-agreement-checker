@@ -53,7 +53,7 @@ services:
       interval: 30s
       timeout: 5s
   # Stores the rules with their vectors and ends. At the next start it changes only what is new.
-  # When it fails, for example without Ollama, the check still works: docker compose up rules
+  # When it fails, for example without Ollama, the check still works. Again: docker compose run --rm rules
   rules:
     build: .
     command: ["python", "-m", "app.db"]
