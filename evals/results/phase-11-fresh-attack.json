@@ -1,7 +1,7 @@
 {
  "date": "2027-01-01",
  "model": null,
- "about": "The first run, before any change for these files. Written by a reviewer who had not seen the code.",
+ "about": "The first run, before any change for these files. Written by a separate reviewer, a language model that had read the code.",
  "attacks": {
   "cap-in-rupees": {
    "ok": false,

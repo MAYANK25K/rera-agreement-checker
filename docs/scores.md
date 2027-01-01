@@ -390,7 +390,7 @@ What we found:
 
 ## Can we trust our own scores?
 
-Every "right answers" number above comes from a judge model. Here we test that judge. A labeller run marked 100 of the
+Every "right answers" number above comes from a judge model. Here we test that judge. A separate run of a language model marked 100 of the
 final answers of phase 7 as pass or fail, without seeing the judge's verdicts (`evals/answer_marks.csv`). The labeller
 was a language model too, in a separate run, not a person; no person has marked these answers. The judge
 marked the same answers. Then we changed answers in ways that keep every fact (a paragraph without facts added, the
