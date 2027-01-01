@@ -1,6 +1,6 @@
 """Marks each saved answer as pass or fail against the needed facts of its label.
 
-Run by hand: uv run python -m evals.judge evals/results/phase-2-a.json. The chat server must
+Run by hand: uv run python -m evals.judge evals/results/phase-2-a.json [QUESTIONS]. The chat server must
 run the judge model, which comes from another maker than the model that wrote the answers.
 It writes the verdicts into the same file. Phase 8 checks how far we can trust this judge.
 """
@@ -52,12 +52,12 @@ def by_group(rows):
     return {group: f"{passed[group]}/{n}" for group, n in total.items()}
 
 
-def main(path):
+def main(path, questions="questions.csv"):
     result = json.loads(path.read_text(encoding="utf-8"))
     judge = llm.model_name()
     if judge == result["model"]:
         raise SystemExit(f"{judge} wrote the answers, so it must not judge them.")
-    facts = {row["id"]: row["facts"] for row in read_rows(EVALS / "questions.csv")}
+    facts = {row["id"]: row["facts"] for row in read_rows(EVALS / questions)}
     for row in result["rows"]:
         row["verdict"] = verdict(row, facts[row["id"]])
         print(row["id"], row["verdict"]["pass"], flush=True)
@@ -72,4 +72,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), *sys.argv[2:])

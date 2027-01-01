@@ -1,0 +1,12 @@
+{
+ "no training question on its pieces": {
+  "questions": 69,
+  "base, whole label in the first 8": 23,
+  "trained, whole label in the first 8": 38
+ },
+ "a training question on the same piece": {
+  "questions": 29,
+  "base, whole label in the first 8": 10,
+  "trained, whole label in the first 8": 15
+ }
+}

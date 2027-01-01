@@ -3,6 +3,7 @@
 pytest runs it. A small fake model compares common letters, so nothing is downloaded or trained.
 """
 
+from evals import train_embedding as te
 from evals.train_embedding import longest_first, with_hard_wrong
 from evals.training_memory import lora_numbers
 
@@ -68,3 +69,14 @@ def test_a_question_close_to_a_test_question_is_dropped():
 def test_lora_numbers_by_hand():
     # One layer at rank 1: 3072 + 2048 + 2048 + 3072 for the attention, 3 x 4096 for the rest.
     assert lora_numbers(1) == 28 * (3072 + 2048 + 2048 + 3072 + 3 * 4096)
+
+
+def test_fresh_questions_do_not_overwrite_the_search_of_the_daily_ones(tmp_path, monkeypatch):
+    monkeypatch.setattr(te, "load", lambda name: FakeModel())
+    monkeypatch.setattr(te, "searched_pieces", lambda path: PIECES)
+    monkeypatch.setattr(te, "read_rows", lambda file: [{"id": "f-01", "question": "parking"}])
+    monkeypatch.setattr(te, "RESULTS", tmp_path)
+    te.search("trained", "pieces", "fresh_questions.csv")
+    saved = te.read_json(tmp_path / "accuracy-fresh_questions-trained.json")
+    assert saved["rows"][0]["found"][0] == 4
+    assert [file.name for file in tmp_path.iterdir()] == ["accuracy-fresh_questions-trained.json"]

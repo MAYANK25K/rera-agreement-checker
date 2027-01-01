@@ -2,10 +2,12 @@
 
 Run once by hand on 2026-12-27 (uv run python -m evals.make_texts); the result is
 evals/results/phase-6-texts.json. Do not run it again for phase 6: every score uses that file.
-Four requests at once, so the seconds are not times per question. Broken output is saved and counted.
+A question file as argument gives only its rewrites, in
+evals/results/accuracy-texts-FILE.json. Four requests at once, so the seconds are not times per question.
 """
 
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -49,16 +51,19 @@ def ask(job):
     }
 
 
-def main():
-    rows = read_rows(EVALS / "questions.csv")
+def main(asked_file=None):
+    """With a question file: only the rewrite, into a file of its own."""
+    rows = read_rows(EVALS / (asked_file or "questions.csv"))
+    methods = ["rewrite"] if asked_file else METHODS
     with ThreadPoolExecutor(4) as pool:
-        done = list(pool.map(ask, [(m, r) for m in METHODS for r in rows]))
+        done = list(pool.map(ask, [(m, r) for m in methods for r in rows]))
     result = {"date": datetime.now().isoformat(timespec="seconds"), "model": llm.model_name()}
-    path = EVALS / "results" / "phase-6-texts.json"
+    name = f"accuracy-texts-{Path(asked_file).stem}" if asked_file else "phase-6-texts"
+    path = EVALS / "results" / f"{name}.json"
     path.write_text(
         json.dumps(result | {"rows": done}, indent=1, ensure_ascii=False) + "\n", "utf-8"
     )
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

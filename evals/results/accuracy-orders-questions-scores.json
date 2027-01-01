@@ -1,0 +1,248 @@
+{
+ "questions": 98,
+ "pieces_of_the_rule": 8,
+ "luck_best": 9,
+ "ways": {
+  "phase-5-order-qwen3-gpu.json": {
+   "reached": {
+    "5": 44,
+    "8": 50,
+    "12": 55,
+    "16": 56
+   }
+  },
+  "accuracy-order-trained.json": {
+   "reached": {
+    "5": 45,
+    "8": 51,
+    "12": 57,
+    "16": 63
+   },
+   "gap": [
+    -0.05102040816326531,
+    0.07142857142857142
+   ],
+   "net": 1,
+   "won": [
+    "q-034",
+    "q-072",
+    "q-073",
+    "q-101",
+    "q-104"
+   ],
+   "lost": [
+    "q-016",
+    "q-061",
+    "q-068",
+    "q-091"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 1,
+    "hinglish": 0,
+    "two documents": -2,
+    "old against new": 2,
+    "trick": -1,
+    "sources disagree": 2
+   },
+   "more_than_luck": false
+  },
+  "accuracy-order-joined.json": {
+   "reached": {
+    "5": 45,
+    "8": 53,
+    "12": 59,
+    "16": 61
+   },
+   "gap": [
+    -0.01020408163265306,
+    0.08163265306122448
+   ],
+   "net": 3,
+   "won": [
+    "q-034",
+    "q-072",
+    "q-073",
+    "q-104"
+   ],
+   "lost": [
+    "q-016"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 1,
+    "hinglish": 0,
+    "two documents": 0,
+    "old against new": 2,
+    "trick": 0,
+    "sources disagree": 1
+   },
+   "more_than_luck": false
+  },
+  "accuracy-order-rewrite.json": {
+   "reached": {
+    "5": 50,
+    "8": 59,
+    "12": 63,
+    "16": 68
+   },
+   "gap": [
+    0.01020408163265306,
+    0.17346938775510204
+   ],
+   "net": 9,
+   "won": [
+    "q-021",
+    "q-024",
+    "q-031",
+    "q-040",
+    "q-043",
+    "q-044",
+    "q-048",
+    "q-053",
+    "q-055",
+    "q-057",
+    "q-063",
+    "q-067",
+    "q-099",
+    "q-109"
+   ],
+   "lost": [
+    "q-026",
+    "q-046",
+    "q-068",
+    "q-092",
+    "q-110"
+   ],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 3,
+    "hinglish": 4,
+    "two documents": 2,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   },
+   "more_than_luck": false
+  },
+  "accuracy-order-buyer.json": {
+   "reached": {
+    "5": 43,
+    "8": 47,
+    "12": 54,
+    "16": 58
+   },
+   "gap": [
+    -0.08163265306122448,
+    0.01020408163265306
+   ],
+   "net": -3,
+   "won": [
+    "q-034"
+   ],
+   "lost": [
+    "q-016",
+    "q-035",
+    "q-039",
+    "q-061"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": -1,
+    "hinglish": 0,
+    "two documents": -1,
+    "old against new": 0,
+    "trick": 0,
+    "sources disagree": 0
+   },
+   "more_than_luck": false
+  },
+  "phase-10-embedding-trained.json": {
+   "reached": {
+    "5": 46,
+    "8": 53,
+    "12": 60,
+    "16": 63
+   },
+   "gap": [
+    -0.061224489795918366,
+    0.12244897959183673
+   ],
+   "net": 3,
+   "won": [
+    "q-005",
+    "q-024",
+    "q-034",
+    "q-036",
+    "q-043",
+    "q-044",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-073",
+    "q-101",
+    "q-109"
+   ],
+   "lost": [
+    "q-016",
+    "q-017",
+    "q-022",
+    "q-035",
+    "q-061",
+    "q-068",
+    "q-070",
+    "q-091",
+    "q-092"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 1,
+    "hinglish": 4,
+    "two documents": -2,
+    "old against new": 1,
+    "trick": -2,
+    "sources disagree": 2
+   },
+   "more_than_luck": false
+  },
+  "phase-5-order-qwen3-gpu.json+phase-10-embedding-trained.json": {
+   "reached": {
+    "5": 48,
+    "8": 54,
+    "12": 62,
+    "16": 63
+   },
+   "gap": [
+    -0.030612244897959183,
+    0.11224489795918367
+   ],
+   "net": 4,
+   "won": [
+    "q-021",
+    "q-024",
+    "q-036",
+    "q-043",
+    "q-044",
+    "q-048",
+    "q-101",
+    "q-109"
+   ],
+   "lost": [
+    "q-016",
+    "q-061",
+    "q-068",
+    "q-091"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 3,
+    "hinglish": 3,
+    "two documents": -2,
+    "old against new": 0,
+    "trick": -1,
+    "sources disagree": 2
+   },
+   "more_than_luck": false
+  }
+ }
+}
