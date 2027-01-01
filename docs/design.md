@@ -7,16 +7,18 @@ Pictures of how the parts fit. Each one is updated when the code changes. More p
 ```mermaid
 flowchart LR
     A[Official PDF<br>data/sources.csv] --> B[Page text<br>data/get_docs.py]
-    T[Scans typed by hand<br>data/typed] --> B
+    T[Scans: text written down from<br>the page images, data/typed] --> B
     B --> C[Clean: drop page headers<br>app/read_pdf.py]
     C --> D[Cut at clause numbers<br>app/cut.py]
     D --> E[(PostgreSQL<br>app/db.py)]
-    U[New PDF or upload] --> R[Docling reads it,<br>poor pages: please check]
-    R --> C
+    U[New official PDF] -.-> R[Docling reads it,<br>poor pages: please check]
+    R -.-> C
 ```
 
 The official documents keep their checked page text, because every label quote is tested against it.
-Docling reads only PDFs that have no checked text yet. When the text of a document changes, its hash changes,
+For the scans, a language model wrote that text down from the page images. Docling was chosen for new official PDFs
+that have no checked text yet (dotted: not used by the app so far). An uploaded agreement is read by pypdfium2 in
+memory and never stored; see "How an agreement is checked" below. When the text of a document changes, its hash changes,
 and `app/db.py` deletes the old pieces and writes the new ones in one step.
 
 ## The database tables
@@ -127,3 +129,26 @@ The check has no model, so it reads the saved answer files named in `evals/gate.
 answer path (15 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
 the code: run the answers and the judge again, then `python -m evals.gate fingerprint`. A new phase that wins names
 its answer file as the candidate; the old winner stays the baseline until the pull request is merged.
+
+## How an agreement is checked (since phase 9)
+
+```mermaid
+flowchart LR
+    P[PDF in the request body,<br>in memory] --> T[Page text, pypdfium2<br>one read at a time]
+    T -->|every page empty| X[422: may be a scan]
+    T --> S[Clean, cut at clause numbers,<br>sentences: app/law_words.py]
+    S --> C[Each protected clause:<br>app/check.py]
+    C --> N[Numbers, start, who acts,<br>doubt words: compare_clause.py]
+    C --> L[Lists: force majeure,<br>amenities: compare_lists.py]
+    N --> R{not sure?}
+    L --> R
+    R -->|yes, and the measured<br>model runs| M[Model may prove a change<br>with a real quote: read_clause.py]
+    R -->|no| O[Result with both quotes<br>and pages]
+    M --> O
+    Q[Question: POST /ask] --> A[app/ask.py, the answer<br>path of phase 7]
+```
+
+Code decides first. The model sees only what code is not sure about, and code checks its quote word for word; its
+"matches" changes nothing. A page without text turns "missing" into "not sure" and is named next to a "matches".
+The answer says "Checked by" with the model and prompt, or "code only". The question page calls the same `ask()`
+that was scored in phase 7, so the saved scores stay valid for it.
