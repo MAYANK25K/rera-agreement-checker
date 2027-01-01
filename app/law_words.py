@@ -10,8 +10,8 @@ import re
 from functools import cache
 
 from app.amounts import UNITS, amounts, in_months, plain_numbers, same_kind
-from app.clause_rules import SAME_WORDS
 from app.cut import is_clause, structured_pieces
+from app.doubt_words import SAME_WORDS
 from data.get_docs import DATA, read_pages
 
 # A full stop or a colon ends a sentence, but not in "No. B-12", "Rs. 5" or "sq. ft. Having".
