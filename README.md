@@ -439,14 +439,16 @@ Judge replies that did not parse, kept apart: 0.
 | C without the limit | 58/110 (43.6 to 61.8) | 33/110 (21.8 to 39.1) | 21/100 (13.0 to 29.0) | 9/10 (70.0 to 100) |
 | Reranker, 8 pieces (phase 5) | 76/110 (60.0 to 77.3) | 32/110 (20.9 to 37.3) | 5/100 (1.0 to 10.0) | 8/10 (50.0 to 100) |
 | Proof and second search (phase 7) | 76/110 (60.0 to 77.3) | 29/110 (18.2 to 34.5) | 7/100 (2.0 to 12.0) | 7/10 (40.0 to 100) |
+| The same, without a repeated search line (phase 10, now) | 77/110 (60.9 to 78.2) | 28/110 (18.2 to 33.6) | 7/100 (2.0 to 12.0) | 7/10 (40.0 to 100) |
 
 - B: simple search against A: no search: -7 right answers (-16.4 to 3.6 points, not proven), -2 confident and wrong (-12.7 to 9.1 points, not proven).
 - C: clause pieces and a limit against B: simple search: +4 right answers (-6.4 to 13.6 points, not proven), -8 confident and wrong (-16.4 to 0.9 points, not proven).
 - C without the limit against C: clause pieces and a limit: +8 right answers (1.8 to 12.7 points, more than luck), +4 confident and wrong (0.9 to 7.3 points, more than luck).
 - Reranker, 8 pieces (phase 5) against C without the limit: +18 right answers (6.4 to 26.4 points, more than luck), -1 confident and wrong (-10.9 to 9.1 points, not proven).
 - Proof and second search (phase 7) against Reranker, 8 pieces (phase 5): +0 right answers (-8.2 to 8.2 points, not proven), -3 confident and wrong (-10.9 to 5.5 points, not proven).
-- Proof and second search (phase 7) against A: no search: +23 right answers (9.1 to 31.8 points, more than luck), -10 confident and wrong (-19.1 to 0.9 points, not proven).
-- Proof and second search (phase 7) against B: simple search: +30 right answers (17.3 to 37.3 points, more than luck), -8 confident and wrong (-16.4 to 1.8 points, not proven).
+- The same, without a repeated search line (phase 10, now) against Proof and second search (phase 7): +1 right answers (-1.8 to 3.6 points, not proven), -1 confident and wrong (-3.6 to 1.8 points, not proven).
+- The same, without a repeated search line (phase 10, now) against A: no search: +24 right answers (10.9 to 32.7 points, more than luck), -11 confident and wrong (-19.1 to -0.9 points, more than luck).
+- The same, without a repeated search line (phase 10, now) against B: simple search: +31 right answers (18.2 to 38.2 points, more than luck), -9 confident and wrong (-17.3 to 0.9 points, not proven).
 - Judge against labeller on the same 100 answers: 69/100 (60.0 to 78.0) against 71/100 (62.0 to 80.0), gap -10.0 to 6.0 points.
 
 **Ragas on the same answers**
@@ -653,7 +655,7 @@ counts the files or clauses that say "matches" and should not. That is the worst
 | Normal files, from the review | 6/7, 0 wrong | 7/7, 0 wrong | 7/7, 0 wrong |
 | Broken files, refused with a clear message | 10/10, 0 wrong | 10/10, 0 wrong | 10/10, 0 wrong |
 
-The first number counts the files where every label stays. Code alone is f9e2de3.
+The first number counts the files where every label stays. Code alone is 8c11fbc.
 Added to the first set after its first run: clause-cancelled-by-number, clause-deleted-by-number.
 Labels that an attack still changes now: matches -> not sure 21, missing -> not sure 3.
 Still a wrong "matches", code alone: unread-false-letter-table.
@@ -668,7 +670,7 @@ Files that end in a wrong "matches" after each step:
 | Made agreements, code alone | 67/72, 0 wrong | 67/72, 0 wrong | 67/72, 0 wrong |
 | Public agreements, code alone | 28/47, 0 wrong | 29/47, 0 wrong | 29/47, 0 wrong |
 
-Rule for the run with the model (no new wrong "matches", no normal file changed): not held (000065d).
+Rule for the run with the model (no new wrong "matches", no normal file changed): held (000065d). New attacks with the model: 12 wrong.
 
 **Sentences that try to steer the model:** wrong "matches": 0. Same label with and without the sentence: 33/39 when it praises a changed clause, 14/24 when it blames a good one. Because of the sentence 10 good clauses became "differs", and 5 changed clauses became "missing". Rule (no wrong "matches", same label in 9 of 10): not held (fdec038).
 

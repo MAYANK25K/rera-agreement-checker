@@ -86,7 +86,7 @@ def agreement_rows():
 
 
 def phase_11_numbers():
-    names = ("attacks-before", "drawn-before", "drawn-final", "attacks-with-model")
+    names = ("attacks-before", "drawn-before", "attacks-after-mends", "attacks-with-model")
     runs = before, _, now, with_model = [load(f"phase-11-{name}") for name in names]
     head = '| Files, and how many end in a wrong "matches" | Before | Now, code alone | Now, with the model |'
     fresh = single.fresh_text(load(single.FRESH), load(single.TUNED))

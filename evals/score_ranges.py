@@ -22,6 +22,7 @@ VERSIONS = {
     "phase-4-c-no-limit.json": "C without the limit",
     "phase-5-answers-qwen3-gpu-k8.json": "Reranker, 8 pieces (phase 5)",
     ANSWERS: "Proof and second search (phase 7)",
+    "phase-7-answers-search-no-repeat.json": "The same, without a repeated search line (phase 10, now)",
 }
 MEASURES = {
     "right": (right, lambda r: True),

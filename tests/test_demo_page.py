@@ -8,6 +8,7 @@ import json
 
 import pytest
 
+from app.answer_page import last_form
 from evals import demo_page, demo_questions, demo_scores
 from evals.demo_questions import first_source, outcome, pick_questions, split_answer
 from evals.phase_7_tables import load
@@ -65,8 +66,9 @@ def test_an_answer_is_split_into_its_words_and_its_quotes():
 
 def test_every_quote_of_every_saved_answer_is_found():
     for row in load(demo_questions.ANSWERS)["rows"]:
-        proof = row["steps"][-1]["reply"] or {}
         if row["status"] == "answered":
+            # The last step can be a search line that was not used, and that has no quotes.
+            proof = last_form(row["steps"])
             assert len(split_answer(row["answer"])[1]) == len(proof["quotes"]), row["id"]
         else:
             assert first_source(row["answer"]) is None
@@ -76,7 +78,8 @@ def test_scores_come_from_the_files_and_a_missing_file_is_named():
     saved = load(demo_scores.CHECKS)
     rows = {row["name"]: row for row in demo_scores.score_rows(load)}
     assert rows["Public blank agreements"]["score"] == saved["public"]["with_model"]["right"]
-    wrong = load("phase-7-scores.json")["files"][demo_questions.ANSWERS]["confident_and_wrong"]
+    ranges = load("phase-8-ranges.json")["versions"][demo_questions.ANSWERS]
+    wrong = ranges["confident_and_wrong"]["count"].split("/")[0]
     assert (
         f"{wrong} answers were wrong or not complete" in rows["Questions about the rules"]["weak"]
     )
