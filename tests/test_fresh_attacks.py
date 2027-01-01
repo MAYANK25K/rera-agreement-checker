@@ -81,3 +81,25 @@ def test_a_huge_page_is_drawn_small():
     with pypdfium2.PdfDocument(huge) as pdf:
         rows = draw(pdf[0])
     assert len(rows) * len(rows[0]) <= 1.01 * MOST_POINTS
+
+
+def seen_of(drawing):
+    found = read_agreement(build([show(["Five years."], y=700) + drawing]))
+    return (found["seen"] or found["texts"])[1]
+
+
+@pytest.mark.parametrize("drawing", ["1 w 38 703 m 100 703 l S", "1 g 38 695 60 15 re f"])
+def test_a_struck_or_covered_word_is_not_seen(drawing):
+    assert "years" not in seen_of(drawing)
+
+
+@pytest.mark.parametrize(
+    "drawing",
+    [
+        "1 w 38 698 m 100 698 l S",
+        "38 695 60 15 re S",
+        "0.1 0.1 0.6 RG 40 690 m 55 712 70 690 90 712 c S",
+    ],
+)
+def test_an_underline_a_frame_and_a_signature_hide_nothing(drawing):
+    assert "Five years" in seen_of(drawing)

@@ -21,7 +21,12 @@ from evals.check_labels import read_rows
 from evals.make_attacks import CASES, FILES, MADE
 from evals.run import EVALS
 
-READERS = ["app/hidden_text.py", "app/unread_words.py", "app/read_agreement.py"]
+READERS = [
+    "app/hidden_text.py",
+    "app/unread_words.py",
+    "app/read_agreement.py",
+    "app/changed_ink.py",
+]
 CACHE = Path(tempfile.gettempdir()) / "agreement-reads"
 CODE = b"".join((EVALS.parent / name).read_bytes() for name in READERS)
 

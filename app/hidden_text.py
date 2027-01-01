@@ -12,7 +12,7 @@ from pypdfium2 import raw
 
 from data.get_docs import fix_hyphens
 
-UNSEEN = "The PDF holds text for this clause that a person cannot see on the page."
+UNSEEN = "The PDF holds text for this clause that is hidden, covered or struck out on the page."
 # Letters of 6 points can still be read, so these are far smaller. Pages are white, so very light
 # letters cannot be seen: 255 is white, and the eye sees green best and blue least.
 SMALLEST, LIGHTEST = 4, 210
@@ -84,12 +84,15 @@ def is_hidden(page, rows, text, n):
     return not found or max(map(max, found)) - min(map(min, found)) < CONTRAST
 
 
-def seen_text(page, rows):
-    """The text without the hidden letters, and the numbers of the hidden letters."""
+def seen_text(page, rows, changed=frozenset()):
+    """The text without the hidden letters, and the numbers of the hidden letters. `changed` are
+    letters that are struck out or covered (app/changed_ink.py), so they count as hidden too."""
     text, kept, hidden = page.get_textpage(), [], set()
     for n in range(text.count_chars()):
         letter = chr(raw.FPDFText_GetUnicode(text, n))
-        if not letter.isspace() and letter.isprintable() and is_hidden(page, rows, text, n):
+        ink = not letter.isspace() and letter.isprintable()
+        gone = n in changed and letter.isalnum()
+        if gone or (ink and is_hidden(page, rows, text, n)):
             hidden.add(n)
         else:
             kept.append(letter)

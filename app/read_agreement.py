@@ -7,6 +7,7 @@ a PDF, but a person sees them. So they are drawn into the page first, only in me
 import pypdfium2
 from pypdfium2 import raw
 
+from app.changed_ink import changed_letters
 from app.hidden_text import draw, seen_text
 from app.unread_words import has_unread_words
 from data.get_docs import fix_hyphens
@@ -29,8 +30,9 @@ def read_agreement(file):
             page = flat_page(pdf, n)
             texts[n + 1] = fix_hyphens(page.get_textpage().get_text_range())
             rows = draw(page)
-            seen[n + 1], hidden = seen_text(page, rows)
+            changed = changed_letters(page, rows)
+            seen[n + 1], hidden = seen_text(page, rows, changed)
             some_hidden = some_hidden or bool(hidden)
-            if has_unread_words(page, rows, hidden):
+            if has_unread_words(page, rows, hidden - changed):
                 unread.append(n + 1)
     return {"texts": texts, "seen": seen if some_hidden else None, "unread": unread}
