@@ -7,6 +7,10 @@ __pycache__/
 node_modules/
 web/dist/
 
+# The demo page. evals/demo_page.py makes the data and the page again from the saved results.
+web/demo/data.json
+web/dist-demo/
+
 # Downloaded documents. data/get_docs.py fetches them from their official page.
 data/docs/
 evals/agreements/docs/

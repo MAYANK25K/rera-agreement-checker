@@ -8,13 +8,7 @@ import { checkFile } from "./check.js";
 import { downloadReport } from "./report.js";
 import { Legend, Results } from "./Results.jsx";
 import { Vote } from "./Vote.jsx";
-import { CHECKING, LABELS, MOST_BYTES, WARNING, unreadText } from "./words.js";
-
-function count(rows) {
-  return Object.entries(LABELS)
-    .map(([label, { word }]) => `${word}: ${rows.filter((row) => row.label === label).length}`)
-    .join(", ");
-}
+import { CHECKING, MOST_BYTES, WARNING, countLabels, unreadText } from "./words.js";
 
 function Upload({ busy, onCheck }) {
   const send = (event) => {
@@ -54,7 +48,7 @@ function Outcome({ busy, error, done }) {
     <>
       <div role="alert">{error && <p className="error">{error}</p>}</div>
       <p role="status" className="count">
-        {busy ? CHECKING : done && count(done.rows)}
+        {busy ? CHECKING : done && countLabels(done.rows)}
       </p>
       {done && (
         <>

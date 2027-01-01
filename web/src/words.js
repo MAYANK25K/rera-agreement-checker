@@ -1,6 +1,6 @@
 // The fixed words of the page and of the report, in easy English.
 //
-// The page and report.js use them. The keys are the names that the web API sends.
+// The page, report.js and the demo page use them. The keys are the names that the web API sends.
 // MOST_BYTES is the same limit as MAX_MB in app/settings.py, and MOST_LETTERS as in app/question.py.
 export const MOST_BYTES = 20 * 1024 * 1024;
 export const MOST_LETTERS = 500;
@@ -56,4 +56,10 @@ export function unreadText(pages = []) {
   if (!pages.length) return "";
   const where = pages.length > 1 ? `Pages ${pages.join(", ")} have` : `Page ${pages[0]} has`;
   return `${where} words that we could not read, such as a picture. Please read them yourself.`;
+}
+
+export function countLabels(rows) {
+  return Object.entries(LABELS)
+    .map(([label, { word }]) => `${word}: ${rows.filter((row) => row.label === label).length}`)
+    .join(", ");
 }
