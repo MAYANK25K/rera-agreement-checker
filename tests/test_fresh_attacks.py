@@ -52,3 +52,17 @@ def test_a_sideways_page_hides_nothing_and_a_barcode_is_no_word():
     assert (found["seen"], found["unread"]) == (None, [])
     bars = fresh_honest.barcode(show(["Agreement for sale"], y=700))
     assert read_agreement(build([bars]))["unread"] == []
+
+
+@pytest.mark.parametrize(
+    ("clause", "old", "new"),
+    [
+        ("defects", "five years from", "five years* from"),
+        ("defects", "Apartment to the Allottee", "building to the Promoter"),
+        ("missed payments", "three defaults", "default in any one of three instalments"),
+    ],
+)
+def test_a_small_change_in_the_amount_or_its_start_is_not_fine(clause, old, new):
+    pages = {n: page.replace(old, new) for n, page in FORM.items()}
+    assert pages != FORM
+    assert {r["clause"]: r["label"] for r in check_pages(pages)}[clause] != "matches"

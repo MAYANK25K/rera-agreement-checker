@@ -22,10 +22,15 @@ CANCEL = (
 # Doubts about a number stay with code. app/read_clause.py does not ask the model about them.
 NOT_READ = "A number could not be read."
 MANY = "It has more than one amount, or the units cannot be compared exactly."
+NOTE = "A mark behind the amount points to a note, and the note may change it."
 OTHER_AMOUNT = "It has an amount that the official texts do not use for this rule."
 UNREAD = r"\? ?(%|days|weeks|months|years)|(?:within|period of)[^.\d]{0,20}(day|month|year)"
 # "2 to 5 years" is a range, and only its last number stands next to the unit (review A1).
 UNREAD += r"|\d ?(?:to|or|and|-|–|/) ?\d+(?:\.\d+)? (?:%|days|weeks|months|years|defaults)"
+
+# "any one of three instalments" is one, not three.
+UNREAD += r"|\d of (?:the |these |any )?\d+ (?:consecutive )?(?:defaults|months|years|days)"
+MARK = r"(?:\d|%|days?|weeks?|months?|years?)\s?\(?[*†‡]"
 
 
 def has(find, text):
@@ -48,6 +53,8 @@ def judge_amount(text, part):
         return "differs", f"It says {say(found[0])}, the rule {say(limit)}."
     if has(UNREAD, text):
         return "not sure", NOT_READ
+    if results and has(MARK, text):
+        return "not sure", NOTE
     if not results:
         doubt = "not sure", "It may cancel the rule in another clause."
         return doubt if has(CANCEL, text) and not is_official(text) else None

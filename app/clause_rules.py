@@ -7,17 +7,17 @@ inside the clause). The first part of a clause is its main rule. This file has o
 from app.doubt_words import MAKER
 
 BUYER = r"(?:allottee|purchaser|buyer)"
-# The law puts the duty on the builder, so "may" is not the same (review A7).
 BUILDER_SHALL = [r"promoter|developer|builder", r"\bshall\b"]
-# A buyer who never signs has no agreement yet: another subject. Only the official words (A5).
+# A buyer who never signs is another subject. Only the official words (A5).
 UNSIGNED = r"fails? to execute (?:and (?:deliver|register)|(?:this|the said) agreement)"
-# The parking must stand near the promise, because the price of a flat can name it far behind.
+# The parking must stand near the promise.
 PARKING_DEAL = (
     r"\b(?:sell|allot|allots|allotted)\b.{0,80}(?:parking|garage)"
     r"|(?:parking|garage).{0,80}\b(?:sold|allotted)\b"
 )
 # A refund counted from a later event, such as the sale of the flat to someone else (review A3).
 REFUND_LATE = r"possession|hand(?:ing|ed)? ?over|\bsale of the|\bsold\b|resale|booking|allotment"
+TO_OTHERS = r"hand(?:ing|ed)? ?over[^.,;]{0,60}?\bto (?:the )?(?:promoter|developer|builder|society|contractor)"
 
 # about: a sentence belongs to the part when all of these are in it, and nothing of "other".
 # limit: the amount in the law, and if it is the "most" or the "least" that is allowed.
@@ -59,10 +59,10 @@ PARTS = {
             "about": [r"defect|warranty|guarantee"],
             "other": MAKER,
             "limit": ("least", (5, "years")),
-            # "no warranty for leakage" takes the repair back without the word defect (review A10).
+            # It takes the repair back without the word defect (review A10).
             "wrong": r"\bno (?:warranty|guarantee)",
             "start": r"hand(?:ing|ed)? ?over|possession",
-            "wrong_start": r"occupancy|completion|booking|date of (?:this )?agreement",
+            "wrong_start": rf"occupancy|completion|booking|date of (?:this )?agreement|{TO_OTHERS}",
             "skip": r"rectif.{0,60}within \d+ days|within \d+ days.{0,40}rectif",
         },
         {
