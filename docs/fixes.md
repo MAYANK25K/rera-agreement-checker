@@ -513,3 +513,10 @@ Why:           nobody compared the file with the code
 What I changed: the file, and a test that compares the names (`tests/test_env_file.py`)
 Before, after: the test failed first
 Decision:      kept
+
+## 73. Reading a scanned agreement made almost every clause "not sure"
+What I saw:    a buyer may only have a scan, and the app refuses a PDF without text
+Why:           the check compares words and numbers, and it says "not sure" when a clause does not read like the official words. That this is the cause here is a guess, the single clauses were not studied
+What I changed: on a separate branch, Docling reads the page pictures and the same check follows. Tried first on one agreement that we made, as a clean and as a bad scan (`evals/results/scans-try.json`)
+Before, after: the same result as with the text: 2 of 8 clauses on the clean scan, 1 of 8 on the bad one. No wrong "matches". The slower file took 178 seconds while other work ran on the laptop
+Decision:      removed, by the rule written before (80 in 100 on clean scans). The other agreements were not run. The app still refuses scans and says so

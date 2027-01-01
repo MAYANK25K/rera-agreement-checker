@@ -118,6 +118,7 @@ This is the check by code alone. Questions, and the model step of the check, nee
 - **It refuses too little.** It refused 7 of 10 questions that the documents do not answer. The simple search refused
   all 10.
 - **Scanned agreements are not read.** A PDF without text is refused, and a page without text is named in the result.
+  We tried to read one from its page pictures, and only 2 of 8 results stayed the same.
 - **Marathi pages are not read.** This is future work.
 - **No lawyer or broker has tried it**, and no real user has voted on a result.
 - **The judge is a model.** It agrees with a second, blind marking, also by a model, on 82 of 100 answers.

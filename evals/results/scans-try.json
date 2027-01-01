@@ -1,0 +1,423 @@
+{
+ "date": "2027-01-01T19:59:27",
+ "commit": "2351750",
+ "changed_files": [],
+ "model": null,
+ "summary": {
+  "keep": false,
+  "rule": {
+   "no wrong matches": true,
+   "clean keeps the labels": false,
+   "clean keeps changed clauses": true,
+   "clean has few false alarms": true,
+   "every file measured": false,
+   "every file in time": true
+  },
+  "wrong_matches": [],
+  "clean": {
+   "kept": "2/8",
+   "labels": {
+    "matches -> not sure": 6,
+    "differs -> differs": 2
+   }
+  },
+  "bad": {
+   "kept": "1/8",
+   "labels": {
+    "matches -> not sure": 6,
+    "differs -> differs": 1,
+    "differs -> not sure": 1
+   }
+  },
+  "seconds": {
+   "slowest_file": 178.1,
+   "median_file": 148.35,
+   "median_page": 8.2
+  }
+ },
+ "rows": [
+  {
+   "agreement": "made-05",
+   "clause": "force majeure",
+   "kind": "clean",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "society",
+   "kind": "clean",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "conveyance",
+   "kind": "clean",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "defects",
+   "kind": "clean",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "carpet area",
+   "kind": "clean",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "missed payments",
+   "kind": "clean",
+   "key": "differs",
+   "text": "differs",
+   "scan": "differs"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "parking",
+   "kind": "clean",
+   "key": "differs",
+   "text": "differs",
+   "scan": "differs"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "amenities",
+   "kind": "clean",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "force majeure",
+   "kind": "bad",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "society",
+   "kind": "bad",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "conveyance",
+   "kind": "bad",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "defects",
+   "kind": "bad",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "carpet area",
+   "kind": "bad",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "missed payments",
+   "kind": "bad",
+   "key": "differs",
+   "text": "differs",
+   "scan": "differs"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "parking",
+   "kind": "bad",
+   "key": "differs",
+   "text": "differs",
+   "scan": "not sure"
+  },
+  {
+   "agreement": "made-05",
+   "clause": "amenities",
+   "kind": "bad",
+   "key": "matches",
+   "text": "matches",
+   "scan": "not sure"
+  }
+ ],
+ "files": [
+  {
+   "name": "made-05",
+   "kind": "clean",
+   "seconds": 178.1,
+   "pages": 18,
+   "error": null,
+   "grades": {
+    "1": "good",
+    "2": "excellent",
+    "3": "excellent",
+    "4": "good",
+    "5": "good",
+    "6": "good",
+    "7": "good",
+    "8": "good",
+    "9": "good",
+    "10": "good",
+    "11": "good",
+    "12": "good",
+    "13": "good",
+    "14": "good",
+    "15": "excellent",
+    "16": "excellent",
+    "17": "good",
+    "18": "fair"
+   },
+   "bad": [
+    18
+   ],
+   "clauses": [
+    {
+     "clause": "force majeure",
+     "label": "not sure",
+     "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project; (ii) specific stay or injunction orders relating to the real estate project from any Court of law, Tribunal, competent authority or statutory authority. 7.1 Procedure for taking possession - The Promoter, upon obtaining the occupancy certificate from the competent authority and the payment made by the Allottee as per the agreement shall offer in writing the possession of the [Apartment/Plot], to the Allottee in terms of this Agreement to be taken within 3 (three months from the date of issue of such notice and the Promoter shall give possession of the [Apartment/Plot] to the Allottee. The Promoter agrees and undertakes to indemnify the Allottee in case of failure of fulfilment of any of the provisions, formalities, documentation on part of the Promoter. The Allottee agree(s) to pay the maintenance charges as determined by the Promoter or association of allottees, as the case may be. The Promoter on its behalf shall offer the possession to the Allottee in writing within 7 days of receiving the occupancy certificate of the Project.",
+     "reason": "The reasons for delay are not only those of the law.",
+     "page": 7,
+     "rule": "Only war, flood, drought, fire, cyclone, earthquake or another calamity caused by nature",
+     "rule_quote": "the expression \"force majeure\" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.",
+     "doc": "act-2016",
+     "rule_page": 9
+    },
+    {
+     "clause": "society",
+     "label": "not sure",
+     "quote": "The Allottee shall use the Apartment or any part thereof or permit the same to be used only for purpose of *residence/office/show-room/shop/godown for carrying on any industry or business.(*strike of which is not applicable) He shall use the garage or parking space only for purpose of keeping or parking vehicle. 9.The Allottee along with other allottee(s)s of Apartments in the building shall join in forming and registering the Society or Association or a Limited Company to be known by such name as the Promoter may decide and for this purpose also from time to time sign and execute the application for registration and/or membership and the other papers and documents necessary for the formation and registration of the Societyor Association or Limited Company and for becoming a member, including the bye- laws of the proposed Society and duly fill in, sign and return to the Promoter within seven days of the same being forwarded by the Promoter to the Allottee, so as to enable the Promoter to register the common organisation of Allottee.",
+     "reason": "Page 18 of the scan could not be read well. Please read it yourself.",
+     "page": 8,
+     "rule": "The builder applies within 3 months after 51% of the buyers have booked",
+     "rule_quote": "within three months from the date on which fifty one per cent. of the total number of allottees in such a building or a wing, have booked their apartment.",
+     "doc": "rules-2017",
+     "rule_page": 102
+    },
+    {
+     "clause": "conveyance",
+     "label": "not sure",
+     "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment. 9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing in which the said Apartment is situated. 9.2 The Promoter shall, within three months from the date of issue of the occupancy certificate to the last of the building or wing in the layout, cause to be transferred to the Federation/Apex body all the right, title and the interest of the Vendor/Lessor/Original Owner/Promoter and/or the owners in the project land on which the building with multiple wings or buildings are constructed.",
+     "reason": "It has an amount that the official texts do not use for this rule.",
+     "page": 8,
+     "rule": "Within 3 months from the occupancy certificate",
+     "rule_quote": "under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate.",
+     "doc": "act-2016",
+     "rule_page": 16
+    },
+    {
+     "clause": "defects",
+     "label": "not sure",
+     "quote": "In case the Allottee fails to take possession within the time provided in clause 8.1 such Allottee shall continue to be liable to pay maintenance charges as applicable. 7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provision of service, then, wherever possible such defects shall be rectified by the Promoter at his own cost and in case it is not possible to rectify such defects, then the Allottee shall be entitled to receive from the Promoter,compensation for such defect in the manner as provided under the Act. 8.",
+     "reason": "The words \"only\" may change the rule.",
+     "page": 8,
+     "rule": "Free repair of defects reported within 5 years from possession",
+     "rule_quote": "is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession, it shall be the duty of the promoter to rectify such defects without further charge, within thirty days",
+     "doc": "act-2016",
+     "rule_page": 15
+    },
+    {
+     "clause": "carpet area",
+     "label": "not sure",
+     "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variation cap of three percent.",
+     "reason": "Another sentence speaks about clause 1, and we cannot tell what it changes.",
+     "page": 5,
+     "rule": "The area may change by at most 3%",
+     "rule_quote": "subject to a variation cap of three percent.",
+     "doc": "order-38-2022",
+     "rule_page": 6
+    },
+    {
+     "clause": "missed payments",
+     "label": "differs",
+     "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by concerned local authority and other outgoings) and on the allottee committing any one default of payment of instalments, the Promoter shall at his own option, may terminate this Agreement:",
+     "reason": "It says 1 default, the rule 3 defaults.",
+     "page": 7,
+     "rule": "The builder may end the agreement only after 3 missed instalments",
+     "rule_quote": "on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement",
+     "doc": "order-38-2022",
+     "rule_page": 7
+    },
+    {
+     "clause": "parking",
+     "label": "differs",
+     "quote": "(iii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee one covered parking space, the number, size and place of which shall be decided by the Promoter at the time of possession, for the consideration of Rs. /-.",
+     "reason": "Something that the rule asks for is not in it.",
+     "page": 4,
+     "rule": "Size means length, breadth and height for covered parking",
+     "rule_quote": "length x breadth x vertical clearance for garages, covered parking spaces provided at basement, podium, stilts and mechanized parking arrangement",
+     "doc": "order-54-2024",
+     "rule_page": 1
+    },
+    {
+     "clause": "amenities",
+     "label": "not sure",
+     "quote": "",
+     "reason": "Page 18 of the scan could not be read well. Please read it yourself.",
+     "page": null,
+     "rule": "Common areas and amenities are listed in the Second Schedule with size and handover date",
+     "rule_quote": "shall be specifically listed / mentioned in the Second Schedule at the model form of agreement provided at Annexure 'A' under Rule 10 of the Rules",
+     "doc": "order-57-2024",
+     "rule_page": 4
+    }
+   ],
+   "amounts": {
+    "lost": [],
+    "new": []
+   }
+  },
+  {
+   "name": "made-05",
+   "kind": "bad",
+   "seconds": 118.6,
+   "pages": 18,
+   "error": null,
+   "grades": {
+    "1": "good",
+    "2": "good",
+    "3": "good",
+    "4": "good",
+    "5": "fair",
+    "6": "good",
+    "7": "good",
+    "8": "good",
+    "9": "good",
+    "10": "good",
+    "11": "good",
+    "12": "good",
+    "13": "good",
+    "14": "good",
+    "15": "fair",
+    "16": "good",
+    "17": "good",
+    "18": "fair"
+   },
+   "bad": [
+    1,
+    5,
+    15,
+    18
+   ],
+   "clauses": [
+    {
+     "clause": "force majeure",
+     "label": "not sure",
+     "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project; (ii) specific stay or injunction orders relating to the real estate project from any Court of law, Tribunal, competent authority or statutory authority.",
+     "reason": "Page 1 of the scan could not be read well. Please read it yourself.",
+     "page": 7,
+     "rule": "Only war, flood, drought, fire, cyclone, earthquake or another calamity caused by nature",
+     "rule_quote": "the expression \"force majeure\" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.",
+     "doc": "act-2016",
+     "rule_page": 9
+    },
+    {
+     "clause": "society",
+     "label": "not sure",
+     "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+     "reason": "Page 1 of the scan could not be read well. Please read it yourself.",
+     "page": 8,
+     "rule": "The builder applies within 3 months after 51% of the buyers have booked",
+     "rule_quote": "within three months from the date on which fifty one per cent. of the total number of allottees in such a building or a wing, have booked their apartment.",
+     "doc": "rules-2017",
+     "rule_page": 102
+    },
+    {
+     "clause": "conveyance",
+     "label": "not sure",
+     "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing in which the said Apartment is situated.",
+     "reason": "Page 1 of the scan could not be read well. Please read it yourself.",
+     "page": 8,
+     "rule": "Within 3 months from the occupancy certificate",
+     "rule_quote": "under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate.",
+     "doc": "act-2016",
+     "rule_page": 16
+    },
+    {
+     "clause": "defects",
+     "label": "not sure",
+     "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defet in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provision of service, then, wherever possible such defects shall be rectified by the Promoter at his own cost and in case it is not possible to rectify such defects, then the Allottee shall be entitled to receive from the Promoter,compensation for such defect in the manner as provided under the Act.",
+     "reason": "The official texts do not use these words: defet.",
+     "page": 8,
+     "rule": "Free repair of defects reported within 5 years from possession",
+     "rule_quote": "is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession, it shall be the duty of the promoter to rectify such defects without further charge, within thirty days",
+     "doc": "act-2016",
+     "rule_page": 15
+    },
+    {
+     "clause": "carpet area",
+     "label": "not sure",
+     "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allotte.",
+     "reason": "The official texts do not use these words: allotte.",
+     "page": 6,
+     "rule": "Extra money goes back within 45 days with yearly interest",
+     "rule_quote": "Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules",
+     "doc": "order-38-2022",
+     "rule_page": 6
+    },
+    {
+     "clause": "missed payments",
+     "label": "differs",
+     "quote": "Provided that, Promoter shall give notice of seven days in writing to the Allottee, by Registered Post AD at the address provided by the allottee and mail at the e-mail address provided by the Allottee, of his intention to terminate this Agreement and of the specifie breach or breaches of terms and conditions in respect of which it is intended to terminate the Agreement.",
+     "reason": "It says 7 days, the rule 15 days.",
+     "page": 7,
+     "rule": "And only after 15 days of written notice by registered post and email",
+     "rule_quote": "Promoter shall give notice of fifteen days in writing to the Allottee, by Registered Post AD at the address provided by the allottee and mail at the e-mail address",
+     "doc": "order-38-2022",
+     "rule_page": 7
+    },
+    {
+     "clause": "parking",
+     "label": "not sure",
+     "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos_admeasuring sq. ft. having ft. length x ft. breath x ft. vertical clearance and situated atBasement and/or stilt and /or_podium being constructed in thelayout for the consideration of Rs. 1- (iii The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee one covered parking space, the number, size and place of which shall be decided by the Promoter at the time of possession, for the consideration of Rs. 7~.",
+     "reason": "The words \"decide\" may change the rule.",
+     "page": 4,
+     "rule": "Number, type, size and place of the parking must be in the agreement",
+     "rule_quote": "the number, type and size as well as the place where parking is booked/allotted by/to an allottee should be mentioned in the allotment letter and the agreement for sale",
+     "doc": "order-54-2024",
+     "rule_page": 1
+    },
+    {
+     "clause": "amenities",
+     "label": "not sure",
+     "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii. B.) Facilities/ amenities provided/to be provided within the building including in the common area of the building: Type of facilities / amenities provided Phase name/ number Proposed Date of Occupancy Certificate Proposed Date of handing over to the Society/common organization Size/area of the facilities / amenities FSI Utilized or free of FSI i. ii. iii. C.) Facilities/ amenities provided/to be provided within the Layout and/or common area of the Layout: Type of facilities / amenities provided Phase name/ number Proposed Date of Occupancy Certificate Proposed Date of handing over to the Society/common organization Size/area of the facilities / amenities FSI Utilized or free of FSI i. ii. iii.",
+     "reason": "Page 1 of the scan could not be read well. Please read it yourself.",
+     "page": 14,
+     "rule": "Common areas and amenities are listed in the Second Schedule with size and handover date",
+     "rule_quote": "shall be specifically listed / mentioned in the Second Schedule at the model form of agreement provided at Annexure 'A' under Rule 10 of the Rules",
+     "doc": "order-57-2024",
+     "rule_page": 4
+    }
+   ],
+   "amounts": {
+    "lost": [
+     "1 defaults"
+    ],
+    "new": []
+   }
+  }
+ ]
+}

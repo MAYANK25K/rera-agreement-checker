@@ -19,7 +19,7 @@ How to read the scores:
 |---|---|---|---|
 | Reading PDFs | Kept | Four readers read the same 10 pages. Docling found 41 of 44 label quotes, Marker 40, pypdfium2 30. Docling won, but it is not in the app. The official papers keep their checked text, and an uploaded agreement is read by pypdfium2, which is fast and can also draw the page | `phase-3-readers.json` |
 | Text recognition for official scans | Tested, not in the app | The text of the scanned orders was written down from the page images by a language model. Against it, Docling's text was 0.944 the same, Marker 0.899, the hidden text layer 0.531 | `phase-3-readers.json` |
-| Scanned agreements | Not finished, not in the app | A PDF without text is refused with a clear message, and a page without text is named in the result | none |
+| Scanned agreements | Tried on one file, not in the app | Docling read one of our agreements from page pictures. Of 8 results, 2 stayed the same with a clean scan and 1 with a bad one. The other ones became "not sure". No clause was wrongly called "matches". The rule asked for 80 in 100, so we did not go on. A PDF without text is refused with a clear message | `scans-try.json` |
 | Marathi pages | Not solved, future work | Docling found 0 of 6 Marathi phrases, Marker 6 of 6. The app does not read Marathi | `phase-3-readers.json` |
 | Tables | Not needed as an own step | The reader's text is used as it is. One test page is a scan with a table, and there Docling found 1 of 3 quotes and Marker 0 of 3. That is weak, and one page proves little | `phase-3-readers.json` |
 | Cut at a fixed size | Removed | Starting point: reached 18 of 98 with room for 1,500 tokens. It cuts rules in half | `phase-3-cuts.json` |
