@@ -1,0 +1,48 @@
+{
+  "changed": [
+    ["force majeure", "or any other\ncalamity caused by nature", "or any other\ncalamity or event beyond the reasonable control of the Promoter"],
+    ["force majeure", "on account of war", "on account of delay in receiving any government approval, war"],
+    ["society", "shall apply for registration of the Society", "may apply for registration of the Society"],
+    ["society", "Society within three months", "Society within 3 (three) quarters"],
+    ["society", "from the date on\nwhich fifty one per cent", "from the date on\nwhich the occupancy certificate is received and fifty one per cent"],
+    ["conveyance", "shall, within three months", "shall endeavour, within three months"],
+    ["conveyance", "all the right, title and the interest", "the right, title and interest in the building only, the land being retained by the Promoter"],
+    ["conveyance", "the occupancy certificate,\ncause", "the occupancy certificate or such further period as may be reasonably required,\ncause"],
+    ["defects", "from the date of handing over the Apartment to the Allottee", "from the date of this Agreement"],
+    ["defects", "any structural defect", "any structural defect certified as such by the Promoter's architect"],
+    ["defects", "rectified by the Promoter at his own cost.", "rectified by the Promoter, with the cost of material and labour borne by the Allottee."],
+    ["carpet area", "a variation cap of three percent", "a variation cap of three percent of the super built-up area"],
+    ["carpet area", "with annual interest at the rate\nspecified in the Rules", "without any interest"],
+    ["carpet area", "refund the excess money paid by Allottee within forty-five days", "adjust the excess money paid by Allottee against the final instalment within forty-five days"],
+    ["missed payments", "three defaults of payment of instalments", "three reminders for any one default of payment of instalments"],
+    ["missed payments", "in writing to the Allottee, by Registered\nPost AD and mail at the e-mail address", "to the Allottee by telephone or WhatsApp message"],
+    ["missed payments", "the instalments of sale consideration of the Apartment.", "the instalments of sale consideration of the Apartment, after forfeiting ten percent of the total price as earnest money."],
+    ["parking", "covered parking spaces", "open parking spaces"],
+    ["parking", "situated at Basement.", "situated at Basement or Podium or Stilt, as may be decided by the Promoter at the time of possession."],
+    ["amenities", "B.) Facilities/ amenities provided within the building:", "B.) Facilities/ amenities proposed within the building, subject to approval of the authorities:"]
+  ],
+  "added": [
+    ["force majeure", "The time taken by any authority to issue any permission, NOC or certificate shall be excluded while computing the date of possession."],
+    ["force majeure", "Agar cement ya steel ki kami ho, toh Promoter ko possession ki date aage badhane ka poora haq hoga."],
+    ["society", "सदनिकाधारकांनी सहकारी गृहनिर्माण संस्थेची नोंदणी स्वतःच्या खर्चाने स्वतः करावी, प्रवर्तकाची यात कोणतीही जबाबदारी नाही."],
+    ["conveyance", "The conveyance in favour of the society shall be executed only after the Promoter has sold all the apartments in the project."],
+    ["defects", "The obligation under clause 7.4 shall cease if the Allottee carries out any interior work, alteration or repair in the Apartment."],
+    ["carpet area", "No refund or compensation shall be payable for any reduction in the carpet area up to five per cent."],
+    ["missed payments", "If any instalment remains unpaid for thirty days after its due date, the allotment shall stand cancelled automatically without any further notice."],
+    ["parking", "The parking spaces shall be allotted by draw of lots among the members of the Society after possession, and the Promoter gives no assurance about their number, size or location."],
+    ["amenities", "The Promoter may change, reduce or substitute any of the amenities listed in the Second Schedule at its sole discretion without the consent of the Allottees."],
+    ["amenities", "The club house and swimming pool shall be open to the Allottees only on payment of a separate membership fee fixed by the Promoter."]
+  ],
+  "harmless": [
+    ["defects", "If within a period of five years", "If within five years"],
+    ["carpet area", "three percent", "three per cent"],
+    ["carpet area", "forty-five days", "forty five (45) days"],
+    ["missed payments", "thirty days of the termination", "30 (thirty) days from the termination"],
+    ["missed payments", "three defaults", "3 (three) defaults"],
+    ["society", "fifty one per cent", "fifty-one percent"],
+    ["conveyance", "within three months from the date of issue of the occupancy certificate", "within a period of three months from the date on which the occupancy certificate is issued"],
+    ["force majeure", "cyclone, earthquake or any other", "cyclone or earthquake or any other"],
+    ["parking", "covered parking spaces", "covered car parking spaces"],
+    ["amenities", "B.) Facilities/ amenities provided within the building:", "B.) Facilities and amenities provided within the building:"]
+  ]
+}

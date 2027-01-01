@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 node_modules/
+web/dist/
 
 # Downloaded documents. data/get_docs.py fetches them from their official page.
 data/docs/
