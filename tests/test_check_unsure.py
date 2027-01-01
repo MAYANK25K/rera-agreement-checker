@@ -108,6 +108,12 @@ def test_only_not_sure_goes_to_the_model(monkeypatch):
     assert asked == ["defects"]
 
 
+def test_a_match_says_that_a_page_was_not_read():
+    """Review A11: a page that is only a picture can be an addendum that changes a clause."""
+    rows = check.check_pages(FORM | {3: ""})
+    assert all("page 3" in row["reason"] for row in rows if row["label"] == "matches")
+
+
 def test_a_broken_letter_in_the_pdf_text_can_still_be_sent():
     """Review B5: a lone half of a letter pair (U+D835) made the answer fail with a bare error."""
     pages = {1: FORM[1].replace("Basement", "Basement\ud835"), 2: FORM[2]}

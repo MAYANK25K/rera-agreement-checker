@@ -61,6 +61,9 @@ def mind_unread(found, unread):
         if result["label"] == "missing" and unread:
             reason = f"Not found, but page {unread[0]} has no text."
             result |= {"label": "not sure", "reason": reason}
+        elif result["label"] == "matches" and unread:
+            # That page can be an addendum that changes the clause (review A11).
+            result["reason"] += f" But page {unread[0]} has no text and was not read."
     return found
 
 
