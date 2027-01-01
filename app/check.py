@@ -13,6 +13,7 @@ from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
 from app.hidden_text import UNSEEN, trust_only_seen
 from app.law_words import clauses, protected_rules, sentences
+from app.plain_words import plain_words
 from app.read_agreement import read_agreement
 from app.read_pdf import clean, headers
 
@@ -105,6 +106,7 @@ def check_pages(pages, use_model=False, steps=None, seen=None, unread_words=()):
     """Return one result for each protected clause from the page texts of an agreement. `seen` has
     the texts without hidden words, when there are any. `unread_words` are the pages with words that
     we could not read. The list `steps` receives every reply of the model, for the tests in evals/."""
+    pages, seen = ({n: plain_words(t) for n, t in (p or {}).items()} for p in (pages, seen))
     unread = unread_pages(seen or pages)
     if len(unread) == len(pages):
         raise NoText
