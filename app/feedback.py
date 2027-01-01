@@ -11,13 +11,17 @@ from pathlib import Path
 from typing import Literal
 
 from fastapi import HTTPException
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from app.law_words import protected_rules
+from app.upload import read_at_most
 
 FILE = Path(os.environ.get("FEEDBACK_FILE", Path(__file__).parent.parent / "feedback.csv"))
 # About 10,000 votes. More than that is not a real user, and the disk must not fill up.
 MOST_BYTES = 1_000_000
+# A vote needs about 200 bytes. The refusal never repeats what was sent.
+MOST_VOTE_BYTES = 2000
+NO_VOTE = "We could not read this vote. Please choose one of the given reasons."
 # Votes that each finished check may still get. Only the last checks are kept, and no restart.
 VOTES_EACH, MOST_OPEN = 3, 1000
 open_ids = {}
@@ -43,6 +47,14 @@ class Vote(BaseModel):
         if not self.up and not self.reason:
             raise ValueError("Please choose a reason.")
         return self
+
+
+async def read_vote(request):
+    data = await read_at_most(request, MOST_VOTE_BYTES, "This vote is too long.")
+    try:
+        return Vote.model_validate_json(data)
+    except ValidationError:
+        raise HTTPException(422, NO_VOTE) from None
 
 
 def open_votes(check_id):

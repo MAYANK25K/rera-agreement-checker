@@ -53,6 +53,29 @@ def test_only_fixed_words_are_stored(votes, change):
     assert not votes.exists()
 
 
+@pytest.mark.parametrize(
+    "body",
+    [
+        b'"\xff"',  # no valid UTF-8
+        b'{"id": "\\ud800", "up": true}',  # half of a letter, which no reply can hold
+        b'{"id": "Ravi Sample", "up": true}',
+        b"[" * 1900,
+        b"",
+    ],
+)
+def test_a_broken_vote_is_refused_and_not_sent_back(votes, body):
+    careful = TestClient(main.app, raise_server_exceptions=False)
+    reply = careful.post("/feedback", content=body)
+    assert (reply.status_code, reply.json()) == (422, {"detail": feedback.NO_VOTE})
+    assert not votes.exists()
+
+
+def test_a_huge_vote_is_refused_with_a_short_reply():
+    reply = client.post("/feedback", content=b"a" * 50_000)
+    assert reply.status_code == 413
+    assert len(reply.content) < 200
+
+
 def test_only_a_real_check_gets_votes_and_only_a_few(votes):
     assert client.post("/feedback", json=DOWN | {"id": "00000000"}).status_code == 409
     replies = [client.post("/feedback", json=DOWN).status_code for _ in range(4)]

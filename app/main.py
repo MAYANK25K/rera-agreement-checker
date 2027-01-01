@@ -21,7 +21,7 @@ from app import llm
 from app.check import check_pages
 from app.check_file import check_file
 from app.checked import prompt
-from app.feedback import Vote, open_votes, store
+from app.feedback import open_votes, read_vote, store
 from app.hide import hide_record
 from app.question import router
 from app.sources import sources
@@ -109,8 +109,8 @@ async def check(request: Request):
 
 
 @app.post("/feedback")
-def feedback(vote: Vote):
-    store(vote)
+async def feedback(request: Request):
+    await run_in_threadpool(store, await read_vote(request))
     return {"status": "stored"}
 
 

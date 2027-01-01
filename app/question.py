@@ -18,7 +18,7 @@ from app.answer_page import for_page
 from app.ask import ask
 from app.db import connect
 from app.trace import numbered, trace
-from app.upload import asked, count_request
+from app.upload import asked, count_request, read_at_most
 
 # web/src/words.js has the same limit. The longest question of the evals has about 300 letters.
 MOST_LETTERS = 500
@@ -40,12 +40,8 @@ router = APIRouter()
 
 
 async def read_question(request):
-    """The question from the JSON body. Reading stops at the limit, so the memory never fills."""
-    data = bytearray()
-    async for part in request.stream():
-        data += part
-        if len(data) > MOST_BYTES:
-            raise HTTPException(413, TOO_LONG)
+    """The question from the JSON body."""
+    data = await read_at_most(request, MOST_BYTES, TOO_LONG)
     try:
         words = json.loads(data)["question"].strip()
     except (ValueError, LookupError, TypeError, AttributeError, RecursionError):
