@@ -1,13 +1,12 @@
 """Builds the static demo page from the saved results: web/demo/data.json, then web/dist-demo/.
 
-Run by hand after any result changes: uv run python -m evals.demo_page. It needs Node.js and, one
-time, "npm ci" in web/. No model and no database. Only our own made agreements are shown, and code
-checks them again here. Nothing goes online: this only writes files on this machine.
+Run after any result changes: uv run python -m evals.demo_page. No model, no database and no
+Node.js. Only our own made agreements are shown, and code checks them again here. This only writes
+files. .github/workflows/demo.yml runs it and puts them online.
 """
 
 import json
 import shutil
-import subprocess
 
 from app.check import check_agreement
 from data.get_docs import DATA
@@ -18,6 +17,7 @@ from evals.demo_scores import CHECKS, score_rows, score_run
 from evals.phase_7_tables import load
 
 WEB = DATA.parent / "web"
+PAGE = WEB / "dist-demo"
 RULE = (
     "The first agreement with a clause that differs, the first with a missing clause, and the one "
     "where our results are furthest from the answer key."
@@ -81,12 +81,18 @@ def build():
     } | questions()
 
 
+def copy_page():
+    """The page is plain HTML, CSS and JavaScript. It shares only the fixed words with the app."""
+    shutil.rmtree(PAGE, ignore_errors=True)
+    shutil.copytree(WEB / "demo", PAGE, ignore=shutil.ignore_patterns("*.test.js"))
+    shutil.copy(WEB / "src" / "words.js", PAGE)
+
+
 def main():
     text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
     (WEB / "demo" / "data.json").write_text(text, encoding="utf-8")
-    # On Windows npm is a script and not a program, so its full path is needed.
-    subprocess.run([shutil.which("npm"), "run", "build:demo"], cwd=WEB, check=True)
-    print("The page is in", WEB / "dist-demo")
+    copy_page()
+    print("The page is in", PAGE)
 
 
 if __name__ == "__main__":

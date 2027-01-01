@@ -255,7 +255,7 @@ models; questions need all of them.
 flowchart LR
     M[Made agreements] --> D[evals/demo_page.py<br>checks them again by code]
     Q[Saved answers and scores<br>evals/results] --> D
-    D --> J[web/demo/data.json] --> P[web/dist-demo, a static page<br>with the parts of web/src]
+    D --> J[web/demo/data.json] --> P[web/dist-demo, plain HTML, CSS and JavaScript<br>with the fixed words of web/src]
 ```
 
 It shows recorded results and says so. It has no upload, and it stops when the saved scores do not fit the code.

@@ -18,7 +18,8 @@ test("the meaning of Matches says that another sentence can change the clause", 
 
 test("the page and the demo page show it beside the results", () => {
   assert.match(read("./Results.jsx"), /\{BESIDE\}/);
-  for (const file of ["./App.jsx", "../demo/Demo.jsx"]) assert.match(read(file), /<Results /);
+  assert.match(read("./App.jsx"), /<Results /);
+  assert.match(read("../demo/checks.js"), /h\("p", [^)]*, BESIDE\)/);
 });
 
 test("the report shows it, also above the results", () => {

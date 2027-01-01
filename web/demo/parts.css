@@ -1,0 +1,99 @@
+/* The parts of the demo page: the marked sheet, the clauses, the questions and the scores.
+   A result always has its word and not only a colour, because some people cannot see the colours. */
+blockquote { margin: 0; font-family: var(--document); line-height: 1.7; overflow-wrap: anywhere; }
+mark { color: inherit; font-weight: 700; background: none; border-bottom: 3px solid var(--stamp); }
+
+/* The red margin line of an Indian legal sheet, and the changed words under a red pen. */
+.sheet {
+  margin: 0;
+  padding: 2.25rem 2rem 2rem 4rem;
+  background: linear-gradient(90deg, transparent 2.75rem, #d98d92 2.75rem, #d98d92 calc(2.75rem + 2px), transparent 0) var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0.5rem 0.5rem 0 #cddacf;
+}
+.sheet blockquote { font-size: 1.1875rem; }
+.sheet mark { border: 2.5px solid var(--red); border-radius: 50% 46% 52% 44%; padding: 0.1em 0.4em; }
+figcaption { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; margin-top: 1.75rem; font-weight: 600; }
+.sheet .badge { font-size: 1.375rem; border-width: 3px; padding: 0.15rem 0.75rem; transform: rotate(-5deg); }
+
+.badge {
+  display: inline-block;
+  font-family: var(--form);
+  font-weight: 600;
+  white-space: nowrap;
+  line-height: 1.4;
+  padding: 0.05rem 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  background: var(--paper);
+}
+.badge.matches, .badge.answered { color: var(--green); }
+.badge.differs { color: var(--red); }
+.badge.missing, .badge.not-found { color: var(--amber); }
+.badge.not-sure { color: var(--soft); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.5rem; }
+.tabs button { text-align: left; padding: 0.625rem 1rem; background: none; border: 2px solid var(--line); border-radius: 3px; font-weight: 600; }
+.tabs button:hover { border-color: var(--ink); }
+.tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.tabs small { display: block; font-weight: 400; }
+.summary { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; max-width: none; }
+
+/* The opened clause stands in the page after its button and is drawn beside the list. */
+.clauses { display: grid; grid-template-columns: minmax(17rem, 24rem) minmax(0, 1fr); grid-template-rows: repeat(8, auto) 1fr; column-gap: 1.5rem; }
+.clauses > button {
+  grid-column: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  padding: 0.75rem;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.clauses > button:hover { background: #dfe9e1; }
+.clauses > button[aria-expanded="true"] { background: var(--paper); font-weight: 600; box-shadow: inset 5px 0 0 var(--stamp); }
+.detail { grid-column: 2; grid-row: 1 / span 9; background: var(--paper); border: 1px solid var(--line); padding: 1.5rem; }
+.verdict { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: center; margin-top: 0.75rem; }
+.miss { border: 2px dashed var(--amber); padding: 0.5rem 0.75rem; }
+.both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 1.25rem; }
+.paper { border-top: 3px solid var(--ink); padding-top: 0.75rem; margin-bottom: 1rem; }
+.paper h4 { margin-bottom: 0.625rem; }
+.detail.differs section:first-child mark { border-color: var(--red); }
+.source { font-size: 0.9375rem; margin-top: 0.625rem; }
+.means { color: var(--soft); margin-bottom: 0.5rem; max-width: 80ch; }
+
+details { border-top: 1px solid #a9bbad; }
+details:last-child { border-bottom: 1px solid #a9bbad; }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1rem 0.5rem; cursor: pointer; font-size: 1.125rem; font-weight: 600; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: #cfddd2; }
+details[open] { background: var(--paper); padding: 0 1.25rem 1rem; }
+details[open] summary { padding-inline: 0; }
+details[open] summary:hover { background: none; }
+details h3 { margin-bottom: 0.75rem; }
+.item { padding-left: 1rem; border-left: 3px solid var(--line); }
+details p { overflow-wrap: anywhere; }
+
+.scores { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+.scores li { display: grid; grid-template-columns: minmax(0, 17rem) 6rem minmax(0, 12rem) minmax(0, 1fr); gap: 0.25rem 1.5rem; align-items: center; padding-block: 1rem; border-top: 1px solid var(--line); }
+.scores h3 { font-size: 1.0625rem; }
+.scores p { margin: 0; }
+.number { font-family: var(--form); font-weight: 600; }
+.weak { color: var(--soft); grid-column: 4; }
+.bar { display: block; height: 0.75rem; background: var(--paper); border: 1px solid var(--soft); }
+.bar span { display: block; height: 100%; background: var(--ink); }
+
+@media (max-width: 62rem) {
+  .both { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}
+@media (max-width: 52rem) {
+  .clauses { display: block; }
+  .clauses > button { width: 100%; }
+  .detail { margin-bottom: 1rem; padding: 1rem; }
+  .sheet { padding: 1.5rem 1.25rem 1.5rem 3.5rem; }
+  .scores li { grid-template-columns: minmax(0, 1fr) auto; }
+  .bar, .weak { grid-column: 1 / -1; }
+}

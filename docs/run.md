@@ -40,7 +40,7 @@ uv run python -m evals.demo_page
 uv run python -m http.server 8090 -d web/dist-demo
 ```
 
-Run `npm --prefix web ci` once before. Then open http://127.0.0.1:8090. Make the page again after a result file changes.
+It needs no Node.js. Then open http://127.0.0.1:8090. Make the page again after a result file changes.
 
 ## With Docker, one command
 

@@ -1,0 +1,67 @@
+/* Colours, letters and the large layout of the demo page.
+   The colours come from the papers themselves: pale green ledger paper, blue-black ink, the violet
+   of a rubber stamp, and a red pen. Only fonts of the visitor's own computer, so nothing is loaded. */
+:root {
+  --page: #e9f0ea;
+  --paper: #ffffff;
+  --ink: #16213d;
+  --soft: #4b566e;
+  --line: #bccabf;
+  --stamp: #4a3a9c;
+  --red: #b3202a;
+  --green: #17633c;
+  --amber: #7d5200;
+  --form: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Franklin Gothic Medium", sans-serif;
+  --document: "Sitka Text", "Charter", "Bitstream Charter", "Cambria", "Noto Serif", serif;
+  color: var(--ink);
+  background: var(--page);
+  font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wide { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2, h3, h4 { font-family: var(--form); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem); }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.375rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1rem; }
+p { margin: 0 0 1rem; max-width: 65ch; }
+a { color: var(--stamp); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem; }
+.name { font-family: var(--form); font-size: 1.125rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+nav a { color: var(--ink); text-decoration-color: var(--line); }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem 4rem; align-items: center; padding-block: 3rem 5rem; }
+.hero h1 { margin-bottom: 1.25rem; }
+.lead { font-size: 1.1875rem; margin-top: 0.75rem; }
+.note { color: var(--soft); }
+.button {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--stamp);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3px;
+}
+.button:hover { background: #382b7d; }
+
+main > section:not(.hero) { padding-block: 3.5rem; }
+.band { background: #dbe6dd; }
+footer { border-top: 2px solid var(--ink); padding-block: 1.5rem 3rem; }
+footer p { max-width: 90ch; overflow-wrap: anywhere; }
+#recorded { color: var(--soft); font-size: 0.9375rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 1.5rem 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
