@@ -1,0 +1,1596 @@
+{
+ "start": "phase-10-checked",
+ "commit": "d6508f4",
+ "changed_files": [
+  "?? evals/results/phase-7-answers-search-no-repeat.json"
+ ],
+ "model": "Qwen3.5-9B-Q4_K_M.gguf",
+ "prompt": [
+  "answer-1",
+  "proof-1",
+  "quote-again-2",
+  "search-again-1",
+  "plan-1"
+ ],
+ "workers": 4,
+ "totals": {
+  "questions": 15,
+  "refused_outside_documents": "0/0",
+  "refused_inside_documents": "0/15",
+  "median_seconds": 75.1,
+  "slowest_5_percent_seconds": 126.9,
+  "mean_prompt_tokens": 6390,
+  "cut_off_replies": 0
+ },
+ "rows": [
+  {
+   "id": "q-056",
+   "group": "two documents",
+   "question": "Builder is 8 months late. We will stay on in the project. What do we get for the delay and at what rate?",
+   "answer": "You are entitled to interest on all amounts paid by you for every month of delay until possession is handed over, at a rate as specified in the Rule.\n\nThis is based on the following rules:\n*   **From rules-2017, page 138:** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\" [1]\n*   **From act-2016, page 16:** \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\" [6]\n*   **From order-60-2024, page 24:** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\" [4]\n\nNote: Text [3] mentions a start date for interest (\"from the date the Promoter received the sum\") but does not specify the rate, which is consistently described as \"as specified in the Rule\" or \"as may be prescribed\" in the other texts.\n\n[1] rules-2017, page 138: \"If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n[6] act-2016, page 16: \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 95.2,
+   "prompt_tokens": 12571,
+   "answer_tokens": 1215,
+   "texts": [
+    {
+     "id": 328,
+     "doc": "rules-2017",
+     "page": 138,
+     "tokens": 160
+    },
+    {
+     "id": 78,
+     "doc": "act-2016",
+     "page": 17,
+     "tokens": 41
+    },
+    {
+     "id": 708,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 117
+    },
+    {
+     "id": 704,
+     "doc": "order-60-2024",
+     "page": 24,
+     "tokens": 160
+    },
+    {
+     "id": 247,
+     "doc": "rules-2017",
+     "page": 100,
+     "tokens": 284
+    },
+    {
+     "id": 69,
+     "doc": "act-2016",
+     "page": 16,
+     "tokens": 227
+    },
+    {
+     "id": 75,
+     "doc": "act-2016",
+     "page": 17,
+     "tokens": 120
+    },
+    {
+     "id": 639,
+     "doc": "faq-website",
+     "page": 26,
+     "tokens": 566
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [
+    "interest rate prescribed promoter allottee apartment possession delay"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 4,
+        "quote": "If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession."
+       },
+       {
+        "clause": 4,
+        "quote": "Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "You are entitled to interest on all amounts paid by you for every month of delay, till the handing over of the possession, at the rate specified in the Rule.\n\nThis is based on the following rules:\n*   **Text [1]:** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n*   **Text [3]:** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n*   **Text [5]:** \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n\nNote: Text [2] and Text [8] also mention interest from the date the Promoter received the sum till repayment, but they include a proviso allowing the Promoter a reasonable extension of time for specific reasons like war, civil commotion, acts of God, or government orders. If your delay falls under these specific exceptions, the interest calculation might be affected.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3325,
+     "completion_tokens": 580
+    },
+    {
+     "reply": {
+      "search": "interest rate prescribed promoter allottee apartment possession delay"
+     },
+     "prompt_tokens": 3683,
+     "completion_tokens": 20
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession."
+       },
+       {
+        "clause": 6,
+        "quote": "Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "You are entitled to interest on all amounts paid by you for every month of delay until possession is handed over, at a rate as specified in the Rule.\n\nThis is based on the following rules:\n*   **From rules-2017, page 138:** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\" [1]\n*   **From act-2016, page 16:** \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\" [6]\n*   **From order-60-2024, page 24:** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\" [4]\n\nNote: Text [3] mentions a start date for interest (\"from the date the Promoter received the sum\") but does not specify the rate, which is consistently described as \"as specified in the Rule\" or \"as may be prescribed\" in the other texts.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2597,
+     "completion_tokens": 595
+    },
+    {
+     "reply": {
+      "search": "interest rate prescribed promoter allottee apartment possession delay"
+     },
+     "prompt_tokens": 2966,
+     "completion_tokens": 20
+    }
+   ]
+  },
+  {
+   "id": "q-057",
+   "group": "two documents",
+   "question": "Lawyer here. Order 38/2022 prints one month for conveying a building in a layout. Is one month the rule?",
+   "answer": "Yes, for a building or wing in a layout, Order 38/2022 mandates a one-month period for conveyance, which overrides the general three-month rule found in other texts.\n\nThe specific rule from Order 38/2022 states: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\" [7]\n\nHowever, other texts like the 2019 Rules and the Act generally state a three-month period for layouts, creating a contradiction:\n- Text [3] states: \"In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise, within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout.\"\n- Text [4] states: \"Provided that, in the absence of any local law, conveyance deed in favour of the allottee or the association of the allottees or the competent authority, as the case may be, under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate.\"\n\nSince Order 38/2022 is a later order specifically addressing non-negotiable clauses, the one-month rule for the structure of a building or wing in a layout applies today.\n\n[7] order-38-2022, page 4 to 6: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\"\n[3] rules-2019-amendment, page 5 to 6: \"In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise, within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout.\"\n[4] act-2016, page 16: \"Provided that, in the absence of any local law, conveyance deed in favour of the allottee or the association of the allottees or the competent authority, as the case may be, under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 126.9,
+   "prompt_tokens": 11131,
+   "answer_tokens": 1521,
+   "texts": [
+    {
+     "id": 551,
+     "doc": "faq-website",
+     "page": 13,
+     "tokens": 439
+    },
+    {
+     "id": 505,
+     "doc": "faq-website",
+     "page": 6,
+     "tokens": 83
+    },
+    {
+     "id": 380,
+     "doc": "rules-2019-amendment",
+     "page": 5,
+     "tokens": 292
+    },
+    {
+     "id": 67,
+     "doc": "act-2016",
+     "page": 16,
+     "tokens": 199
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    },
+    {
+     "id": 519,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 52
+    },
+    {
+     "id": 677,
+     "doc": "order-38-2022",
+     "page": 4,
+     "tokens": 470
+    },
+    {
+     "id": 715,
+     "doc": "order-60-2024",
+     "page": 26,
+     "tokens": 81
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [
+    "conveyance of title by promoter to legal entity of allottees in case of single building project within three months from date of issue of occupancy certificate"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 4,
+        "quote": "In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate."
+       },
+       {
+        "clause": 4,
+        "quote": "In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout."
+       },
+       {
+        "clause": 2,
+        "quote": "In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate."
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "No, the one-month rule applies only to a specific part of a layout (a building or wing), while the entire layout land must be conveyed within three months; the texts show a contradiction where Order 38/2022 lists a one-month period for a building in a layout but a three-month period for the entire layout land, and the 2017 Rules state the one-month period is only if the legal entity is registered earlier.\n\nRegarding the specific building or wing in a layout, the rule is one month from the occupancy certificate:\n[4] \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\"\n\nHowever, for the entire layout land, the rule is three months from the occupancy certificate:\n[4] \"In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout.\"\n\nThere is a contradiction between the 2017 Rules and the 2019 Amendment regarding the condition for the one-month period:\n[5] \"In the case of a building or a wing of a building in a Layout, if no period for conveying the title of the Promoter of that building or a wing of that building to the legal entity of the allottees is agreed upon, the Promoter shall ... execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date on which the Co-operative society or the company is registered or, as the case may be, the association of the allottees is duly constituted or within three months from the date of issue of occupancy certificate , whichever is earlier.\"\n[2] \"In the case of a building or a wing of a building in a Layout, the Promoter shall ... execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate.\"\n\nThe 2019 Amendment text [2] overrides the 2017 Rules text [5] by removing the \"whichever is earlier\" condition and the requirement for the legal entity registration, making the three-month period from the occupancy certificate the current rule for the entire layout land, while the one-month period in [4] remains specific to the building/wing structure within that layout.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3862,
+     "completion_tokens": 866
+    },
+    {
+     "reply": {
+      "search": "conveyance of title by promoter to legal entity of allottees in case of single building project within three months from date of issue of occupancy certificate"
+     },
+     "prompt_tokens": 4303,
+     "completion_tokens": 40
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 7,
+        "quote": "In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate."
+       },
+       {
+        "clause": 3,
+        "quote": "In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise, within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout."
+       },
+       {
+        "clause": 4,
+        "quote": "Provided that, in the absence of any local law, conveyance deed in favour of the allottee or the association of the allottees or the competent authority, as the case may be, under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "Yes, for a building or wing in a layout, Order 38/2022 mandates a one-month period for conveyance, which overrides the general three-month rule found in other texts.\n\nThe specific rule from Order 38/2022 states: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\" [7]\n\nHowever, other texts like the 2019 Rules and the Act generally state a three-month period for layouts, creating a contradiction:\n- Text [3] states: \"In the case of a layout, the Promoter shall execute the conveyance of the entire undivided or inseparable land underneath all buildings jointly or otherwise, within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout.\"\n- Text [4] states: \"Provided that, in the absence of any local law, conveyance deed in favour of the allottee or the association of the allottees or the competent authority, as the case may be, under this section shall be carried out by the promoter within three months from date of issue of occupancy certificate.\"\n\nSince Order 38/2022 is a later order specifically addressing non-negotiable clauses, the one-month rule for the structure of a building or wing in a layout applies today. This is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2966,
+     "completion_tokens": 615
+    }
+   ]
+  },
+  {
+   "id": "q-058",
+   "group": "two documents",
+   "question": "Draft agreement says shortage of cement and steel and a rise in their prices count as force majeure. Does RERA accept that?",
+   "answer": "No, RERA does not accept that shortage of cement, steel, or a rise in their prices counts as force majeure; the texts state that promoters attempting to expand the definition of force majeure to include items beyond the law is a deviation that renders such clauses void.\n\n[5] \"It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act\"\n\n[4] \"a) Force majeure clause should be in accordance with the explanation give under Section 6 of the Act\"\n\n[5] order-38-2022, page 2: \"It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act\"\n[4] faq-website, page 34: \"a) Force majeure clause should be in accordance with the explanation give under Section 6 of the Act\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 31.8,
+   "prompt_tokens": 3613,
+   "answer_tokens": 259,
+   "texts": [
+    {
+     "id": 667,
+     "doc": "order-14-2020",
+     "page": 2,
+     "tokens": 329
+    },
+    {
+     "id": 665,
+     "doc": "order-14-2020",
+     "page": 1,
+     "tokens": 527
+    },
+    {
+     "id": 666,
+     "doc": "order-14-2020",
+     "page": 1,
+     "tokens": 471
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    },
+    {
+     "id": 675,
+     "doc": "order-38-2022",
+     "page": 2,
+     "tokens": 448
+    },
+    {
+     "id": 841,
+     "doc": "order-66-2026",
+     "page": 1,
+     "tokens": 353
+    },
+    {
+     "id": 664,
+     "doc": "order-04-2017",
+     "page": 2,
+     "tokens": 295
+    },
+    {
+     "id": 642,
+     "doc": "faq-website",
+     "page": 29,
+     "tokens": 43
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 5,
+        "quote": "It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act"
+       },
+       {
+        "clause": 4,
+        "quote": "a) Force majeure clause should be in accordance with the explanation give under Section 6 of the Act"
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "No, RERA does not accept that shortage of cement, steel, or a rise in their prices counts as force majeure; the texts state that promoters attempting to expand the definition of force majeure to include items beyond the law is a deviation that renders such clauses void.\n\n[5] \"It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act\"\n\n[4] \"a) Force majeure clause should be in accordance with the explanation give under Section 6 of the Act\"\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3613,
+     "completion_tokens": 259
+    }
+   ]
+  },
+  {
+   "id": "q-059",
+   "group": "two documents",
+   "question": "I bought a covered spot in the podium. The agreement just says 'parking no. 14'. What else must it state?",
+   "answer": "The agreement must explicitly state the type of parking (garage or covered), the specific level (podium), the bearing number, the area in square feet, the dimensions (length, breadth, and vertical clearance), and the consideration amount paid separately from the apartment price.\n\nAccording to the provided texts, the agreement must include the following specific details:\n\n1.  **Type and Level**: It must specify \"garage /covered car parking space\" and the level, such as \"podium\".\n    *   [1]: \"1(a)(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee, garage /covered car parking space at ________ level basement / podium / stilt / mechanical car parking unit bearing No. ________\"\n    *   [6]: \"(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_podium\"\n\n2.  **Dimensions**: It must state the area in square feet and the specific length, breadth, and vertical clearance.\n    *   [1]: \"admeasuring ________ sq. ft. having ________ ft. length x ________ ft. breadth x ________ ft. vertical clearance.\"\n    *   [4]: \"a) length x breadth for open parking areas for each vehicle to be parked;\" (Note: While this text specifies length x breadth for *open* parking, the other texts require length, breadth, and vertical clearance for covered/garage spaces).\n    *   [6]: \"having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance\"\n\n3.  **Consideration**: The price for the parking must be shown separately from the apartment price.\n    *   [5]: \"(the price of the Apartment including the proportionate price of the common areas and facilities and parking spaces should be shown separately).\"\n    *   [6]: \"(the price of the Apartment including the proportionate price of the common areas and facilities and parking spaces should be shown separately).\"\n\n4.  **Location and Number**: It must mention the exact location and bearing number.\n    *   [7]: \"Garage and /or covered parking space when sold/allotted for monetary consideration, the type, numbers and size as well as the place where such garage or covered parking space is situated should be mentioned in the Agreement for Sale being entered into\"\n\nThe current agreement text \"parking no. 14\" is insufficient because it lacks the level (podium), the specific dimensions (length, breadth, vertical clearance), the area in sq. ft., and the separate consideration amount.\n\n[1] order-54-2024, page 3 to 4: \"1(a)(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee, garage /covered car parking space at ________ level basement / podium / stilt / mechanical car parking unit bearing No. ________ admeasuring ________ sq. ft. having ________ ft. length x ________ ft. breadth x ________ ft. vertical clearance.\"\n[6] order-60-2024, page 21: \"(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_podium being constructed in thelayout for the consideration of Rs. _______/-\"\n[5] rules-2017, page 135 to 136: \"(the price of the Apartment including the proportionate price of the common areas and facilities and parking spaces should be shown separately).\"\n[7] circular-36-2021, page 1 to 2: \"Garage and /or covered parking space when sold/allotted for monetary consideration, the type, numbers and size as well as the place where such garage or covered parking space is situated should be mentioned in the Agreement for Sale being entered into\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 75.1,
+   "prompt_tokens": 4402,
+   "answer_tokens": 957,
+   "texts": [
+    {
+     "id": 682,
+     "doc": "order-54-2024",
+     "page": 3,
+     "tokens": 275
+    },
+    {
+     "id": 681,
+     "doc": "order-54-2024",
+     "page": 1,
+     "tokens": 474
+    },
+    {
+     "id": 347,
+     "doc": "rules-2017",
+     "page": 146,
+     "tokens": 140
+    },
+    {
+     "id": 680,
+     "doc": "order-54-2024",
+     "page": 1,
+     "tokens": 466
+    },
+    {
+     "id": 321,
+     "doc": "rules-2017",
+     "page": 135,
+     "tokens": 450
+    },
+    {
+     "id": 696,
+     "doc": "order-60-2024",
+     "page": 21,
+     "tokens": 433
+    },
+    {
+     "id": 670,
+     "doc": "circular-36-2021",
+     "page": 1,
+     "tokens": 553
+    },
+    {
+     "id": 229,
+     "doc": "rules-2017",
+     "page": 91,
+     "tokens": 467
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "1(a)(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee, garage /covered car parking space at ________ level basement / podium / stilt / mechanical car parking unit bearing No. ________ admeasuring ________ sq. ft. having ________ ft. length x ________ ft. breadth x ________ ft. vertical clearance."
+       },
+       {
+        "clause": 2,
+        "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_podium being constructed in thelayout for the consideration of Rs. _______/-"
+       },
+       {
+        "clause": 3,
+        "quote": "(the price of the Apartment including the proportionate price of the common areas and facilities and parking spaces should be shown separately)."
+       },
+       {
+        "clause": 4,
+        "quote": "Garage and /or covered parking space when sold/allotted for monetary consideration, the type, numbers and size as well as the place where such garage or covered parking space is situated should be mentioned in the Agreement for Sale being entered into"
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "The agreement must explicitly state the type of parking (garage or covered), the specific level (podium), the bearing number, the area in square feet, the dimensions (length, breadth, and vertical clearance), and the consideration amount paid separately from the apartment price.\n\nAccording to the provided texts, the agreement must include the following specific details:\n\n1.  **Type and Level**: It must specify \"garage /covered car parking space\" and the level, such as \"podium\".\n    *   [1]: \"1(a)(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee, garage /covered car parking space at ________ level basement / podium / stilt / mechanical car parking unit bearing No. ________\"\n    *   [6]: \"(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_podium\"\n\n2.  **Dimensions**: It must state the area in square feet and the specific length, breadth, and vertical clearance.\n    *   [1]: \"admeasuring ________ sq. ft. having ________ ft. length x ________ ft. breadth x ________ ft. vertical clearance.\"\n    *   [4]: \"a) length x breadth for open parking areas for each vehicle to be parked;\" (Note: While this text specifies length x breadth for *open* parking, the other texts require length, breadth, and vertical clearance for covered/garage spaces).\n    *   [6]: \"having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance\"\n\n3.  **Consideration**: The price for the parking must be shown separately from the apartment price.\n    *   [5]: \"(the price of the Apartment including the proportionate price of the common areas and facilities and parking spaces should be shown separately).\"\n    *   [6]: \"(the price of the Apartment including the proportionate price of the common areas and facilities and parking spaces should be shown separately).\"\n\n4.  **Location and Number**: It must mention the exact location and bearing number.\n    *   [7]: \"Garage and /or covered parking space when sold/allotted for monetary consideration, the type, numbers and size as well as the place where such garage or covered parking space is situated should be mentioned in the Agreement for Sale being entered into\"\n\nThe current agreement text \"parking no. 14\" is insufficient because it lacks the level (podium), the specific dimensions (length, breadth, vertical clearance), the area in sq. ft., and the separate consideration amount.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 4402,
+     "completion_tokens": 957
+    }
+   ]
+  },
+  {
+   "id": "q-060",
+   "group": "two documents",
+   "question": "Builder's draft says the society will be formed 'within 3 months after all flats are handed over'. Is that ok?",
+   "answer": "No, the builder's draft is not okay because the rules require the society to be formed within three months of 51% of allottees booking their apartments, not after all flats are handed over. The relevant rule states: 'Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act.' [2] Additionally, another text confirms: 'The promoter has to ensure that an association of allottees is formed within three months of 51% of allottees having booked their respective apartment in the project.' [1]\n\n[2] faq-website, page 6: \"Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act.\"\n[1] faq-website, page 8: \"The promoter has to ensure that an association of allottees is formed within three months of 51% of allottees having booked their respective apartment in the project.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 82.4,
+   "prompt_tokens": 5814,
+   "answer_tokens": 1150,
+   "texts": [
+    {
+     "id": 519,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 52
+    },
+    {
+     "id": 504,
+     "doc": "faq-website",
+     "page": 6,
+     "tokens": 103
+    },
+    {
+     "id": 335,
+     "doc": "rules-2017",
+     "page": 140,
+     "tokens": 82
+    },
+    {
+     "id": 676,
+     "doc": "order-38-2022",
+     "page": 3,
+     "tokens": 510
+    },
+    {
+     "id": 715,
+     "doc": "order-60-2024",
+     "page": 26,
+     "tokens": 81
+    },
+    {
+     "id": 252,
+     "doc": "rules-2017",
+     "page": 103,
+     "tokens": 55
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    },
+    {
+     "id": 250,
+     "doc": "rules-2017",
+     "page": 102,
+     "tokens": 421
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 2,
+        "quote": "Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act."
+       },
+       {
+        "clause": 1,
+        "quote": "The promoter has to ensure that an association of allottees is formed within three months of 51% of allottees having booked their respective apartment in the project."
+       },
+       {
+        "clause": 4,
+        "quote": "Rule 9(1)(i) \"Where a Co-operative Housing Society ... ... .... the Promoter shall submit the application in that behalf to the Registrar for registration of a Co-operative Housing Society under the Maharashtra Co-operative Societies Act, 1960 or a company or any other legal entity, within three months from the date or which fifty-one per cent of the total number of allottees in such a building or a wing have booked their apartment."
+       },
+       {
+        "clause": 8,
+        "quote": "(i)Where a Co-operative Housing Society or a Company or any other legal entity of allottees is to be constituted for a single building not being part of a Layout; or in case of layout of more than one building or a wing of one building in the layout, the Promoter shall submit the application in that behalf to the Registrar for registration of the Co-operative Housing Society under the Maharashtra Co-operative Societies Act, 1960 or a Company or any other legal entity, within three months from the date on which fifty one per cent. of the total number of allottees in such a building or a wing, have booked their apartment."
+       },
+       {
+        "clause": 7,
+        "quote": "b) Time period for the formation of association of allottees should be in compliance with the proviso of Section 11(4) (e) of the Act read with Rule 9 (1) of the Rules i.e., in absence of local law, within three months of the majority of the allotees."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "No, the builder's draft is not okay because the rules require the society to be formed within three months of 51% of allottees booking their apartments, not after all flats are handed over.\n\nThe relevant rule states: \"Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act.\" [2]\n\nAdditionally, another text confirms: \"The promoter has to ensure that an association of allottees is formed within three months of 51% of allottees having booked their respective apartment in the project.\" [1]\n\nThere is a contradiction in the provided texts regarding the timeline for forming an Apex Body or Federation, where one text says \"within three months from the date of the receipt of Occupation Certificate of the last of the building\" [4] and another says \"within three months from the date of issue of occupancy certificate to the last of the building or wing in the layout, whichever is earlier\" [6], but the primary requirement for the initial association formation is based on the 51% booking milestone, not the completion of handover.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2593,
+     "completion_tokens": 809
+    },
+    {
+     "reply": {
+      "answer": "No, the builder's draft is not okay because the rules require the society to be formed within three months of 51% of allottees booking their apartments, not after all flats are handed over. The relevant rule states: 'Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act.' [2] Additionally, another text confirms: 'The promoter has to ensure that an association of allottees is formed within three months of 51% of allottees having booked their respective apartment in the project.' [1]",
+      "quotes": [
+       {
+        "clause": 2,
+        "quote": "Promoter has to enable formation of Legal Entity like Cooperative Society, Company, Association, Federation etc. within three months from the date on which fifty-one per cent of the total number of purchasers or receipt of OC, in such a building or a wing, have booked their apartment as per section 11(4)(e) of the Act."
+       },
+       {
+        "clause": 1,
+        "quote": "The promoter has to ensure that an association of allottees is formed within three months of 51% of allottees having booked their respective apartment in the project."
+       }
+      ],
+      "clauses_fit": true,
+      "not_found": false
+     },
+     "prompt_tokens": 3221,
+     "completion_tokens": 341
+    }
+   ]
+  },
+  {
+   "id": "q-061",
+   "group": "two documents",
+   "question": "Does the current official model agreement have a clause on broker commission?",
+   "answer": "Yes, the current official model agreement includes a clause on broker commission, specifically Clause 15A, which states: \"15 A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration / fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee/ both, as the case may be, in accordance with the agreed terms of payment.\" [8]\n\nThis clause was added to the model form of agreement in MahaRERA Order No. 63/2024, which came into force on 03.09.2024, superseding earlier versions that did not include this specific clause. [8]\n\n[1] rules-2019-amendment, page 6: \"15 A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration / fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee/ both, as the case may be, in accordance with the agreed terms of payment.\"\n[8] order-63-2024, page 1: \"after clause 15 of the model form of agreement to be entered into between promoter and the allotees annexed as Annexure 'A' to the said MahaRERA Order No. 60/2024 dated 03.09.2024, the following clause numbered as 15A shall be added namely:\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 28.7,
+   "prompt_tokens": 3583,
+   "answer_tokens": 409,
+   "texts": [
+    {
+     "id": 383,
+     "doc": "rules-2019-amendment",
+     "page": 6,
+     "tokens": 296
+    },
+    {
+     "id": 541,
+     "doc": "faq-website",
+     "page": 11,
+     "tokens": 56
+    },
+    {
+     "id": 315,
+     "doc": "rules-2017",
+     "page": 130,
+     "tokens": 424
+    },
+    {
+     "id": 255,
+     "doc": "rules-2017",
+     "page": 104,
+     "tokens": 128
+    },
+    {
+     "id": 679,
+     "doc": "order-38-2022",
+     "page": 7,
+     "tokens": 343
+    },
+    {
+     "id": 678,
+     "doc": "order-38-2022",
+     "page": 6,
+     "tokens": 483
+    },
+    {
+     "id": 690,
+     "doc": "order-60-2024",
+     "page": 6,
+     "tokens": 468
+    },
+    {
+     "id": 748,
+     "doc": "order-63-2024",
+     "page": 1,
+     "tokens": 687
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "15 A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration / fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee/ both, as the case may be, in accordance with the agreed terms of payment."
+       },
+       {
+        "clause": 8,
+        "quote": "after clause 15 of the model form of agreement to be entered into between promoter and the allotees annexed as Annexure 'A' to the said MahaRERA Order No. 60/2024 dated 03.09.2024, the following clause numbered as 15A shall be added namely:"
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "Yes, the current official model agreement includes a clause on broker commission, specifically Clause 15A, which states: \"15 A. In case the transaction being executed by this agreement between the promoter and the allottee is facilitated by a Registered Real Estate Agent, all amounts (including taxes) agreed as payable remuneration / fees / charges for services / commission / brokerage to the said Registered Real Estate Agent, shall be paid by the Promoter/ allottee/ both, as the case may be, in accordance with the agreed terms of payment.\" [8]\n\nThis clause was added to the model form of agreement in MahaRERA Order No. 63/2024, which came into force on 03.09.2024, superseding earlier versions that did not include this specific clause. [8]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3583,
+     "completion_tokens": 409
+    }
+   ]
+  },
+  {
+   "id": "q-062",
+   "group": "two documents",
+   "question": "Completion date of our project was 31 March 2026. Must the builder apply for an extension because of the West Asia war?",
+   "answer": "No, the builder does not need to apply for an extension because the extension is granted automatically for projects with completion dates on or after 28.02.2026, and your project's date of 31 March 2026 falls within this range.\n\nThe rule states: \"The registered projects whose completion dates, revised completion dates or extended completion dates fall on or after 28.02.2026, shall stand extended by four months. However, projects registered on or after 01.08.2026, shall be excluded from this extension.\" [2]\n\nAdditionally, the order specifies: \"The aforesaid extension shall be granted automatically, without requiring submission of any separate application by the promoter.\" [8]\n\n[2] order-66-2026, page 1: \"The registered projects whose completion dates, revised completion dates or extended completion dates fall on or after 28.02.2026, shall stand extended by four months. However, projects registered on or after 01.08.2026, shall be excluded from this extension.\"\n[8] order-66-2026, page 1: \"The aforesaid extension shall be granted automatically, without requiring submission of any separate application by the promoter.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 43.1,
+   "prompt_tokens": 2234,
+   "answer_tokens": 324,
+   "texts": [
+    {
+     "id": 841,
+     "doc": "order-66-2026",
+     "page": 1,
+     "tokens": 353
+    },
+    {
+     "id": 838,
+     "doc": "order-66-2026",
+     "page": 1,
+     "tokens": 65
+    },
+    {
+     "id": 708,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 117
+    },
+    {
+     "id": 247,
+     "doc": "rules-2017",
+     "page": 100,
+     "tokens": 284
+    },
+    {
+     "id": 33,
+     "doc": "act-2016",
+     "page": 9,
+     "tokens": 222
+    },
+    {
+     "id": 574,
+     "doc": "faq-website",
+     "page": 16,
+     "tokens": 26
+    },
+    {
+     "id": 330,
+     "doc": "rules-2017",
+     "page": 139,
+     "tokens": 439
+    },
+    {
+     "id": 839,
+     "doc": "order-66-2026",
+     "page": 1,
+     "tokens": 24
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 2,
+        "quote": "The registered projects whose completion dates, revised completion dates or extended completion dates fall on or after 28.02.2026, shall stand extended by four months. However, projects registered on or after 01.08.2026, shall be excluded from this extension."
+       },
+       {
+        "clause": 8,
+        "quote": "The aforesaid extension shall be granted automatically, without requiring submission of any separate application by the promoter."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "No, the builder does not need to apply for an extension because the extension is granted automatically for projects with completion dates on or after 28.02.2026, and your project's date of 31 March 2026 falls within this range.\n\nThe rule states: \"The registered projects whose completion dates, revised completion dates or extended completion dates fall on or after 28.02.2026, shall stand extended by four months. However, projects registered on or after 01.08.2026, shall be excluded from this extension.\" [2]\n\nAdditionally, the order specifies: \"The aforesaid extension shall be granted automatically, without requiring submission of any separate application by the promoter.\" [8]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2234,
+     "completion_tokens": 324
+    }
+   ]
+  },
+  {
+   "id": "q-063",
+   "group": "two documents",
+   "question": "I pulled out of a delayed project. How soon must the builder repay me, and what exactly?",
+   "answer": "You must be repaid within thirty days from the date the refund becomes due, and you are entitled to the full amount paid plus interest and compensation.\n\nThe repayment timeline is: **within thirty days from the date on which such refund along with applicable Interest and Compensation, becomes due and payable to the allottee** [5].\n\nThe exact amount you are entitled to claim is: **the refund of amount paid along with interest at such rate as may be prescribed and compensation** [2].\n\nAdditionally, if you wish to withdraw from the project because the promoter failed to give possession, the promoter is liable to **return the amount received by him in respect of that apartment... with interest at such rate as may be prescribed in this behalf including compensation** [7].\n\n[5] rules-2017, page 109 to 110: \"The refund of any amount which is payable by the promoters to allottees along with the applicable interest and compensation, if any, under the Act or the Rules and Regulations, shall be made by the Promoter to the allottee within thirty days from the date on which such refund along with applicable Interest and Compensation, becomes due and payable to the allottee\"\n[2] act-2016, page 17: \"The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder\"\n[7] act-2016, page 16: \"he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 184.7,
+   "prompt_tokens": 13066,
+   "answer_tokens": 2155,
+   "texts": [
+    {
+     "id": 708,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 117
+    },
+    {
+     "id": 75,
+     "doc": "act-2016",
+     "page": 17,
+     "tokens": 120
+    },
+    {
+     "id": 328,
+     "doc": "rules-2017",
+     "page": 138,
+     "tokens": 160
+    },
+    {
+     "id": 707,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 108
+    },
+    {
+     "id": 277,
+     "doc": "rules-2017",
+     "page": 109,
+     "tokens": 125
+    },
+    {
+     "id": 704,
+     "doc": "order-60-2024",
+     "page": 24,
+     "tokens": 160
+    },
+    {
+     "id": 69,
+     "doc": "act-2016",
+     "page": 16,
+     "tokens": 227
+    },
+    {
+     "id": 480,
+     "doc": "faq-website",
+     "page": 2,
+     "tokens": 70
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [
+    "promoter allottee apartment possession conveyance agreement for sale refund interest compensation",
+    "promoter allottee apartment possession conveyance agreement for sale refund interest compensation time limit"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act"
+       },
+       {
+        "clause": 2,
+        "quote": "the interest payable by the promoter to the allottee shall be from the date the promoter received the amount or any part thereof till the date the amount or part thereof and interest thereon is refunded"
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "The builder must refund the amount you paid along with interest and compensation as soon as you demand it, but the specific interest rate and compensation amount are not defined in the provided texts; they must be prescribed by the Act or Rules.\n\n**What the builder must repay:**\n*   **Refund:** The builder must return the amount received by him in respect of the apartment.\n*   **Interest:** Interest at a rate as may be prescribed.\n*   **Compensation:** Compensation in the manner as provided under the Act.\n\n**When the repayment must happen:**\n*   **Upon Demand:** The builder is liable \"on demand\" to the allottee if the allottee wishes to withdraw from the project.\n*   **Interest Start Date:** The interest payable by the promoter to the allottee shall be from \"the date the promoter received the amount or any part thereof till the date the amount or part thereof and interest thereon is refunded\".\n\n**Relevant Texts:**\n\n[6] act-2016, page 16\n\"(1) If the promoter fails to complete or is unable to give possession of an apartment, plot or building,— (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason, he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act: Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n\n[7] act-2016, page 4\n\"(ii) the interest payable by the promoter to the allottee shall be from the date the promoter received the amount or any part thereof till the date the amount or part thereof and interest thereon is refunded, and the interest payable by the allottee to the promoter shall be from the date the allottee defaults in payment to the promoter till the date it is paid;\"\n\n[4] faq-website, page 2\n\"10. What is the obligation of a promoter towards return of amount and compensation to the allottee? Ans: Section 18 of the Act would be applicable relating to the obligation of a promoter towards return of amount, and grant of interest and compensation to an allottee due to delay in completion of the project etc.\"\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3085,
+     "completion_tokens": 787
+    },
+    {
+     "reply": {
+      "search": "promoter allottee apartment possession conveyance agreement for sale refund interest compensation"
+     },
+     "prompt_tokens": 3419,
+     "completion_tokens": 25
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 6,
+        "quote": "he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act"
+       },
+       {
+        "clause": 2,
+        "quote": "The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder."
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "You are entitled to a refund of the amount paid along with interest and compensation if the promoter fails to give possession or discontinues business, and you must make a demand for this refund.\n\n**Refund Amount and Interest:**\nYou are entitled to claim the refund of the amount paid along with interest at such rate as may be prescribed and compensation.\n*   [2]: \"(4) The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder.\"\n*   [6]: \"he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act\"\n\n**Timing of Repayment:**\nThe texts do not specify an exact number of days (e.g., \"30 days\") for the builder to repay you after you withdraw; instead, the liability arises \"on demand.\"\n*   [6]: \"he shall be liable on demand to the allottees...\"\n*   [2]: \"...The allottee shall be entitled to claim the refund...\"\n\n**Note on Delayed Projects:**\nIf you had *not* withdrawn but were waiting for possession, the rule is different: the promoter must pay interest for every month of delay until handing over possession.\n*   [6]: \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n*   [3]: \"If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2185,
+     "completion_tokens": 807
+    },
+    {
+     "reply": {
+      "search": "promoter allottee apartment possession conveyance agreement for sale refund interest compensation time limit"
+     },
+     "prompt_tokens": 2605,
+     "completion_tokens": 27
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 5,
+        "quote": "The refund of any amount which is payable by the promoters to allottees along with the applicable interest and compensation, if any, under the Act or the Rules and Regulations, shall be made by the Promoter to the allottee within thirty days from the date on which such refund along with applicable Interest and Compensation, becomes due and payable to the allottee"
+       },
+       {
+        "clause": 2,
+        "quote": "The allottee shall be entitled to claim the refund of amount paid along with interest at such rate as may be prescribed and compensation in the manner as provided under this Act, from the promoter, if the promoter fails to comply or is unable to give possession of the apartment, plot or building, as the case may be, in accordance with the terms of agreement for sale or due to discontinuance of his business as a developer on account of suspension or revocation of his registration under the provisions of this Act or the rules or regulations made thereunder"
+       },
+       {
+        "clause": 7,
+        "quote": "he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act"
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "You must be repaid within thirty days from the date the refund becomes due, and you are entitled to the full amount paid plus interest and compensation.\n\nThe repayment timeline is: **within thirty days from the date on which such refund along with applicable Interest and Compensation, becomes due and payable to the allottee** [5].\n\nThe exact amount you are entitled to claim is: **the refund of amount paid along with interest at such rate as may be prescribed and compensation** [2].\n\nAdditionally, if you wish to withdraw from the project because the promoter failed to give possession, the promoter is liable to **return the amount received by him in respect of that apartment... with interest at such rate as may be prescribed in this behalf including compensation** [7].\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 1772,
+     "completion_tokens": 509
+    }
+   ]
+  },
+  {
+   "id": "q-064",
+   "group": "two documents",
+   "question": "Final carpet area came out 2% smaller. How fast is the refund and at what interest?",
+   "answer": "The refund must be made within forty-five days with annual interest at the rate specified in the Rules.\n\n*   **Refund Timeline:** \"within forty-five days\" [1], [2], [3], [4], [6].\n*   **Interest Rate:** \"annual interest at the rate specified in the Rules\" [1], [2], [3], [4], [6].\n\nThe texts confirm that if there is a reduction in the carpet area within the defined limit (which includes your 2% reduction, as the cap is three percent), the Promoter shall refund the excess money paid by the Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\n\n[1] order-60-2024, page 23: \"If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\"\n[2] order-38-2022, page 6 to 7: \"If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\"\n[3] rules-2017, page 136 to 137: \"If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\"\n[4] faq-website, page 34: \"if there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\"\n[6] faq-website, page 13: \"if there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 57.2,
+   "prompt_tokens": 3606,
+   "answer_tokens": 585,
+   "texts": [
+    {
+     "id": 699,
+     "doc": "order-60-2024",
+     "page": 23,
+     "tokens": 460
+    },
+    {
+     "id": 678,
+     "doc": "order-38-2022",
+     "page": 6,
+     "tokens": 483
+    },
+    {
+     "id": 323,
+     "doc": "rules-2017",
+     "page": 136,
+     "tokens": 441
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    },
+    {
+     "id": 75,
+     "doc": "act-2016",
+     "page": 17,
+     "tokens": 120
+    },
+    {
+     "id": 551,
+     "doc": "faq-website",
+     "page": 13,
+     "tokens": 439
+    },
+    {
+     "id": 277,
+     "doc": "rules-2017",
+     "page": 109,
+     "tokens": 125
+    },
+    {
+     "id": 337,
+     "doc": "rules-2017",
+     "page": 141,
+     "tokens": 362
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee."
+       },
+       {
+        "clause": 2,
+        "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee."
+       },
+       {
+        "clause": 3,
+        "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee."
+       },
+       {
+        "clause": 4,
+        "quote": "if there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee."
+       },
+       {
+        "clause": 6,
+        "quote": "if there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "The refund must be made within forty-five days with annual interest at the rate specified in the Rules.\n\n*   **Refund Timeline:** \"within forty-five days\" [1], [2], [3], [4], [6].\n*   **Interest Rate:** \"annual interest at the rate specified in the Rules\" [1], [2], [3], [4], [6].\n\nThe texts confirm that if there is a reduction in the carpet area within the defined limit (which includes your 2% reduction, as the cap is three percent), the Promoter shall refund the excess money paid by the Allottee within forty-five days with annual interest at the rate specified in the Rules, from the date when such an excess amount was paid by the Allottee.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3606,
+     "completion_tokens": 585
+    }
+   ]
+  },
+  {
+   "id": "q-065",
+   "group": "two documents",
+   "question": "How is a builder allowed to take money out of the RERA project account?",
+   "answer": "A builder is allowed to take money out of the RERA project account only if the project is declared at the time of registration, the withdrawal covers project costs in proportion to the percentage of completion, and specific certificates from an Architect, Engineer, and Chartered Accountant are submitted to the bank.\n\nThe rules governing this are:\n*   **Text [1]:** \"Yes, if this is declared at the time of registration and subject to provisions of section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under. However, the money withdrawn should be to cover the cost of the project, in proportion to the percentage of completion of the project\"\n*   **Text [2]:** \"For the purpose of amount to be withdrawn from time to time by the promoter from the separate account in respect of each real estate project to cover the cost of the project, the Promoter shall submit following three certificates to the scheduled bank operating the separate account: First, from the project Architect certifying the percentage of completion of construction work of each of the building / wing of the project; Second, a certificate from the Engineer for the actual cost incurred on the construction work of each of the building / wing of the project; and Third, a certificate from a practicing Chartered Accountant, for the cost incurred on construction cost and the land cost. The practicing Chartered Accountant shall also certify the proportion of the cost incurred on construction and land cost to the total estimated cost of the project. The total estimated cost of the project multiplied by such proportion shall determine the maximum amount which can be withdrawn by the promoter from the separate account. The promoter shall be required to follow the aforesaid procedure at the time of every withdrawal from the separate account till occupancy certificate in respect of the project is obtained. On receipt of completion Certificate in respect of the project the entire balance amount lying in the separate account can be withdrawn by the promoter.\"\n*   **Text [5]:** \"The withdrawal of money would be subject to provisions of Section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under as well as in accordance to Circular No. 06/2017 dated 04.07.2017.\"\n\n[1] faq-website, page 8: \"Yes, if this is declared at the time of registration and subject to provisions of section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under. However, the money withdrawn should be to cover the cost of the project, in proportion to the percentage of completion of the project\"\n[2] rules-2017, page 97 to 98: \"For the purpose of amount to be withdrawn from time to time by the promoter from the separate account in respect of each real estate project to cover the cost of the project, the Promoter shall submit following three certificates to the scheduled bank operating the separate account: First, from the project Architect certifying the percentage of completion of construction work of each of the building / wing of the project; Second, a certificate from the Engineer for the actual cost incurred on the construction work of each of the building / wing of the project; and Third, a certificate from a practicing Chartered Accountant, for the cost incurred on construction cost and the land cost. The practicing Chartered Accountant shall also certify the proportion of the cost incurred on construction and land cost to the total estimated cost of the project. The total estimated cost of the project multiplied by such proportion shall determine the maximum amount which can be withdrawn by the promoter from the separate account. The promoter shall be required to follow the aforesaid procedure at the time of every withdrawal from the separate account till occupancy certificate in respect of the project is obtained. On receipt of completion Certificate in respect of the project the entire balance amount lying in the separate account can be withdrawn by the promoter.\"\n[5] faq-website, page 8: \"The withdrawal of money would be subject to provisions of Section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under as well as in accordance to Circular No. 06/2017 dated 04.07.2017.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 89.0,
+   "prompt_tokens": 3087,
+   "answer_tokens": 1047,
+   "texts": [
+    {
+     "id": 516,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 123
+    },
+    {
+     "id": 243,
+     "doc": "rules-2017",
+     "page": 97,
+     "tokens": 428
+    },
+    {
+     "id": 595,
+     "doc": "faq-website",
+     "page": 19,
+     "tokens": 123
+    },
+    {
+     "id": 643,
+     "doc": "faq-website",
+     "page": 29,
+     "tokens": 569
+    },
+    {
+     "id": 517,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 209
+    },
+    {
+     "id": 527,
+     "doc": "faq-website",
+     "page": 10,
+     "tokens": 81
+    },
+    {
+     "id": 697,
+     "doc": "order-60-2024",
+     "page": 21,
+     "tokens": 459
+    },
+    {
+     "id": 528,
+     "doc": "faq-website",
+     "page": 10,
+     "tokens": 64
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 4,
+        "quote": "Yes, if this is declared at the time of registration and subject to provisions of section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under. However, the money withdrawn should be to cover the cost of the project, in proportion to the percentage of completion of the project"
+       },
+       {
+        "clause": 2,
+        "quote": "For the purpose of amount to be withdrawn from time to time by the promoter from the separate account in respect of each real estate project to cover the cost of the project, the Promoter shall submit following three certificates to the scheduled bank operating the separate account: First, from the project Architect certifying the percentage of completion of construction work of each of the building / wing of the project; Second, a certificate from the Engineer for the actual cost incurred on the construction work of each of the building / wing of the project; and Third, a certificate from a practicing Chartered Accountant, for the cost incurred on construction cost and the land cost. The practicing Chartered Accountant shall also certify the proportion of the cost incurred on construction and land cost to the total estimated cost of the project. The total estimated cost of the project multiplied by such proportion shall determine the maximum amount which can be withdrawn by the promoter from the separate account. The promoter shall be required to follow the aforesaid procedure at the time of every withdrawal from the separate account till occupancy certificate in respect of the project is obtained. On receipt of completion Certificate in respect of the project the entire balance amount lying in the separate account can be withdrawn by the promoter."
+       },
+       {
+        "clause": 5,
+        "quote": "The withdrawal of money would be subject to provisions of Section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under as well as in accordance to Circular No. 06/2017 dated 04.07.2017."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "A builder is allowed to take money out of the RERA project account only if the project is declared at the time of registration, the withdrawal covers project costs in proportion to the percentage of completion, and specific certificates from an Architect, Engineer, and Chartered Accountant are submitted to the bank.\n\nThe rules governing this are:\n*   **Text [1]:** \"Yes, if this is declared at the time of registration and subject to provisions of section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under. However, the money withdrawn should be to cover the cost of the project, in proportion to the percentage of completion of the project\"\n*   **Text [2]:** \"For the purpose of amount to be withdrawn from time to time by the promoter from the separate account in respect of each real estate project to cover the cost of the project, the Promoter shall submit following three certificates to the scheduled bank operating the separate account: First, from the project Architect certifying the percentage of completion of construction work of each of the building / wing of the project; Second, a certificate from the Engineer for the actual cost incurred on the construction work of each of the building / wing of the project; and Third, a certificate from a practicing Chartered Accountant, for the cost incurred on construction cost and the land cost. The practicing Chartered Accountant shall also certify the proportion of the cost incurred on construction and land cost to the total estimated cost of the project. The total estimated cost of the project multiplied by such proportion shall determine the maximum amount which can be withdrawn by the promoter from the separate account. The promoter shall be required to follow the aforesaid procedure at the time of every withdrawal from the separate account till occupancy certificate in respect of the project is obtained. On receipt of completion Certificate in respect of the project the entire balance amount lying in the separate account can be withdrawn by the promoter.\"\n*   **Text [5]:** \"The withdrawal of money would be subject to provisions of Section 4 of the Act and the Maharashtra Real Estate (Regulation and Development) (Registration of Real Estate Projects, Registration of Real Estate Agents, Rates of Interest and Disclosures on Website) Rules, 2017 made there under as well as in accordance to Circular No. 06/2017 dated 04.07.2017.\"\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3087,
+     "completion_tokens": 1047
+    }
+   ]
+  },
+  {
+   "id": "q-066",
+   "group": "two documents",
+   "question": "Can the builder pay the brokers' commission out of the 70% RERA account?",
+   "answer": "No, the builder cannot pay brokers' commissions out of the 70% RERA account because MahaRERA rules state that this fund is strictly for construction and land costs, and commissions are not covered by the Act.\n\nThe 70% rule states: \"That seventy per cent of the amounts realised by me/promoter for the real estate project from the allottees, from time to time, shall be deposited in a separate account to be maintained in a scheduled bank to cover the cost of construction and the land cost and shall be used only for that purpose.\" [8]\n\nRegarding commissions, the rules state: \"No, these will be guided by the agreements / deals that real estate agents have entered into/ agreed with the concerned promoters or allottees.\" [1]\n\n[1] faq-website, page 11: \"No, these will be guided by the agreements / deals that real estate agents have entered into/ agreed with the concerned promoters or allottees.\"\n[8] rules-2017, page 117: \"That seventy per cent of the amounts realised by me/promoter for the real estate project from the allottees, from time to time, shall be deposited in a separate account to be maintained in a scheduled bank to cover the cost of construction and the land cost and shall be used only for that purpose.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 19.0,
+   "prompt_tokens": 2974,
+   "answer_tokens": 320,
+   "texts": [
+    {
+     "id": 541,
+     "doc": "faq-website",
+     "page": 11,
+     "tokens": 56
+    },
+    {
+     "id": 516,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 123
+    },
+    {
+     "id": 697,
+     "doc": "order-60-2024",
+     "page": 21,
+     "tokens": 459
+    },
+    {
+     "id": 517,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 209
+    },
+    {
+     "id": 482,
+     "doc": "faq-website",
+     "page": 2,
+     "tokens": 102
+    },
+    {
+     "id": 640,
+     "doc": "faq-website",
+     "page": 27,
+     "tokens": 535
+    },
+    {
+     "id": 643,
+     "doc": "faq-website",
+     "page": 29,
+     "tokens": 569
+    },
+    {
+     "id": 291,
+     "doc": "rules-2017",
+     "page": 117,
+     "tokens": 252
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "No, these will be guided by the agreements / deals that real estate agents have entered into/ agreed with the concerned promoters or allottees."
+       },
+       {
+        "clause": 8,
+        "quote": "That seventy per cent of the amounts realised by me/promoter for the real estate project from the allottees, from time to time, shall be deposited in a separate account to be maintained in a scheduled bank to cover the cost of construction and the land cost and shall be used only for that purpose."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "No, the builder cannot pay brokers' commissions out of the 70% RERA account because MahaRERA rules state that this fund is strictly for construction and land costs, and commissions are not covered by the Act.\n\nThe 70% rule states: \"That seventy per cent of the amounts realised by me/promoter for the real estate project from the allottees, from time to time, shall be deposited in a separate account to be maintained in a scheduled bank to cover the cost of construction and the land cost and shall be used only for that purpose.\" [8]\n\nRegarding commissions, the rules state: \"No, these will be guided by the agreements / deals that real estate agents have entered into/ agreed with the concerned promoters or allottees.\" [1]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2974,
+     "completion_tokens": 320
+    }
+   ]
+  },
+  {
+   "id": "q-067",
+   "group": "two documents",
+   "question": "Our society got its conveyance last year. Now there is leakage, 3 years after possession. Builder says conveyance is done so it is not his problem.",
+   "answer": "The builder is incorrect; the conveyance being completed does not exempt them from liability for structural defects like leakage that appear within the statutory defect liability period.\n\nRegarding the defect liability period, the relevant rule states: \"In case any structural defect or any other defect in workmanship, quality or provisions of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession... ... ... ... under the Act.\" [4]\n\nRegarding the time limit for conveyance, the rule states: \"The Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of title within three months from the date of issue of occupancy certificate.\" [1]\n\n[4] order-38-2022, page 4 to 6: \"In case any structural defect or any other defect in workmanship, quality or provisions of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession... ... ... ... under the Act.\"\n[1] rules-2019-amendment, page 5 to 6: \"The Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of title within three months from the date of issue of occupancy certificate.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 41.7,
+   "prompt_tokens": 3588,
+   "answer_tokens": 349,
+   "texts": [
+    {
+     "id": 380,
+     "doc": "rules-2019-amendment",
+     "page": 5,
+     "tokens": 292
+    },
+    {
+     "id": 667,
+     "doc": "order-14-2020",
+     "page": 2,
+     "tokens": 329
+    },
+    {
+     "id": 251,
+     "doc": "rules-2017",
+     "page": 102,
+     "tokens": 468
+    },
+    {
+     "id": 677,
+     "doc": "order-38-2022",
+     "page": 4,
+     "tokens": 470
+    },
+    {
+     "id": 505,
+     "doc": "faq-website",
+     "page": 6,
+     "tokens": 83
+    },
+    {
+     "id": 663,
+     "doc": "order-04-2017",
+     "page": 1,
+     "tokens": 466
+    },
+    {
+     "id": 639,
+     "doc": "faq-website",
+     "page": 26,
+     "tokens": 566
+    },
+    {
+     "id": 709,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 204
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 4,
+        "quote": "In case any structural defect or any other defect in workmanship, quality or provisions of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession... ... ... ... under the Act."
+       },
+       {
+        "clause": 1,
+        "quote": "The Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of title within three months from the date of issue of occupancy certificate."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "The builder is incorrect; the conveyance being completed does not exempt them from liability for structural defects like leakage that appear within the statutory defect liability period.\n\nRegarding the defect liability period, the relevant rule states: \"In case any structural defect or any other defect in workmanship, quality or provisions of services or any other obligations of the promoter as per the agreement for sale relating to such development is brought to the notice of the promoter within a period of five years by the allottee from the date of handing over possession... ... ... ... under the Act.\" [4]\n\nRegarding the time limit for conveyance, the rule states: \"The Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of title within three months from the date of issue of occupancy certificate.\" [1]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3588,
+     "completion_tokens": 349
+    }
+   ]
+  },
+  {
+   "id": "q-068",
+   "group": "two documents",
+   "question": "Landowner and developer have a joint venture and the landowner sells his share of flats himself. Landowner says the delay is only the developer's problem.",
+   "answer": "Under the Act, both the developer and the landowner are treated as promoters and are jointly liable for delays, contradicting the landowner's claim that it is only the developer's problem.\n\nThe Act makes both the promoters and the landlord or any such parties which are beneficiary of sale in a project and receive payments from allottees as Promoter (Landlord) or Promoter (Revenue Share) or Promoter (Area Share) and hence liable to adhere to the provisions of the Act, and rules and regulations made there under and give a Declaration in Form B [1].\n\nThe Act makes both the developers and the land owner or any such parties who are beneficiary in the sale proceeds in a project and receive payments from allottees, as Co- Promoter, (Landowners), Promoter (Revenue Share) and hence liable to adhere to the provisions of the Act and the rules and regulations made there under [6].\n\n[1] faq-website, page 6: \"The Act makes both the promoters and the landlord or any such parties which are beneficiary of sale in a project and receive payments from allottees as Promoter (Landlord) or Promoter (Revenue Share) or Promoter (Area Share) and hence liable to adhere to the provisions of the Act, and rules and regulations made there under and give a Declaration in Form B\"\n[6] faq-website, page 8: \"The Act makes both the developers and the land owner or any such parties who are beneficiary in the sale proceeds in a project and receive payments from allottees, as Co- Promoter, (Landowners), Promoter (Revenue Share) and hence liable to adhere to the provisions of the Act and the rules and regulations made there under.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 112.0,
+   "prompt_tokens": 8533,
+   "answer_tokens": 1294,
+   "texts": [
+    {
+     "id": 506,
+     "doc": "faq-website",
+     "page": 6,
+     "tokens": 134
+    },
+    {
+     "id": 328,
+     "doc": "rules-2017",
+     "page": 138,
+     "tokens": 160
+    },
+    {
+     "id": 704,
+     "doc": "order-60-2024",
+     "page": 24,
+     "tokens": 160
+    },
+    {
+     "id": 708,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 117
+    },
+    {
+     "id": 69,
+     "doc": "act-2016",
+     "page": 16,
+     "tokens": 227
+    },
+    {
+     "id": 517,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 209
+    },
+    {
+     "id": 491,
+     "doc": "faq-website",
+     "page": 4,
+     "tokens": 86
+    },
+    {
+     "id": 62,
+     "doc": "act-2016",
+     "page": 15,
+     "tokens": 173
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [
+    "joint venture landowner sells flats delay liability promoter allottee possession"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "The Act makes both the promoters and the landlord or any such parties which are beneficiary of sale in a project and receive payments from allottees as Promoter (Landlord) or Promoter (Revenue Share) or Promoter (Area Share) and hence liable to adhere to the provisions of the Act, and rules and regulations made there under and give a Declaration in Form B"
+       },
+       {
+        "clause": 7,
+        "quote": "If the promoter fails to complete or is unable to give possession of an apartment, plot or building,— (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason, he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act: Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       },
+       {
+        "clause": 8,
+        "quote": "For the purposes of this clause, where the person who constructs or converts a building into apartments or develops a plot for sale and the persons who sells apartments or plots are different persons, both of them shall be deemed to be the promoters and shall be jointly liable as such for the functions and responsibilities specified, under this Act or the rules and regulations made thereunder"
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "The landowner is jointly liable with the developer for delays because the Act treats them both as promoters who must adhere to the rules.\n\nAccording to Text [1], \"The Act makes both the promoters and the landlord or any such parties which are beneficiary of sale in a project and receive payments from allottees as Promoter (Landlord) or Promoter (Revenue Share) or Promoter (Area Share) and hence liable to adhere to the provisions of the Act, and rules and regulations made there under and give a Declaration in Form B\".\n\nAdditionally, Text [7] states regarding promoter liability for delays: \"If the promoter fails to complete or is unable to give possession of an apartment, plot or building,— (a) in accordance with the terms of the agreement for sale or, as the case may be, duly completed by the date specified therein; or (b) due to discontinuance of his business as a developer on account of suspension or revocation of the registration under this Act or for any other reason, he shall be liable on demand to the allottees, in case the allottee wishes to withdraw from the project, without prejudice to any other remedy available, to return the amount received by him in respect of that apartment, plot, building, as the case may be, with interest at such rate as may be prescribed in this behalf including compensation in the manner as provided under this Act: Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n\nText [8] further clarifies the joint liability: \"For the purposes of this clause, where the person who constructs or converts a building into apartments or develops a plot for sale and the persons who sells apartments or plots are different persons, both of them shall be deemed to be the promoters and shall be jointly liable as such for the functions and responsibilities specified, under this Act or the rules and regulations made thereunder\".\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2973,
+     "completion_tokens": 867
+    },
+    {
+     "reply": {
+      "search": "joint venture landowner sells flats delay liability promoter allottee possession"
+     },
+     "prompt_tokens": 3576,
+     "completion_tokens": 23
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "The Act makes both the promoters and the landlord or any such parties which are beneficiary of sale in a project and receive payments from allottees as Promoter (Landlord) or Promoter (Revenue Share) or Promoter (Area Share) and hence liable to adhere to the provisions of the Act, and rules and regulations made there under and give a Declaration in Form B"
+       },
+       {
+        "clause": 6,
+        "quote": "The Act makes both the developers and the land owner or any such parties who are beneficiary in the sale proceeds in a project and receive payments from allottees, as Co- Promoter, (Landowners), Promoter (Revenue Share) and hence liable to adhere to the provisions of the Act and the rules and regulations made there under."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "Under the Act, both the developer and the landowner are treated as promoters and are jointly liable for delays, contradicting the landowner's claim that it is only the developer's problem.\n\nThe Act makes both the promoters and the landlord or any such parties which are beneficiary of sale in a project and receive payments from allottees as Promoter (Landlord) or Promoter (Revenue Share) or Promoter (Area Share) and hence liable to adhere to the provisions of the Act, and rules and regulations made there under and give a Declaration in Form B [1].\n\nThe Act makes both the developers and the land owner or any such parties who are beneficiary in the sale proceeds in a project and receive payments from allottees, as Co- Promoter, (Landowners), Promoter (Revenue Share) and hence liable to adhere to the provisions of the Act and the rules and regulations made there under [6].\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 1984,
+     "completion_tokens": 404
+    }
+   ]
+  },
+  {
+   "id": "q-069",
+   "group": "two documents",
+   "question": "Is the builder legally bound right now to insure the land title and the construction?",
+   "answer": "Yes, the builder is legally bound to obtain insurance for the land title and construction, but this obligation becomes compulsory only after the State Government issues a specific notification prescribing these insurances.\n\nThe relevant rules state:\n- \"The promoter shall obtain all such insurances as may be notified by the appropriate Government, including but not limited to insurance in respect of — (i) title of the land and building as a part of the real estate project; and (ii) construction of the real estate project.\" [1]\n- \"Promoter has to obtain all such insurance as notified by the State Government. So, insurance will be compulsory only after the Notification is issued by the State Government. The Act says that the State Government can prescribe various types of insurance including but not limited to a) Title of the land and building as a part of the real estate project; and b) Construction of the real estate project.\" [2]\n- \"The promoter is liable to pay the insurance premium before transferring the same to the allottee / association of allottees.\" [2]\n- \"The promoter upon receiving the certificate of registration of the real estate project from the Authority, obtain insurance as provided by the Act and also in respect of such other matters as may be notified by the State Government under section 16 and handover relevant documents to the association, society, federation or body corporate, as the case may be, alongwith conveyance of title.\" [5]\n- \"Yes, in accordance with section 16 of the Act but only after notification by State Government.\" [8]\n\n[1] act-2016, page 15: \"The promoter shall obtain all such insurances as may be notified by the appropriate Government, including but not limited to insurance in respect of — (i) title of the land and building as a part of the real estate project; and (ii) construction of the real estate project.\"\n[2] faq-website, page 8: \"Promoter has to obtain all such insurance as notified by the State Government. So, insurance will be compulsory only after the Notification is issued by the State Government.\"\n[8] faq-website, page 26 to 27: \"Yes, in accordance with section 16 of the Act but only after notification by State Government.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 38.2,
+   "prompt_tokens": 2468,
+   "answer_tokens": 524,
+   "texts": [
+    {
+     "id": 63,
+     "doc": "act-2016",
+     "page": 15,
+     "tokens": 108
+    },
+    {
+     "id": 515,
+     "doc": "faq-website",
+     "page": 8,
+     "tokens": 151
+    },
+    {
+     "id": 288,
+     "doc": "rules-2017",
+     "page": 116,
+     "tokens": 92
+    },
+    {
+     "id": 716,
+     "doc": "order-60-2024",
+     "page": 26,
+     "tokens": 89
+    },
+    {
+     "id": 254,
+     "doc": "rules-2017",
+     "page": 104,
+     "tokens": 81
+    },
+    {
+     "id": 21,
+     "doc": "act-2016",
+     "page": 6,
+     "tokens": 452
+    },
+    {
+     "id": 336,
+     "doc": "rules-2017",
+     "page": 140,
+     "tokens": 88
+    },
+    {
+     "id": 639,
+     "doc": "faq-website",
+     "page": 26,
+     "tokens": 566
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "The promoter shall obtain all such insurances as may be notified by the appropriate Government, including but not limited to insurance in respect of — (i) title of the land and building as a part of the real estate project; and (ii) construction of the real estate project."
+       },
+       {
+        "clause": 2,
+        "quote": "Promoter has to obtain all such insurance as notified by the State Government. So, insurance will be compulsory only after the Notification is issued by the State Government."
+       },
+       {
+        "clause": 8,
+        "quote": "Yes, in accordance with section 16 of the Act but only after notification by State Government."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "Yes, the builder is legally bound to obtain insurance for the land title and construction, but this obligation becomes compulsory only after the State Government issues a specific notification prescribing these insurances.\n\nThe relevant rules state:\n- \"The promoter shall obtain all such insurances as may be notified by the appropriate Government, including but not limited to insurance in respect of — (i) title of the land and building as a part of the real estate project; and (ii) construction of the real estate project.\" [1]\n- \"Promoter has to obtain all such insurance as notified by the State Government. So, insurance will be compulsory only after the Notification is issued by the State Government. The Act says that the State Government can prescribe various types of insurance including but not limited to a) Title of the land and building as a part of the real estate project; and b) Construction of the real estate project.\" [2]\n- \"The promoter is liable to pay the insurance premium before transferring the same to the allottee / association of allottees.\" [2]\n- \"The promoter upon receiving the certificate of registration of the real estate project from the Authority, obtain insurance as provided by the Act and also in respect of such other matters as may be notified by the State Government under section 16 and handover relevant documents to the association, society, federation or body corporate, as the case may be, alongwith conveyance of title.\" [5]\n- \"Yes, in accordance with section 16 of the Act but only after notification by State Government.\" [8]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2468,
+     "completion_tokens": 524
+    }
+   ]
+  },
+  {
+   "id": "q-070",
+   "group": "two documents",
+   "question": "Lawyer: the model agreement's possession clause lets the promoter extend time for civil commotion and government notices. Does that match force majeure in section 6?",
+   "answer": "Yes, the model agreement's possession clause regarding civil commotion and government notices matches the definition of force majeure in Section 6, as both texts explicitly include these events.\n\nThe model agreement allows for extension due to:\n1. \"war, civil commotion or act of God\" [4]\n2. \"any notice, order, rule, notification of the Government and/or other public or competent authority/court\" [4]\n\nSection 6 defines force majeure as: \"a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project\" [2].\n\nWhile the model agreement includes \"civil commotion\" and \"government notices\" which are not explicitly listed in the Section 6 definition of \"calamity caused by nature,\" Order 66/2026 clarifies that the Ministry of Finance has treated the prevailing West Asia situation as 'War' for force majeure purposes, and Order 38/2022 mandates that the force majeure clause must be in accordance with the explanation given under Section 6 of the Act [5]. However, the specific text of the model agreement in the provided documents [4] does list these items as valid reasons for extension alongside the Section 6 events.\n\n[4] rules-2017, page 139: \"Provided that the Promoter shall be entitled to reasonable extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which the Apartment is to be situated is delayed on account of - (i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or competent authority/court.\"\n[2] act-2016, page 9: \"Explanation.— For the purpose of this section, the expression \"force majeure\" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.\"\n[5] order-38-2022, page 2: \"(a) It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 77.6,
+   "prompt_tokens": 15177,
+   "answer_tokens": 1119,
+   "texts": [
+    {
+     "id": 708,
+     "doc": "order-60-2024",
+     "page": 25,
+     "tokens": 117
+    },
+    {
+     "id": 33,
+     "doc": "act-2016",
+     "page": 9,
+     "tokens": 222
+    },
+    {
+     "id": 667,
+     "doc": "order-14-2020",
+     "page": 2,
+     "tokens": 329
+    },
+    {
+     "id": 330,
+     "doc": "rules-2017",
+     "page": 139,
+     "tokens": 439
+    },
+    {
+     "id": 675,
+     "doc": "order-38-2022",
+     "page": 2,
+     "tokens": 448
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    },
+    {
+     "id": 841,
+     "doc": "order-66-2026",
+     "page": 1,
+     "tokens": 353
+    },
+    {
+     "id": 676,
+     "doc": "order-38-2022",
+     "page": 3,
+     "tokens": 510
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [
+    "Does the model agreement's possession clause allow extension for civil commotion and government notices under force majeure?"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 2,
+        "quote": "For the purpose of this section, the expression \"force majeure\" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project."
+       },
+       {
+        "clause": 4,
+        "quote": "It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act"
+       },
+       {
+        "clause": 1,
+        "quote": "Provided that the Promoter shall be entitled to reasonable extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or competent authority/court."
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "No, the model agreement's clause allowing extensions for \"civil commotion\" and \"government notices\" does not match the definition of force majeure in Section 6, as the Act explicitly limits force majeure to specific natural calamities and excludes government notices.\n\nThe definition of force majeure in Section 6 is strictly: \"For the purpose of this section, the expression \"force majeure\" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.\" [2]\n\nOrder 38/2022 explicitly states that promoters attempting to expand the definition of force majeure to include items beyond the law, such as \"any notice, order, rule, notification of the Government,\" is a deviation that is not in accordance with the Act. [4]\n\nWhile Order 60/2024 mentions that promoters may be entitled to reasonable extension for delays due to \"war, civil commotion or act of God\" or \"any notice, order, rule, notification of the Government,\" this specific order does not redefine the statutory term \"force majeure\" under Section 6 for the purpose of the model agreement's mandatory clauses. [1]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3437,
+     "completion_tokens": 519
+    },
+    {
+     "reply": {
+      "search": "Does the model agreement's possession clause allow extension for civil commotion and government notices under force majeure?"
+     },
+     "prompt_tokens": 3857,
+     "completion_tokens": 30
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 4,
+        "quote": "Provided that the Promoter shall be entitled to reasonable extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which the Apartment is to be situated is delayed on account of - (i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or competent authority/court."
+       },
+       {
+        "clause": 2,
+        "quote": "Explanation.— For the purpose of this section, the expression \"force majeure\" shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project."
+       },
+       {
+        "clause": 5,
+        "quote": "(a) It is noticed that promoters are attempting to expand the definition of force majeure to include items beyond the law. Force majeure clause not being in accordance with the explanation given under Section 6 of Act"
+       }
+      ],
+      "clauses_fit": false,
+      "answer": "Yes, the model agreement's possession clause regarding civil commotion and government notices matches the definition of force majeure in Section 6, as both texts explicitly include these events.\n\nThe model agreement allows for extension due to:\n1. \"war, civil commotion or act of God\" [4]\n2. \"any notice, order, rule, notification of the Government and/or other public or competent authority/court\" [4]\n\nSection 6 defines force majeure as: \"a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project\" [2].\n\nWhile the model agreement includes \"civil commotion\" and \"government notices\" which are not explicitly listed in the Section 6 definition of \"calamity caused by nature,\" Order 66/2026 clarifies that the Ministry of Finance has treated the prevailing West Asia situation as 'War' for force majeure purposes, and Order 38/2022 mandates that the force majeure clause must be in accordance with the explanation given under Section 6 of the Act [5]. However, the specific text of the model agreement in the provided documents [4] does list these items as valid reasons for extension alongside the Section 6 events.\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3719,
+     "completion_tokens": 540
+    },
+    {
+     "reply": {
+      "search": "Does the model agreement's possession clause allow extension for civil commotion and government notices under force majeure?"
+     },
+     "prompt_tokens": 4164,
+     "completion_tokens": 30
+    }
+   ]
+  }
+ ]
+}
