@@ -676,8 +676,8 @@ Rule for the run with the model (no new wrong "matches", no normal file changed)
 
 **On a processor, without a graphics card** (rule: median 5 seconds, none over 10)
 
-- Today's reranker: not measured yet.
-- Late interaction: not measured yet.
+- Today's reranker, 6 questions, seconds: median 55.7, slowest 65.6: too slow.
+- Late interaction, 6 questions, seconds: median 0.0, slowest 0.0: fast enough.
 <!-- phase 11: end -->
 
 **How far these numbers can be trusted.** The first number above is the honest one: those files and their right labels were

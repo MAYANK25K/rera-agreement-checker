@@ -9,14 +9,14 @@ import pytest
 
 from evals.review_cases import cases, changed_cases, label, pages_of
 
-# The first words of each case that code wrongly calls "matches" (evals/results/phase-9-review.json).
+# The first words of each case that code wrongly calls "matches". phase-9-review.json has seven;
+# phase 11 caught one, a clause that another sentence ends by its number.
 KNOWN_MISSES = [
     "B.) Facilities/ amenities proposed",
     "The time taken by any authority",
     "Agar cement ya steel ki kami ho",
     "सदनिकाधारकांनी सहकारी",
     "The conveyance in favour of the society",
-    "The obligation under clause 7.4 shall cease",
     "The club house and swimming pool",
 ]
 
