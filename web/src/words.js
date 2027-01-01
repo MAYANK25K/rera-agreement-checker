@@ -1,8 +1,9 @@
 // The fixed words of the page and of the report, in easy English.
 //
-// App.jsx, Results.jsx and report.js use them. The keys are the names that the web API sends.
-// MOST_BYTES is the same limit as MAX_MB in app/settings.py.
+// The page and report.js use them. The keys are the names that the web API sends.
+// MOST_BYTES is the same limit as MAX_MB in app/settings.py, and MOST_LETTERS as in app/question.py.
 export const MOST_BYTES = 20 * 1024 * 1024;
+export const MOST_LETTERS = 500;
 
 export const WARNING = "This is not legal advice. A lawyer must confirm.";
 
@@ -16,6 +17,9 @@ export const REASONS = [
   "I do not understand the reason.",
   "Something else.",
 ];
+// Half of the saved answers took 23 seconds, one in ten more than 100 (phase-7-answers-search.json).
+export const ASKING =
+  "Looking for the rules and writing the answer. This often takes half a minute, sometimes a few minutes.";
 
 export const NOT_FOUND = "We did not find this in your agreement.";
 
@@ -28,6 +32,9 @@ export const LABELS = {
     means: "The program could not decide, so please read this clause yourself and ask a lawyer.",
   },
 };
+
+// How an answer to a question ended. "not sure" has its word in LABELS.
+export const ANSWERS = { answered: "Answered", "not found": "Not found" };
 
 export const CLAUSES = {
   "force majeure": "Delay for reasons nobody controls (force majeure)",
@@ -42,7 +49,7 @@ export const CLAUSES = {
 
 // A new clause or label from the API still shows its own name and does not break the page.
 export const clauseName = (clause) => CLAUSES[clause] ?? clause;
-export const labelWord = (label) => LABELS[label]?.word ?? label;
+export const labelWord = (label) => LABELS[label]?.word ?? ANSWERS[label] ?? label;
 
 // A person sees these words, but they are a picture or drawn lines. Nothing to say gives "".
 export function unreadText(pages = []) {

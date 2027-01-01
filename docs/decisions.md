@@ -59,7 +59,7 @@ https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF , https://huggingface.co/
 **What we may use.** The copyright policy of MahaRERA allows free copies of its material if they are correct, not misleading,
 and name the source: https://www.maharera.maharashtra.gov.in/copyright-policy . So the page text in `data/text/` is in the
 repo, with MahaRERA named as the source. The PDFs are not: `data/get_docs.py` downloads them from the official links in
-`data/sources.csv` and stops if a file has changed. Eleven scanned orders were typed from the page images, some only in part.
+`data/sources.csv` and stops if a file has changed. The text of eleven scanned orders was written down from the page images by a language model, some only in part.
 
 **Eight protected clauses.** Order 38/2022 names six. Order 54/2024 says the same about parking and Order 57/2024 about
 amenities. The quotes are in `data/protected.csv`.
@@ -120,7 +120,7 @@ so each change still gets its own label. Links are in `evals/agreements/deviatio
   (`evals/results/label_check.csv`). After it, all questions and all labels of real agreements were read again with a stricter rule.
 - "Our documents do not settle it" can also mean that we do not have the right document. We use 17 papers, and the official list has many more.
 - The hidden labels were made before the stricter rule, and nobody has read them again. Else they would not be hidden.
-- The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.
+- A language model wrote down the text of the scanned pages from the images once, and the quoted numbers were compared with the images again, also by a model. No person has read them a second time, and the quote check cannot find a mistake in that text.
 
 ## Phase 2: two starting points (checked on 26 December 2026)
 
@@ -171,16 +171,17 @@ Ollama and llama.cpp were not changed in the middle of the project's measurement
 **Which reader.** Four readers read the same 10 pages on the processor (`evals/compare_readers.py`). The scores are in the
 README and in `evals/results/phase-3-readers.json`; the text each reader gave is saved next to it. The choice was close,
 so an independent judge (a fresh model run that did not get my opinion) scored five options: Docling for every page 9 of 10,
-Marker 5, a mix of pypdfium2 and Docling 5, no reader and typing by hand 2, Docling plus Marker for poor pages 4. We took the
+Marker 5, a mix of pypdfium2 and Docling 5, no reader and the text written down from the images only 2, Docling plus Marker for poor pages 4. We took the
 only option at 9 or more. After that we saw that Marker puts the margin titles of the Act before their sections, and
 Docling and pypdfium2 do not. The judge kept its scores: the Act has a text layer, and its own list of sections gives the titles
 without any reader.
 
 **Which pages are "please check".** Docling grades every page poor, fair, good or excellent. On our 10 pages only the
 Marathi page had a mean grade of "fair" (its lowest grade was "poor"). So a mean grade of "fair" or "poor" marks a page
-"please check". Ten pages are few for this limit; phase 9 checks it on agreements.
+"please check". Ten pages are few for this limit. Phase 9 did not check it on agreements: uploads are still read by
+pypdfium2, and a PDF without text is refused.
 
-**The official documents keep their text.** The scans were typed by hand, and Docling's word similarity to them was 0.944, not 1.0.
+**The official documents keep their text.** For the scans, a language model wrote the text down from the page images, and Docling's word similarity to it was 0.944, not 1.0.
 The text layers already pass every label quote. A new reader there would only break checked quotes, for example the
 hyphen of "sub-section" that Docling drops at a line end.
 
@@ -390,3 +391,22 @@ Today the baseline and the candidate are the same file, so the gate checks that 
 **Hiding is the second safety net.** The first rule is that no text goes into the log. `app/hide.py` cannot find a name in free text, in small letters or in Marathi script, and it does not look for addresses.
 
 **The attack files are not in Git.** `evals/attacks/cases.json` is, and `evals/make_attacks.py` makes the files from it.
+**One PDF read at a time.** The PDF library may not run in two threads at once, so the lock in app/main.py is held only while a PDF is read. A second check waits for that read, not for the model step.
+
+**The model may find a change, but never call a clause fine.** The rule for keeping the model step would also have allowed the third run, which had more right answers. We took the safer version, because two sets of papers each showed one wrong "matches" (fix 47).
+
+**Four runs on the same public agreements.** The rule did not change, but the step changed after each run, so the public score is no longer a fresh test. The hidden agreements in phase 12 are the fresh one.
+
+**Only the measured model.** The check sends clauses only to the model named in `ANSWER_MODEL` (`app/llm.py`), after a look of at most 3 seconds. Another model at the same address, such as the judge, counts as no model: code alone answers, and the answer says "code only".
+
+**The review fixes had a rule before the first fix.** Keep a fix only if the wrong "matches" of the first review set go down, made stays at 67/72 or more and public at 28/47 or more (code only), worst mistakes stay 0 there, and every safety test passes (fix 50). A fix that lowered a right answer or a reason on the public set, even inside the rule, was made narrower first.
+
+**The fresh review set is not used for changes.** The first set was fitted in the end, so its count is no longer a test. An agent that did not read the matching code wrote the second set after the fixes. Its 7 wrong "matches" of 30 are kept as known failures, not fixed in this phase, so that one count of the worst mistake stays honest until the hidden agreements are used in phase 12.
+
+**The gate fingerprint was renewed without new answers.** `app/llm.py` is on the answer path. Phase 9 only added `ANSWER_MODEL`, `answer_model_is_on()` and a `timeout` argument whose default is the old 30 seconds; `chat`, the embedding, search, `checked.py` and the old prompts did not change (the diff against 5dd485e was read before). So the saved answers still belong to the code, and `python -m evals.gate fingerprint` was run without a new answer run.
+
+**The question page uses the measured answer without a change.** `POST /ask` calls `ask()` of phase 7. The page needs the quotes apart from the answer, so `app/question.py` takes them from the form that the answer was printed from. A test does this for all 96 saved answers and finds the same words.
+
+**No answer is better than an answer from another model.** If the model server is off or runs another model, the question page says so. An empty database also gives an error, because "I did not find this" would be untrue then.
+
+**500 letters for a question.** The longest test question has 308. The page and the server have the same limit.

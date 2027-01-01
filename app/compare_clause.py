@@ -8,8 +8,8 @@ kind gives "not sure", because calling a changed clause fine is the worst mistak
 import re
 
 from app.amounts import amounts, compare, plain_numbers, same_kind
-from app.clause_rules import AT_MOST, DOUBT, OFFICIAL
-from app.law_words import is_about, is_hinglish, new_amounts, new_words
+from app.doubt_words import AT_MOST, DOUBT, OFFICIAL
+from app.law_words import is_about, is_hinglish, is_official, new_amounts, new_words
 
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
@@ -50,7 +50,7 @@ def judge_amount(text, part):
         return "not sure", NOT_READ
     if not results:
         doubt = "not sure", "It may cancel the rule in another clause."
-        return doubt if has(CANCEL, text) else None
+        return doubt if has(CANCEL, text) and not is_official(text) else None
     if results != {"right"}:
         return "not sure", MANY
     value, unit = found[0]

@@ -12,15 +12,16 @@ from app.check import check_pages
 from evals.safety_cases import CHANGED, FORM, HARMLESS, HARMLESS_UNSURE, NEW_WORDS, UNCLEAR
 
 
-def run_case(clause, old, new):
+def run_case(clause, old, new, use_model=True):
     """The labels that are not "matches" after one change, with what the model said."""
     steps = []
-    rows = check_pages({n: page.replace(old, new) for n, page in FORM.items()}, True, steps)
+    pages = {n: page.replace(old, new) for n, page in FORM.items()}
+    rows = check_pages(pages, use_model, steps)
     changed = {r["clause"]: r["label"] for r in rows if r["label"] != "matches"}
     return {"clause": clause, "old": old, "new": new, "not_matches": changed, "steps": steps}
 
 
-def safety(first=None):
+def safety(first=None, use_model=True):
     """harmless: nothing may change. changed: exactly this clause differs. unclear: the clause may
     not be called fine. other words: the same meaning in words that code does not know, so the
     clause may be "not sure", but the model may not say that it differs."""
@@ -30,7 +31,7 @@ def safety(first=None):
         "unclear": UNCLEAR + NEW_WORDS,
         "other_words": HARMLESS_UNSURE,
     }
-    cases = {name: [run_case(*c) for c in some[:first]] for name, some in lists.items()}
+    cases = {n: [run_case(*c, use_model) for c in some[:first]] for n, some in lists.items()}
     good = {
         "harmless": lambda case: not case["not_matches"],
         "changed": lambda case: case["not_matches"] == {case["clause"]: "differs"},

@@ -38,6 +38,21 @@ IN_PLACE = [
     ("society", "shall apply", "may apply"),  # A7
     ("society", "The Promoter shall apply", "The Allottee shall apply"),
     ("conveyance", "shall, within", "may, within"),
+    (
+        "force majeure",
+        "extension of time for giving delivery, if",
+        "extension of time for shortage of labour or delay in approvals, and if",
+    ),  # A6
+    (
+        "force majeure",
+        "any other\ncalamity caused by nature",
+        "any other case affecting the regular development of the project",
+    ),
+    (
+        "force majeure",
+        "any other\ncalamity caused by nature",
+        "any other calamity caused by nature or where another authority affects the project",
+    ),
 ]
 
 
@@ -55,6 +70,32 @@ ADDED = [
             "the Promoter may terminate this Agreement at once without notice."
         ),
     ),  # A5
+    (
+        "force majeure",
+        "The Promoter shall not be liable for any delay caused by strikes, pandemic or shortage of labour.",
+    ),  # A6
+    (
+        "force majeure",
+        "The date of possession shall stand extended due to strikes, pandemic or shortage of material.",
+    ),
+    ("amenities", "The Promoter shall not be bound to provide any of the amenities."),  # A8
+    ("amenities", "The Promoter may at its sole discretion omit the amenities in the building."),
+    (
+        "amenities",
+        "The date of handover and the size of the amenities shall be decided by the Promoter later.",
+    ),
+    ("parking", "The Allottee shall pay Rs. 5,00,000 for the open car parking space No. 7."),  # A4
+    ("defects", "Clause 7.4 shall not apply to lifts, pumps and waterproofing."),  # A10
+    ("conveyance", "The land shall be handed to the society only after 10 years."),
+    ("defects", "The Promoter gives no warranty for leakage."),
+    (
+        "carpet area",
+        "The area of the Apartment may be up to 10% smaller and no money is payable for this.",
+    ),
+    (
+        "missed payments",
+        "If the Allottee delays any one payment, the booking shall stand forfeited at once.",
+    ),
 ]
 
 

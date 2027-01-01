@@ -30,7 +30,7 @@ def readers_table():
     table = json.loads((RESULTS / "phase-3-readers.json").read_text(encoding="utf-8"))
     lines = [
         (
-            "| Reader | Label quotes found | Same words as the typed scans | Marathi phrases "
+            "| Reader | Label quotes found | Same words as the written-down scans | Marathi phrases "
             "| Header and footer lines left | Median seconds per page |"
         ),
         "|---|---|---|---|---|---|",

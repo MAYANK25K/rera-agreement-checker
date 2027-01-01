@@ -35,6 +35,16 @@ form {
 }
 label { font-weight: 600; }
 input[type="file"] { font: inherit; max-width: 100%; }
+textarea {
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--soft);
+  border-radius: 6px;
+  padding: 0.625rem;
+  resize: vertical;
+}
 form button, main > button {
   font: inherit;
   font-weight: 600;
@@ -73,9 +83,9 @@ th, td { text-align: left; vertical-align: top; padding: 0.625rem; border: 1px s
   border-radius: 4px;
   padding: 0.125rem 0.5rem;
 }
-.matches { color: #14532d; background: #e3f4e8; }
+.matches, .answered { color: #14532d; background: #e3f4e8; }
 .differs { color: #8f1d14; background: #fde8e6; }
-.missing { color: #6b4000; background: #fdf0d2; }
+.missing, .not-found { color: #6b4000; background: #fdf0d2; }
 .not-sure { color: #37415c; background: #e6e9f2; }
 
 .both { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
@@ -85,6 +95,8 @@ blockquote {
   border-left: 3px solid var(--line);
   overflow-wrap: anywhere;
 }
+/* The model sets its own line breaks between the parts of an answer. */
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
 .legend div { display: grid; grid-template-columns: 6.5rem 1fr; margin-bottom: 0.5rem; }
 .legend dd { margin: 0; }
 

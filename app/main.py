@@ -1,17 +1,15 @@
 """The web API: takes one PDF and returns the result for the eight protected clauses.
 
 Start it with: uv run uvicorn app.main:app --host 127.0.0.1 --port 8000. The built page from
-web/ is served at the same address. An upload stays in memory only and is gone after the check.
-The text of an agreement is private, so the log has only ids, sizes, seconds and labels.
-The limits are in app/upload.py and app/settings.py.
+web/ is served at the same address, and app/question.py answers the questions (POST /ask). An
+upload stays in memory only and is gone after the check. The text of an agreement is private, so
+the log has only ids, sizes, seconds and labels. The limits are in app/upload.py and app/settings.py.
 """
 
-import csv
 import logging
 import subprocess
 import time
 from collections import Counter
-from functools import cache
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
@@ -27,9 +25,10 @@ from app.check_file import check_file
 from app.checked import prompt
 from app.feedback import Vote, open_votes, store
 from app.hide import hide_record
+from app.question import router
+from app.sources import sources
 from app.trace import trace
 from app.upload import SETTINGS, count_request, read_upload, refuse
-from data.get_docs import DATA
 
 PAGE = Path(__file__).parent.parent / "web" / "dist"
 
@@ -39,13 +38,7 @@ log.addFilter(hide_record)
 # Reading a PDF is the heavy part for the processor, so only one is read at a time.
 one_at_a_time = Lock()
 app = FastAPI(title="RERA Agreement Checker")
-
-
-@cache
-def sources():
-    """The title and the official link of each document, by its id."""
-    with (DATA / "sources.csv").open(encoding="utf-8", newline="") as file:
-        return {row["id"]: row for row in csv.DictReader(file)}
+app.include_router(router)
 
 
 def checked_by(steps):

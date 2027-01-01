@@ -10,8 +10,8 @@ import re
 from functools import cache
 
 from app.amounts import UNITS, amounts, in_months, plain_numbers, same_kind
-from app.clause_rules import SAME_WORDS
 from app.cut import is_clause, structured_pieces
+from app.doubt_words import SAME_WORDS
 from data.get_docs import DATA, read_pages
 
 # A full stop or a colon ends a sentence, but not in "No. B-12", "Rs. 5" or "sq. ft. Having".
@@ -64,6 +64,20 @@ def official_sentences():
     for doc, page in sorted(cited | PARKING_CLAUSE):
         found += sentences(clauses({page: read_pages(DATA / "text" / f"{doc}.txt")[page]}))
     return found
+
+
+def letters(text):
+    return "".join(re.findall(r"[a-z0-9]", text.lower()))
+
+
+@cache
+def official_letters():
+    return frozenset(letters(sentence["text"]) for sentence in official_sentences())
+
+
+def is_official(text):
+    """True for a sentence that the official texts have, letter by letter."""
+    return letters(text) in official_letters()
 
 
 def is_hinglish(text):

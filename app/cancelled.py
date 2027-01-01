@@ -7,13 +7,14 @@ clauses never see it. A clause without any number could be the cancelled one, so
 import re
 
 CANCELLED = re.compile(
-    r"\b(?:clauses?|articles?|paragraphs?|sections?)\s+(?P<number>\d+(?:\.\d+)*)[^.;]{0,80}?"
-    r"\b(?:(?:not|never)\s+(?:be\s+)?(?:apply|applicable|binding|valid|have)"
+    r"(?:\b(?:clauses?|articles?|paragraphs?|sections?)\s+(?P<number>\d+(?:\.\d+)*)[^.;]{0,80}?"
+    r"\b(?:(?:not|never)\s+(?:be\s+)?(?:apply|applicable|binding|valid|have)|exclude[ds]?"
     r"|(?:is|are|stands?|be|been)\s+(?:hereby\s+)?(?:deleted|omitted|removed|cancelled|void|waived)"
-    r"|no\s+(?:effect|force))\b",
+    r"|no\s+(?:effect|force))|notwithstanding[^.]{0,60}?\b(?P<other>\d+(?:\.\d+)*))\b",
     re.IGNORECASE,
 )
-REASON = "Another sentence says that clause {} does not apply."
+START = "Another sentence says that clause"
+REASON = START + " {} does not apply."
 
 
 def own_number(quote, pieces):
@@ -32,7 +33,7 @@ def own_number(quote, pieces):
 def doubt_cancelled(results, pieces):
     """Turn "matches" into "not sure" when its clause is cancelled. Clause 7 also cancels 7.4."""
     text = " ".join(" ".join(piece["text"].split()) for piece in pieces)
-    cancelled = [match["number"] for match in CANCELLED.finditer(text)]
+    cancelled = [match["number"] or match["other"] for match in CANCELLED.finditer(text)]
     for found in results.values() if cancelled else ():
         own = own_number(found["quote"], pieces)
         for number in cancelled if found["label"] == "matches" and found["quote"] else ():

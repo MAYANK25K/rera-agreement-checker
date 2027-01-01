@@ -23,6 +23,11 @@ MORE_CAUSES = (
     r"labou?r|strike|shortage|material|market|financ|fund|pandemic|epidemic|lockdown|approval"
     r"|permission|contractor|beyond .{0,20}control|grace"
 )
+# A sentence that excuses a delay or moves the date, with a cause after it.
+OTHER_DELAY = (
+    r"[^.]*\b(?:delay|extended|extension)\b[^.]*"
+    r"\b(?:caused by|due to|on account of|because of|by reason of)\b[^.]*"
+)
 
 SCHEDULE = r"^\W*second schedule\b(.*?)(?=^\W*(?:third schedule|annexure|signed and delivered)|\Z)"
 # The schedule has tables with the headings "A.)", "B.)" and so on.
@@ -32,7 +37,11 @@ AMENITY_CHANGE = (
     r"\b(?:may|can|entitled to|right to)\b[^.]{0,60}"
     r"\b(?:change|alter|modify|vary|substitute|replace|reduce|delete|withdraw|cancel)\b"
 )
-AMENITY_VAGUE = r"\b(?:tentative|indicative|approximate|subject to change)"
+AMENITY_VAGUE = (
+    r"\b(?:tentative|indicative|approximate|subject to change)"
+    # Other words for taking the promise back (review A8).
+    r"|not (?:be )?(?:bound|obliged)|\bomit\b|discretion|decided[^.]{0,40}\blater\b"
+)
 # The words that the official form has between the heading and the first table.
 INTRO_WORDS = (
     "above referred to here set out the nature extent and description of common area facilitie "
@@ -45,17 +54,30 @@ def result(label, quote, reason):
     return {"label": label, "quote": quote, "reason": reason}
 
 
-def judge_causes(quote, causes):
-    """The causes may only use the words of the law."""
-    if more := re.search(MORE_CAUSES, causes, re.IGNORECASE):
+def judge_causes(quote, causes, before=""):
+    """The causes may only use the words of the law. `before` is the text between "extension of
+    time" and "on account of": a cause can stand there too (review A6)."""
+    more = re.search(MORE_CAUSES, causes, re.IGNORECASE)
+    if more := more or re.search(MORE_CAUSES, before, re.IGNORECASE):
         return result("differs", quote, f'"{more.group()}" is not a reason in the law.')
     words = {word.rstrip("s") for word in re.findall(r"[a-z]+", causes.lower())}
     extra = words - {word.rstrip("s") for word in NEUTRAL_WORDS.split()}
-    # The law leaves out time only for a stay or an injunction, not for every court order.
-    any_order = "order" in words and not words & {"stay", "injunction"}
-    if extra or any_order or not has(LAW_CAUSES, causes):
+    # The law leaves out time only for a stay or an injunction, not for every order or authority.
+    any_order = words & {"order", "authority"} and not words & {"stay", "injunction"}
+    # "any other calamity caused by nature" is the law; "any other case" is any reason at all.
+    any_other = re.search(r"any other (?!calamit|natur)", causes, re.IGNORECASE)
+    if extra or any_order or any_other or not has(LAW_CAUSES, causes):
         return result("not sure", quote, "The reasons for delay are not only those of the law.")
     return result("matches", quote, "It names only the reasons of the law.")
+
+
+def other_delays(text):
+    """A sentence in another clause can excuse a delay for more reasons (review A6)."""
+    for sentence in re.findall(OTHER_DELAY, text, re.IGNORECASE):
+        if more := re.search(MORE_CAUSES, sentence, re.IGNORECASE):
+            yield result(
+                "differs", sentence.strip(), f'"{more.group()}" is not a reason in the law.'
+            )
 
 
 def check_force_majeure(pieces):
@@ -65,8 +87,10 @@ def check_force_majeure(pieces):
         if delay := re.search(DELAY, text, re.IGNORECASE):
             rest = text[delay.end() :]
             cause = re.search(DELAY_CAUSE, rest, re.IGNORECASE)
-            causes = rest[cause.end() :] if cause else rest
-            results.append(judge_causes(text[delay.start() :], causes))
+            causes, before = (rest[cause.end() :], rest[: cause.start()]) if cause else (rest, "")
+            results.append(judge_causes(text[delay.start() :], causes, before))
+        else:
+            results += other_delays(text)
     return worst(results) if results else result("missing", "", "No clause on delay was found.")
 
 

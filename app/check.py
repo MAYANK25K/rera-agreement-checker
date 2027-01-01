@@ -8,13 +8,14 @@ app/clause_rules.py. The model may read only the "not sure" clauses (app/read_cl
 from concurrent.futures import ThreadPoolExecutor, wait
 
 from app import llm, read_clause
-from app.cancelled import doubt_cancelled
+from app.cancelled import START, doubt_cancelled
 from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
 from app.hidden_text import UNSEEN, trust_only_seen
 from app.law_words import clauses, protected_rules, sentences
 from app.plain_words import plain_words
+from app.quotes import plain, quote_parts
 from app.read_agreement import read_agreement
 from app.read_pdf import clean, headers
 
@@ -31,9 +32,10 @@ class NoText(ValueError):
 
 
 def page_of(quote, pages):
-    """The page where a quote starts. A sentence can run over a page end, so we count letters."""
-    wanted = "".join(quote.split())
-    texts = {n: "".join(text.split()) for n, text in pages.items()}
+    """The page where a quote starts. A sentence can run over a page end, so we count letters.
+    The quote check allows other capitals and "...", so the search uses its plain form (B4)."""
+    wanted = next(iter(quote_parts(quote)), "")
+    texts = {n: "".join(plain(text).split()) for n, text in pages.items()}
     place = "".join(texts.values()).find(wanted) if wanted else -1
     for n, text in texts.items():
         if 0 <= place < len(text):
@@ -70,13 +72,19 @@ def mind_unread(found, unread):
         if result["label"] == "missing" and unread:
             reason = f"Not found, but page {unread[0]} has no text."
             result |= {"label": "not sure", "reason": reason}
+        elif result["label"] == "matches" and unread:
+            # That page can be an addendum that changes the clause (review A11).
+            result["reason"] += f" But page {unread[0]} has no text and was not read."
     return found
 
 
 def decide_not_sure(found, all_sentences, steps):
-    """The one place where a model reads, and only the clauses that code calls "not sure". A clause
-    with hidden text stays as it is, because the model gets only the text that can be seen."""
-    clauses = [c for c, r in found.items() if r["label"] == "not sure" and r["reason"] != UNSEEN]
+    """The one place where a model reads, and only the clauses that code calls "not sure". Hidden
+    text and a cancelled number stay, because the model gets only the seen sentences of a clause."""
+    unsure = [clause for clause, result in found.items() if result["label"] == "not sure"]
+    clauses = [
+        clause for clause in unsure if not found[clause]["reason"].startswith((UNSEEN, START))
+    ]
 
     def one(clause):
         rules = protected_rules()[clause]
@@ -119,14 +127,14 @@ def check_pages(pages, use_model=False, steps=None, seen=None, unread_words=()):
     if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
     results = mind_unread_words(mind_unread(results, unread), unread_words)
+    # Seen text first. Then hidden text, and at last the page headers that cleaning drops. The
+    # pieces were cleaned twice (here and in app/cut.py), so the pages are too (review B4).
+    places = clean(clean(seen or pages)), clean(clean(pages)), pages
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]
-        # Seen text first. Then hidden text, and at last the page headers that cleaning drops.
-        places = (
-            page_of(found["quote"], texts) for texts in (clean(seen or pages), clean(pages), pages)
-        )
-        row = {"clause": clause} | found | {"page": next(filter(None, places), None)}
+        page = next(filter(None, (page_of(found["quote"], texts) for texts in places)), None)
+        row = {"clause": clause} | found | {"page": page}
         row |= {"rule": rule["rule"], "rule_quote": rule["quote"], "doc": rule["doc"]}
         rows.append(row | {"rule_page": int(rule["page"])})
     return rows

@@ -16,8 +16,9 @@ from app.read_pdf import is_broken_font
 LOOK_ALIKE = str.maketrans(
     "асеорхуіјѕАВЕКМНОРСТХУІЈЅοαινρυΑΒΕΗΙΚΜΝΟΡΤΧΥΖ", "aceopxyijsABEKMHOPCTXYIJSoaivpuABEHIKMNOPTXYZ"
 )
-# A soft hyphen and letters without width.
-NO_WIDTH = re.compile("[\u00ad\u200b\u2060\ufeff]")
+# A soft hyphen, letters without width, and a lone half of a letter pair. Such a half cannot be
+# sent as UTF-8, so the answer would fail (review B5).
+NO_WIDTH = re.compile("[\u00ad\u200b\u2060\ufeff\ud800-\udfff]")
 ACCENTS = re.compile("[\u0300-\u036f]")
 SPACED = re.compile(r"(?<!\w)(?:[A-Za-z] ){3,}[A-Za-z](?!\w)")
 TWO_PARTS = re.compile(r"(?<![\w-])([A-Za-z]{2,})(?:-\s?| )(?=([A-Za-z]{2,})(?![\w-]))")

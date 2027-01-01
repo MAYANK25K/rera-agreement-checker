@@ -167,3 +167,11 @@ def test_official_wording_comes_from_sentences_that_code_calls_fine():
 def test_a_reply_of_another_shape_keeps_the_result_of_code(model, reply):
     model("differs", replies=[reply])
     assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
+
+
+def test_a_clause_cancelled_by_its_number_is_not_judged_again(model):
+    asked = model("matches")
+    pages = FORM | {3: "30. Clause 7.4 shall not apply. More words."}
+    found = {row["clause"]: row["label"] for row in check.check_pages(pages, use_model=True)}
+    assert found["defects"] == "not sure"
+    assert asked == []
