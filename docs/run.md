@@ -1,6 +1,6 @@
 # How to run it
 
-You need `uv` and Node.js. Run these in the project folder. The check itself needs no database, no model and no graphics card. If a chat server at `LLM_URL` (standard: http://127.0.0.1:8080/v1) runs the model in `ANSWER_MODEL` (standard: Qwen3.5-9B-Q4_K_M.gguf), this model also reads the clauses that code is not sure about. Then a check can take up to a minute. With any other model the check is made by code alone.
+You need `uv` and Node.js. Run these in the project folder. The check itself needs no database, no model and no graphics card. If a chat server at `LLM_URL` (standard: http://127.0.0.1:8080/v1) runs the model in `ANSWER_MODEL` (standard: Qwen3.5-9B-Q4_K_M.gguf), this model also reads the clauses that code is not sure about. Then a check can take up to a minute, and the model step is stopped after two. With any other model the check is made by code alone.
 
 ```
 uv sync
@@ -16,7 +16,9 @@ To change the page and see it at once, keep the app running and start `npm --pre
 Without the page: `curl -H "Content-Type: application/pdf" --data-binary @evals/agreements/made/made-05.pdf http://127.0.0.1:8000/check`
 
 Only PDFs with text are read. A PDF where no page has text (a scan) is refused with status 422; a page without text in
-an otherwise readable PDF is named in the result.
+an otherwise readable PDF is named in the result. So is a page with words that we cannot read, such as a picture of
+words, and then the clauses are "not sure" at best (only the list of amenities can still say "matches"). A clause that
+stands only in hidden text is "not sure" too.
 
 Questions about the rules (`POST /ask`, and the question part of the page) need more than the check: the database
 (`docker compose up -d db`, with the pieces stored by `uv run python -m app.db`), Ollama with `qwen3-embedding:0.6b`,
@@ -27,7 +29,18 @@ answer.
 curl -H "Content-Type: application/json" -d '{"question": "What is the GST rate on a flat?"}' http://127.0.0.1:8000/ask
 ```
 
-Tests: `uv run pytest` and `npm --prefix web test`.
+Tests: `uv run pytest` and `npm --prefix web test`. GitHub runs both for every pull request.
+
+## The demo page
+
+A static page with recorded results. It needs no model and no database, and it is not online.
+
+```
+uv run python -m evals.demo_page
+uv run python -m http.server 8090 -d web/dist-demo
+```
+
+Run `npm --prefix web ci` once before. Then open http://127.0.0.1:8090. Make the page again after a result file changes.
 
 ## With Docker, one command
 
@@ -62,7 +75,7 @@ One PDF is read at a time. A second one waits up to `MAX_SECONDS`, and then gets
 check id=0c249491 status=200 bytes=34526 pages=18 labels=matches:6,differs:2 seconds=0.3
 ```
 
-The same id is in the answer and in its header `X-Request-Id`. Lines that start with `trace` and have this id show each step: the reading of the PDF, and each reply of the model with its time and size. The log never holds text of an agreement.
+This line is from an older run; drawing the pages makes a check slower now. The same id is in the answer and in its header `X-Request-Id`. Lines that start with `trace` and have this id show each step: the reading of the PDF, and each reply of the model with its time and size. The log never holds text of an agreement.
 
 ## Votes of users
 
@@ -82,13 +95,13 @@ docker compose cp app:/feedback/feedback.csv feedback.csv
 3. `docker compose up -d app` starts the app again. This does not touch the database.
 
 **Slow**
-1. Look at `seconds` and `pages` in the log. An agreement of 18 pages took 0.3 seconds in the container.
-2. Status 504 means that `MAX_SECONDS` was reached. 503 means that another check was running. 429 means too many checks in a minute.
+1. Look at `seconds` and `pages` in the log. Reading draws every page, and that takes most of the time without a model: about 2 seconds for a made agreement (timed by hand on two files, not in a results file). The `trace` lines show the seconds of each model reply.
+2. Status 504 means that `MAX_SECONDS` was reached. 503 means that another check was running. 429 means too many checks or questions in a minute.
 3. If every check is slow, the computer is busy with something else. `docker stats` shows the containers.
 
 **Wrong result**
 1. Read the quote and the reason of the clause in the result, then the rules in `app/clause_rules.py`.
-2. Run `uv run python -m evals.check_agreements`, and `uv run python -m evals.make_attacks` followed by `uv run python -m evals.check_attacks`. Compare the new files in `evals/results/` with the ones in Git.
+2. Run `uv run python -m evals.check_agreements`, and `uv run python -m evals.make_attacks` followed by `uv run python -m evals.check_attacks code-only`. Compare the new files in `evals/results/` with the ones in Git. "Not sure" with a page named can be right: the page may hold hidden words or words in a picture.
 3. Status 500 names the kind of error in the log. The text of the error is left out, because it can hold private text. Repeat it with a made agreement to see more.
 
 ## Going back to the last good version

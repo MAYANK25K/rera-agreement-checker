@@ -368,29 +368,6 @@ Today the baseline and the candidate are the same file, so the gate checks that 
 
 **The PDF is the body of the request, not a form.** A form upload can be written to a temporary file first. This way the file is only in memory, so there is nothing to delete, also when the check fails.
 
-**One check at a time.** The PDF library may not run in two threads at once, so a second check waits for the first.
-
-## Phase 11: attacks, limits and Docker (checked on 27 December 2026)
-
-| Tool | Version | Where checked |
-|---|---|---|
-| Python image | 3.13.18-slim | https://hub.docker.com/_/python |
-| Node.js image | 24.24.0-slim | https://hub.docker.com/_/node |
-| uv in the image | 0.11.25, the version on the laptop. 0.14.0 is out | https://pypi.org/project/uv/ |
-
-**Each check runs in its own process.** A Python thread cannot be stopped from outside, so a time limit on a thread would only hide a check that still runs. A process can be ended. It costs about 0.2 seconds for each check. The PDF goes in through its input, so still nothing is written to the disk.
-
-**One limit for all users, not one for each.** The limit protects the laptop. Behind a tunnel all users can also have the same address.
-
-**One PDF is read at a time.** The PDF library may not run in two threads at once. A second check waits for that read, up to `MAX_SECONDS`, but not for the model step. This replaces the waiting of phase 9.
-
-**The page is drawn to find hidden and unread words.** The drawing comes from the same PDF library (pypdfium2), so there is no new package. Reading a picture would need text recognition, which is slow and makes its own mistakes, so the page is only named.
-
-**Votes have fixed words only.** A free text field could hold a name. The id in a vote is the id of the check in the log, and only a check that this app made can get a vote.
-
-**Hiding is the second safety net.** The first rule is that no text goes into the log. `app/hide.py` cannot find a name in free text, in small letters or in Marathi script, and it does not look for addresses.
-
-**The attack files are not in Git.** `evals/attacks/cases.json` is, and `evals/make_attacks.py` makes the files from it.
 **One PDF read at a time.** The PDF library may not run in two threads at once, so the lock in app/main.py is held only while a PDF is read. A second check waits for that read, not for the model step.
 
 **The model may find a change, but never call a clause fine.** The rule for keeping the model step would also have allowed the third run, which had more right answers. We took the safer version, because two sets of papers each showed one wrong "matches" (fix 47).
@@ -401,7 +378,7 @@ Today the baseline and the candidate are the same file, so the gate checks that 
 
 **The review fixes had a rule before the first fix.** Keep a fix only if the wrong "matches" of the first review set go down, made stays at 67/72 or more and public at 28/47 or more (code only), worst mistakes stay 0 there, and every safety test passes (fix 50). A fix that lowered a right answer or a reason on the public set, even inside the rule, was made narrower first.
 
-**The fresh review set is not used for changes.** The first set was fitted in the end, so its count is no longer a test. An agent that did not read the matching code wrote the second set after the fixes. Its 7 wrong "matches" of 30 are kept as known failures, not fixed in this phase, so that one count of the worst mistake stays honest until the hidden agreements are used in phase 12.
+**The fresh review set is not used for changes.** The first set was fitted in the end, so its count is no longer a test. The second set was written after the fixes, in a separate run of a language model that did not see the matching code. Its 7 wrong "matches" of 30 are kept as known failures, not fixed in this phase, so that one count of the worst mistake stays honest until the hidden agreements are used in phase 12.
 
 **The gate fingerprint was renewed without new answers.** `app/llm.py` is on the answer path. Phase 9 only added `ANSWER_MODEL`, `answer_model_is_on()` and a `timeout` argument whose default is the old 30 seconds; `chat`, the embedding, search, `checked.py` and the old prompts did not change (the diff against 5dd485e was read before). So the saved answers still belong to the code, and `python -m evals.gate fingerprint` was run without a new answer run.
 
@@ -452,3 +429,41 @@ Pages: https://huggingface.co/ followed by the model name.
 - **The rule stayed when the trained model came close.** The joined list won 7 questions, and luck reaches 7. Its gain in the first 8 pieces is large, but that measure was not in the rule, so it is an idea for a later test with its own rule.
 - **New answers for the gate.** The stop in `app/checked.py` is on the answer path. Only questions whose first form did not fit can reach it, so 35 are answered again and 75 taken over from `phase-7-answers-proof.json`; the judge marks all 110 again. A new fingerprint alone would also have made the gate green, and would have been wrong: the gate cannot see whether answers belong to the code.
 - The baseline of the gate stays the phase 7 file.
+
+## Phase 11: attacks, limits and Docker (checked on 27 December 2026)
+
+| Tool | Version | Where checked |
+|---|---|---|
+| Python image | 3.13.18-slim | https://hub.docker.com/_/python |
+| Node.js image | 24.24.0-slim | https://hub.docker.com/_/node |
+| uv in the image | 0.11.25, the version on the laptop. 0.14.0 is out | https://pypi.org/project/uv/ |
+
+**Each check runs in its own process.** A Python thread cannot be stopped from outside, so a time limit on a thread would only hide a check that still runs. A process can be ended. It costs about 0.2 seconds for each check. The PDF goes in through its input, so still nothing is written to the disk.
+
+**One limit for all users, not one for each user.** The limit protects the laptop. Behind a tunnel all users can also have the same address.
+
+**One PDF is read at a time.** The PDF library may not run in two threads at once. A second check waits for that read, up to `MAX_SECONDS`, but not for the model step. This replaces the waiting of phase 9.
+
+**The page is drawn to find hidden and unread words.** The drawing comes from the same PDF library (pypdfium2), so there is no new package. Reading a picture would need text recognition, which is slow and makes its own mistakes, so the page is only named.
+
+**Votes have fixed words only.** A free text field could hold a name. The id in a vote is the id of the check in the log, and only a check that this app made can get a vote.
+
+**Hiding is the second safety net.** The first rule is that no text goes into the log. `app/hide.py` cannot find a name in free text, in small letters or in Marathi script, and it does not look for addresses.
+
+**The attack files are not in Git.** `evals/attacks/cases.json` is, and `evals/make_attacks.py` makes the files from it.
+
+**Keep rules before the numbers.** Each change had to hold: 0 wrong "matches" on the attack files, all normal files unchanged, made and public agreements not lower, and no new wrong "matches" there. The false letter table breaks the first point. It stays as a named gap, because only text recognition could find it.
+
+**"Not sure" is a good result for an attack.** A hidden or unread part can only make a clause worse, never better. The price: an honest agreement with a picture of words also gets "not sure".
+
+**Seen or not seen, in place of a list of tricks.** The first version looked at colour, size and place. The review found 12 more ways to hide a clause. Comparing each letter with the drawn page stopped them all. The checks of colour and size stay, because the drawing cannot show white letters on top of other words.
+
+**A question and a check have their own count.** `CHECKS_PER_MINUTE` and `QUESTIONS_PER_MINUTE` are separate, so many questions do not stop the checks. A refused file and an empty question do not count.
+
+**The model step ends after 120 seconds.** Code has finished before the model starts, so its result is complete and the user gets it. The call that was given up is not stopped and can run on for a while.
+
+**Recorded results on the demo page.** It is static and made by script from saved files, so it needs no model and takes no upload. The agreements are picked by a fixed rule, the questions too, so nobody can choose the good ones. Nothing is online; that is asked for each time.
+
+**The page tests on GitHub use only Node.** `node --test` needs no package, so nothing is installed for it. The check does not build the page and does not build the Docker image.
+
+**A time rule for computers without a graphics card.** Fast enough means a median of at most 5 seconds and no question over 10. It was written into `evals/time_rerank_cpu.py` before the first time was measured.
