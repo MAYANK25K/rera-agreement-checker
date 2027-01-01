@@ -37,7 +37,11 @@ AMENITY_CHANGE = (
     r"\b(?:may|can|entitled to|right to)\b[^.]{0,60}"
     r"\b(?:change|alter|modify|vary|substitute|replace|reduce|delete|withdraw|cancel)\b"
 )
-AMENITY_VAGUE = r"\b(?:tentative|indicative|approximate|subject to change)"
+AMENITY_VAGUE = (
+    r"\b(?:tentative|indicative|approximate|subject to change)"
+    # Other words for taking the promise back (review A8).
+    r"|not (?:be )?(?:bound|obliged)|\bomit\b|discretion|decided[^.]{0,40}\blater\b"
+)
 # The words that the official form has between the heading and the first table.
 INTRO_WORDS = (
     "above referred to here set out the nature extent and description of common area facilitie "

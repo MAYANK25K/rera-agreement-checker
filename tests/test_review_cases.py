@@ -78,6 +78,12 @@ ADDED = [
         "force majeure",
         "The date of possession shall stand extended due to strikes, pandemic or shortage of material.",
     ),
+    ("amenities", "The Promoter shall not be bound to provide any of the amenities."),  # A8
+    ("amenities", "The Promoter may at its sole discretion omit the amenities in the building."),
+    (
+        "amenities",
+        "The date of handover and the size of the amenities shall be decided by the Promoter later.",
+    ),
 ]
 
 
