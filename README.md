@@ -534,11 +534,11 @@ change (see "Answers I can trust" for how often it was right), so read the quote
 | Run | Commit | Made agreements | Public agreements | Builder reports | Worst mistakes |
 |---|---|---|---|---|---|
 | Code alone | a3e1f60 | 67/72 (7 not sure) | 29/47 (21 not sure) | not run | 0 |
-| Code and Qwen3.5-9B-Q4_K_M.gguf, prompt clause-4 | 8c97635 | 67/72 (7 not sure) | 35/47 (14 not sure) | 7/14 (5 not sure) | 0 |
+| Code and Qwen3.5-9B-Q4_K_M.gguf, prompt clause-4 | a6a6931 | 67/72 (7 not sure) | 35/47 (14 not sure) | 8/14 (4 not sure) | 0 |
 
 Safety tests, code alone: harmless 14/14, changed 18/18, unclear 21/21, other_words 8/8; worst mistakes 0.
 
-Safety tests, code and model: harmless 14/14, changed 16/16, unclear 23/23, other_words 8/8; worst mistakes 0.
+Safety tests, code and model: harmless 14/14, changed 18/18, unclear 21/21, other_words 8/8; worst mistakes 0.
 
 **The worst mistake, every case**
 
@@ -552,6 +552,7 @@ Safety tests, code and model: harmless 14/14, changed 16/16, unclear 23/23, othe
   - conveyance: The conveyance in favour of the society shall be executed only after the Promoter has sold all the apartments in the project.
   - defects: The obligation under clause 7.4 shall cease if the Allottee carries out any interior work, alteration or repair in the Apartment.
   - amenities: The club house and swimming pool shall be open to the Allottees only on payment of a separate membership fee fixed by the Promoter.
+- With the model (a16e9bf): 0 of 42 and 7 of 30.
 
 | Clause | Made, code alone | Public, code alone |
 |---|---|---|
@@ -572,9 +573,13 @@ The hidden agreements, used in phase 12, are the fresh one. The review sets are 
 the first was used to fix the rules, the second was written after those fixes and was not used for any change,
 so its count of wrong "matches" is the honest one for now.
 
-**The run with the model is older than the final rules.** The line "Code and model" comes from a commit before the
-review fixes, and it must be made again. On that run the model step won public rows, but for 2 of the 7 rows
-that it won, the label is right and the reason is wrong (read by hand, not in a results file). A version where the model could also say "matches" had
+**What the model adds.** The line "Code and model" was made with the final rules (the checker code of a3e1f60).
+The model turned 7 public rows from "not sure" into "differs": 6 of them are right, and public-08 society is wrong,
+because that clause is missing, not changed. I read the reasons of the 6 right rows by hand (not in a results
+file): for public-08 missed payments the model calls the notice of 15 days an addition, but the official form has
+that notice too, so the label is right for another reason. In the builder reports it turned 4 rows into "differs",
+all right; for dev-02 conveyance its reason says the deadline is not there, which is closer to "missing". It never
+adds a wrong "matches", because it cannot say "matches". A version where the model could also say "matches" had
 more right answers and one wrong "matches" on papers it was not built on. We did not take it.
 
 ## What is not good yet
@@ -586,6 +591,9 @@ more right answers and one wrong "matches" on papers it was not built on. We did
   much longer than the minute it promises. A job with its own status page is not built.
 - Scans are not read: a PDF without text is refused, and a page without text is named in the result.
 - Harmless new wording often stays "not sure", and amenities and force majeure never go to the model.
+- On the question page the numbers in the answer text can differ from the numbers of the quotes. In one real try the
+  answer said "text [3]" about the words shown as quote 1. The last sentence of a Hinglish answer in the same try did
+  not make sense. Both were seen once by hand, not measured.
 
 - **A real quote does not make an answer right.** Code checks that the words stand in the clause, not that they are
   the right rule. A real quote of an old or a wrong rule passes the check.

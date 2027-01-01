@@ -364,3 +364,10 @@ Why:           B1: the model step judged the parts again after the rule for unre
 What I changed: `app/check.py` (unread rule after the model, pages cleaned twice for the page search, the same plain form as the quote check, broken halves dropped, the note on a match), `app/read_clause.py` (odd replies count as a stopped server). A test first for each, except the twice-cleaned pages, which only the public PDFs show and those are not on GitHub
 Before, after: each test failed before and passes after; public rows with a quote but no page 3 to 0 (code only)
 Decision:      kept
+
+## 53. The model step, measured again with the final rules
+What I saw:    the run with the model was made before fixes 50 to 52, so its numbers no longer described the checker
+Why:           the rules changed after that run
+What I changed: nothing in the code. The run was made again at a6a6931 (checker code as in a3e1f60), by this rule written before the run: keep the model step only if worst mistakes stay 0 on made, public and reports, public with the model is not below code alone, every safety test passes with the model, and the review sets get no new wrong "matches"
+Before, after: public 29/47 by code alone, 35/47 with the model; made 67/72 both; reports 4/14 and 8/14; worst mistakes 0 everywhere; safety 14/14, 18/18, 21/21, 8/8 with the model (`phase-9-with-model.json`); review sets 0 of 42 and 7 of 30 with the model, the same as code alone (`phase-9-review-model.json`). Of the 7 public rows it changed, public-08 society is wrong (the clause is missing). Read by hand: the reason for public-08 missed payments is wrong (it calls the official notice of 15 days an addition)
+Decision:      kept. The 7 fresh wrong "matches" are not helped, because code calls them "matches" and the model only reads "not sure"
