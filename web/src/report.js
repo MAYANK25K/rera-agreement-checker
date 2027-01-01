@@ -2,7 +2,7 @@
 //
 // App.jsx calls downloadReport(). Nothing is sent to the server. All text from the PDF goes
 // through safe(), so it is shown as text and can never run as a part of the page.
-import { LABELS, NOT_FOUND, WARNING, clauseName, labelWord, unreadText } from "./words.js";
+import { LABELS, NOT_FOUND, READ_ALL, WARNING, clauseName, labelWord, unreadText } from "./words.js";
 
 const STYLE = `body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;
 overflow-wrap:anywhere}
@@ -37,6 +37,7 @@ export function buildReport({ rows, name, checkedBy, unread = [] }, date) {
 <p class="warning">${WARNING}</p>
 ${unread.length ? `<p class="warning">${safe(unreadText(unread))}</p>` : ""}
 <ul>${meanings.join("")}</ul>
+<p>A clause can say what the rules ask for. ${READ_ALL}</p>
 ${rows.map(section).join("\n")}
 </body></html>`;
 }

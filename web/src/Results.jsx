@@ -4,7 +4,7 @@
 // and Source for an answer. React puts all text in as text, so nothing from the PDF can run as a
 // part of the page.
 import { Fragment, useState } from "react";
-import { LABELS, NOT_FOUND, clauseName, labelWord } from "./words.js";
+import { LABELS, NOT_FOUND, READ_ALL, clauseName, labelWord } from "./words.js";
 
 export const Badge = ({ label, word = labelWord(label) }) => (
   <span className={`badge ${label.replace(" ", "-")}`}>{word}</span>
@@ -84,24 +84,27 @@ export function Row({ name, label, word, reason, children }) {
 
 export function Results({ rows }) {
   return (
-    <table>
-      <caption>Click a clause to see your agreement and the rule side by side.</caption>
-      <thead>
-        <tr>
-          <th scope="col">Clause</th>
-          <th scope="col">Result</th>
-          <th scope="col" className="reason">
-            Why
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <Row key={row.clause} name={clauseName(row.clause)} label={row.label} reason={row.reason}>
-            <BothTexts row={row} />
-          </Row>
-        ))}
-      </tbody>
-    </table>
+    <>
+      <p>A clause can say what the rules ask for. {READ_ALL}</p>
+      <table>
+        <caption>Click a clause to see your agreement and the rule side by side.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Clause</th>
+            <th scope="col">Result</th>
+            <th scope="col" className="reason">
+              Why
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <Row key={row.clause} name={clauseName(row.clause)} label={row.label} reason={row.reason}>
+              <BothTexts row={row} />
+            </Row>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

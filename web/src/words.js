@@ -23,8 +23,12 @@ export const ASKING =
 
 export const NOT_FOUND = "We did not find this in your agreement.";
 
+// Code reads one clause at a time, so it cannot know what every other sentence does to it.
+export const READ_ALL =
+  "Another sentence in your agreement can still change it, so read the whole agreement or ask a lawyer.";
+
 export const LABELS = {
-  matches: { word: "Matches", means: "We found the clause and it says the same as the rule." },
+  matches: { word: "Matches", means: `This clause says what the rules ask for. ${READ_ALL}` },
   differs: { word: "Differs", means: "We found the clause, but it does not follow the rule." },
   missing: { word: "Missing", means: "We did not find this clause in your agreement." },
   "not sure": {
