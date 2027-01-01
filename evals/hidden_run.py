@@ -1,6 +1,6 @@
-"""Runs the version that won phase 7, once, on the hidden questions, and keeps every row hidden.
+"""Runs the app on the hidden questions, once in phase 8 and once in phase 12, and keeps every row hidden.
 
-Run by hand: uv run python -m evals.hidden_run answers|judge|sizes [WORKERS] [daily ROWS]. Each step
+Run by hand: uv run python -m evals.hidden_run answers|judge|sizes [WORKERS] [final | daily ROWS]. Each step
 checks its model. Rows are saved as they come inside evals/hidden/; only totals by group go to
 evals/results/, nothing else is printed. "daily ROWS" runs the steps on daily questions, as a test.
 """
@@ -21,11 +21,18 @@ from evals.trust_scores import OUTSIDE, share
 EVALS = RESULTS.parent
 HIDDEN = EVALS / "hidden"
 TEST = EVALS.parent / "private" / "phase-8-hidden-test"
+ASKED = [HIDDEN / "questions.csv", HIDDEN / "questions_disagree.csv"]
 PLACES = {
     "hidden": {
-        "questions": [HIDDEN / "questions.csv", HIDDEN / "questions_disagree.csv"],
+        "questions": ASKED,
         "rows": HIDDEN / "phase-8-answers.json",
         "totals": RESULTS / "phase-8-hidden.json",
+    },
+    # The second and last use, with the finished app.
+    "final": {
+        "questions": ASKED,
+        "rows": HIDDEN / "phase-12-answers.json",
+        "totals": RESULTS / "phase-12-hidden.json",
     },
     "daily": {
         "questions": [EVALS / "questions.csv"],
@@ -34,8 +41,7 @@ PLACES = {
     },
 }
 WINNER = RESULTS / "phase-7-answers-search.json"
-# Most rows have one source; a file may leave out the columns of the second.
-SECOND_SOURCE = {"doc_2": "", "page_2": "", "quote_2": ""}
+SECOND_SOURCE = {"doc_2": "", "page_2": "", "quote_2": ""}  # a file may leave them out
 
 
 def load_questions(files, count=None):
