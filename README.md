@@ -5,8 +5,8 @@ for sale were changed, with the sentence of the agreement next to the official M
 
 It is not legal advice. A lawyer must confirm every result.
 
-**Video and demo page:** there is no video yet. A demo page with recorded results is built, but it is not online.
-[How to open it on your own computer](docs/run.md#the-demo-page).
+**Demo page:** https://mayank25k.github.io/rera-agreement-checker/
+It shows recorded results, so you cannot check your own file there. There is no video yet.
 
 ![The results page for an agreement that we made ourselves](docs/pictures/check-page.png)
 

@@ -7,7 +7,7 @@ kind gives "not sure", because calling a changed clause fine is the worst mistak
 
 import re
 
-from app.amounts import amounts, compare, plain_numbers, same_kind
+from app.amounts import amounts, compare, in_months, plain_numbers, same_kind
 from app.doubt_words import AT_MOST, DOUBT, OFFICIAL
 from app.law_words import is_about, is_hinglish, is_official, new_amounts, new_words
 
@@ -43,6 +43,13 @@ def say(amount):
     return f"{value} {unit.removesuffix('s') if value == 1 else unit}"
 
 
+def fine(amount, limit):
+    """ "2 months, as the rule" would say that the rule is two months, when it is three."""
+    if in_months(amount) == in_months(limit):
+        return f"It says {say(amount)}, as the rule."
+    return f"It says {say(amount)}. The rule says {say(limit)}, so this is better for you."
+
+
 def judge_amount(text, part):
     """Compare the amounts of a sentence with the limit. Return None when it has no amount."""
     side, limit = part["limit"]
@@ -67,7 +74,7 @@ def judge_amount(text, part):
         return "not sure" if right_too else "differs", "The time is counted from something else."
     if not has(part.get("start", ""), after):
         return "not sure", "The amount is right, but its starting point is not clear."
-    return "matches", f"It says {say(found[0])}, as the rule."
+    return "matches", fine(found[0], limit)
 
 
 def judge(sentence, part):
