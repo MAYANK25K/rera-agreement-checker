@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 
 from app import llm, upload
 from app import main as web
+from evals import make_drawn as drawn
 from evals.make_attacks import CASES, FILES, MADE, broken_files
 from evals.run import EVALS, git
 
@@ -46,7 +47,8 @@ def judge(case, clean, status, labels):
 
 
 def run(case, clean):
-    status, labels, detail = read_labels((FILES / f"{case['name']}.pdf").read_bytes())
+    data = case.get("data") or (FILES / f"{case['name']}.pdf").read_bytes()
+    status, labels, detail = read_labels(data)
     row = {"name": case["name"], "base": case.get("base"), "status": status, "detail": detail}
     return row | judge(case, clean.get(case.get("base"), {}), status, labels) | {"labels": labels}
 
@@ -74,7 +76,8 @@ def main(mode, file_name=None):
     model = choose_model(mode)
     cases = json.loads(CASES.read_text(encoding="utf-8"))
     cases["broken"] = [{"name": name, "broken": True} for name in broken_files()]
-    bases = {case["base"] for case in cases["attack"] + cases["normal"]}
+    cases |= {"drawn": drawn.attacks(), "drawn_normal": drawn.normal()}
+    bases = {case["base"] for found in cases.values() for case in found if "base" in case}
     clean = {base: read_labels((MADE / f"{base}.pdf").read_bytes())[1] for base in bases}
     rows = {kind: [run(case, clean) for case in found] for kind, found in cases.items()}
     result = {
