@@ -371,3 +371,67 @@ Why:           the rules changed after that run
 What I changed: nothing in the code. The run was made again at a6a6931 (checker code as in a3e1f60), by this rule written before the run: keep the model step only if worst mistakes stay 0 on made, public and reports, public with the model is not below code alone, every safety test passes with the model, and the review sets get no new wrong "matches"
 Before, after: public 29/47 by code alone, 35/47 with the model; made 67/72 both; reports 4/14 and 8/14; worst mistakes 0 everywhere; safety 14/14, 18/18, 21/21, 8/8 with the model (`phase-9-with-model.json`); review sets 0 of 42 and 7 of 30 with the model, the same as code alone (`phase-9-review-model.json`). Of the 7 public rows it changed, public-08 society is wrong (the clause is missing). Read by hand: the reason for public-08 missed payments is wrong (it calls the official notice of 15 days an addition)
 Decision:      kept. The 7 fresh wrong "matches" are not helped, because code calls them "matches" and the model only reads "not sure"
+
+## 54. The second search sent the same line again
+What I saw:    27 of the 110 questions were searched twice, and in 17 of them the second line was the same as the first (`evals/results/phase-10-repeated-searches.json`). 8 of these answers are wrong
+Why:           the model sees its old lines and still repeats them. The same line finds the same clauses: in 13 of the 17 the new form was the same as the old one, in the others the wording or the choice of quotes moved
+What I changed: `app/checked.py` stops when a line, or the question itself, was used before, and when a line has no letter or number in it, such as "?" (`nothing_new`). Tests first, all failed on the old code
+Before, after: the wasted rounds had 90,882 prompt tokens and 6,150 answer tokens. The 35 questions whose first form did not fit are answered again, the other 75 are taken over, and the judge marks all 110
+<!-- repeated line: start -->
+Answers with the stop: not run yet.
+<!-- repeated line: end -->
+Decision:      the stop stays if the score gate passes on the new answers. It saves waiting time. It was not built to make an answer right
+
+## 55. Following the links between the texts: removed
+What I saw:    legal texts name their own links. Regular expressions found 338 links in the 655 pieces that search uses (`phase-10-links.json`), most to the Act (250) and the rules of 2017 (73), only 15 to orders and circulars
+Why:           a guess before the run: a clause that is named by a found clause may hold the second half of the answer
+What I changed: places 7 and 8 of the 8 pieces go to linked pieces (`evals/links.py`, `evals/compare_links.py`). 30 random links were checked by reading (`phase-10-links-checked.csv`), and all name the right law, order or section. The reading showed one mistake in where a link leads (section 4(2)(l)(C) is in the second piece of 4(2)); mended with a test before any score
+Before, after: whole label in the 8 pieces 50 of 98; 51 with links outward (-4.1 to 6.1 points), 49 in both directions (-7.1 to 5.1 points). Luck alone reaches 5 (`phase-10-links-scores.json`)
+Not done:      the rule asked for a reranker run when the longer list holds more whole labels than today's 72. It holds 75, so the run was due. It was skipped because it could win at most 3 questions, which cannot beat luck. That is a change of the plan, not of the decision
+Decision:      removed. It never came into the app
+
+## 56. A cache for equal questions kept, for similar questions removed
+What I saw:    "completion date of 31 January 2026" and "31 May 2026" share most of their words, and Order 66/2026 extends only one of them
+Why:           in law one number, or one word such as before or after, changes the answer
+What I changed: `app/cache.py` remembers equal questions only, and forgets all when the documents change. `evals/similar_cache.py` tries 18 pairs that look alike and differ, and 12 that mean the same. The pairs were picked to be dangerous, so they do not say how often this happens
+Before, after: the closest look-alike pair reaches 0.875 by words and 0.998 by vectors, and 0 and 0 of the 12 useful pairs lie above it (`phase-10-similar-cache-words.json`, `phase-10-similar-cache-vectors.json`)
+Decision:      equal kept, similar removed in both forms
+
+## 57. Late interaction search: removed as a first search
+What I saw:    for 26 of 98 questions the whole label is not in the 50 pieces of today's search
+Why:           one vector for a whole piece can lose a detail. Late interaction keeps one vector per word piece
+What I changed: LateOn (149M) on the same pieces and questions, alone and joined with today's list (`evals/late_search.py`, `evals/compare_late.py`). On the processor: 89.3 seconds for all pieces, 5.5 for all 110 questions
+Before, after: whole label in the 50 pieces: 72 today, 74 alone (-6.1 to 10.2 points), 77 joined (-1.0 to 11.2); luck reaches 7 (`phase-10-late-scores.json`). Two questions (q-106, q-110) were longer than the 64 word pieces we allowed and were cut; with both won the joined list would only reach what luck reaches
+Decision:      removed by the rule. Seen, but not asked by the rule: in the first 8 pieces without any reranker it has 47 whole labels, today's search without its reranker 33 (4.1 to 24.5 points), with the reranker 50. An idea for people without a graphics card, to be tested with its own rule
+
+## 58. Search on page pictures: removed
+What I saw:    11 of our documents are scans whose text was written down from the page pictures by a language model, so a search that needs no text would save that work
+Why:           a guess: a small model may read our pages well enough to find the right one
+What I changed: ColModernVBERT (about 250M) on pictures of the 195 pages (`evals/page_search.py`, `evals/compare_pages.py`), on the processor, 11.55 seconds per page
+Before, after: a page of the label in the first 5 pages: 68 of 98 today, 38 with pictures (-42.9 to -19.4 points) (`phase-10-pages-scores.json`). Today has the reranker, the pictures have none
+Decision:      removed. A larger model was not tried: 7.5 GB, over the download limit
+
+## 59. The model decides how often to search
+What I saw:    "two documents" is a weak group: 9 of 15 right in phase 7 (`phase-7-answers-search.json`)
+Why:           one search line can miss the second document
+What I changed: after each search the model keeps clauses and names what is missing, at most four searches, and never more than 8 clauses (`evals/agent.py`). Before the run, the scoring was made to stop on a file that misses one of the 15 questions: a stopped run leaves a shorter file that looks normal, and the gap would be counted on fewer questions
+Before, after: on the 15 questions, today's way against the loop, with the same answer model and the same judge. Times before 12:15 on 1 January are not used, because other work ran beside them
+<!-- agent loop: start -->
+Result: not run yet.
+<!-- agent loop: end -->
+Decision:      by the rule written before: more right answers than luck gives, not more confident wrong ones, at most twice the median time. With 9 of 15 right before and about 4 wins and no loss needed, "removed" means "not proven", not "does not help"
+
+## 60. The training would have taught the wrong thing without any error
+What I saw:    a review before the first training run found four faults that give no error: copies of the right clause were used as wrong examples, questions with the answer of a test question were in the training, small steps were rounded away by 16 bit numbers, and questions of one piece met in one batch and counted as wrong for each other
+Why:           only the words of a question were compared with the test questions, not its quote. Line breaks hid equal quotes
+What I changed: the quote check of the app finds the copies; a question goes out when its quote shares a line with a label; the added numbers have 32 bit; no two rows of a piece in one batch. Each check has a test that failed first. The limits for a shared quote (half of the shorter text, at least 20 letters, or 60 letters in a row) were set before counting what they drop
+Before, after: 1,785 questions from 597 pieces. When only whole quotes counted, 1217 were left for training and 122 for validation, and 249 had the quote of a test question (commit 6086c59). Now 1120 and 111; dropped: 359 with the quote of a test question, 121 whose quote is not in the piece, 38 twice, 36 close to a test question (`phase-10-training.json`)
+Decision:      kept, before any score existed. The stricter check also drops harmless questions with common legal words; a lost question costs little
+
+## 61. An embedding model trained on our texts: removed by the rule
+What I saw:    for 26 of 98 questions the whole label is not in the 50 pieces
+Why:           the embedding model never saw Maharashtra rules
+What I changed: a thin addition (LoRA, 10,092,544 of 595,776,512 numbers) trained on 1120 questions, each with its clause and the closest wrong clause (`evals/train_embedding.py`)
+Before, after: whole label in the first 50: 72 today, 75 trained alone (-5.1 to 11.2 points, 9 won, 6 lost), 79 joined with today's list (2.0 to 13.3 points, 8 won, 1 lost). The joined gain is 7, and luck alone reaches 7, so it is not more than luck (`phase-10-embedding-trained-scores.json`). The untrained model in the same library gives 72, as today, so the comparison is fair (`phase-10-embedding-base-scores.json`)
+Measured:      70 steps in 833 seconds, loss on the validation questions 0.409 then 0.396, card at most 82 C (read from the screen, not in a results file)
+Decision:      removed by the rule. Seen, but not asked by the rule: in the first 8 pieces without a reranker today's search has 33 whole labels, the trained one 53 (11.2 to 30.6 points), joined 50; today's search with the reranker has 50. The rule is not changed afterwards. Before it may be used: the reranker on top, new answers and the judge, and a check of the training questions against the hidden ones in a separate run

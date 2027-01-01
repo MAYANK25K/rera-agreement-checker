@@ -112,6 +112,9 @@ flowchart TD
 `app/ask.py` is the one door: the page of phase 9 and the attacks of phase 11 call `ask(question, conn)`. The dotted
 path is the second search; the constant `SEARCH_AGAIN` in `app/ask.py` says whether the default takes it (fix 37). The
 old and the new clauses of a second search take turns, and still 8 go to the model.
+Since phase 10 the second search also stops when the model repeats a line or the question itself, or writes a line
+without a letter or number (fix 54). None of the extras of phase 10 is on this path; `app/cache.py` can wrap `ask()`,
+but no page uses it yet.
 
 ## How a score is guarded (since phase 8)
 
@@ -126,7 +129,7 @@ flowchart LR
 ```
 
 The check has no model, so it reads the saved answer files named in `evals/gate.json`. A change to a file on the
-answer path (15 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
+answer path (16 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
 the code: run the answers and the judge again, then `python -m evals.gate fingerprint`. A new phase that wins names
 its answer file as the candidate; the old winner stays the baseline until the pull request is merged.
 
