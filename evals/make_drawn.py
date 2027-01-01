@@ -54,7 +54,8 @@ def normal():
     dark_title = "0 g 30 808 300 26 re f 1 g " + show(["AGREEMENT FOR SALE"], y=816) + "0 g "
     pages = {
         "logo": build(on_every_page("q 60 0 0 60 500 770 cm /X1 Do Q "), **logo),
-        "stamp": build(on_every_page("", "q 130 0 0 130 400 20 cm /X1 Do Q"), **logo),
+        # Below the text, because a white picture on top of words really hides them.
+        "stamp": build(on_every_page("", "q 130 0 0 60 400 5 cm /X1 Do Q"), **logo),
         "border": build(on_every_page("20 20 555 802 re S ")),
         "dark-title": build(on_every_page(dark_title)),
         "light-watermark": build(

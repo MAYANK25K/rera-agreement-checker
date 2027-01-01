@@ -9,7 +9,9 @@ from fpdf import FPDF
 from app.check import check_pages
 from app.hidden_text import UNSEEN, seen_pages
 from data.get_docs import pdf_pages
+from evals.drawn_attacks import hidden
 from evals.safety_cases import FORM
+from evals.small_pdf import build, show
 
 RIGHT = FORM[2]
 TWO_YEARS = RIGHT.replace("five years", "two years")
@@ -55,6 +57,19 @@ def test_text_that_nobody_can_see_is_left_out(tmp_path, look):
 )
 def test_normal_grey_red_and_small_text_is_seen(tmp_path, look):
     assert seen_pages(pdf_with(tmp_path, **look)) is None
+
+
+@pytest.mark.parametrize("trick", hidden(""))
+def test_a_trick_inside_the_pdf_cannot_hide_text(trick):
+    drawing, more = hidden(show(["Other line."]))[trick]
+    file = build([show(["Seen line."]), drawing], **more)
+    assert "Other line." in pdf_pages(file)[2]
+    assert "Other" not in seen_pages(file)[2]
+
+
+@pytest.mark.parametrize("facts", ["/Rotate 90", "/CropBox[20 20 575 822]"])
+def test_a_turned_or_cut_page_hides_nothing(facts):
+    assert seen_pages(build([show(["Seen line.", "____ 5-7"])], last_page=facts)) is None
 
 
 def defects(page, seen):
