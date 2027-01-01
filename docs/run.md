@@ -48,7 +48,18 @@ Run `npm --prefix web ci` once before. Then open http://127.0.0.1:8090. Make the
 docker compose up -d
 ```
 
-This starts the app and the database. The app is at http://127.0.0.1:8000. If that port is in use, set `APP_PORT`. The check needs no database, so the app also works when the database is down. After a change of the code, add `--build`.
+This starts the app and the database, and a step named `rules` that stores the rules in the database and ends. The app is at http://127.0.0.1:8000. If that port is in use, set `APP_PORT`. The check needs no database and no model, so it also works when they are down. After a change of the code, add `--build`.
+
+Questions also need the models. They run on the computer itself and not in Docker: Ollama with `qwen3-embedding:0.6b` (port 11434), the answer model (port 8080) and the reranker (port 8081). Start Ollama before `docker compose up`, because `rules` needs it. Until all rules are stored, the page says that it cannot open them.
+
+```
+docker compose logs rules
+docker compose run --rm rules
+```
+
+The first command shows how the step ended; its last line must end with "pieces got a vector". The second one runs the step again, for example when Ollama was off.
+
+Inside a container 127.0.0.1 is the container, so the app reaches the models at `host.docker.internal`. The names `LLM_URL`, `EMBED_URL` and `RERANK_URL` in `.env` are for an app without Docker. For the app in Docker use `DOCKER_LLM_URL`, `DOCKER_EMBED_URL` and `DOCKER_RERANK_URL`.
 
 ## Settings
 
@@ -61,9 +72,10 @@ They are environment variables, and `.env.example` lists them. `docker compose` 
 | `MAX_SECONDS` | 30 | The check is stopped |
 | `CHECKS_PER_MINUTE` | 10 | New files are refused for up to a minute, and the header `Retry-After` says how long. A refused file does not count. All users share this number |
 | `QUESTIONS_PER_MINUTE` | 10 | The same for questions to the page, with their own count. An empty question does not count |
+| `POSTGRES_HOST` | `127.0.0.1` | Not a limit: where the database is. In Docker it is always the service `db` |
 | `FEEDBACK_FILE` | `feedback.csv` | Not a limit: where the votes of users are stored. In Docker it is a volume |
 
-The model step has its own limit, `MODEL_SECONDS` in `app/check.py` (120 seconds). After that the user gets the result of code.
+The model step has its own limit, `MODEL_SECONDS` in `app/check.py` (120 seconds). After that the user gets the result of code. A question has `ANSWER_SECONDS` in `app/question.py` (300 seconds). After that the user gets status 504. The work on the given-up question goes on until it ends, so the next question can be slow too.
 
 One PDF is read at a time. A second one waits up to `MAX_SECONDS`, and then gets the message to try again. The model step does not hold up the next user.
 
@@ -77,9 +89,17 @@ check id=0c249491 status=200 bytes=34526 pages=18 labels=matches:6,differs:2 sec
 
 This line is from an older run; drawing the pages makes a check slower now. The same id is in the answer and in its header `X-Request-Id`. Lines that start with `trace` and have this id show each step: the reading of the PDF, and each reply of the model with its time and size. The log never holds text of an agreement.
 
+Each question gives one line, also when it works, and has its id in the same places:
+
+```
+ask id=5f0c2a91 status=200 result=answered quotes=2 seconds=23.1
+```
+
+`result` is `answered`, `not-found`, `not-sure`, or `none` when there was no answer. `problem` names the kind of an error. The `trace` lines show how many searches were made and the size of each reply of the model. The log never holds the question or the answer.
+
 ## Votes of users
 
-Under a result the user can say if it was right. A vote holds the date, the id, the clause and one of four fixed reasons, and no text of the user. Each check takes three votes at most, and none after a restart of the app. `uv run python -m evals.check_feedback` writes the thumbs down into `feedback-to-check.csv`. Put `yes` or `no` into the column `real`. Only a checked `yes` becomes a new test case, with a made agreement.
+Under a result and under an answer the user can say if it was right. A vote holds the date, the id, the clause (for a check) and one of four fixed reasons, and no text of the user. The reasons for an answer have other words, so the list shows what the vote is about. The question is not stored, so a thumbs down for an answer says what kind of thing is wrong, but not for which question. Each check and each answer takes three votes at most, and none after a restart of the app. `uv run python -m evals.check_feedback` writes the thumbs down into `feedback-to-check.csv`. Put `yes` or `no` into the column `real`. Only a checked `yes` becomes a new test case, with a made agreement.
 
 In Docker, copy the votes out first:
 
@@ -98,6 +118,22 @@ docker compose cp app:/feedback/feedback.csv feedback.csv
 1. Look at `seconds` and `pages` in the log. Reading draws every page, and that takes most of the time without a model: about 2 seconds for a made agreement (timed by hand on two files, not in a results file). The `trace` lines show the seconds of each model reply.
 2. Status 504 means that `MAX_SECONDS` was reached. 503 means that another check was running. 429 means too many checks or questions in a minute.
 3. If every check is slow, the computer is busy with something else. `docker stats` shows the containers.
+
+**Questions are down, and the check works**
+1. Read the message on the page, and `problem` in the line of the log that starts with `ask`.
+2. "The language model is not running": open http://127.0.0.1:8080/v1/models. It must name the model in `ANSWER_MODEL`. Another model counts as off, because it was not measured.
+3. "We cannot open our collection of the rules": `docker compose ps` must show the database, and the rules must be stored (`docker compose logs rules`, or run `uv run python -m app.db` without Docker).
+4. "A program that we need for the answer did not reply": Ollama (port 11434), the reranker (8081) or the answer model (8080) stopped. Start it again. The app can keep running.
+5. Only in Docker: `docker compose exec app python -c "import urllib.request as u; print(u.urlopen('http://host.docker.internal:8080/v1/models').status)"` must print 200.
+
+**Questions are slow**
+1. Look at `seconds` in the `ask` line. Half of the measured answers took 23 seconds, one in ten more than 100, and the longest 250 (`evals/results/phase-7-answers-search.json`).
+2. More than one search in the `trace` lines means that the first rules did not fit, so the model answered again.
+3. All questions share one graphics card. `nvidia-smi` shows if something else uses it. Status 504 means that `ANSWER_SECONDS` was reached, and 429 too many questions in a minute.
+
+**An answer is wrong**
+1. Open the links of its quotes. The quotes are checked word for word, but a model writes the sentences above them, and they can be wrong.
+2. Ask the same question again with `curl` (see above), and read the trace with its id.
 
 **Wrong result**
 1. Read the quote and the reason of the clause in the result, then the rules in `app/clause_rules.py`.

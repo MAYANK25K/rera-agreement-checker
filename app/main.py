@@ -12,22 +12,20 @@ import time
 from collections import Counter
 from pathlib import Path
 from threading import Lock
-from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
-from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import llm
 from app.check import check_pages
 from app.check_file import check_file
 from app.checked import prompt
-from app.feedback import Vote, open_votes, store
+from app.feedback import open_votes, read_vote, store
 from app.hide import hide_record
 from app.question import router
 from app.sources import sources
-from app.trace import trace
+from app.trace import numbered, trace
 from app.upload import SETTINGS, count_request, read_upload, refuse
 
 PAGE = Path(__file__).parent.parent / "web" / "dist"
@@ -88,7 +86,7 @@ async def answer(request, note):
     note["bytes"] = len(data)
     found = await run_in_threadpool(run_check, data)
     note["pages"] = found["pages"]
-    read = {"pages": found["pages"], "seconds": found["seconds"]}
+    read = {"step": "read", "pages": found["pages"], "seconds": found["seconds"]}
     trace(log, note["id"], read, found["steps"])
     if "model_error" in found:
         note["problem"] = found["model_error"]
@@ -107,21 +105,12 @@ async def answer(request, note):
 @app.post("/check")
 async def check(request: Request):
     """The body is the PDF itself. A form upload would first be written to a file on the disk."""
-    start, more = time.monotonic(), {}
-    note = {"id": uuid4().hex[:8], "status": 200, "bytes": 0, "pages": 0, "labels": "none"}
-    try:
-        body = await answer(request, note)
-    except HTTPException as error:
-        note["status"], body, more = error.status_code, {"detail": error.detail}, error.headers
-    note["seconds"] = round(time.monotonic() - start, 2)
-    log.info("check %s", " ".join(f"{name}={value}" for name, value in note.items()))
-    headers = {"X-Request-Id": note["id"]} | (more or {})
-    return JSONResponse({"id": note["id"]} | body, note["status"], headers)
+    return await numbered(log, "check", request, answer, bytes=0, pages=0, labels="none")
 
 
 @app.post("/feedback")
-def feedback(vote: Vote):
-    store(vote)
+async def feedback(request: Request):
+    await run_in_threadpool(store, await read_vote(request))
     return {"status": "stored"}
 
 

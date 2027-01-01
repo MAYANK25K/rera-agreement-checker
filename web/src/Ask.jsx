@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { askQuestion, boldParts } from "./ask.js";
 import { Badge, Source } from "./Results.jsx";
+import { Vote } from "./Vote.jsx";
 import { ASKING, MOST_LETTERS, WARNING } from "./words.js";
 
 function Question({ busy, onAsk }) {
@@ -71,6 +72,7 @@ function Answer({ question, reply }) {
       {reply.also_named.length > 0 && <AlsoNamed rows={reply.also_named} />}
       <p className="warning">{WARNING}</p>
       <p className="small">Answered by: {reply.answered_by}</p>
+      <Vote key={reply.id} id={reply.id} about="answer" />
     </>
   );
 }

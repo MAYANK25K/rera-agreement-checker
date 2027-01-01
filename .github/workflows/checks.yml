@@ -1,6 +1,7 @@
-# Runs on every pull request: style check first, then the tests, with the same database image
-# as compose.yaml, then the score gate (evals/gate.py) on the saved answers. NEED_DB makes the
-# database tests fail, not skip, when it is missing here.
+# Runs on every pull request: the secret scan and the style check first, then the tests, with the
+# same database image as compose.yaml, then the score gates (evals/gate.py on the saved answers,
+# evals/agreement_gate.py on a fresh check). NEED_DB makes the database tests fail, not skip, when
+# it is missing here.
 name: checks
 on:
   pull_request:
@@ -31,12 +32,26 @@ jobs:
       NEED_DB: "1"
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 # the secret scan reads every commit, because a deleted key stays in Git
+      # gitleaks, MIT licence, fixed by version and hash. A found secret is not printed in the log.
+      - name: Look for secrets
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" "$GITLEAKS"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --config .github/gitleaks.toml --redact --verbose .
+        env:
+          GITLEAKS: https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
       - run: uv run python -m evals.gate
+      # The check of the made agreements, run again by code alone.
+      - run: uv run python -m evals.agreement_gate
       # The tests of the page use only what Node itself brings, so nothing is installed.
       - run: node --test
         working-directory: web

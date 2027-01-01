@@ -1,4 +1,5 @@
-# Runs the app and the database: docker compose up. Only the database: docker compose up -d db
+# Runs the app, the database and, once, the step that stores the rules: docker compose up
+# Only the database: docker compose up -d db. The models run on the computer itself (docs/run.md).
 # PostgreSQL 18 with pgvector and pg_search in one image (docs/decisions.md, phase 0).
 # Set POSTGRES_PASSWORD in .env. The port is open only on this computer. It is not 5432,
 # because Windows refused that port on the laptop of this project.
@@ -13,17 +14,35 @@ services:
       - "127.0.0.1:${POSTGRES_PORT:-15432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql
+    healthcheck:
+      # With an address, because the first start runs a server for its own setup without one.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "rera", "-d", "rera"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
   # The check needs no database, so the app does not wait for it. The limits are in app/settings.py.
   app:
     build: .
     image: rera-agreement-checker:latest
-    environment:
+    # Inside a container 127.0.0.1 is the container itself. So LLM_URL and the others in .env, which
+    # are for an app without Docker, do not count here. DOCKER_LLM_URL and so on change these.
+    environment: &app-settings
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      LLM_URL: ${DOCKER_LLM_URL:-http://host.docker.internal:8080/v1}
+      RERANK_URL: ${DOCKER_RERANK_URL:-http://host.docker.internal:8081/rerank}
+      EMBED_URL: ${DOCKER_EMBED_URL:-http://host.docker.internal:11434}
+      EMBED_MODEL: ${EMBED_MODEL:-qwen3-embedding:0.6b}
+      ANSWER_MODEL: ${ANSWER_MODEL:-Qwen3.5-9B-Q4_K_M.gguf}
       MAX_MB: ${MAX_MB:-20}
       MAX_PAGES: ${MAX_PAGES:-200}
       MAX_SECONDS: ${MAX_SECONDS:-30}
       CHECKS_PER_MINUTE: ${CHECKS_PER_MINUTE:-10}
       QUESTIONS_PER_MINUTE: ${QUESTIONS_PER_MINUTE:-10}
       FEEDBACK_FILE: /feedback/feedback.csv
+    extra_hosts: &computer
+      - "host.docker.internal:host-gateway"
     volumes:
       - feedback:/feedback
     ports:
@@ -33,6 +52,16 @@ services:
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
       interval: 30s
       timeout: 5s
+  # Stores the rules with their vectors and ends. At the next start it changes only what is new.
+  # When it fails, for example without Ollama, the check still works. Again: docker compose run --rm rules
+  rules:
+    build: .
+    command: ["python", "-m", "app.db"]
+    environment: *app-settings
+    extra_hosts: *computer
+    depends_on:
+      db:
+        condition: service_healthy
 volumes:
   pgdata:
   feedback:

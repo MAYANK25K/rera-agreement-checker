@@ -1,6 +1,7 @@
 """Takes one uploaded PDF or refuses it, always with a message that the user understands.
 
-app/main.py calls it, and app/question.py uses its count. The limits are in app/settings.py.
+app/main.py calls it. app/question.py and app/feedback.py read their small bodies with it too, and
+questions are counted here. The limits are in app/settings.py.
 They protect the computer, so they count all users together and not one by one.
 """
 
@@ -28,20 +29,26 @@ def count_request(times=recent, what="checks"):
     times.append(now)
 
 
-async def read_upload(request):
-    """Read the file part by part and stop at the limit, so a huge file never fills the memory."""
+async def read_at_most(request, most, too_large):
+    """Read the body part by part and stop at the limit, so a huge one never fills the memory."""
     data = bytearray()
     async for part in request.stream():
         data += part
-        if len(data) > SETTINGS["MAX_MB"] * 1024**2:
-            most = SETTINGS["MAX_MB"]
-            raise HTTPException(413, f"This file is too large. The limit is {most} MB.")
+        if len(data) > most:
+            raise HTTPException(413, too_large)
+    return bytes(data)
+
+
+async def read_upload(request):
+    most = SETTINGS["MAX_MB"]
+    too_large = f"This file is too large. The limit is {most} MB."
+    data = await read_at_most(request, most * 1024**2, too_large)
     if not data:
         raise HTTPException(400, "The file is empty. Please choose your agreement as a PDF.")
     # Some programs write a few bytes before this mark, and PDF readers allow that.
     if b"%PDF-" not in data[:1024]:
         raise HTTPException(415, "This file is not a PDF. Please choose a PDF file.")
-    return bytes(data)
+    return data
 
 
 def refuse(kind):

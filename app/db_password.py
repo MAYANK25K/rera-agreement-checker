@@ -26,9 +26,9 @@ def change_password(conn, new):
 
 def main():
     old = os.environ.get("OLD_POSTGRES_PASSWORD", PLACEHOLDER)
-    port = int(setting("POSTGRES_PORT", "15432"))
+    host, port = setting("POSTGRES_HOST", "127.0.0.1"), int(setting("POSTGRES_PORT", "15432"))
     with psycopg.connect(
-        host="127.0.0.1", port=port, user="rera", password=old, dbname="rera", autocommit=True
+        host=host, port=port, user="rera", password=old, dbname="rera", autocommit=True
     ) as conn:
         change_password(conn, setting("POSTGRES_PASSWORD", ""))
     print("password changed")
