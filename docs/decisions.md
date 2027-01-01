@@ -511,3 +511,7 @@ Pages: https://huggingface.co/ followed by the model name.
 **The heading says "Ask about", not "wrong".** The check can be wrong, so the page tells the buyer what to ask, and the message to the builder asks for a correction or a reason. Nothing is sent from the page.
 
 **Short names on the result, full names on the first page.** "Free repairs" is quicker to read in a list than "Free repair of building defects". The app keeps the full names.
+
+**The app and the online page share one result screen (2 January 2027).** The app had an older look with a table. A second copy of the new screen would slowly become different, so the app uses the files in `web/demo/` inside its React frame. React keeps the first screen, the questions and the votes.
+
+**pdf.js 6.5.438 draws the pages in the app** (https://www.npmjs.com/package/pdfjs-dist, Apache-2.0, read 2 January 2027). The server forgets a PDF after the check, so it cannot draw a page later. Sending the file again for each page, or keeping it, would be worse. The places of the clauses still come from our own code, so both pages mark the same words.

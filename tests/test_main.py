@@ -192,3 +192,21 @@ def test_a_scan_with_a_hidden_text_layer_gets_a_clear_answer():
     reply = send(build([drawing + " " + hidden], **more))
     assert reply.status_code == 422
     assert "scan" in reply.json()["detail"]
+
+
+def test_the_answer_says_where_each_clause_stands():
+    """The page draws the agreement itself and puts the marker there."""
+    body = send((MADE / "made-04.pdf").read_bytes()).json()
+    assert len(body["sizes"]) > 1
+    for row in body["clauses"]:
+        assert bool(body["marks"][row["clause"]]["places"]) == bool(row["page"]), row["clause"]
+
+
+def test_a_problem_with_the_marks_keeps_the_result(monkeypatch):
+    def broken(*_):
+        raise OSError("private text")
+
+    monkeypatch.setattr(main, "mark_file", broken)
+    reply = send((MADE / "made-04.pdf").read_bytes())
+    assert reply.status_code == 200 and len(reply.json()["clauses"]) == 8
+    assert reply.json()["marks"] == {} and "private text" not in reply.text

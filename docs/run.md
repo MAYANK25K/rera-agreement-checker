@@ -3,7 +3,10 @@
 To only check an agreement you need none of this: use the online page, see [guide.md](guide.md). This page is about the app
 on your own computer, which also answers questions.
 
-![The app after a check of an agreement that we made ourselves](pictures/app.png)
+![The first screen of the app, with the part for questions](pictures/app.png)
+
+The result looks like the one of the online page, so [guide.md](guide.md) explains it. Below the list the app also says
+what made the check, and asks if the result was right.
 
 You need `uv` and Node.js. Run these in the project folder. The check itself needs no database, no model and no graphics card. If a chat server at `LLM_URL` (standard: http://127.0.0.1:8080/v1) runs the model in `ANSWER_MODEL` (standard: Qwen3.5-9B-Q4_K_M.gguf), this model also reads the clauses that code is not sure about. Then a check can take up to a minute, and the model step is stopped after two. With any other model the check is made by code alone.
 

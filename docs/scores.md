@@ -506,7 +506,7 @@ missing or not sure, in a colour and in words. Click a row to see the words of t
 rule, each with its page. The report can be downloaded. The file is read in memory and is not saved. Under a result
 and under an answer the user can say if it was right; only that choice is stored.
 
-![The results page for an agreement that we made ourselves](pictures/app.png)
+![The result of an agreement that we made ourselves](pictures/3-result.png)
 
 How one clause is checked, for example the five years for defects:
 
@@ -824,6 +824,7 @@ What the check does now:
 - `evals/make_attacks.py`, `evals/make_drawn.py`, `evals/check_attacks.py`, `evals/check_model_attacks.py`: the attacks
 - `evals/demo_page.py`, `evals/demo_checker.py`, `app/in_browser.py` and `web/demo/`: the online page, its check in the browser and the recorded results
 - `app/marks.py`, `app/deciding_words.py`: where each clause stands on its page, and the words that decide its result
+- `app/mark_file.py`, `web/src/draw.js`: the same places and pages for the app
 - `docs/guide.md`: how to use the online page, with pictures
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit

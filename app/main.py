@@ -23,6 +23,7 @@ from app.check_file import check_file
 from app.checked import prompt
 from app.feedback import open_votes, read_vote, store
 from app.hide import hide_record
+from app.mark_file import mark_file
 from app.question import router
 from app.sources import sources
 from app.trace import numbered, trace
@@ -79,6 +80,16 @@ def run_check(data):
     return found | {"checked_by": checked_by(steps)}
 
 
+def places(data, rows):
+    """Where each clause stands on its page. Without it the user still gets the whole result."""
+    with one_at_a_time:
+        try:
+            return mark_file(data, rows, SETTINGS["MAX_SECONDS"])
+        except Exception:  # noqa: BLE001 - any kind of error can hold the text
+            log.warning("no marks for this agreement")
+            return {"sizes": [], "marks": {}}
+
+
 async def answer(request, note):
     """Return the clauses with their sources, and write the facts for the log into `note`."""
     data = await read_upload(request)
@@ -99,7 +110,8 @@ async def answer(request, note):
     labels = Counter(row["label"].replace(" ", "-") for row in found["clauses"])
     note["labels"] = ",".join(f"{label}:{n}" for label, n in labels.most_common())
     open_votes(note["id"])
-    return {name: found[name] for name in ("clauses", "checked_by", "unread")}
+    shown = {name: found[name] for name in ("clauses", "checked_by", "unread")}
+    return shown | await run_in_threadpool(places, data, found["clauses"])
 
 
 @app.post("/check")

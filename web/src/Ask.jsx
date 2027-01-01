@@ -4,9 +4,18 @@
 // text in as text, so nothing from a question or an answer can run as a part of the page.
 import { useState } from "react";
 import { askQuestion, boldParts } from "./ask.js";
-import { Badge, Source } from "./Results.jsx";
 import { Vote } from "./Vote.jsx";
-import { ASKING, MOST_LETTERS, WARNING } from "./words.js";
+import { ASKING, MOST_LETTERS, WARNING, labelWord } from "./words.js";
+
+const Source = ({ number, title, link, page }) => (
+  <p className="source">
+    {number ? `[${number}] ` : "Source: "}
+    <a href={link} target="_blank" rel="noreferrer">
+      {title}
+    </a>
+    , page {page}
+  </p>
+);
 
 function Question({ busy, onAsk }) {
   const send = (event) => {
@@ -14,16 +23,16 @@ function Question({ busy, onAsk }) {
     if (!busy) onAsk(event.target.elements.question.value);
   };
   return (
-    <form onSubmit={send}>
+    <form className="question" onSubmit={send}>
       <label htmlFor="question">
         Your question, in English or Hinglish (up to {MOST_LETTERS} letters)
       </label>
       <textarea id="question" name="question" rows="3" maxLength={MOST_LETTERS} required />
       {/* Not "disabled": that would take the keyboard focus away during the search. */}
-      <button type="submit" aria-disabled={busy}>
+      <button className="go" type="submit" aria-disabled={busy}>
         {busy ? "Looking..." : "Ask the question"}
       </button>
-      <p className="small">Your question is not saved. Please leave out names and flat numbers.</p>
+      <p className="soft">Your question is not saved. Please leave out names and flat numbers.</p>
     </form>
   );
 }
@@ -63,17 +72,19 @@ function AlsoNamed({ rows }) {
 
 function Answer({ question, reply }) {
   return (
-    <>
-      <p className="small">Your question: {question}</p>
+    <div className="reply">
+      <p className="soft">Your question: {question}</p>
       <p className="answer">
         {boldParts(reply.answer).map((part, n) => (n % 2 ? <strong key={n}>{part}</strong> : part))}
       </p>
       {reply.quotes.length > 0 && <Quotes quotes={reply.quotes} />}
       {reply.also_named.length > 0 && <AlsoNamed rows={reply.also_named} />}
-      <p className="warning">{WARNING}</p>
-      <p className="small">Answered by: {reply.answered_by}</p>
+      <p>
+        <strong>{WARNING}</strong>
+      </p>
+      <p className="soft">Answered by: {reply.answered_by}</p>
       <Vote key={reply.id} id={reply.id} about="answer" />
-    </>
+    </div>
   );
 }
 
@@ -81,9 +92,9 @@ function Answer({ question, reply }) {
 function Outcome({ busy, error, done }) {
   return (
     <>
-      <div role="alert">{error && <p className="error">{error}</p>}</div>
-      <p role="status" className="count">
-        {busy ? ASKING : done && <Badge label={done.reply.status} />}
+      <div role="alert">{error && <p className="miss">{error}</p>}</div>
+      <p role="status" className="status">
+        {busy ? ASKING : done && labelWord(done.reply.status)}
       </p>
       {done && <Answer question={done.question} reply={done.reply} />}
     </>
@@ -108,8 +119,12 @@ export function Ask() {
   }
 
   return (
-    <section id="ask">
+    <section id="ask" className="plain wide">
       <h2>Ask a question about the rules</h2>
+      <p className="lead">
+        The answer comes with the exact words of the official documents, or it says "I did not find
+        this". It needs the language model on this computer.
+      </p>
       <Question busy={busy} onAsk={start} />
       <Outcome busy={busy} error={error} done={done} />
     </section>
