@@ -10,3 +10,6 @@ web/dist/
 # Downloaded documents. data/get_docs.py fetches them from their official page.
 data/docs/
 evals/agreements/docs/
+
+# A trained model of phase 10 (evals/train_embedding.py). It can be made again.
+data/models/

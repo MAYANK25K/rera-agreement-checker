@@ -1,0 +1,40 @@
+{
+ "checked": {
+  "questions": 15,
+  "right": 8,
+  "confident_and_wrong": 7,
+  "whole_label_reached": 5,
+  "median_seconds": 75.1,
+  "searches": 21,
+  "cut_off_replies": 0
+ },
+ "agent": {
+  "questions": 15,
+  "right": 10,
+  "confident_and_wrong": 5,
+  "whole_label_reached": 9,
+  "median_seconds": 99.4,
+  "searches": 52,
+  "cut_off_replies": 0
+ },
+ "gap": {
+  "gap_range": [
+   0.0,
+   0.3333333333333333
+  ],
+  "won": [
+   "q-056",
+   "q-058"
+  ],
+  "lost": [],
+  "net_by_group": {
+   "two documents": 2
+  }
+ },
+ "rule": {
+  "more right answers than luck": false,
+  "not more confident wrong": true,
+  "at most twice the time": true
+ },
+ "keep": false
+}

@@ -8,7 +8,7 @@ It is not legal advice. A lawyer must confirm every result.
 
 Status: the official documents and the test cases are ready. Search, reranking, checked answers and the tests of
 our own judge are measured phase by phase below. The agreement check and the question page run as a local web
-page (see "Checking an agreement"). Experiments, attacks and putting it online come next.
+page (see "Checking an agreement"). The famous extras were tried and measured. Attacks and putting it online come next.
 
 ## The test cases
 
@@ -501,7 +501,7 @@ So Ragas does not replace the judge and the labeller here: its scores follow the
 
 Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
 
-**The score gate.** On every pull request GitHub runs `evals/gate.py` on phase-7-answers-search.json against phase-7-answers-search.json (`evals/gate.json`). It fails when a prompt or one of the 15 files on the answer path changed since the answers were saved, when the judge's kappa is below 0.379 (the low end of its range above) or its prompt changed, or when the candidate is worse: fewer right or more confident wrong answers by more than luck, more than 2 right answers lost in one group, or fewer refusals on the questions that the documents do not answer. No model runs on GitHub, so a new version must be answered and judged on the laptop first.
+**The score gate.** On every pull request GitHub runs `evals/gate.py` on phase-7-answers-search-no-repeat.json against phase-7-answers-search.json (`evals/gate.json`). It fails when a prompt or one of the 16 files on the answer path changed since the answers were saved, when the judge's kappa is below 0.379 (the low end of its range above) or its prompt changed, or when the candidate is worse: fewer right or more confident wrong answers by more than luck, more than 2 right answers lost in one group, or fewer refusals on the questions that the documents do not answer. No model runs on GitHub, so a new version must be answered and judged on the laptop first.
 <!-- phase 8: end -->
 
 ## Checking an agreement
@@ -582,6 +582,54 @@ all right; for dev-02 conveyance its reason says the deadline is not there, whic
 adds a wrong "matches", because it cannot say "matches". A version where the model could also say "matches" had
 more right answers and one wrong "matches" on papers it was not built on. We did not take it.
 
+## Do we need the famous extras?
+
+Each extra was tried small, on the same questions, with a rule to keep or drop it that was written before its first
+score. "More than luck" means two things: the likely range of the gap is above 0, and the gain is above what the best
+of several useless ways reaches by chance. Every comparison uses the same questions and label quotes.
+
+<!-- phase 10: start -->
+| Extra | Measure | Today | With the extra | Likely range, points | Decision |
+|---|---|---|---|---|---|
+| The model decides how often to search | right answers | 8 of 15 | 10 of 15 | 0.0 to 33.3 | removed |
+| Follow links outward | whole label in the 8 pieces | 50 | 51 | -4.1 to 6.1 | removed |
+| Follow links both ways | whole label in the 8 pieces | 50 | 49 | -7.1 to 5.1 | removed |
+| Embedding trained on our texts, alone | whole label in the 50 pieces | 72 | 75 | -5.1 to 11.2 | removed |
+| Embedding trained on our texts, joined with today's list | whole label in the 50 pieces | 72 | 79 | 2.0 to 13.3 | removed |
+| Late interaction, alone | whole label in the 50 pieces | 72 | 74 | -6.1 to 10.2 | removed |
+| Late interaction, joined with today's list | whole label in the 50 pieces | 72 | 77 | -1.0 to 11.2 | removed |
+| Search on page pictures | a label page in the first 5 pages | 68 | 38 | -42.9 to -19.4 | removed |
+
+The search rows count 98 questions. Useless ways win this many by luck: links 5, trained embedding 7, late interaction 7. An extra must win more than that.
+
+| First search, no reranker | Whole label in the first 8 pieces |
+|---|---|
+| Today's | 33 |
+| Trained embedding, alone | 53 |
+| Trained embedding, joined | 50 |
+| Late interaction, alone | 47 |
+| Late interaction, joined | 47 |
+| For comparison: today's with the reranker | 50 |
+
+**Similar questions.** Of 18 pairs that look alike and mean something else, the closest has 0.875 by words and 0.998 by meaning (1 is equal). Of 12 pairs with the same meaning, 0 and 0 lie above it.
+
+**Repeated search line.** 27 questions were searched twice, and in 17 the second line was the same as the first. Answers with the stop: right answers 76/110 to 77/110 (-1.8 to 3.6 points), confident and wrong 29/110 to 28/110 (-3.6 to 1.8 points); the score gate finds nothing worse.
+<!-- phase 10: end -->
+
+What we found:
+
+- **None of the search extras passed its rule, so none is in the app.** The code and the saved results stay, so each
+  try can be repeated.
+- **The trained embedding is removed by the rule, but it is the best idea for later.** The rule asked for the first 50
+  pieces, and there the gain is not more than luck: joined with today's list the range is above 0, but the gain only
+  equals what luck reaches. In the first 8 pieces without a reranker the gain is large (second table). That was not the
+  question of the rule, and today's search with the reranker does about as well. We did not change the rule afterwards.
+- **A memory for similar questions is dangerous in law.** "Completion date of 31 January 2026" and "31 May 2026" look
+  almost the same, and one order extends only one of them. No limit lets a useful pair through and keeps the look-alikes
+  out, so it is removed. A memory for equal questions is kept (`app/cache.py`); no page uses it yet.
+- **One repair came out of it.** The same search line finds the same clauses, so the second search now stops when the
+  model repeats a line (`app/checked.py`). This saves waiting time; it was not built to make an answer right.
+
 ## What is not good yet
 
 - **Wrong "matches" still happen on new wording.** The fresh review set above found changed clauses that code calls
@@ -594,6 +642,19 @@ more right answers and one wrong "matches" on papers it was not built on. We did
 - On the question page the numbers in the answer text can differ from the numbers of the quotes. In one real try the
   answer said "text [3]" about the words shown as quote 1. The last sentence of a Hinglish answer in the same try did
   not make sense. Both were seen once by hand, not measured.
+
+- **The extras were tested on few questions.** With 15 questions that need two documents, only a large gain can be
+  proven. "Removed" means "not proven", not "does not help".
+- The agent loop was told by the test file which questions need two documents. In the app nobody tells it.
+- The trained embedding was not tried with the reranker on top, and no answers were made with it. Its training questions
+  come from the same pieces that hold the test answers. They were checked by code against the 110 daily questions and
+  their quotes, not against the hidden ones, because a build run may not open those.
+- The stop for a repeated search line catches equal lines only. A line with one word changed is searched again.
+- The reranker was not run on the longer list with linked pieces, although the written rule asked for it: that list
+  could win at most 3 questions, which cannot beat luck (fix 55).
+- Two questions (q-106, q-110) were cut at 64 word pieces in the late interaction run. The page pictures ran without a
+  reranker and were compared with today's whole search.
+- The 30 links were checked by reading in the build run, not by a second person.
 
 - **A real quote does not make an answer right.** Code checks that the words stand in the clause, not that they are
   the right rule. A real quote of an old or a wrong rule passes the check.
@@ -656,11 +717,14 @@ more right answers and one wrong "matches" on papers it was not built on. We did
 - `app/ask.py`: the one door: a question in, a checked answer out (search, reranker, answer, proof, quote check)
 - `app/checked.py`, `app/answer_form.py`, `app/quotes.py`, `app/cited.py`: the proof form, and the code that checks
   every quote word for word in its clause
+- `app/cache.py`: remembers the answers to equal questions, and forgets them when the documents change (no page uses it yet)
 - `app/replaced.py` and `data/replaced.csv`: old, wrong and outranked words and what counts instead (only the phase 6 test uses them)
 - `app/check.py`, `app/clause_rules.py`, `app/compare_clause.py`, `app/compare_lists.py`: the agreement check by code
 - `app/read_clause.py`: the model reads what code is not sure about, and may only find a change
 - `app/main.py`, `app/question.py`, `web/`: the web API (`/check`, `/ask`, `/health`) and the page; how to run it is in `docs/run.md`
 - `evals/check_agreements.py`, `evals/check_safety.py`, `evals/review_cases.py`: scores of the agreement check
+- `evals/agent.py`, `evals/links.py`, `evals/late_search.py`, `evals/page_search.py`, `evals/train_embedding.py`,
+  `evals/similar_cache.py`: the extras of phase 10, none of them in the app
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 

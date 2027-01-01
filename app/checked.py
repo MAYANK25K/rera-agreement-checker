@@ -11,6 +11,7 @@ from pathlib import Path
 
 from app.answer import NOT_FOUND, messages, refused
 from app.answer_form import answer_text, form_schema, problems, right_numbers, schema
+from app.cache import plain
 from app.llm import chat
 
 PROMPTS = Path(__file__).parent / "prompts"
@@ -76,6 +77,16 @@ def better_words(talk, tried, steps):
     return reply["search"].strip() if reply else ""
 
 
+def same_line(words, tried):
+    """True when a search line was used before. Capitals and spaces do not count."""
+    return plain(words) in map(plain, tried)
+
+
+def nothing_new(words, tried):
+    """True when a search line can find nothing new: no letter or number in it, or used before."""
+    return not any(mark.isalnum() for mark in words) or same_line(words, tried)
+
+
 def search_until_it_fits(question, clauses, search, steps):
     """Ask, and while the clauses do not fit, search with better words and ask again.
     `search` takes the words and gives clauses, best first. None means no second search."""
@@ -85,7 +96,8 @@ def search_until_it_fits(question, clauses, search, steps):
         if reply["clauses_fit"] and not reply["not_found"]:
             break
         words = better_words(talk, [question, *searches], steps)
-        if not words:
+        # The same line finds the same clauses, so another round could only repeat the last answer.
+        if nothing_new(words, [question, *searches]):
             break
         searches.append(words)
         lists.append(search(words))

@@ -1,0 +1,312 @@
+{
+ "way": "vectors",
+ "look_alike_pairs": 18,
+ "same_pairs": 12,
+ "closest_look_alike": 0.998,
+ "same_pairs_above_it": 0,
+ "keep": false,
+ "limits": [
+  {
+   "limit": 0.7,
+   "wrong": 18,
+   "useful": 8
+  },
+  {
+   "limit": 0.75,
+   "wrong": 17,
+   "useful": 5
+  },
+  {
+   "limit": 0.8,
+   "wrong": 14,
+   "useful": 3
+  },
+  {
+   "limit": 0.85,
+   "wrong": 13,
+   "useful": 3
+  },
+  {
+   "limit": 0.9,
+   "wrong": 9,
+   "useful": 1
+  },
+  {
+   "limit": 0.95,
+   "wrong": 7,
+   "useful": 0
+  }
+ ],
+ "rows": [
+  {
+   "id": "look-13",
+   "kind": "look-alike",
+   "question_a": "My project had a completion date of 31 January 2026. Does Order 66/2026 extend it?",
+   "question_b": "My project had a completion date of 31 May 2026. Does Order 66/2026 extend it?",
+   "answer_a": "No, the date is before 28 February 2026",
+   "answer_b": "Yes, by four months",
+   "score": 0.9976734037022
+  },
+  {
+   "id": "look-18",
+   "kind": "look-alike",
+   "question_a": "Must a project of 60 flats on 400 square metres be registered?",
+   "question_b": "Must a project of 60 flats on 4,000 square metres be registered?",
+   "answer_a": "No, the land is below 500 square metres",
+   "answer_b": "Yes, it is above both limits",
+   "score": 0.9971550859281132
+  },
+  {
+   "id": "look-14",
+   "kind": "look-alike",
+   "question_a": "The project was registered on 15 July 2026. Does Order 66/2026 extend it?",
+   "question_b": "The project was registered on 15 August 2026. Does Order 66/2026 extend it?",
+   "answer_a": "Yes, if its completion date is on or after 28 February 2026",
+   "answer_b": "No",
+   "score": 0.9971149159083046
+  },
+  {
+   "id": "look-17",
+   "kind": "look-alike",
+   "question_a": "Can the builder end the agreement after I miss two instalments?",
+   "question_b": "Can the builder end the agreement after I miss three instalments?",
+   "answer_a": "No, only after three",
+   "answer_b": "Yes, with a notice of fifteen days",
+   "score": 0.9932588249748746
+  },
+  {
+   "id": "look-04",
+   "kind": "look-alike",
+   "question_a": "How much of the price may the builder take before the agreement is signed?",
+   "question_b": "How much of the price may the builder take after the agreement is signed?",
+   "answer_a": "At most 10 percent of the cost",
+   "answer_b": "At most 30 percent in all as the first step of the model form",
+   "score": 0.9891689631847205
+  },
+  {
+   "id": "look-03",
+   "kind": "look-alike",
+   "question_a": "The project got its completion certificate before the Act started. Must it be registered?",
+   "question_b": "The project got its completion certificate after the Act started. Must it be registered?",
+   "answer_a": "No",
+   "answer_b": "Yes, an ongoing project had to apply within three months",
+   "score": 0.9891213777849075
+  },
+  {
+   "id": "look-05",
+   "kind": "look-alike",
+   "question_a": "Does carpet area include the inner walls of my flat?",
+   "question_b": "Does carpet area include the outer walls of my flat?",
+   "answer_a": "Yes",
+   "answer_b": "No",
+   "score": 0.9858028926121447
+  },
+  {
+   "id": "look-16",
+   "kind": "look-alike",
+   "question_a": "Whose consent does the builder need to change the plan of my flat?",
+   "question_b": "Whose consent does the builder need to change the plan of the project?",
+   "answer_a": "My own consent",
+   "answer_b": "Two thirds of the buyers",
+   "score": 0.9397299718151212
+  },
+  {
+   "id": "same-06",
+   "kind": "same",
+   "question_a": "What does an individual agent pay for registration?",
+   "question_b": "Registration fee for a single real estate agent?",
+   "answer_a": "10,000 rupees",
+   "answer_b": "10,000 rupees",
+   "score": 0.9046973634207645
+  },
+  {
+   "id": "look-12",
+   "kind": "look-alike",
+   "question_a": "What is the registration fee for an agent who is an individual?",
+   "question_b": "What is the registration fee for an agent who is a company?",
+   "answer_a": "10,000 rupees",
+   "answer_b": "One lakh rupees",
+   "score": 0.9009321733519127
+  },
+  {
+   "id": "look-09",
+   "kind": "look-alike",
+   "question_a": "When must the builder form the society of the buyers?",
+   "question_b": "When must the builder transfer the title to the society of the buyers?",
+   "answer_a": "Within three months after most flats are booked",
+   "answer_b": "Within three months after the occupancy certificate",
+   "score": 0.8950321827954578
+  },
+  {
+   "id": "look-01",
+   "kind": "look-alike",
+   "question_a": "How many days after the occupancy certificate must the builder hand over the documents and plans?",
+   "question_b": "How many days after the occupancy certificate must the builder sign the conveyance deed?",
+   "answer_a": "30 days",
+   "answer_b": "Three months",
+   "score": 0.8837381646321795
+  },
+  {
+   "id": "same-03",
+   "kind": "same",
+   "question_a": "How long is the builder responsible for structural defects?",
+   "question_b": "Builder kitne saal tak structural defect ke liye zimmedar hai?",
+   "answer_a": "Five years from possession",
+   "answer_b": "Five years from possession",
+   "score": 0.8702386195703566
+  },
+  {
+   "id": "look-07",
+   "kind": "look-alike",
+   "question_a": "Can the builder sell me a covered parking space?",
+   "question_b": "Can the builder sell me an open parking space?",
+   "answer_a": "Yes",
+   "answer_b": "No",
+   "score": 0.8678845219934297
+  },
+  {
+   "id": "same-10",
+   "kind": "same",
+   "question_a": "What does carpet area mean?",
+   "question_b": "Carpet area mein kya kya aata hai?",
+   "answer_a": "The net usable floor area",
+   "answer_b": "The net usable floor area",
+   "score": 0.8587373115768031
+  },
+  {
+   "id": "look-08",
+   "kind": "look-alike",
+   "question_a": "How long after possession can I report a structural defect?",
+   "question_b": "How long after my report can the builder take to repair a structural defect?",
+   "answer_a": "Five years",
+   "answer_b": "30 days",
+   "score": 0.8573767503091642
+  },
+  {
+   "id": "look-11",
+   "kind": "look-alike",
+   "question_a": "What can happen to a builder who ignores an order of the Authority?",
+   "question_b": "What can happen to a builder who ignores an order of the Appellate Tribunal?",
+   "answer_a": "A penalty up to 5 percent of the project cost",
+   "answer_b": "Prison up to three years or a fine",
+   "score": 0.8152751598803774
+  },
+  {
+   "id": "same-01",
+   "kind": "same",
+   "question_a": "How long after the occupancy certificate must the builder sign the conveyance deed?",
+   "question_b": "When does the builder have to do the conveyance once the OC is there?",
+   "answer_a": "Three months",
+   "answer_b": "Three months",
+   "score": 0.7811149597457879
+  },
+  {
+   "id": "look-06",
+   "kind": "look-alike",
+   "question_a": "Is the area that the builder must state in the papers the carpet area?",
+   "question_b": "Is the area that the builder must state in the papers the super built-up area?",
+   "answer_a": "Yes",
+   "answer_b": "No, the law asks for the carpet area, the net usable floor area",
+   "score": 0.7793655337250164
+  },
+  {
+   "id": "look-02",
+   "kind": "look-alike",
+   "question_a": "Which time does Order 38/2022 print for the conveyance of a building in a layout?",
+   "question_b": "Which time do the 2019 rules print for the conveyance of a building in a layout?",
+   "answer_a": "One month from the occupancy certificate",
+   "answer_b": "Three months from the occupancy certificate",
+   "score": 0.7770941256745449
+  },
+  {
+   "id": "same-09",
+   "kind": "same",
+   "question_a": "What is the fine for selling flats in a project that is not registered?",
+   "question_b": "How much penalty can a builder get for not registering his project?",
+   "answer_a": "Up to 10 percent of the estimated cost",
+   "answer_b": "Up to 10 percent of the estimated cost",
+   "score": 0.7766910181757294
+  },
+  {
+   "id": "look-10",
+   "kind": "look-alike",
+   "question_a": "What is the penalty for a builder who does not register?",
+   "question_b": "What is the penalty for an agent who does not register?",
+   "answer_a": "Up to 10 percent of the estimated project cost",
+   "answer_b": "10,000 rupees for every day",
+   "score": 0.757670542077759
+  },
+  {
+   "id": "same-04",
+   "kind": "same",
+   "question_a": "How much advance may a builder take before the agreement is registered?",
+   "question_b": "What is the most a promoter can ask me to pay before we register the agreement for sale?",
+   "answer_a": "10 percent of the cost",
+   "answer_b": "10 percent of the cost",
+   "score": 0.742817401090426
+  },
+  {
+   "id": "look-15",
+   "kind": "look-alike",
+   "question_a": "How many days does the builder have to refund me when the carpet area came out smaller?",
+   "question_b": "How many days does the builder have to refund me when I leave the delayed project?",
+   "answer_a": "45 days",
+   "answer_b": "30 days",
+   "score": 0.7408655277498648
+  },
+  {
+   "id": "same-02",
+   "kind": "same",
+   "question_a": "Can a builder sell open parking?",
+   "question_b": "Is a promoter allowed to charge for an open car park space?",
+   "answer_a": "No",
+   "answer_b": "No",
+   "score": 0.7309250695782646
+  },
+  {
+   "id": "same-05",
+   "kind": "same",
+   "question_a": "How many days do I have to appeal against an order of MahaRERA?",
+   "question_b": "By when must an appeal against a decision of the Authority be filed?",
+   "answer_a": "60 days",
+   "answer_b": "60 days",
+   "score": 0.7271244072204601
+  },
+  {
+   "id": "same-08",
+   "kind": "same",
+   "question_a": "How fast must the builder pay back my money when I leave the project?",
+   "question_b": "Refund kitne din mein milna chahiye agar main project chhod doon?",
+   "answer_a": "30 days after it is due",
+   "answer_b": "30 days after it is due",
+   "score": 0.6990239252943508
+  },
+  {
+   "id": "same-07",
+   "kind": "same",
+   "question_a": "For how many years is the registration of an agent valid?",
+   "question_b": "When does the RERA registration of a broker run out?",
+   "answer_a": "Five years",
+   "answer_b": "Five years",
+   "score": 0.6689580479120714
+  },
+  {
+   "id": "same-12",
+   "kind": "same",
+   "question_a": "How much extra time did Order 66/2026 give to projects?",
+   "question_b": "By how many months were completion dates moved because of the West Asia war?",
+   "answer_a": "Four months",
+   "answer_b": "Four months",
+   "score": 0.5525422261269162
+  },
+  {
+   "id": "same-11",
+   "kind": "same",
+   "question_a": "What counts as force majeure?",
+   "question_b": "Which events let a builder extend the project without his own fault?",
+   "answer_a": "War, flood, drought, fire, cyclone, earthquake or another calamity caused by nature",
+   "answer_b": "War, flood, drought, fire, cyclone, earthquake or another calamity caused by nature",
+   "score": 0.5457145568732138
+  }
+ ]
+}
