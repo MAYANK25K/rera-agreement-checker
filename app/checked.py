@@ -82,6 +82,11 @@ def same_line(words, tried):
     return plain(words) in map(plain, tried)
 
 
+def nothing_new(words, tried):
+    """True when a search line can find nothing new: no letter or number in it, or used before."""
+    return not any(mark.isalnum() for mark in words) or same_line(words, tried)
+
+
 def search_until_it_fits(question, clauses, search, steps):
     """Ask, and while the clauses do not fit, search with better words and ask again.
     `search` takes the words and gives clauses, best first. None means no second search."""
@@ -92,7 +97,7 @@ def search_until_it_fits(question, clauses, search, steps):
             break
         words = better_words(talk, [question, *searches], steps)
         # The same line finds the same clauses, so another round could only repeat the last answer.
-        if not words or same_line(words, [question, *searches]):
+        if nothing_new(words, [question, *searches]):
             break
         searches.append(words)
         lists.append(search(words))

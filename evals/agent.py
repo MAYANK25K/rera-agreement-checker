@@ -9,7 +9,7 @@ from pathlib import Path
 
 from app.answer import messages
 from app.answer_form import schema
-from app.checked import ask, checked_answer, mix, same_line
+from app.checked import ask, checked_answer, mix, nothing_new
 
 # The prompt moves to app/prompts only if the loop wins.
 PLAN = Path(__file__).parent / "prompts" / "plan.txt"
@@ -41,7 +41,7 @@ def collect(question, search):
             break
         kept = [clauses[n - 1] for n in dict.fromkeys(plan["keep"]) if 1 <= n <= len(clauses)]
         line = plan["search"].strip()
-        again = not line or same_line(line, tried)
+        again = nothing_new(line, tried)
         others = [clauses] if again else [search(line), clauses]
         # Kept clauses stay in front. New and old ones take turns for the places that are left.
         clauses = mix([kept + mix(others, 2 * room)], room)

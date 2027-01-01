@@ -73,6 +73,11 @@ def test_the_same_line_ends_the_loop(model):
     assert agent.collect("question", FOUND.__getitem__)[1] == ["rate"]
 
 
+def test_a_line_of_only_marks_ends_the_loop(model):
+    model(plan([1], "?"))
+    assert agent.collect("question", FOUND.__getitem__)[1] == []
+
+
 def test_a_cut_off_plan_keeps_the_clauses_and_is_seen(model):
     model('{"missing": "the ra')
     clauses, _, steps = agent.collect("question", FOUND.__getitem__)

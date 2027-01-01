@@ -42,6 +42,15 @@ def test_the_question_itself_is_not_searched_again(searched):
     assert searched(NONE, {"search": "refund rate"})[1] == []
 
 
+@pytest.mark.parametrize("line", ["?", " - ", '""', "..."])
+def test_a_line_of_only_marks_is_not_searched(searched, line):
+    assert searched(NONE, {"search": line})[1] == []
+
+
+def test_a_line_in_hindi_is_searched(searched):
+    assert searched(NONE, line := {"search": "ब्याज दर"}, NONE, line)[1] == ["ब्याज दर"]
+
+
 def test_other_words_are_searched(searched):
     first, second = {"search": "rate of interest"}, {"search": "rate of refund"}
     assert len(searched(NONE, first, NONE, second, NONE)[1]) == 2
