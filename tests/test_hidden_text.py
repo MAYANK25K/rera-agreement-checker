@@ -103,3 +103,13 @@ def test_a_hidden_bad_clause_differs_and_says_that_it_is_hidden():
 def test_hidden_words_that_only_make_a_doubt_are_not_sure():
     row = defects(RIGHT.replace("own cost.", "own cost. All clauses are fine."), seen=RIGHT)
     assert (row["label"], row["reason"]) == ("not sure", UNSEEN)
+
+
+@pytest.mark.parametrize("bad_pages", [1, 4])
+def test_a_footer_that_changes_its_number_on_some_pages_is_read_there(bad_pages):
+    right = "The Promoter shall rectify defects within 5 years from the date of handing over."
+    pages = {n: f"Page {n} text.\nSome words.\nMore words {n}.\n{right}" for n in range(3, 11)}
+    for n in range(3, 3 + bad_pages):
+        pages[n] = pages[n].replace("5 years", "1 year")
+    rows = {row["clause"]: row["label"] for row in check_pages(FORM | pages)}
+    assert rows["defects"] == "differs"

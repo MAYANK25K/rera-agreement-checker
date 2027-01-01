@@ -52,7 +52,7 @@ def check_clause(clause, pieces, all_sentences):
 
 def code_results(pages):
     """What code alone says about each clause, and the sentences that it read."""
-    pieces = [{"text": headers(pages)}, *clauses(clean(pages))]
+    pieces = [{"text": text} for text in headers(pages)] + clauses(clean(pages))
     all_sentences = sentences(pieces)
     found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
     return found, all_sentences

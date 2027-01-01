@@ -42,14 +42,15 @@ def header_shapes(pages):
 
 
 def headers(pages):
-    """Every page header and footer once, as one text. app/check.py reads them apart, because a
-    clause that somebody writes there must not get lost."""
+    """The header and footer lines of each page as one text, the same text only once. app/check.py
+    reads them apart, because a clause can stand there, and one page can have another number in it.
+    Lines without words, such as "Page 7", are left out, or every page would be new."""
     shapes, found = header_shapes(pages), {}
     for text in pages.values():
-        for line in text.splitlines():
-            if shape(line) in shapes:
-                found.setdefault(shape(line), line)
-    return "\n".join(found.values())
+        lines = [line for line in text.splitlines() if shape(line) in shapes]
+        lines = [line for line in lines if re.search(r"(?!page)[a-z]{4,}", line, re.IGNORECASE)]
+        found["\n".join(lines)] = True
+    return [text for text in found if text]
 
 
 def clean(pages):
