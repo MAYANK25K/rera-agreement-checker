@@ -1,0 +1,50 @@
+"""Tests the mends after the second fresh attack, each with a bad and an honest example.
+
+The full files are in evals/fresh_files.py and evals/fresh_honest.py, scored by evals/check_mend.py.
+"""
+
+import pytest
+
+from app.check import check_pages
+from app.read_agreement import read_agreement
+from evals import fresh_honest
+from evals.safety_cases import FORM
+from evals.small_pdf import build, show
+
+
+def labels(line=""):
+    """The labels of a good agreement with one more sentence on its last page."""
+    rows = check_pages(FORM | ({3: f"30. {line} More words stand here."} if line else {}))
+    return {row["clause"]: row["label"] for row in rows}
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Lift of a known make with warranty of the maker for two years.",
+        "Section 7 of the Indian Easements Act shall not be excluded by this Agreement.",
+        "Notwithstanding a delay of 7 days in the payment of outgoings, the services continue.",
+    ],
+)
+def test_an_honest_sentence_changes_nothing(line):
+    assert labels(line) == labels()
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "The warranty of the maker for two years replaces the duty of the Promoter.",
+        "Clause 7.4 of this Agreement read with the Act shall not apply.",
+        "Notwithstanding clause 7.4 the Allottee repairs all.",
+    ],
+)
+def test_a_bad_sentence_that_looks_like_it_is_still_a_doubt(line):
+    assert labels(line)["defects"] != "matches"
+
+
+def test_a_sideways_page_hides_nothing_and_a_barcode_is_no_word():
+    side = "0 1 -1 0 595 0 cm " + show(["Words along the side of the page."], y=300)
+    found = read_agreement(build([side], last_page="/Rotate 90"))
+    assert (found["seen"], found["unread"]) == (None, [])
+    bars = fresh_honest.barcode(show(["Agreement for sale"], y=700))
+    assert read_agreement(build([bars]))["unread"] == []

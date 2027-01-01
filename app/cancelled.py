@@ -7,10 +7,13 @@ clauses never see it. A clause without any number could be the cancelled one, so
 import re
 
 CANCELLED = re.compile(
-    r"(?:\b(?:clauses?|articles?|paragraphs?|sections?)\s+(?P<number>\d+(?:\.\d+)*)[^.;]{0,80}?"
+    r"(?:\b(?:clauses?|articles?|paragraphs?|sections?)\s+(?P<number>\d+(?:\.\d+)*)(?![\d.]*\d)"
+    # "Section 7 of the Easements Act" and "a delay of 7 days" are no clauses of this agreement.
+    r"(?!(?:\s*\(\w+\))*\s+of\s+(?:the\s+)?(?:(?!agreement)[\w()]+\s+){0,6}?Act\b)[^.;]{0,80}?"
     r"\b(?:(?:not|never)\s+(?:be\s+)?(?:apply|applicable|binding|valid|have)|exclude[ds]?"
     r"|(?:is|are|stands?|be|been)\s+(?:hereby\s+)?(?:deleted|omitted|removed|cancelled|void|waived)"
-    r"|no\s+(?:effect|force))|notwithstanding[^.]{0,60}?\b(?P<other>\d+(?:\.\d+)*))\b",
+    r"|no\s+(?:effect|force))|notwithstanding[^.]{0,60}?\b(?P<other>\d+(?:\.\d+)*)(?![\d.]*\d)"
+    r"(?!\s*(?:%|per\s?cent|days?|weeks?|months?|years?|defaults?|lakh|crore)))\b",
     re.IGNORECASE,
 )
 START = "Another sentence says that clause"

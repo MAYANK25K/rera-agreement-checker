@@ -65,7 +65,9 @@ def is_hidden(page, rows, text, n):
     on top of other words or of a scanned picture, because there is ink at its place anyway."""
     box = loose_box(text, n)
     mode = raw.FPDFTextObj_GetTextRenderMode(raw.FPDFText_GetTextObject(text, n))
-    if abs(box[3] - box[1]) < SMALLEST or mode == raw.FPDF_TEXTRENDERMODE_INVISIBLE:
+    height, width = abs(box[3] - box[1]), abs(box[2] - box[0])
+    # On a sideways page the height of a letter is its width here, so the larger side counts.
+    if max(height, width) < SMALLEST or mode == raw.FPDF_TEXTRENDERMODE_INVISIBLE:
         return True
     if is_light(text, n):  # a white title on a dark bar can be read, so look around the letter
         around = b"".join(points(page, rows, box, more=2))
