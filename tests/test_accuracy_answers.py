@@ -52,3 +52,12 @@ def test_a_trial_has_its_own_file_and_a_short_order_is_refused(folder):
     write_json(folder / "short.json", {"limit": "3", "rows": []})
     with pytest.raises(SystemExit):
         aa.main("more", "short.json", "8", "1", folder / "pieces.json")
+
+
+def test_a_stopped_run_goes_on_only_when_it_was_made_the_same_way(tmp_path):
+    made = dict.fromkeys(aa.MADE_WITH, "x")
+    path = tmp_path / "answers.json"
+    assert aa.rows_to_keep(made, path) == []
+    aa.write_json(path, made | {"rows": [{"id": "q-1"}]})
+    assert aa.rows_to_keep(made, path) == [{"id": "q-1"}]
+    assert aa.rows_to_keep(made | {"prompt": "y"}, path) == []

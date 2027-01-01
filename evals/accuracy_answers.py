@@ -26,6 +26,8 @@ from evals.run import EVALS, git
 from evals.run_agent import PROMPTS, with_totals
 from evals.run_f import answer_row
 
+MADE_WITH = ("model", "prompt", "questions", "order", "keep", "second_search", "workers")
+
 
 def setup(name, order, keep, workers, url):
     """What the file was made with. evals/accuracy_compare.py stops when the workers differ."""
@@ -52,10 +54,20 @@ def pieces_to_send(order, keep, by_id):
     return with_neighbours(found, by_id) if keep.endswith("near") else [by_id[i] for i in found]
 
 
+def rows_to_keep(result, path):
+    """The rows of a run that was stopped, when it was made in the same way. Nothing is asked twice."""
+    saved = read_json(path) if path.exists() else {"rows": []}
+    same = all(saved.get(k) == result[k] for k in MADE_WITH)
+    return saved["rows"] if same else []
+
+
 def answer_all(result, path, pieces, url, small=None):
     by_id, order = {p["id"]: p for p in searched_pieces(pieces)}, order_of(result["order"])
-    tokens, rows, lock = read_json(TOKENS), [], Lock()
-    chosen = read_rows(EVALS / result["questions"])[:small]
+    tokens, rows, lock = read_json(TOKENS), rows_to_keep(result, path), Lock()
+    done_before = {r["id"] for r in rows}
+    chosen = [
+        r for r in read_rows(EVALS / result["questions"])[:small] if r["id"] not in done_before
+    ]
     workers = result["workers"]
     with connect() if url else nullcontext() as conn, ThreadPoolExecutor(workers) as pool:
         search = searcher(conn, searched_documents(), url) if url else None

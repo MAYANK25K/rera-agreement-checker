@@ -36,14 +36,15 @@ def first_lists(names):
     return {i: join_lists([found[i] for found in lists])[:RERANK_POOL] for i in lists[0]}
 
 
-def texts_to_read(reads, rows):
+def texts_to_read(reads, rows, questions=DAILY):
     """What the reranker reads per question. A rewrite that was cut off gives way to the question."""
     asked = {r["id"]: r["question"] for r in rows}
     if reads == "question":
         return asked
     if reads != "rewrite":
         raise SystemExit("READS must be question or rewrite")
-    saved = model_outputs()
+    own_file = RESULTS / f"accuracy-texts-{Path(questions).stem}.json"
+    saved = model_outputs() if questions == DAILY else model_outputs(own_file)
     if asked.keys() - saved.keys():
         raise SystemExit("some questions have no saved rewrite (evals/make_texts.py)")
     return {i: (saved[i]["rewrite"] or {}).get("question", own) for i, own in asked.items()}
@@ -64,7 +65,7 @@ def run(name, lists, reads, pieces, url, small=None):
     by_id = {p["id"]: p for p in searched_pieces(pieces)}
     found = dict(list(first_lists(lists).items())[: small and int(small)])
     questions = read_json(RESULTS / lists.split("+")[0]).get("questions", DAILY)
-    texts = texts_to_read(reads, read_rows(EVALS / questions))
+    texts = texts_to_read(reads, read_rows(EVALS / questions), questions)
     about = {"lists": lists, "reads": reads, "questions": questions, "limit": small}
     rows = rerank_lists(found, texts, by_id, server_scorer(url))
     write_json(
