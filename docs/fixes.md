@@ -520,3 +520,17 @@ Why:           the check compares words and numbers, and it says "not sure" when
 What I changed: on a separate branch, Docling reads the page pictures and the same check follows. Tried first on one agreement that we made, as a clean and as a bad scan (`evals/results/scans-try.json`)
 Before, after: the same result as with the text: 2 of 8 clauses on the clean scan, 1 of 8 on the bad one. No wrong "matches". The slower file took 178 seconds while other work ran on the laptop
 Decision:      removed, by the rule written before (80 in 100 on clean scans). The other agreements were not run. The app still refuses scans and says so
+
+## 74. More text for the model gave more right answers, but not by more than luck
+What I saw:    the whole rule reaches the model for 50 of 98 questions
+Why:           many right pieces stood in the first 50 but too low, and some rules were cut between two pieces
+What I changed: the reranker read a rewritten question, and 12 pieces went to the model, each with its neighbours. First on 44 questions, then on all 110 (`evals/accuracy_near.py`)
+Before, after: the whole rule for 72 of 98. Right 72 to 78 of 110, confident and wrong 32 to 28. Right refusals 9 to 7 of 10. Luck alone reaches 9 more right answers
+Decision:      removed, by the rule written before. The small test looked better (30 to 36 of 44), because it held no hard groups. 40 new questions, kept for the last step of this round, were not used
+
+## 75. With the right text, answers still leave out a part of the rule
+What I saw:    with the right text always first, 29 of 110 answers still fail. By one reading of them, about 11 name the right rule but leave out a part, such as who must do it
+Why:           the prompt never says that a missing part makes an answer wrong, and `evals/good_answer.md` does
+What I changed: one line in the prompt, tried on 44 questions
+Before, after: right 30 to 33 of 44, confident and wrong 10 to 7
+Decision:      not in the app. Only the better of two small tests went on, by the rule written before. It is the first thing to try next

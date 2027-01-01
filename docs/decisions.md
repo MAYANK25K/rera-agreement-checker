@@ -485,3 +485,13 @@ Pages: https://huggingface.co/ followed by the model name.
 **The honest attack number stands first.** The new attacks were written by a separate reviewer (a language model that had read the code), with the right labels fixed before the run. Every number after a change made for the same files is called tuned.
 
 **Without a graphics card (1 January 2027).** On the processor of this laptop today's reranker needs a median of 55.7 seconds for a question, and the rule allows 5 (`phase-11-cpu-rerank.json`). So it is not for people without a card. Late interaction (LateOn) orders all pieces in about 0.1 seconds after one minute of preparation (`phase-11-cpu-late.json`), and it has the whole label in the first 8 for 47 of 98 questions against 50 with the reranker (phase 10). It is the way to try for them. It is not built into the app, no answers were made with it, and the answer model itself was not timed on a processor.
+
+## Phase 12: the last try for a better score, and the release (1 January 2027)
+
+**The rules came first.** A way had to win more right answers than luck gives with that many tries, with no more confident wrong answers and no fewer right refusals. Then it had to hold on 40 new questions. No way passed the first step, so the new questions were not used.
+
+**Small test before the full one.** Two ways were tried on 44 questions first. That saved time, but the 44 held only easy groups, and the gain of the better way was smaller on all 110.
+
+**The judge stayed as it was.** It often fails an answer for one missing part. A softer judge would give a higher number and no better app.
+
+**The hidden questions are used up.** They were used in phase 8 and once more for this release. A later version needs new ones.

@@ -98,15 +98,19 @@ An old rule can still win against the new one. This is not solved.
 
 ## Accuracy round
 
-OPEN: these five ideas were tried last. Their scores are not written here yet.
+Tried last, after phase 11, to find out what keeps the score down. Both sides were answered again on the same evening
+without the second search, so "today" is 72 right of 110 here and not 77. Nothing passed the rules written before.
 
 | Idea | Status | Score and reason | Result file |
 |---|---|---|---|
-| The reranker reads a rewritten question | OPEN | OPEN | OPEN |
-| 12 pieces for the model, not 8 | OPEN | OPEN | OPEN |
-| The neighbours of a found piece | OPEN | OPEN | OPEN |
-| Search on questions that a buyer would ask | OPEN | OPEN | OPEN |
-| A prompt that asks for the whole answer | OPEN | OPEN | OPEN |
+| The reranker reads a rewritten question | Removed | Reached 59 of 98 against 50. Luck alone reaches 9 more when so many ways are tried, so it is not proven | `accuracy-orders-questions-scores.json` |
+| 12 pieces for the model, not 8 | Removed | Right 71 of 110 against 72, confident and wrong 34 against 32 | `accuracy-answers-more.json` |
+| Rewritten question, 12 pieces and the neighbours of each piece | Removed | Reached 72 of 98 against 50. Right 78 of 110 against 72, not proven (luck reaches 9). It refused 7 of 10 questions without an answer, today 9 | `accuracy-answers-r12n.json`, `accuracy-answers-today-compared.json` |
+| Search on questions that a buyer would ask | Removed | Reached 47 of 98 against 50 | `accuracy-orders-questions-scores.json` |
+| The trained search model, with the reranker | Removed | Reached 51 of 98 against 50, and 53 when both lists are joined, not proven | `accuracy-orders-questions-scores.json` |
+| A prompt that asks for the whole answer | Tried small, not in the app | Right 33 of 44 against 30. The other small test was better (36 of 44), so only that one was run in full | `accuracy-answers-full8-small.json` |
+| How good could a perfect search be? | Measured | With the right text always first, 81 of 110 are right. So search alone cannot bring this model to 90 in 100. The order pushed other pieces out, so this is no exact limit | `accuracy-answers-ceiling.json` |
+| Clear questions | Measured | 55 daily questions asked again in clear words: 41 right, 38 in the old words, not tested for luck. In 10 of the 14 wrong answers the judge missed a part of the rule | `accuracy-answers-clear.json` |
 
 ## Checking an agreement
 

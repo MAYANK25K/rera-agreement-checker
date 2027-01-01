@@ -111,8 +111,8 @@ This is the check by code alone. Questions, and the model step of the check, nee
   changes made for the 32 new attacks, 12 of them still work. Read the whole agreement.
 - **About three in ten daily answers are not right, and more of the hidden ones.** A real quote can still be the wrong
   rule.
-- **Search is the wall.** The whole rule reaches the model for 51 of 98 daily questions that have one. Seven ways to
-  change the question did not help by more than luck.
+- **Search is the wall.** The whole rule reaches the model for 51 of 98 daily questions that have one. Nothing we
+  tried helped by more than luck. Even with the right text always first, only 81 of 110 answers are right.
 - **An old rule can still win** against the rule that replaced it, and when two official papers disagree, only 4 of 10
   answers are right.
 - **It refuses too little.** It refused 7 of 10 questions that the documents do not answer. The simple search refused
