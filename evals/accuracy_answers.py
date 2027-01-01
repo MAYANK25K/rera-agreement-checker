@@ -3,7 +3,8 @@
 Run by hand: uv run python -m evals.accuracy_answers NAME ORDER KEEP WORKERS PIECES [RERANK_URL|no] [SMALL].
 ORDER is a file in evals/results/ (an order, or a first list without a reranker); the first KEEP pieces go
 to the model. RERANK_URL turns the second search on: it is always today's search, so it needs the
-database and Ollama. Each row is saved when it is ready. evals/judge.py marks the file afterwards.
+database and Ollama. KEEP "12near" adds the neighbours of each of the 12 pieces. Each row is saved
+when it is ready. evals/judge.py marks the file afterwards.
 """
 
 import sys
@@ -15,6 +16,7 @@ from app import llm
 from app.ask import searched_documents, searcher
 from app.checked import prompt
 from app.db import connect
+from evals.accuracy_near import with_neighbours
 from evals.accuracy_rerank import DAILY, order_of
 from evals.check_labels import read_rows
 from evals.compare_questions import TOKENS
@@ -44,6 +46,12 @@ def setup(name, order, keep, workers, url):
     }
 
 
+def pieces_to_send(order, keep, by_id):
+    """The first KEEP pieces, alone or glued to their neighbours."""
+    found = order[: int(keep.removesuffix("near"))]
+    return with_neighbours(found, by_id) if keep.endswith("near") else [by_id[i] for i in found]
+
+
 def answer_all(result, path, pieces, url, small=None):
     by_id, order = {p["id"]: p for p in searched_pieces(pieces)}, order_of(result["order"])
     tokens, rows, lock = read_json(TOKENS), [], Lock()
@@ -53,7 +61,7 @@ def answer_all(result, path, pieces, url, small=None):
         search = searcher(conn, searched_documents(), url) if url else None
 
         def one(row):
-            sent = [by_id[i] for i in order[row["id"]][: result["keep"]]]
+            sent = pieces_to_send(order[row["id"]], str(result["keep"]), by_id)
             done = answer_row(row, sent, search, tokens)
             with lock:
                 rows.append(done)
@@ -66,7 +74,7 @@ def answer_all(result, path, pieces, url, small=None):
 def main(name, order, keep, workers, pieces, url="no", small=None):
     url = None if url == "no" else url
     path = RESULTS / f"accuracy-answers-{name}{'-small' if small else ''}.json"
-    result = setup(name, order, int(keep), int(workers), url)
+    result = setup(name, order, keep if keep.endswith("near") else int(keep), int(workers), url)
     answer_all(result, path, pieces, url, small and int(small))
     print(read_json(path)["totals"])
 
