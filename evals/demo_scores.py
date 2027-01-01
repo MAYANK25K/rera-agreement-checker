@@ -10,6 +10,7 @@ from evals.demo_questions import ANSWERS
 from evals.phase_7_tables import RESULTS, count, load
 
 CHECKS = "phase-9-with-model.json"
+FRESH = "phase-11-fresh-attack.json"
 NOT_YET = "Not saved yet"
 
 
@@ -57,6 +58,18 @@ def agreement_scores(checks):
         ),
         worst_score(sets),
     ]
+
+
+def fresh_scores(fresh):
+    """The first run of new attacks, before any change for them. Nothing is shown without the file."""
+    if not fresh:
+        return []
+    bad = {kind: sum(not r["ok"] for r in fresh[kind].values()) for kind in ("attacks", "honest")}
+    attacks, honest = len(fresh["attacks"]), len(fresh["honest"])
+    weak = f"{bad['attacks']} ended in a wrong 'Matches' for a changed clause. "
+    weak += f"{bad['honest']} of {honest} honest files got a wrong label. This was the first run."
+    name = "New attacks by somebody who had not seen the code"
+    return [score(name, f"{attacks - bad['attacks']}/{attacks}", weak)]
 
 
 def weakest_group(groups):
@@ -116,6 +129,7 @@ def score_rows(read=load):
     """`read` gives a result file as a dict, or {} when it is not there."""
     return [
         *agreement_scores(read(CHECKS)),
+        *fresh_scores(read(FRESH)),
         *question_scores(read(ANSWERS), read("phase-8-ranges.json")),
         hidden_score(read("phase-8-hidden.json")),
         judge_score(read("phase-8-agreement.json")),

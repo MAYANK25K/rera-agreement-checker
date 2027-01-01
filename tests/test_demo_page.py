@@ -102,6 +102,19 @@ def test_phase_8_numbers_are_shown_when_the_files_are_there():
     assert "60.0 to 77.3" in rows["Questions about the rules"]["weak"]
 
 
+def test_the_new_attacks_are_shown_only_when_their_file_is_there():
+    def rows(saved):
+        files = {demo_scores.FRESH: saved}
+        found = demo_scores.score_rows(lambda n: files[n] if n in files else load(n))
+        return {row["name"]: row for row in found}
+
+    assert not [name for name in rows({}) if "attack" in name]
+    saved = {"attacks": {"a": {"ok": True}, "b": {"ok": False}}, "honest": {"c": {"ok": False}}}
+    row = next(row for name, row in rows(saved).items() if "attack" in name)
+    assert row["score"] == "1/2"
+    assert "1 ended in a wrong" in row["weak"] and "1 of 1 honest" in row["weak"]
+
+
 def test_old_saved_scores_stop_the_build():
     checks = {"made-01": [clause("matches")]}
     with pytest.raises(SystemExit, match="older than the code"):

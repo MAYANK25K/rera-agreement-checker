@@ -6,6 +6,7 @@ The runs that wait for a model or a quiet processor come from evals/phase_11_run
 
 from collections import Counter
 
+from evals import phase_11_runs as single
 from evals.phase_11_runs import NOT_YET, attack_rule, cpu_text, load, model_text
 
 P11_START, P11_END = "<!-- phase 11: start -->", "<!-- phase 11: end -->"
@@ -88,7 +89,8 @@ def phase_11_numbers():
     names = ("attacks-before", "drawn-before", "drawn-final", "attacks-with-model")
     runs = before, _, now, with_model = [load(f"phase-11-{name}") for name in names]
     head = '| Files, and how many end in a wrong "matches" | Before | Now, code alone | Now, with the model |'
-    lines = [head, "|---|---|---|---|", *attack_rows(*runs)]
+    fresh = single.fresh_text(load(single.FRESH), load(single.TUNED))
+    lines = [fresh, "", head, "|---|---|---|---|", *attack_rows(*runs)]
     lines += [
         f"\nThe first number counts the files where every label stays. Code alone is {now['commit']}."
     ]

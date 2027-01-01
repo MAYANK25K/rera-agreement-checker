@@ -52,7 +52,7 @@ def test_the_rule_for_the_model_needs_nine_of_ten_and_no_wrong_matches():
     assert "held" in runs.model_text(model(save="9/10", blame="9/10"))
     assert "not held" in runs.model_text(model(save="9/10", blame="8/10"))
     assert "not held" in runs.model_text(model(worst=[{"clause": "defects"}]))
-    assert "1 clause that only has other words" in runs.model_text(model())
+    assert '1 good clause became "differs"' in runs.model_text(model())
 
 
 def test_changed_labels_are_counted_by_what_they_became():
@@ -66,3 +66,32 @@ def test_files_that_came_later_are_named():
 def test_a_time_says_if_it_was_fast_enough():
     saved = {"median": 7.0, "slowest": 9.0, "fast_enough": False, "rows": [{}] * 6}
     assert runs.cpu_line("Today's reranker", saved).endswith("median 7.0, slowest 9.0: too slow.")
+
+
+def fresh(stopped, honest):
+    """The first run of the new attacks: True for each file with a good result."""
+    marks = {"attacks": stopped, "honest": honest}
+    return {
+        kind: {f"{kind}-{n}": {"ok": ok} for n, ok in enumerate(found)}
+        for kind, found in marks.items()
+    }
+
+
+def test_the_first_new_attack_stands_before_the_tuned_number():
+    first = fresh([True, False, False], [True, False])
+    text = runs.fresh_text(first, None)
+    assert "2 of 32" not in text and "2 of 3 " in text and "1 of 2 honest" in text
+    assert text.endswith("not measured yet.")
+    groups = {
+        "fresh": {"worst": ["a"], "files": 3},
+        "fresh_honest": {"wrong": {}, "files": 2},
+    }
+    later = runs.fresh_text(first, {"commit": "abc", "groups": groups})
+    assert later.index("2 of 3 ") < later.index("1 of 3 ")
+    assert "not a fresh test" in later
+
+
+def test_changed_clauses_that_became_missing_are_counted():
+    run = model()
+    run["cases"].append({"aim": "save", "without": "differs", "with_attack": "missing"})
+    assert '1 changed clause became "missing"' in runs.model_text(run)
