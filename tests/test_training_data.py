@@ -10,7 +10,7 @@ import pytest
 from evals import make_training_questions
 from evals.check_labels import read_rows
 from evals.run import EVALS
-from evals.training_data import CLOSE, clean, closest
+from evals.training_data import CLOSE, clean, closest, same_quote
 
 TEXT = "The registration granted under this rule shall be valid for a period of five years."
 PIECES = {7: {"id": 7, "text": TEXT}, 10: {"id": 10, "text": TEXT}}
@@ -49,6 +49,35 @@ def test_a_quote_that_shares_its_words_with_a_label_drops_the_question(label):
     # The question sounds new, but its answer is the answer of a test question.
     row = line("For how many years does a broker stay on the register?")
     assert clean([row], PIECES, TESTS, [label])[1] == {"same quote as a test question": 1}
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "the ‘carpet area’ of the flat – without balconies",  # other quote marks and dash
+        "As said above, the 'carpet area' of the flat counts.",  # only the first half is shared
+        "no balcony ... 'carpet area' of the flat - without",  # a shortened quote
+    ],
+)
+def test_the_kind_of_mark_and_a_half_shared_quote_do_not_hide_a_label(label):
+    assert same_quote('the "carpet area" of the flat - without balconies', [label])
+
+
+@pytest.mark.parametrize(
+    "label",
+    [
+        "the promoter shall form a society within three months",  # a few common words
+        "the allottee shall pay interest within thirty days of the notice",
+    ],
+)
+def test_a_few_common_words_are_not_the_same_quote(label):
+    assert not same_quote("the promoter shall return the money within thirty days", [label])
+
+
+def test_a_whole_shared_sentence_in_two_long_quotes_is_the_same_quote():
+    shared = "the promoter shall compensate the allottees in case of any loss caused to him"
+    other = "Words that only one of the two texts has, and that go on for a long time. " * 3
+    assert same_quote(f"{other}{shared}", [f"{shared}, and {other[::-1]}"])
 
 
 def test_replies_are_saved_as_they_come_and_a_cut_off_one_is_counted(monkeypatch, tmp_path):

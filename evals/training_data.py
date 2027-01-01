@@ -2,15 +2,14 @@
 
 Run by hand: uv run python -m evals.training_data PIECES. It reads phase-10-training-raw.jsonl and writes
 phase-10-training.json with the good questions and a count of the dropped ones. A question goes out when
-its quote is not in the piece, when it is close to one of the 110 test questions or has the same quote as
+its quote is not in the piece, when it is close to one of the 110 test questions or shares its quote with
 one, or when it comes twice.
 """
 
 import sys
 from collections import Counter
 
-from app.quotes import quote_problem
-from app.replaced import squeeze
+from app.quotes import SHORTEST_QUOTE, quote_parts, quote_problem
 from evals.check_labels import read_rows
 from evals.closeness import share_of_words, topic_overlap
 from evals.compare_rerank import RESULTS, write_json
@@ -23,6 +22,8 @@ DATA = RESULTS / "phase-10-training.json"
 # test question inside the training would make the score worthless.
 CLOSE = 0.6
 TWICE = 0.8
+# Letters in a row, without spaces: about one line of a page. Chosen before counting what it drops.
+SHARED_LINE = 60
 # Every tenth piece is for validation. Whole pieces, so no text stands on both sides.
 APART = 10
 
@@ -33,12 +34,19 @@ def closest(question, others):
     return max(scores, default=(0.0, ""))
 
 
+def share_a_line(one, other):
+    """True when half of the shorter text, or a whole line, stands in both. Fewer letters than a
+    quote needs are only common words, such as "within thirty days"."""
+    short, long = sorted((one, other), key=len)
+    size = max(SHORTEST_QUOTE, min(len(short) // 2, SHARED_LINE))
+    return any(short[i : i + size] in long for i in range(len(short) - size + 1))
+
+
 def same_quote(quote, labels):
-    """True when one text holds the other. Then the answer is that of a test question, and only the
-    question has new words."""
-    letters = squeeze(quote).lower()
-    others = [squeeze(label).lower() for label in labels]
-    return any(letters in other or other in letters for other in others)
+    """True when the quote shares its words with a label. Then the answer is that of a test question,
+    and only the question has new words. Quote marks, dashes and "..." are read as in the app."""
+    parts = quote_parts(quote)
+    return any(share_a_line(p, o) for label in labels for o in quote_parts(label) for p in parts)
 
 
 def problem(row, piece, tests, labels, kept):

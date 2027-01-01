@@ -1,22 +1,16 @@
 {
  "close_limit": 0.6,
  "sides": {
-  "training": 1217,
-  "validation": 122
+  "training": 1120,
+  "validation": 111
  },
  "dropped": {
+  "same quote as a test question": 359,
   "quote not in the piece": 121,
   "close to a test question": 36,
-  "same quote as a test question": 249,
-  "comes twice": 40
+  "comes twice": 38
  },
  "rows": [
-  {
-   "piece": 11,
-   "side": "training",
-   "question": "What is the purpose of this Act?",
-   "quote": "to establish the Real Estate Regulatory Authority"
-  },
   {
    "piece": 16,
    "side": "training",
@@ -114,18 +108,6 @@
    "quote": "a person who constructs or causes to be constructed an independent building or a building consisting of apartments"
   },
   {
-   "piece": 24,
-   "side": "training",
-   "question": "If I build a small house on less than 500 sq meters, do I need to register it?",
-   "quote": "no registration of the real estate project shall be required"
-  },
-  {
-   "piece": 24,
-   "side": "training",
-   "question": "Agar 500 square meters se kam land hai to registration kya chahiye?",
-   "quote": "no registration of the real estate project shall be required"
-  },
-  {
    "piece": 26,
    "side": "training",
    "question": "What specific documents must the promoter attach to the application?",
@@ -196,12 +178,6 @@
    "side": "training",
    "question": "What must the chartered accountant verify during the audit?",
    "quote": "the amounts collected for a particular project have been utilised for the project"
-  },
-  {
-   "piece": 28,
-   "side": "training",
-   "question": "So like, does the money have to match how much work is actually done?",
-   "quote": "withdrawal has been in compliance with the proportion to the percentage of completion"
   },
   {
    "piece": 28,
@@ -294,18 +270,6 @@
    "quote": "debar the promoter from accessing its website"
   },
   {
-   "piece": 38,
-   "side": "training",
-   "question": "What happens to remaining development works if registration lapses?",
-   "quote": "including the carrying out of the remaining development works"
-  },
-  {
-   "piece": 38,
-   "side": "training",
-   "question": "Agar registration khatam ho jaye to baaki kaam kisko karwana hai?",
-   "quote": "by competent authority or by the association of allottees"
-  },
-  {
    "piece": 40,
    "side": "validation",
    "question": "So basically, the agent has to fill out a specific application and pay some money to get registered, right?",
@@ -384,34 +348,10 @@
    "quote": "revoke the registration or suspend the same"
   },
   {
-   "piece": 46,
-   "side": "training",
-   "question": "What must a registered agent not do regarding unregistered projects?",
-   "quote": "not facilitate the sale or purchase of any plot"
-  },
-  {
-   "piece": 46,
-   "side": "training",
-   "question": "Can an agent help sell a plot if the project isn't registered with the Authority?",
-   "quote": "not facilitate the sale or purchase of any plot"
-  },
-  {
-   "piece": 46,
-   "side": "training",
-   "question": "Kya agent unregistered project ki bech mein madad kar sakta hai?",
-   "quote": "not facilitate the sale or purchase of any plot"
-  },
-  {
    "piece": 48,
    "side": "training",
    "question": "What must the advertisement mention prominently?",
    "quote": "website address of the Authority"
-  },
-  {
-   "piece": 48,
-   "side": "training",
-   "question": "So basically, what details need to be on the ad?",
-   "quote": "all details of the registered project"
   },
   {
    "piece": 48,
@@ -438,52 +378,10 @@
    "quote": "enter all details of the proposed project as provided under sub-section (2) of section 4"
   },
   {
-   "piece": 49,
-   "side": "training",
-   "question": "What specific documents must the promoter display for the allottee?",
-   "quote": "sanctioned plans, layout plans, along with specifications"
-  },
-  {
-   "piece": 49,
-   "side": "training",
-   "question": "So basically, the guy selling the flat has to show you the approved blueprints and the plan for when everything like water and power will be ready, right?",
-   "quote": "stage wise time schedule of completion of the project"
-  },
-  {
-   "piece": 49,
-   "side": "training",
-   "question": "Promoter ko allotment letter dekar kitni jaankari dikhani hogi?",
-   "quote": "sanctioned plans, layout plans, along with specifications"
-  },
-  {
-   "piece": 51,
-   "side": "training",
-   "question": "So basically, the developer has to give you the official paper that proves you own the flat, right?",
-   "quote": "execute a registered conveyance deed"
-  },
-  {
-   "piece": 51,
-   "side": "training",
-   "question": "Developer ko kya karna hai title ke baare mein?",
-   "quote": "execute a registered conveyance deed"
-  },
-  {
-   "piece": 52,
-   "side": "training",
-   "question": "Under what specific condition can the promoter cancel the allotment?",
-   "quote": "only in terms of the agreement for sale"
-  },
-  {
    "piece": 52,
    "side": "training",
    "question": "Can the promoter just cancel it on their own without a good reason?",
    "quote": "unilateral and without any sufficient cause"
-  },
-  {
-   "piece": 52,
-   "side": "training",
-   "question": "Agreement ke terms ke hisaab se hi promoter allotment cancel kar sakte hain?",
-   "quote": "only in terms of the agreement for sale"
   },
   {
    "piece": 54,
@@ -526,12 +424,6 @@
    "side": "training",
    "question": "Promoter ko sanctioned plans aur specifications ke hisaab se project develop karna padega.",
    "quote": "developed and completed by the promoter"
-  },
-  {
-   "piece": 62,
-   "side": "training",
-   "question": "What must the new promoter do regarding pending obligations?",
-   "quote": "independently comply with all the pending obligations"
   },
   {
    "piece": 64,
@@ -588,18 +480,6 @@
    "quote": "all documents relating to the insurance specified under sub-section (1) shall be handed over to the association of the allottees"
   },
   {
-   "piece": 68,
-   "side": "training",
-   "question": "What is the promoter's responsibility after handing over possession?",
-   "quote": "responsibility of the promoter to hand-over"
-  },
-  {
-   "piece": 68,
-   "side": "training",
-   "question": "So basically, once the building is ready and we get the keys, who has to give us all the papers and blueprints?",
-   "quote": "responsibility of the promoter to hand-over"
-  },
-  {
    "piece": 71,
    "side": "training",
    "question": "What happens if the promoter fails to discharge obligations?",
@@ -620,38 +500,14 @@
   {
    "piece": 72,
    "side": "training",
-   "question": "What specific documents can the allottee obtain?",
-   "quote": "sanctioned plans, layout plans along with the specifications"
-  },
-  {
-   "piece": 72,
-   "side": "training",
    "question": "So basically, what papers can I get from the promoter?",
    "quote": "information relating to sanctioned plans, layout plans along with the specifications"
-  },
-  {
-   "piece": 72,
-   "side": "training",
-   "question": "Maine kya documents maange sakte hain?",
-   "quote": "sanctioned plans, layout plans along with the specifications"
-  },
-  {
-   "piece": 73,
-   "side": "training",
-   "question": "What specific details must the promoter provide to the allottee regarding the project timeline and amenities?",
-   "quote": "stage-wise time schedule of completion of the project"
   },
   {
    "piece": 73,
    "side": "training",
    "question": "So basically, what exactly am I supposed to get to know about when I buy this flat?",
    "quote": "provisions for water, sanitation, electricity and other amenities"
-  },
-  {
-   "piece": 73,
-   "side": "training",
-   "question": "Promoter ko main kya jaanna chahiye project ke baare mein?",
-   "quote": "stage-wise time schedule of completion of the project"
   },
   {
    "piece": 74,
@@ -1070,20 +926,8 @@
   {
    "piece": 106,
    "side": "training",
-   "question": "What specific recommendations does the Authority make to the Government?",
-   "quote": "make recommendations to the appropriate Government"
-  },
-  {
-   "piece": 106,
-   "side": "training",
    "question": "So basically, what is the Authority supposed to do to help the real estate market grow?",
    "quote": "facilitate the growth and promotion of a healthy"
-  },
-  {
-   "piece": 106,
-   "side": "training",
-   "question": "Authority kya recommendations dega Government ko real estate sector ke liye?",
-   "quote": "make recommendations to the appropriate Government"
   },
   {
    "piece": 103,
@@ -1362,12 +1206,6 @@
    "quote": "towards protection of consumer interest"
   },
   {
-   "piece": 125,
-   "side": "training",
-   "question": "Ye council kya kaam karega aur kiske liye?",
-   "quote": "foster the growth and development of the real estate sector"
-  },
-  {
    "piece": 122,
    "side": "training",
    "question": "Who is the ex officio Chairperson of the Central Advisory Council?",
@@ -1456,12 +1294,6 @@
    "side": "validation",
    "question": "Agar naya Appellate Tribunal ban gaya toh purani cases kahan jayenge?",
    "quote": "after the Appellate Tribunal under this section is established, all matters pending with the Appellate Tribunal designated"
-  },
-  {
-   "piece": 131,
-   "side": "training",
-   "question": "Aggrieved person ko appeal kaise dena hai aur kitna paisa lagta hai?",
-   "quote": "prefer an appeal before the Appellate Tribunal"
   },
   {
    "piece": 134,
@@ -1568,20 +1400,8 @@
   {
    "piece": 140,
    "side": "validation",
-   "question": "Who appoints the Chairperson of the Appellate Tribunal?",
-   "quote": "appointed by the appropriate Government"
-  },
-  {
-   "piece": 140,
-   "side": "validation",
    "question": "So basically, the government picks the head of the tribunal but they have to talk to the High Court Chief Justice first, right?",
    "quote": "in consultation with the Chief Justice of High Court"
-  },
-  {
-   "piece": 140,
-   "side": "validation",
-   "question": "Chairperson ko kis ne select karna hai aur unse kiske saath baat karni padegi?",
-   "quote": "appointed by the appropriate Government in consultation"
   },
   {
    "piece": 139,
@@ -1600,24 +1420,6 @@
    "side": "training",
    "question": "Kya Chairperson banne ke liye High Court ke Judge hona zaroori hai ya Judicial Member ke liye alag rules hain?",
    "quote": "in the case of Chairperson, is or has been a Judge of a High Court"
-  },
-  {
-   "piece": 141,
-   "side": "training",
-   "question": "Who appoints the judicial and technical members of the Appellate Tribunal?",
-   "quote": "appointed by the appropriate Government"
-  },
-  {
-   "piece": 141,
-   "side": "training",
-   "question": "So basically, the government picks the judges after a committee suggests them, right?",
-   "quote": "appointed by the appropriate Government on the recommendations"
-  },
-  {
-   "piece": 141,
-   "side": "training",
-   "question": "Sarkar hi Appellate Tribunal ke members ko select karta hai committee ki salah se?",
-   "quote": "appointed by the appropriate Government on the recommendations"
   },
   {
    "piece": 142,
@@ -1654,12 +1456,6 @@
    "side": "training",
    "question": "If I want to quit my job, what do I have to do?",
    "quote": "relinquish his office by giving in writing"
-  },
-  {
-   "piece": 145,
-   "side": "training",
-   "question": "Agar main office chhodna chahta hoon toh main kya karunga?",
-   "quote": "giving in writing to the appropriate Government"
   },
   {
    "piece": 143,
@@ -1718,12 +1514,6 @@
   {
    "piece": 149,
    "side": "training",
-   "question": "So basically, can they get fired immediately if the High Court starts looking into their behavior?",
-   "quote": "until the appropriate Government passes an order"
-  },
-  {
-   "piece": 149,
-   "side": "training",
    "question": "Kya Chairperson ya members ko office se suspend kar diya jata hai jab inquiry report aati hai?",
    "quote": "until the appropriate Government passes an order on receipt"
   },
@@ -1756,24 +1546,6 @@
    "side": "training",
    "question": "Kya Chairperson ya Judicial Member kisi ko bhi batayein jo unhe acting ke dauran pata chala?",
    "quote": "known to him while acting as such"
-  },
-  {
-   "piece": 156,
-   "side": "training",
-   "question": "Who appoints a new Chairperson or Member if a vacancy happens?",
-   "quote": "the appropriate Government shall appoint"
-  },
-  {
-   "piece": 156,
-   "side": "training",
-   "question": "If the boss or a member of the tribunal leaves their job, who is supposed to hire someone new to take their place?",
-   "quote": "the appropriate Government shall appoint"
-  },
-  {
-   "piece": 156,
-   "side": "training",
-   "question": "Agar Chairperson ya Member ki jagah khali ho jati hai toh koi naye insaan ko kis taraf se bheja jayega?",
-   "quote": "the appropriate Government shall appoint"
   },
   {
    "piece": 155,
@@ -1972,42 +1744,6 @@
    "side": "validation",
    "question": "Agar promoter ne order sunne se mana kar diya toh kitni saal jail ho sakti hai ya kitna fine lagega?",
    "quote": "imprisonment for a term which may extend up to three years or with fine"
-  },
-  {
-   "piece": 171,
-   "side": "training",
-   "question": "What is the maximum penalty for a promoter providing false information?",
-   "quote": "penalty which may extend up to five per cent"
-  },
-  {
-   "piece": 171,
-   "side": "training",
-   "question": "So if a promoter lies about the project, how much money can they get fined?",
-   "quote": "liable to a penalty which may extend up to five per cent"
-  },
-  {
-   "piece": 171,
-   "side": "training",
-   "question": "Agar promoter jhooth bolta hai to us par kitni fine lag sakti hai?",
-   "quote": "penalty which may extend up to five per cent"
-  },
-  {
-   "piece": 172,
-   "side": "training",
-   "question": "What is the maximum penalty for a promoter violating the Act?",
-   "quote": "penalty which may extend up to five per cent"
-  },
-  {
-   "piece": 172,
-   "side": "training",
-   "question": "So if a promoter breaks the rules, how much money can they get fined?",
-   "quote": "liable to a penalty which may extend up to five per cent"
-  },
-  {
-   "piece": 172,
-   "side": "training",
-   "question": "Agar promoter koi rule todta hai toh uspar kitni fine lag sakti hai?",
-   "quote": "penalty which may extend up to five per cent"
   },
   {
    "piece": 174,
@@ -2640,12 +2376,6 @@
    "quote": "the form and manner and fee for filling of appeal under sub-section (2) of section 44"
   },
   {
-   "piece": 214,
-   "side": "training",
-   "question": "Sarkar ko kya power hai rules banane ki?",
-   "quote": "Power of appropriate Government to make rules."
-  },
-  {
    "piece": 217,
    "side": "training",
    "question": "How many days must rules be laid before Parliament?",
@@ -2662,18 +2392,6 @@
    "side": "training",
    "question": "Agreement se rule badal sakte hain ya cancel kar sakte hain?",
    "quote": "both Houses agree in making any modification"
-  },
-  {
-   "piece": 215,
-   "side": "training",
-   "question": "How long does the Authority have to make the rules after they start working?",
-   "quote": "within a period of three months of its establishment"
-  },
-  {
-   "piece": 215,
-   "side": "training",
-   "question": "Kya Authority ko apni shuruat ke baad kitne mahine mein rules banane honge?",
-   "quote": "within a period of three months of its establishment"
   },
   {
    "piece": 216,
@@ -2722,12 +2440,6 @@
    "side": "training",
    "question": "Can I sue the government if they made a mistake while doing their job in good faith under this Act?",
    "quote": "for anything which is in good faith done or intended to be done"
-  },
-  {
-   "piece": 222,
-   "side": "training",
-   "question": "Kya hum Government ya Authority ke officers ke khilaaf case kar sakte hain agar wo Act ke under achhe vishwas se kaam kar rahe hain?",
-   "quote": "under this Act or the rules or regulations made thereunder"
   },
   {
    "piece": 223,
@@ -2942,12 +2654,6 @@
   {
    "piece": 239,
    "side": "training",
-   "question": "What specific costs must the promoter reveal?",
-   "quote": "land cost in the real estate project"
-  },
-  {
-   "piece": 239,
-   "side": "training",
    "question": "So basically, what two things do I need to know about the money?",
    "quote": "cost of construction in real estate project"
   },
@@ -3004,18 +2710,6 @@
    "side": "training",
    "question": "Agar court ne project par stay order diya hai to registration valid rahega?",
    "quote": "actual work could not be carried"
-  },
-  {
-   "piece": 244,
-   "side": "training",
-   "question": "If the promoter didn't pay for the land, how is the land cost figured out?",
-   "quote": "the cost of land shall be reckoned on basis of the value of the land as ascertained from the ASR prepared under the provisions of the Maharashtra Stamp Act"
-  },
-  {
-   "piece": 244,
-   "side": "training",
-   "question": "Agar promoter ne khud ki zameen li hai toh land cost kaise nikala jayega?",
-   "quote": "the cost of land shall be reckoned on basis of the value of the land as ascertained from the ASR prepared under the provisions of the Maharashtra Stamp Act"
   },
   {
    "piece": 245,
@@ -3228,12 +2922,6 @@
    "quote": "provided that the real estate agent continues"
   },
   {
-   "piece": 268,
-   "side": "training",
-   "question": "Registration renew kaise milega agar rules follow kiye jaate hain?",
-   "quote": "renewal of registration of the real estate agent shall be granted"
-  },
-  {
    "piece": 267,
    "side": "training",
    "question": "What forms are used for renewal and rejection notifications?",
@@ -3250,24 +2938,6 @@
    "side": "training",
    "question": "Kya renewal reject karne se pehle mujhe suna jana chahiye?",
    "quote": "applicant has been given an opportunity of being heard in the matter"
-  },
-  {
-   "piece": 271,
-   "side": "training",
-   "question": "What must every registered real estate agent quote in all documents?",
-   "quote": "Every registered real estate agent shall quote his number of their registration"
-  },
-  {
-   "piece": 271,
-   "side": "training",
-   "question": "So if I am buying a flat, the agent has to write their registration number on every paper they give me, right?",
-   "quote": "Every registered real estate agent shall quote his number of their registration"
-  },
-  {
-   "piece": 271,
-   "side": "training",
-   "question": "Kya har registered real estate agent ko apna registration number sabhi documents mein likhna padega?",
-   "quote": "Every registered real estate agent shall quote his number of their registration"
   },
   {
    "piece": 272,
@@ -3534,40 +3204,10 @@
    "quote": "project land is free from all encumbrances"
   },
   {
-   "piece": 290,
-   "side": "validation",
-   "question": "What is the specific starting point for the project completion deadline?",
-   "quote": "from the date of registration of project"
-  },
-  {
-   "piece": 290,
-   "side": "validation",
-   "question": "So basically, when does the clock start ticking for finishing the building?",
-   "quote": "from the date of registration of project"
-  },
-  {
-   "piece": 290,
-   "side": "validation",
-   "question": "Project kab tak banega aur kiske hisaab se time shuru hoga?",
-   "quote": "from the date of registration of project"
-  },
-  {
    "piece": 291,
    "side": "training",
    "question": "What percentage of money must go into a separate bank account for new projects?",
    "quote": "seventy per cent of the amounts"
-  },
-  {
-   "piece": 291,
-   "side": "training",
-   "question": "So if I am buying a new flat, how much of my money has to be kept in a special account just for building costs?",
-   "quote": "seventy per cent of the amounts realised"
-  },
-  {
-   "piece": 291,
-   "side": "training",
-   "question": "Naya project ke liye promoter kitna paisa alag account mein rakhna chahiye?",
-   "quote": "seventy per cent of the amounts realised"
   },
   {
    "piece": 295,
@@ -3610,18 +3250,6 @@
    "side": "training",
    "question": "What is the required deposit percentage for the promoter's separate account?",
    "quote": "deposit seventy percent of the amounts"
-  },
-  {
-   "piece": 298,
-   "side": "training",
-   "question": "Can the promoter just keep the money in their own pocket instead of a bank?",
-   "quote": "separate account to be maintained in a schedule bank"
-  },
-  {
-   "piece": 298,
-   "side": "training",
-   "question": "Promoter ko alag account mein kitna paisa deposit karna padega?",
-   "quote": "deposit seventy percent of the amounts realised"
   },
   {
    "piece": 299,
@@ -3752,20 +3380,8 @@
   {
    "piece": 308,
    "side": "training",
-   "question": "Can the agent help sell a plot that isn't registered yet?",
-   "quote": "shall not facilitate the sale or purchase of any plot"
-  },
-  {
-   "piece": 308,
-   "side": "training",
    "question": "Agent ko kis kaam se rokna hai?",
    "quote": "shall not involve himself in any unfair trade practices"
-  },
-  {
-   "piece": 311,
-   "side": "training",
-   "question": "What documents are needed for a partnership firm?",
-   "quote": "Copy of registration certificate"
   },
   {
    "piece": 311,
@@ -3778,12 +3394,6 @@
    "side": "training",
    "question": "Kam se kam kitne saal ke income tax return chahiye?",
    "quote": "three financial years preceding the application"
-  },
-  {
-   "piece": 310,
-   "side": "validation",
-   "question": "So if the agent messes up, can they lose their job?",
-   "quote": "including revoking the registration granted herein"
   },
   {
    "piece": 310,
@@ -3814,12 +3424,6 @@
    "side": "training",
    "question": "Agent ko kya karna chahiye documents ke baare mein?",
    "quote": "facilitate the possession of all documents"
-  },
-  {
-   "piece": 315,
-   "side": "training",
-   "question": "Can the authority cancel the agent's registration if they break the rules?",
-   "quote": "including revoking the registration granted herein"
   },
   {
    "piece": 316,
@@ -3884,12 +3488,6 @@
   {
    "piece": 320,
    "side": "validation",
-   "question": "What is the exact amount of the advance payment?",
-   "quote": "consideration of the Apartment agreed to be sold"
-  },
-  {
-   "piece": 320,
-   "side": "validation",
    "question": "How much money do I need to pay first before buying the flat?",
    "quote": "agreed to pay to the Promoter the balance of the sale consideration"
   },
@@ -3936,40 +3534,10 @@
    "quote": "demand additional amount from the Allottee as per the next milestone of the Payment Plan"
   },
   {
-   "piece": 322,
-   "side": "training",
-   "question": "What is the maximum percentage of the total price I can pay when the slabs, podiums, and stilts are finished?",
-   "quote": "not exceeding 70% of the total consideration"
-  },
-  {
-   "piece": 322,
-   "side": "training",
-   "question": "So basically, how much money do I need to give the builder once the walls, floors, doors, and windows are all done?",
-   "quote": "not exceeding 75% of the total consideration"
-  },
-  {
-   "piece": 322,
-   "side": "training",
-   "question": "Jab sanitary fittings, lift wells, aur lobbies complete ho jate hain toh kitna amount dena padega?",
-   "quote": "not exceeding 80% of the total consideration"
-  },
-  {
    "piece": 325,
    "side": "training",
    "question": "What must the promoter get from the local authority before handing over possession?",
    "quote": "occupancy and/or completion certificates"
-  },
-  {
-   "piece": 325,
-   "side": "training",
-   "question": "So basically, the builder has to make sure the government gives them the okay papers before they let us move in, right?",
-   "quote": "before handing over possession of the Apartment"
-  },
-  {
-   "piece": 325,
-   "side": "training",
-   "question": "Promoter ko local authority se occupancy certificate kyu lena padega?",
-   "quote": "before handing over possession of the Apartment"
   },
   {
    "piece": 324,
@@ -4048,12 +3616,6 @@
    "side": "training",
    "question": "If I miss three payments, how long do I get to fix it before they cancel the deal?",
    "quote": "within the period of notice then at the end of such notice period"
-  },
-  {
-   "piece": 330,
-   "side": "validation",
-   "question": "When must the promoter hand over the apartment?",
-   "quote": "give possession of the Apartment to the Allottee"
   },
   {
    "piece": 330,
@@ -4424,12 +3986,6 @@
   {
    "piece": 361,
    "side": "training",
-   "question": "Which law governs this agreement?",
-   "quote": "laws of India for the time being in force"
-  },
-  {
-   "piece": 361,
-   "side": "training",
    "question": "What law should we follow for this deal?",
    "quote": "construed and enforced in accordance with the laws"
   },
@@ -4564,12 +4120,6 @@
    "side": "training",
    "question": "So if I buy a plot, does the promoter have to pay an extra fee based on the land size?",
    "quote": "in case of plotted development, the promoter shall pay an extension fee"
-  },
-  {
-   "piece": 379,
-   "side": "training",
-   "question": "Plot development ke liye promoter ko kya dena padega?",
-   "quote": "the promoter shall pay an extension fee, calculated on the area of the land proposed to be developed"
   },
   {
    "piece": 382,
@@ -5004,12 +4554,6 @@
    "quote": "civil courts are barred from entertaining any suit"
   },
   {
-   "piece": 503,
-   "side": "training",
-   "question": "So if I don't like the decision, how long do I have to complain and how much money do I need to pay?",
-   "quote": "file an appeal before the Appellate Tribunal"
-  },
-  {
    "piece": 507,
    "side": "training",
    "question": "So like, how exactly do promoters submit their registration now?",
@@ -5092,24 +4636,6 @@
    "side": "training",
    "question": "Agar aage ki phase register nahi hui hai to promoter kya kar sakta hai?",
    "quote": "promoter can change the plans of the subsequent phases without obtaining consent"
-  },
-  {
-   "piece": 514,
-   "side": "training",
-   "question": "What must the promoter commit to the customer for the registered phase?",
-   "quote": "declare the individual date of handing over possession"
-  },
-  {
-   "piece": 514,
-   "side": "training",
-   "question": "So basically, what exactly does the promoter have to promise the buyer for the part that is officially registered?",
-   "quote": "declare the individual date of handing over possession"
-  },
-  {
-   "piece": 514,
-   "side": "training",
-   "question": "Toh registered phase ke liye promoter ko customer ko kya promise karna chahiye?",
-   "quote": "declare the individual date of handing over possession"
   },
   {
    "piece": 513,
@@ -5206,18 +4732,6 @@
    "side": "validation",
    "question": "Can the promoter add floors if policy changes?",
    "quote": "promoter is entitled to additional FSI"
-  },
-  {
-   "piece": 520,
-   "side": "validation",
-   "question": "So if the rules change and they get more space allowed, can they just build more floors on top without asking anyone?",
-   "quote": "but 2/3 consent of allottees would be needed"
-  },
-  {
-   "piece": 520,
-   "side": "validation",
-   "question": "Agar policy change hone se promoter ko extra FSI milta hai, toh wo bina kisi ke bolne ke naye floor bana sakta hai?",
-   "quote": "but 2/3 consent of allottees would be needed"
   },
   {
    "piece": 522,
@@ -5414,12 +4928,6 @@
   {
    "piece": 533,
    "side": "training",
-   "question": "So basically, if you are a broker helping people sell flats in Maharashtra, you have to register with MahaRERA, right?",
-   "quote": "intends to facilitate the sale or purchase"
-  },
-  {
-   "piece": 533,
-   "side": "training",
    "question": "Kaun registration ke liye apply karna chahiye?",
    "quote": "Every real estate agent who intends"
   },
@@ -5500,18 +5008,6 @@
    "side": "training",
    "question": "MahaRERA kya agents ki commission ke liye madad karega agar builder na de?",
    "quote": "these will be guided by the agreements"
-  },
-  {
-   "piece": 542,
-   "side": "training",
-   "question": "Does the agent stay responsible until the flat is delivered or just until papers are registered?",
-   "quote": "The responsibility of the real estate agent will be"
-  },
-  {
-   "piece": 542,
-   "side": "training",
-   "question": "Agent ki zimmedari kis section ke hisaab se hogi?",
-   "quote": "The responsibility of the real estate agent will be"
   },
   {
    "piece": 544,
@@ -5650,24 +5146,6 @@
    "side": "training",
    "question": "Kaise shuru karein project registration ka process?",
    "quote": "please follow the steps given"
-  },
-  {
-   "piece": 551,
-   "side": "training",
-   "question": "What is the time limit for forming the association of allottees?",
-   "quote": "within three months of the majority of the allotees"
-  },
-  {
-   "piece": 551,
-   "side": "training",
-   "question": "So if I am buying a flat, how long do I have to wait before the association is officially formed?",
-   "quote": "within three months of the majority of the allotees"
-  },
-  {
-   "piece": 551,
-   "side": "training",
-   "question": "Allotees ke liye association banane ka time limit kya hai?",
-   "quote": "within three months of the majority of the allotees"
   },
   {
    "piece": 555,
@@ -5834,20 +5312,8 @@
   {
    "piece": 566,
    "side": "training",
-   "question": "Which fields need authority approval for correction?",
-   "quote": "fields that required approval of the authority"
-  },
-  {
-   "piece": 566,
-   "side": "training",
    "question": "Can you tell me which fields I can fix myself and which ones need someone to approve them?",
    "quote": "fields that can be corrected as typographical errors"
-  },
-  {
-   "piece": 566,
-   "side": "training",
-   "question": "Annexure 'A' of Circular Number 8/2017 mein batao ki kis field ko correct karne ke liye authority ki approval chahiye?",
-   "quote": "fields that required approval of the authority"
   },
   {
    "piece": 568,
@@ -6998,12 +6464,6 @@
   {
    "piece": 648,
    "side": "training",
-   "question": "Can I appeal the appellate tribunal's decision?",
-   "quote": "Any person aggrieved by the decision or order"
-  },
-  {
-   "piece": 648,
-   "side": "training",
    "question": "So if I am unhappy with the tribunal order, I can go to the High Court?",
    "quote": "Any person aggrieved by the decision or order of the appellate tribunal can file an appeal with the High Court"
   },
@@ -7022,12 +6482,6 @@
   {
    "piece": 649,
    "side": "training",
-   "question": "So if I file an appeal, how many days do I have to wait for the tribunal to finish it?",
-   "quote": "dispose of the appeal as expeditiously as possible"
-  },
-  {
-   "piece": 649,
-   "side": "training",
    "question": "Agar tribunal 60 dinon mein case solve nahi kar pata toh unhe kya karna padega?",
    "quote": "required to record its reason for the same"
   },
@@ -7036,12 +6490,6 @@
    "side": "validation",
    "question": "How much money can I lose if the promoter doesn't follow orders?",
    "quote": "liable to a penalty for everyday of default"
-  },
-  {
-   "piece": 650,
-   "side": "validation",
-   "question": "Agar promoter sunn nahi manega toh kitna fine hoga?",
-   "quote": "cumulatively extend up to 5% of the estimated cost"
   },
   {
    "piece": 652,
@@ -7120,12 +6568,6 @@
    "side": "training",
    "question": "So basically, how many years does the registration last for my project?",
    "quote": "within which he would complete the project"
-  },
-  {
-   "piece": 656,
-   "side": "training",
-   "question": "Registration kitne saal ke liye valid hota hai?",
-   "quote": "the period declared by the promoter under section"
   },
   {
    "piece": 657,
@@ -7222,12 +6664,6 @@
    "side": "training",
    "question": "How many months do you have to get the deed after the occupancy certificate?",
    "quote": "within a period of 3 months"
-  },
-  {
-   "piece": 668,
-   "side": "training",
-   "question": "So if I get my building ready, when exactly must the paper work be done?",
-   "quote": "from the date of issue of the occupancy certificate"
   },
   {
    "piece": 668,
@@ -7356,18 +6792,6 @@
    "quote": "swimming pool, badminton court, tennis court, theatre, gymnasium, table tennis court, squash court"
   },
   {
-   "piece": 684,
-   "side": "training",
-   "question": "I want to know if the builder has to tell me about the gym and pool in the contract.",
-   "quote": "facilities / amenities provided/to be provided either in the building and / or provided in the common areas and / or in the layout"
-  },
-  {
-   "piece": 684,
-   "side": "training",
-   "question": "Agreement mein kya details honi chahiye?",
-   "quote": "facilities / amenities provided/to be provided either in the building and / or provided in the common areas and / or in the layout"
-  },
-  {
    "piece": 688,
    "side": "training",
    "question": "What happens if parking clauses are changed after signing?",
@@ -7408,12 +6832,6 @@
    "side": "validation",
    "question": "Yeh order kab se apply hoga aur agar agreement mein koi clause Act ke khilaaf ho toh kya hoga?",
    "quote": "come into force with effect from 29.04.2024"
-  },
-  {
-   "piece": 689,
-   "side": "training",
-   "question": "What happens if the promoter's letter differs from the model?",
-   "quote": "deviations/modifications in the proforma of the allotment letter"
   },
   {
    "piece": 689,
@@ -7512,24 +6930,6 @@
    "quote": "in accordance with the plans, designs and specifications"
   },
   {
-   "piece": 697,
-   "side": "training",
-   "question": "What is the maximum advance payment allowed before signing?",
-   "quote": "not exceeding 10% of the total consideration"
-  },
-  {
-   "piece": 697,
-   "side": "training",
-   "question": "Can I pay more than ten percent as a deposit right now?",
-   "quote": "not exceeding 10% of the total consideration"
-  },
-  {
-   "piece": 697,
-   "side": "training",
-   "question": "Maine kitna advance de sakta hoon agreement sign karne se pehle?",
-   "quote": "not exceeding 10% of the total consideration"
-  },
-  {
    "piece": 700,
    "side": "validation",
    "question": "Can the buyer change how they pay?",
@@ -7550,18 +6950,6 @@
   {
    "piece": 698,
    "side": "training",
-   "question": "What is the maximum percentage of the total price I can pay when the walls and floors are finished?",
-   "quote": "not exceeding 75% of the total consideration"
-  },
-  {
-   "piece": 698,
-   "side": "training",
-   "question": "So basically, how much money do I need to give the builder once the lifts and electrical things are done but before I get the keys?",
-   "quote": "not exceeding 95% of the total consideration"
-  },
-  {
-   "piece": 698,
-   "side": "training",
    "question": "Kya maine total price pay karne ke baad bhi koi extra tax dena padega ya sab kuch shamil hai?",
    "quote": "The Total Price above excludes Taxes"
   },
@@ -7576,12 +6964,6 @@
    "side": "training",
    "question": "If I pay my installments early, can the Promoter change the discount rate later?",
    "quote": "shall not be subject to any revision/withdrawal"
-  },
-  {
-   "piece": 701,
-   "side": "training",
-   "question": "So basically, the builder has to make sure the apartment is officially approved by the government before giving us the keys, right?",
-   "quote": "before handing over possession of the Apartment"
   },
   {
    "piece": 701,
@@ -7652,20 +7034,8 @@
   {
    "piece": 709,
    "side": "training",
-   "question": "How many months do I have to take possession after the notice?",
-   "quote": "within 3 (three months from the date of issue of such notice"
-  },
-  {
-   "piece": 709,
-   "side": "training",
    "question": "If the builder doesn't give me the keys, what happens to my money?",
    "quote": "The Promoter agrees and undertakes to indemnify the Allottee"
-  },
-  {
-   "piece": 709,
-   "side": "training",
-   "question": "Agreement ke hisaab se main kitne din mein possession le sakta hoon?",
-   "quote": "within 3 (three months from the date of issue of such notice"
   },
   {
    "piece": 708,
@@ -7774,12 +7144,6 @@
    "side": "training",
    "question": "What must the buyer do if they want to change the outside color scheme of the building?",
    "quote": "prior written permission of the Promoter"
-  },
-  {
-   "piece": 724,
-   "side": "training",
-   "question": "Can I paint my apartment wall a different color without asking anyone first?",
-   "quote": "without the prior written permission of the"
   },
   {
    "piece": 724,
@@ -7922,12 +7286,6 @@
   {
    "piece": 742,
    "side": "training",
-   "question": "Which laws govern this Agreement?",
-   "quote": "laws of India for the time being in force"
-  },
-  {
-   "piece": 742,
-   "side": "training",
    "question": "What law applies to our rights and obligations?",
    "quote": "rights and obligations of the parties under or arising out of this Agreement"
   },
@@ -7960,12 +7318,6 @@
    "side": "training",
    "question": "Yeh lift ki total ginti batao?",
    "quote": "Total no. of Lifts provided"
-  },
-  {
-   "piece": 746,
-   "side": "training",
-   "question": "What is the maximum land area for exemption?",
-   "quote": "less than or equal to five hundred square meters"
   },
   {
    "piece": 746,
