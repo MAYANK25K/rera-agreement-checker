@@ -1,13 +1,12 @@
 """The web API: takes one PDF and returns the result for the eight protected clauses.
 
 Start it with: uv run uvicorn app.main:app --host 127.0.0.1 --port 8000. The built page from
-web/ is served at the same address. An upload stays in memory only and is gone after the check.
-The text of an agreement is private, so it never goes into the log, also not with an error.
+web/ is served at the same address, and app/question.py answers the questions (POST /ask). An
+upload stays in memory only and is gone after the check. The text of an agreement is private, so
+it never goes into the log, also not with an error.
 """
 
-import csv
 import logging
-from functools import cache
 from pathlib import Path
 from threading import Lock
 
@@ -19,7 +18,9 @@ from fastapi.staticfiles import StaticFiles
 from app import llm
 from app.check import NoText, check_pages
 from app.checked import prompt
-from data.get_docs import DATA, pdf_pages
+from app.question import router
+from app.sources import sources
+from data.get_docs import pdf_pages
 
 # web/src/words.js has the same limit, so the page can say it before it sends the file.
 MOST_BYTES = 20 * 1024 * 1024
@@ -29,13 +30,7 @@ log = logging.getLogger("uvicorn.error")
 # The PDF library may not run in two threads at the same time, so only the reading waits.
 one_at_a_time = Lock()
 app = FastAPI(title="RERA Agreement Checker")
-
-
-@cache
-def sources():
-    """The title and the official link of each document, by its id."""
-    with (DATA / "sources.csv").open(encoding="utf-8", newline="") as file:
-        return {row["id"]: row for row in csv.DictReader(file)}
+app.include_router(router)
 
 
 async def read_upload(request):
