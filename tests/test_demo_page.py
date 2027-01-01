@@ -88,7 +88,7 @@ def test_scores_come_from_the_files_and_a_missing_file_is_named():
 
 
 def without_phase_8(name):
-    return {} if name.startswith("phase-8") else load(name)
+    return {} if name.startswith(("phase-8", "phase-12")) else load(name)
 
 
 def test_phase_8_numbers_are_shown_when_the_files_are_there():
