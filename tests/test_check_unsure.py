@@ -45,6 +45,13 @@ def test_a_sentence_that_cancels_a_clause_without_a_number_is_not_sure(clause, l
     assert {r["clause"]: r["label"] for r in rows}[clause] == "not sure"
 
 
+@pytest.mark.parametrize("line", ["Clause 7.4 shall not apply.", "Clause 7 stands deleted."])
+def test_a_clause_cancelled_by_its_number_is_not_sure(line):
+    assert labels() | {"defects": "not sure"} == {
+        r["clause"]: r["label"] for r in check.check_pages(FORM | {3: f"30. {line} More words."})
+    }
+
+
 def test_clause_that_is_not_there_is_missing():
     rows = check.check_pages({1: "A short letter. " * 9})
     assert {row["label"] for row in rows} == {"missing"}

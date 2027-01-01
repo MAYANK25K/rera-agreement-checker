@@ -8,6 +8,7 @@ app/clause_rules.py. The model may read only the "not sure" clauses (app/read_cl
 from concurrent.futures import ThreadPoolExecutor, wait
 
 from app import llm, read_clause
+from app.cancelled import doubt_cancelled
 from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
@@ -55,7 +56,7 @@ def code_results(pages):
     pieces = [{"text": text} for text in headers(pages)] + clauses(clean(pages))
     all_sentences = sentences(pieces)
     found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
-    return found, all_sentences
+    return doubt_cancelled(found, pieces), all_sentences
 
 
 def unread_pages(pages):
