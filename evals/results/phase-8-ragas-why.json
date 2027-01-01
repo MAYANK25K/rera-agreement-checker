@@ -1,0 +1,392 @@
+{
+ "q-006": {
+  "faithfulness": [
+   {
+    "statement": "A MahaRERA agent must apply for renewal at least sixty days prior to the expiry of the registration.",
+    "verdict": 1,
+    "reason": "The context explicitly states in section 13(1) that a real estate agent may make an application for renewal at least sixty days prior to the expiry of the registration."
+   },
+   {
+    "statement": "The rule for renewal is found in text [1].",
+    "verdict": 0,
+    "reason": "The provided context does not contain any text labeled as '[1]'."
+   },
+   {
+    "statement": "Text [1] states that a real estate agent to whom registration has been granted under section 9 may make an application for renewal of the registration at least sixty days prior to the expiry of the registration.",
+    "verdict": 0,
+    "reason": "The context does not contain a 'Text [1]'. While the content of the statement exists in the context under section 13, the specific reference to 'Text [1]' is not present."
+   },
+   {
+    "statement": "Rules-2017, page 107, states that a real estate agent to whom registration has been granted under section 9 may make an application for renewal of the registration at least sixty days prior to the expiry of the registration.",
+    "verdict": 0,
+    "reason": "The context does not mention 'page 107' or specify that these rules are from 'Rules-2017' in the context of the specific page number provided."
+   },
+   {
+    "statement": "Rules-2017, page 107, states that the renewal granted of registrations to a real estate agent under this rule shall also be valid for a period of five years from the date of the renewal.",
+    "verdict": 0,
+    "reason": "The context does not mention 'page 107'. While it does state that renewal is valid for five years, the specific source citation provided in the statement is not in the context."
+   },
+   {
+    "statement": "The provided information is not legal advice.",
+    "verdict": 0,
+    "reason": "The context does not contain any disclaimer stating that the information is not legal advice."
+   },
+   {
+    "statement": "A lawyer must confirm the legal requirements.",
+    "verdict": 0,
+    "reason": "There is no mention of a lawyer or the requirement to consult one in the provided context."
+   }
+  ],
+  "factual correctness": {
+   "answer claims against the facts": [
+    {
+     "statement": "A real estate agent must apply for renewal at least sixty days prior to the expiry of their registration.",
+     "verdict": 0,
+     "reason": "The context provides the timeframe 'At least sixty days before the registration expires' but does not explicitly mention 'real estate agent' or the requirement to 'apply for renewal'."
+    },
+    {
+     "statement": "The rule regarding renewal application is found in text [1].",
+     "verdict": 0,
+     "reason": "The context provided does not mention 'text [1]' or any specific source numbering."
+    },
+    {
+     "statement": "Text [1] states that a real estate agent granted registration under section 9 may make an application for renewal at least sixty days prior to the expiry of the registration.",
+     "verdict": 0,
+     "reason": "The context does not mention 'Text [1]', 'section 9', or 'real estate agent'."
+    },
+    {
+     "statement": "The rules-2017, page 107, states that a real estate agent granted registration under section 9 may make an application for renewal at least sixty days prior to the expiry of the registration.",
+     "verdict": 0,
+     "reason": "The context does not mention 'rules-2017', 'page 107', 'section 9', or 'real estate agent'."
+    },
+    {
+     "statement": "The rules-2017, page 107, states that the renewal granted of registrations to a real estate agent under this rule shall be valid for a period of five years from the date of its renewal.",
+     "verdict": 0,
+     "reason": "The context does not mention 'rules-2017', 'page 107', 'five years', or 'real estate agent'."
+    },
+    {
+     "statement": "The provided information is not legal advice.",
+     "verdict": 0,
+     "reason": "The context does not contain any disclaimer regarding legal advice."
+    },
+    {
+     "statement": "A lawyer must confirm the legal information.",
+     "verdict": 0,
+     "reason": "The context does not mention lawyers or the requirement to confirm legal information."
+    }
+   ],
+   "fact claims against the answer": [
+    {
+     "statement": "The time period is at least sixty days before the registration expires.",
+     "verdict": 1,
+     "reason": "The context explicitly states that an application for renewal may be made 'at least sixty days prior to the expiry of the registration'."
+    }
+   ]
+  }
+ },
+ "q-013": {
+  "faithfulness": [
+   {
+    "statement": "MahaRERA has 30 days to decide on a project registration application.",
+    "verdict": 1,
+    "reason": "The context states that the Authority shall within a period of thirty days grant registration or reject the application under sub-section (1) of section 4."
+   },
+   {
+    "statement": "The Authority shall decide on the application under sub-section (1) of section 4 within a period of thirty days.",
+    "verdict": 1,
+    "reason": "This is explicitly stated in the text: 'the Authority shall within a period of thirty days... grant registration... or reject the application'."
+   },
+   {
+    "statement": "The Authority shall provide a registration number, a Login Id, and a password within a period of seven days of the expiry of the thirty-day period specified under sub-section (1).",
+    "verdict": 1,
+    "reason": "The context states that if the Authority fails to grant registration or reject the application within the thirty-day period, the project is deemed registered and the Authority shall within seven days of the expiry of said period provide the registration number, Login Id, and password."
+   },
+   {
+    "statement": "The information provided is not legal advice.",
+    "verdict": 0,
+    "reason": "There is no mention in the provided context regarding whether the information is legal advice or not."
+   },
+   {
+    "statement": "A lawyer must confirm the legal information.",
+    "verdict": 0,
+    "reason": "The context does not contain any instructions or requirements regarding consulting a lawyer to confirm information."
+   }
+  ],
+  "factual correctness": {
+   "answer claims against the facts": [
+    {
+     "statement": "MahaRERA has 30 days to decide on a project registration application.",
+     "verdict": 0,
+     "reason": "The context mentions 'Thirty days from receiving the application' but does not explicitly name 'MahaRERA' or specify that the action is a 'decision' on a 'project registration'."
+    },
+    {
+     "statement": "Upon receipt of an application under sub-section (1) of section 4, the Authority shall act within a period of thirty days.",
+     "verdict": 0,
+     "reason": "The context only provides the phrase 'Thirty days from receiving the application' without mentioning sub-sections, sections, or the specific actions of 'the Authority'."
+    },
+    {
+     "statement": "The Authority shall provide a registration number, a Login Id, and a password within a period of seven days of the expiry of the thirty-day period specified under sub-section (1).",
+     "verdict": 0,
+     "reason": "The context does not mention registration numbers, Login IDs, passwords, or a seven-day period."
+    },
+    {
+     "statement": "The information provided is not legal advice.",
+     "verdict": 0,
+     "reason": "There is no mention of legal advice or disclaimers in the provided context."
+    },
+    {
+     "statement": "A lawyer must confirm the legal information.",
+     "verdict": 0,
+     "reason": "There is no mention of lawyers or the requirement to confirm legal information in the context."
+    }
+   ],
+   "fact claims against the answer": [
+    {
+     "statement": "The period of time is thirty days.",
+     "verdict": 1,
+     "reason": "The context explicitly states that the Authority shall act 'within a period of thirty days' upon receipt of the application."
+    }
+   ]
+  }
+ },
+ "q-025": {
+  "faithfulness": [
+   {
+    "statement": "The builder cannot cancel the flat immediately for one late instalment.",
+    "verdict": 1,
+    "reason": "The context states that the Promoter may terminate the Agreement upon the allottee committing three defaults of payment of instalments, implying that a single default is not sufficient for termination."
+   },
+   {
+    "statement": "The builder must first provide a fifteen-day written notice to rectify the breach.",
+    "verdict": 1,
+    "reason": "The context explicitly states: 'Promoter shall give notice of fifteen days in writing to the Allottee... of his intention to terminate this Agreement and of the specific breach...'"
+   },
+   {
+    "statement": "The builder can only terminate the agreement if the allottee fails to pay within that notice period.",
+    "verdict": 0,
+    "reason": "The context states the promoter is entitled to terminate if the Allottee fails to 'rectify the breach', which is broader than just 'failing to pay' (it could include other breaches of terms and conditions)."
+   },
+   {
+    "statement": "The promoter has the right to charge interest in terms of sub clause 4.1.",
+    "verdict": 1,
+    "reason": "The context states: 'Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above...'"
+   },
+   {
+    "statement": "The promoter may terminate the agreement if the allottee commits three defaults of payment of instalments.",
+    "verdict": 1,
+    "reason": "The context explicitly states: 'on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement'."
+   },
+   {
+    "statement": "The promoter must give a fifteen-day written notice to the allottee by Registered Post AD and email.",
+    "verdict": 1,
+    "reason": "The context states: 'Promoter shall give notice of fifteen days in writing to the Allottee, by Registered Post AD at the address provided by the allottee and mail at the e-mail address provided by the Allottee...'"
+   },
+   {
+    "statement": "The notice must state the intention to terminate the agreement and specify the breach of terms and conditions.",
+    "verdict": 1,
+    "reason": "The context states the notice must be of 'his intention to terminate this Agreement and of the specific breach or breaches of terms and conditions in respect of which it is intended to terminate the Agreement'."
+   },
+   {
+    "statement": "The promoter is entitled to terminate the agreement at the end of the notice period if the allottee fails to rectify the breach.",
+    "verdict": 1,
+    "reason": "The context states: 'If the Allottee fails to rectify the breach or breaches mentioned by the Promoter within the period of notice then at the end of such notice period, promoter shall be entitled to terminate this Agreement.'"
+   },
+   {
+    "statement": "Developers should not be selective in canceling units in the event of a customer's default.",
+    "verdict": 1,
+    "reason": "The context explicitly states: 'No. Developer should normally not be selective in canceling units in the event of customer’s default.'"
+   },
+   {
+    "statement": "The provided information is not legal advice.",
+    "verdict": 0,
+    "reason": "The context does not contain any disclaimer stating that the information is not legal advice."
+   },
+   {
+    "statement": "A lawyer must confirm the legal standing of the situation.",
+    "verdict": 0,
+    "reason": "There is no mention of a lawyer or the requirement to consult one in the provided context."
+   }
+  ],
+  "factual correctness": {
+   "answer claims against the facts": [
+    {
+     "statement": "A builder cannot cancel a flat immediately for a single late installment.",
+     "verdict": 1,
+     "reason": "The context states that the agreement may only be ended after three defaults of payment, implying a single missed installment is insufficient."
+    },
+    {
+     "statement": "A builder must provide a fifteen-day written notice to the allottee to rectify a breach.",
+     "verdict": 0,
+     "reason": "The context does not mention a fifteen-day notice period or any specific notice requirements."
+    },
+    {
+     "statement": "A builder can only terminate the agreement if the allottee fails to pay within the notice period.",
+     "verdict": 0,
+     "reason": "The context does not mention a notice period."
+    },
+    {
+     "statement": "The promoter has the right to charge interest in terms of sub clause 4.1.",
+     "verdict": 0,
+     "reason": "There is no mention of interest or sub clause 4.1 in the provided context."
+    },
+    {
+     "statement": "The promoter may terminate the agreement if the allottee commits three defaults of payment of installments.",
+     "verdict": 1,
+     "reason": "The context explicitly states that he may end the agreement only after three defaults of payment."
+    },
+    {
+     "statement": "The promoter may terminate the agreement if the allottee defaults on any amount due and payable under the agreement, including proportionate shares of taxes and other outgoings.",
+     "verdict": 0,
+     "reason": "The context only specifies defaults of payment of installments, not taxes or other outgoings."
+    },
+    {
+     "statement": "The promoter must provide a fifteen-day written notice of the intention to terminate the agreement.",
+     "verdict": 0,
+     "reason": "The context does not mention a fifteen-day notice period."
+    },
+    {
+     "statement": "The notice must be sent by Registered Post AD to the address provided by the allottee.",
+     "verdict": 0,
+     "reason": "The context does not mention any notice delivery methods."
+    },
+    {
+     "statement": "The notice must also be sent to the email address provided by the allottee.",
+     "verdict": 0,
+     "reason": "The context does not mention email addresses or notice requirements."
+    },
+    {
+     "statement": "The notice must specify the intention to terminate and the specific breach or breaches of terms and conditions.",
+     "verdict": 0,
+     "reason": "The context does not mention notice requirements or content."
+    },
+    {
+     "statement": "The promoter is entitled to terminate the agreement at the end of the notice period if the allottee fails to rectify the breaches.",
+     "verdict": 0,
+     "reason": "The context does not mention a notice period or rectification of breaches."
+    },
+    {
+     "statement": "Developers should normally not be selective in canceling units in the event of a customer's default.",
+     "verdict": 0,
+     "reason": "The context does not mention selectivity in canceling units."
+    },
+    {
+     "statement": "The provided information is not legal advice.",
+     "verdict": 0,
+     "reason": "The context does not contain a disclaimer regarding legal advice."
+    },
+    {
+     "statement": "A lawyer must confirm the legal standing of these points.",
+     "verdict": 0,
+     "reason": "The context does not mention the need for a lawyer's confirmation."
+    }
+   ],
+   "fact claims against the answer": [
+    {
+     "statement": "The agreement may not be ended for a single missed installment.",
+     "verdict": 1,
+     "reason": "The context explicitly states that the builder cannot cancel the flat immediately for one late instalment and must first provide a fifteen-day written notice to rectify the breach."
+    },
+    {
+     "statement": "The agreement may be ended only after three defaults of payment.",
+     "verdict": 1,
+     "reason": "The context specifies that the promoter may terminate the agreement upon the allottee committing 'three defaults of payment of instalments', provided a fifteen-day notice is given and the breach is not rectified."
+    }
+   ]
+  }
+ },
+ "q-044": {
+  "faithfulness": [
+   {
+    "statement": "A RERA license is valid for a period of 5 years.",
+    "verdict": 0,
+    "reason": "The context mentions that registration is valid for five years, but it does not explicitly use the term 'RERA license'."
+   },
+   {
+    "statement": "The registration granted under this rule shall be valid for a period of five years.",
+    "verdict": 1,
+    "reason": "This is explicitly stated in the text under point (4) regarding the registration granted under the rule."
+   },
+   {
+    "statement": "The renewal granted of registrations to a real estate agent under this rule shall also be valid for a period of five years from the date of its renewal.",
+    "verdict": 1,
+    "reason": "This is explicitly stated in the text under point (4) regarding the renewal of registrations."
+   },
+   {
+    "statement": "The registration is valid for a period of five years.",
+    "verdict": 1,
+    "reason": "This is explicitly stated in the answer to question 64 regarding the duration of registration."
+   },
+   {
+    "statement": "The three texts confirm that the registration validity is 5 years.",
+    "verdict": 1,
+    "reason": "The context contains three distinct sections (two points labeled (4) and the answer to question 64) that confirm the five-year validity."
+   },
+   {
+    "statement": "Rules-2017, page 107 states that the registration granted under this rule shall be valid for a period of five years.",
+    "verdict": 0,
+    "reason": "While the context mentions 'Rules, 2017', it does not specify 'page 107'."
+   },
+   {
+    "statement": "Rules-2017, page 107 states that the renewal granted of registrations to a real estate agent under this rule shall also be valid for a period of five years from the date of its renewal.",
+    "verdict": 0,
+    "reason": "While the context mentions 'Rules, 2017', it does not specify 'page 107'."
+   },
+   {
+    "statement": "The faq-website, page 11 states that the registration is valid for a period of five years.",
+    "verdict": 0,
+    "reason": "The context does not mention a 'faq-website' or 'page 11'."
+   },
+   {
+    "statement": "This information is not legal advice.",
+    "verdict": 0,
+    "reason": "There is no disclaimer in the provided context stating that the information is not legal advice."
+   },
+   {
+    "statement": "A lawyer must confirm the legal details.",
+    "verdict": 0,
+    "reason": "The context does not mention the requirement to consult a lawyer."
+   }
+  ],
+  "factual correctness": {
+   "answer claims against the facts": [
+    {
+     "statement": "A RERA license is valid for a period of five years.",
+     "verdict": 0,
+     "reason": "The context only provides the phrase 'Five years' without specifying what it refers to, such as a RERA license."
+    },
+    {
+     "statement": "The registration granted under rules-2017 is valid for a period of five years.",
+     "verdict": 0,
+     "reason": "The context does not mention 'rules-2017' or 'registration'; it only contains the text 'Five years'."
+    },
+    {
+     "statement": "The renewal of registrations for a real estate agent under rules-2017 is valid for a period of five years from the date of its renewal.",
+     "verdict": 0,
+     "reason": "The context does not mention real estate agents, rules-2017, or renewal dates."
+    },
+    {
+     "statement": "The registration is valid for a period of five years according to the faq-website.",
+     "verdict": 0,
+     "reason": "The context does not mention an 'faq-website' or 'registration'."
+    },
+    {
+     "statement": "The provided information is not legal advice.",
+     "verdict": 0,
+     "reason": "There is no mention of legal advice or disclaimers in the context."
+    },
+    {
+     "statement": "A lawyer must confirm the legal validity of the information.",
+     "verdict": 0,
+     "reason": "There is no mention of lawyers or legal confirmation in the context."
+    }
+   ],
+   "fact claims against the answer": [
+    {
+     "statement": "The duration is five years.",
+     "verdict": 1,
+     "reason": "The context explicitly states multiple times that the registration and its renewal are valid for a period of five years (e.g., \"valid for a period of five years\")."
+    }
+   ]
+  }
+ }
+}

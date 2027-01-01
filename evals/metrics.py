@@ -1,8 +1,8 @@
-"""Scores for search, and a check whether a gap between two versions is more than luck.
+"""Scores for search, a check whether a gap between two versions is more than luck, and ranges.
 
 evals/run.py calls the search scores after each search; evals/fill_readme.py calls the luck
-check. We write them ourselves, so every number in the results can be explained line by line,
-and no library changes its meaning.
+check, and phase 8 the likely range of one score. We write them ourselves, so every number in the
+results can be explained line by line, and no library changes its meaning.
 """
 
 import math
@@ -122,3 +122,17 @@ def bootstrap_gap(a, b, rounds=10_000, seed=0):
         for sample in (pick(places, k=len(a)) for _ in range(rounds))
     )
     return gaps[int(rounds * 0.025)], gaps[int(rounds * 0.975) - 1]
+
+
+def likely_range(items, score, rounds=10_000, seed=0):
+    """Likely range (95 in 100) of score(items), had other questions of the same kind come up.
+
+    Each round draws as many items as there are, with repeats, and notes the score of the draw.
+    One item can carry two marks (labeller and judge), so a paired score such as kappa stays paired.
+    """
+    if not items:
+        raise ValueError("a range needs at least one item")
+    pick = random.Random(seed).choices
+    scores = sorted(score(pick(items, k=len(items))) for _ in range(rounds))
+    # The same cut as bootstrap_gap: 250 draws below the range and 250 above it.
+    return scores[int(rounds * 0.025)], scores[int(rounds * 0.975) - 1]

@@ -15,6 +15,7 @@ from evals.phase_4_tables import P4_END, P4_START, phase_4_numbers
 from evals.phase_5_tables import P5_END, P5_START, phase_5_numbers
 from evals.phase_6_tables import P6_END, P6_START, phase_6_numbers
 from evals.phase_7_tables import P7_END, P7_START, phase_7_numbers
+from evals.phase_8_tables import P8_END, P8_START, phase_8_numbers
 
 EVALS = Path(__file__).parent
 README = EVALS.parent / "README.md"
@@ -65,7 +66,8 @@ def fill(text):
     text = replace(text, P4_START, P4_END, phase_4_numbers())
     text = replace(text, P5_START, P5_END, phase_5_numbers())
     text = replace(text, P6_START, P6_END, phase_6_numbers())
-    return replace(text, P7_START, P7_END, phase_7_numbers())
+    text = replace(text, P7_START, P7_END, phase_7_numbers())
+    return replace(text, P8_START, P8_END, phase_8_numbers())
 
 
 if __name__ == "__main__":

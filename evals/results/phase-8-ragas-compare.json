@@ -1,0 +1,155 @@
+{
+ "ragas": "0.4.4",
+ "judge_model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+ "sample": {
+  "seed": 8,
+  "per_group": 4,
+  "drawn": 32,
+  "reached": 18,
+  "groups_without_scores": [
+   "not in the documents",
+   "trick",
+   "sources disagree"
+  ]
+ },
+ "faithfulness against quotes support the answer (support judge)": {
+  "rows": 12,
+  "agree": "1/12",
+  "kappa": 0.0,
+  "mean_ragas_where_ours_pass": 0.646,
+  "mean_ragas_where_ours_fail": 0.727,
+  "ours_pass_ragas_not": [
+   "q-009",
+   "q-013",
+   "q-014",
+   "q-006",
+   "q-028",
+   "q-022",
+   "q-044",
+   "q-049",
+   "q-055",
+   "q-047",
+   "q-070"
+  ],
+  "ragas_pass_ours_not": [],
+  "ragas_failed": 6
+ },
+ "factual_correctness against right answer (labeller)": {
+  "rows": 16,
+  "agree": "9/16",
+  "kappa": 0.2,
+  "mean_ragas_where_ours_pass": 0.544,
+  "mean_ragas_where_ours_fail": 0.414,
+  "ours_pass_ragas_not": [
+   "q-013",
+   "q-006",
+   "q-023",
+   "q-044",
+   "q-049",
+   "q-070"
+  ],
+  "ragas_pass_ours_not": [
+   "q-025"
+  ],
+  "ragas_failed": 1
+ },
+ "factual_correctness against right answer (judge)": {
+  "rows": 16,
+  "agree": "9/16",
+  "kappa": 0.243,
+  "mean_ragas_where_ours_pass": 0.588,
+  "mean_ragas_where_ours_fail": 0.133,
+  "ours_pass_ragas_not": [
+   "q-009",
+   "q-013",
+   "q-006",
+   "q-023",
+   "q-044",
+   "q-065",
+   "q-070"
+  ],
+  "ragas_pass_ours_not": [],
+  "ragas_failed": 1
+ },
+ "context_recall against whole label quote reached (code)": {
+  "rows": 17,
+  "agree": "12/17",
+  "kappa": 0.388,
+  "mean_ragas_where_ours_pass": 1.0,
+  "mean_ragas_where_ours_fail": 0.812,
+  "ours_pass_ragas_not": [],
+  "ragas_pass_ours_not": [
+   "q-025",
+   "q-049",
+   "q-047",
+   "q-068",
+   "q-065"
+  ],
+  "ragas_failed": 0,
+  "part_of_label_quote_sent": {
+   "q-025": [
+    false
+   ],
+   "q-049": [
+    false
+   ],
+   "q-047": [
+    false
+   ],
+   "q-068": [
+    true,
+    false
+   ],
+   "q-065": [
+    false,
+    true
+   ]
+  }
+ },
+ "why": {
+  "q-006": {
+   "statements": 7,
+   "not_in_clauses": 6,
+   "not_in_clauses_about_form": 6,
+   "answer_claims": 7,
+   "answer_claims_in_facts": 0,
+   "fact_claims_not_in_answer": 0,
+   "faithfulness": 0.14,
+   "factual_correctness": 0.0,
+   "same_as_saved": true
+  },
+  "q-013": {
+   "statements": 5,
+   "not_in_clauses": 2,
+   "not_in_clauses_about_form": 2,
+   "answer_claims": 5,
+   "answer_claims_in_facts": 0,
+   "fact_claims_not_in_answer": 0,
+   "faithfulness": 0.6,
+   "factual_correctness": 0.0,
+   "same_as_saved": true
+  },
+  "q-025": {
+   "statements": 11,
+   "not_in_clauses": 3,
+   "not_in_clauses_about_form": 2,
+   "answer_claims": 14,
+   "answer_claims_in_facts": 2,
+   "fact_claims_not_in_answer": 0,
+   "faithfulness": 0.73,
+   "factual_correctness": 1.0,
+   "same_as_saved": true
+  },
+  "q-044": {
+   "statements": 10,
+   "not_in_clauses": 6,
+   "not_in_clauses_about_form": 5,
+   "answer_claims": 6,
+   "answer_claims_in_facts": 0,
+   "fact_claims_not_in_answer": 0,
+   "faithfulness": 0.4,
+   "factual_correctness": 0.0,
+   "same_as_saved": true
+  }
+ }
+}
