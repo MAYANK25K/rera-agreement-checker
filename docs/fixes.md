@@ -489,7 +489,7 @@ Decision:      the model step stays on, although this rule was not met. It gives
 What I saw:    in a container the database address was 127.0.0.1, which is the container itself, and the step that stores the rules needed a folder that the image does not hold
 Why:           questions had only been run without Docker
 What I changed: `compose.yaml` gives the app the address of the database and of the models on the computer, and a step named `rules` stores the rules once (`tests/test_compose.py`)
-Before, after: the tests failed first. The full run in Docker: FILL(result)
+Before, after: the tests failed first. The full run in Docker: on 1 January 2027 one command built and started everything. The 743 pieces were the same as in the database of the laptop, a PDF, a question and a vote got a reply, the log held no text, and with the database stopped the check of a PDF still worked and a question got a clear message (503)
 Decision:      kept
 
 ## 70. A half filled database could say "I did not find this"

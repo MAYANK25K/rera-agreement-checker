@@ -707,7 +707,7 @@ What the check does now:
 - **GitHub checks:** a search for secrets in every commit, and a second score gate that checks the made agreements again
   by code and fails when they get worse (`evals/agreement_gate.py`).
 - **Docker:** `docker compose up` starts the app and the database, and stores the rules once. The models run outside
-  Docker. The full test of this is FILL(run or not, and the result).
+  Docker. We ran it once: on 1 January 2027 one command built and started everything. The 743 pieces were the same as in the database of the laptop, a PDF, a question and a vote got a reply, the log held no text, and with the database stopped the check of a PDF still worked and a question got a clear message (503).
 - **A demo page** with saved results, marked as recorded (`evals/demo_page.py`). It is not online.
 
 ## What is not good yet
