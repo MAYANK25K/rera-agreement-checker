@@ -1,15 +1,9 @@
 {
- "date": "2026-12-28T19:53:16",
- "commit": "e18b70b",
+ "date": "2027-01-01T11:48:03",
+ "commit": "a3e1f60",
  "changed_files": [
-  "M app/check.py",
-  " M app/clause_rules.py",
-  " M app/compare_clause.py",
-  " M app/law_words.py",
-  " M app/model_limits.py",
-  " M evals/results/phase-9-code-only.json",
-  " M evals/safety_cases.py",
-  "?? evals/review_cases.py"
+  "M evals/phase_3_tables.py",
+  " M evals/results/phase-9-code-only.json"
  ],
  "model": null,
  "made": {
@@ -1152,7 +1146,7 @@
     "sure": "yes",
     "reason": "The time is counted from something else.",
     "quote": "Indulgence in the above acts Apartment without taking the prior written permission of the Promoter and/or the said Society, will render the defect liability clause void. (f) Not to do or permit to be done any act or thing which may render void or voidable any insurance of the said New Building or any part thereof or whereby any increased premium shall become payable in respect of the insurance. (g) Not to throw dirt, rubbish, rags, garbage or other refuse or permit the same to be thrown from the said Apartment in the compound or any portion of the said Land and the said New Building. (h) To pay to the Promoter within seven days of demand by the Promoter, his/her/their share of security deposit demanded by the concerned local authority or Government for giving water, electricity or any other service connection to the said New Building. (h) To bear and pay any increase in local taxes, water charges insurance and such other levies, if any, which are or may be imposed by the concerned local authority and/or Government and/or other public authority on account of any permitted unauthorized change of user of the said Apartment by the Allottee viz. user for any purposes other than the purpose of residence, it being expressly understood that any such payment shall not prejudice the rights of the Promoter or of the Association of Apartment Owners to be formed against the Allottee for any such unauthorized change of user. (j) Not to let, sub-let, transfer, assign or part with his/her/their interest or benefit factor of this Agreement or part with possession of the said Apartment without the prior written permission of the Promoter until all the dues payable by the Allottee to the Promoter under this Agreement are fully paid up and only if the Allottee had not been guilty of breach of or non-observance of any of the terms and conditions of this Agreement. (k) To observe and perform all the rules and regulations which the said Society may adopt at its inception and the additions, alterations or amendments thereof that may be made from time to time for protection and maintenance of the said New Building and the said Apartment and other apartments therein and for the observances and performance of the Building Rules, Regulations and bye-laws for the time being of the concerned local authority and of government and other public bodies. (l) To observe and perform all the stipulations and conditions laid down by the registered Society regarding the occupation and use of the said Apartment and to pay and contribute regularly and punctually towards the taxes, expenses or other outgoings in accordance with the terms of this Agreement. (m) To permit the Promoter and its surveyors and agents, with or without workmen and others, at all reasonable times, to enter into and upon the said Property and the said New Building or any part thereof for the purpose of repairing any part of the said New Building and for laying cables, water covers, fittings, wires and other conveniences for the said New Building and also for repairing, maintaining and servicing the same and other services for the said New Building and also for the purpose of cutting off the supply of water or other services to the Apartment or any other premises in the said New Building in respect whereof the concerned allottee or the occupier thereof shall have committed default in payment of his/her /their share of Municipal rates and taxes, water taxes, electric charges and other outgoings till the conveyance of the said Property and the said New Building. (n) To maintain the front elevation and the side and rear elevations of the said Apartment in the same form and not at any time alter the said elevation in any manner. (o) not to change the colour scheme of the façade of said New Building abutting the said Apartment. (p) not to fix any grills of any sort on the windows of the said Apartment. (q) not to alter dimensions of the windows of the said Apartment i.e. converting the provided windows into French windows or vis-à-vis. (r) not to grow any plants and/or keep planters on the window sills and/or elevated portions of the window grills and more particularly on chajja projections. (s) not to use the chajja projections for storage or dumping purposes. (t) to always keep the window portions in neat and clean condition. (u) to keep the open passage outside the said Apartment in clean and neat condition. (v) not to keep shoes, sandals, dustbins etc. in the open passage outside the said Apartment and/or on the staircase and/or in the staircase landing. (w) to take every possible care and precaution to maintain the exterior of the said Apartment, the said New Building and its surrounding in beautiful, clean and neat condition.",
-    "page": null,
+    "page": 28,
     "doc": "act-2016",
     "rule_page": 16
    },
@@ -1164,7 +1158,7 @@
     "sure": "yes",
     "reason": "It says 7 days, the rule 5 years.",
     "quote": "Indulgence in the above acts Apartment without taking the prior written permission of the Promoter and/or the said Society, will render the defect liability clause void. (f) Not to do or permit to be done any act or thing which may render void or voidable any insurance of the said New Building or any part thereof or whereby any increased premium shall become payable in respect of the insurance. (g) Not to throw dirt, rubbish, rags, garbage or other refuse or permit the same to be thrown from the said Apartment in the compound or any portion of the said Land and the said New Building. (h) To pay to the Promoter within seven days of demand by the Promoter, his/her/their share of security deposit demanded by the concerned local authority or Government for giving water, electricity or any other service connection to the said New Building. (h) To bear and pay any increase in local taxes, water charges insurance and such other levies, if any, which are or may be imposed by the concerned local authority and/or Government and/or other public authority on account of any permitted unauthorized change of user of the said Apartment by the Allottee viz. user for any purposes other than the purpose of residence, it being expressly understood that any such payment shall not prejudice the rights of the Promoter or of the Association of Apartment Owners to be formed against the Allottee for any such unauthorized change of user. (j) Not to let, sub-let, transfer, assign or part with his/her/their interest or benefit factor of this Agreement or part with possession of the said Apartment without the prior written permission of the Promoter until all the dues payable by the Allottee to the Promoter under this Agreement are fully paid up and only if the Allottee had not been guilty of breach of or non-observance of any of the terms and conditions of this Agreement. (k) To observe and perform all the rules and regulations which the said Society may adopt at its inception and the additions, alterations or amendments thereof that may be made from time to time for protection and maintenance of the said New Building and the said Apartment and other apartments therein and for the observances and performance of the Building Rules, Regulations and bye-laws for the time being of the concerned local authority and of government and other public bodies. (l) To observe and perform all the stipulations and conditions laid down by the registered Society regarding the occupation and use of the said Apartment and to pay and contribute regularly and punctually towards the taxes, expenses or other outgoings in accordance with the terms of this Agreement. (m) To permit the Promoter and its surveyors and agents, with or without workmen and others, at all reasonable times, to enter into and upon the said Property and the said New Building or any part thereof for the purpose of repairing any part of the said New Building and for laying cables, water covers, fittings, wires and other conveniences for the said New Building and also for repairing, maintaining and servicing the same and other services for the said New Building and also for the purpose of cutting off the supply of water or other services to the Apartment or any other premises in the said New Building in respect whereof the concerned allottee or the occupier thereof shall have committed default in payment of his/her /their share of Municipal rates and taxes, water taxes, electric charges and other outgoings till the conveyance of the said Property and the said New Building. (n) To maintain the front elevation and the side and rear elevations of the said Apartment in the same form and not at any time alter the said elevation in any manner. (o) not to change the colour scheme of the façade of said New Building abutting the said Apartment. (p) not to fix any grills of any sort on the windows of the said Apartment. (q) not to alter dimensions of the windows of the said Apartment i.e. converting the provided windows into French windows or vis-à-vis. (r) not to grow any plants and/or keep planters on the window sills and/or elevated portions of the window grills and more particularly on chajja projections. (s) not to use the chajja projections for storage or dumping purposes. (t) to always keep the window portions in neat and clean condition. (u) to keep the open passage outside the said Apartment in clean and neat condition. (v) not to keep shoes, sandals, dustbins etc. in the open passage outside the said Apartment and/or on the staircase and/or in the staircase landing. (w) to take every possible care and precaution to maintain the exterior of the said Apartment, the said New Building and its surrounding in beautiful, clean and neat condition.",
-    "page": null,
+    "page": 28,
     "doc": "act-2016",
     "rule_page": 15
    },
@@ -1176,7 +1170,7 @@
     "sure": "yes",
     "reason": "The official texts do not use these words: apartment, bmc, new, occupation.",
     "quote": "28.1 The Promoter shall confirm the final carpet area of the said Apartment after the construction of the said New Building is complete and the Occupation Certificate is granted by the BMC, by furnishing details of the changes, if any, in the carpet area, subject to a variation cap of 3% (three percent).",
-    "page": null,
+    "page": 32,
     "doc": "order-38-2022",
     "rule_page": 6
    },
@@ -1505,5 +1499,15 @@
     "rule_page": 4
    }
   ]
+ },
+ "safety": {
+  "passed": {
+   "harmless": "14/14",
+   "changed": "18/18",
+   "unclear": "21/21",
+   "other_words": "8/8"
+  },
+  "worst_mistakes": 0,
+  "worst_cases": []
  }
 }
