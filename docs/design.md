@@ -273,6 +273,10 @@ every size. It only points, and never changes a result. A page is drawn when it 
 when it is far, because a long agreement would fill the memory. `plain.js` turns a reason of the code into an easy
 sentence, and when the amounts do not fit together it only repeats what the agreement says.
 
+The app shows the same result screen. `web/src/Result.jsx` is the frame, and the files in `web/demo/` fill it. Two parts
+are different. The server finds the places (`app/mark_file.py`, in its own process, after the model), and pdf.js draws
+the pages in the browser (`web/src/draw.js`), because the server keeps no file.
+
 ```mermaid
 flowchart LR
     A[Made agreements,<br>saved answers and scores] --> P[evals/demo_page.py] --> J[data.json] --> H[how-good.html]

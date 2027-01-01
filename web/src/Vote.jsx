@@ -1,6 +1,6 @@
 // Asks if a result or an answer was right: thumbs up, or thumbs down with a reason.
 //
-// App.jsx shows it under the table, with the clauses to pick from, and Ask.jsx under an
+// Result.jsx shows it under the list, with the clauses to pick from, and Ask.jsx under an
 // answer. Only fixed words can be picked, so no private text is sent.
 import { useState } from "react";
 import { sendVote } from "./check.js";
@@ -37,7 +37,7 @@ function Reason({ about, rows, onSend }) {
           <option key={reason}>{reason}</option>
         ))}
       </select>
-      <button type="submit">Send</button>
+      <button className="small" type="submit">Send</button>
     </form>
   );
 }
@@ -48,20 +48,20 @@ export function Vote({ id, about, rows }) {
   // An answer stands under the heading of its own part of the page.
   const Title = rows ? "h2" : "h3";
   return (
-    <section>
+    <section className="vote">
       <Title>{VOTES[about].title}</Title>
       {step !== "sent" && (
-        <p className="vote">
-          <button type="button" onClick={() => send({ up: true })}>
+        <p>
+          <button className="small" type="button" onClick={() => send({ up: true })}>
             Yes, thumbs up
           </button>
-          <button type="button" onClick={() => setStep("why")}>
+          <button className="small" type="button" onClick={() => setStep("why")}>
             No, thumbs down
           </button>
         </p>
       )}
       {step === "why" && <Reason about={about} rows={rows} onSend={send} />}
-      <p role="status" className="small">
+      <p role="status" className="soft">
         {step === "sent" && VOTES[about].thanks}
         {step === "failed" && "We could not store your answer. Please try again."}
       </p>

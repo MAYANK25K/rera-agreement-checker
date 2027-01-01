@@ -1,99 +1,78 @@
-// The whole page: check a PDF, see the table, download the report, or ask about the rules.
+// The whole page: choose a PDF, see the result beside the agreement, or ask about the rules.
 //
-// main.jsx shows it. check.js talks to the web API, Results.jsx draws the table, report.js
-// makes the report and Ask.jsx is the part for questions.
-import { useState } from "react";
+// main.jsx shows it. check.js talks to the web API, Home.jsx is the first screen, Result.jsx the
+// result and Ask.jsx the part for questions.
+import { useEffect, useRef, useState } from "react";
 import { Ask } from "./Ask.jsx";
 import { checkFile } from "./check.js";
-import { downloadReport } from "./report.js";
-import { Legend, Results } from "./Results.jsx";
-import { Vote } from "./Vote.jsx";
-import { CHECKING, MOST_BYTES, WARNING, countLabels, unreadText } from "./words.js";
+import { openPdf } from "./draw.js";
+import { Limits, Start } from "./Home.jsx";
+import { Result } from "./Result.jsx";
+import { WARNING } from "./words.js";
 
-function Upload({ busy, onCheck }) {
-  const send = (event) => {
-    event.preventDefault();
-    if (busy) return;
-    onCheck(event.target.elements.file.files[0]);
-  };
-  return (
-    <form onSubmit={send}>
-      <label htmlFor="file">Your agreement for sale (PDF, up to {MOST_BYTES / 1024 ** 2} MB)</label>
-      <input id="file" name="file" type="file" accept="application/pdf,.pdf" required />
-      {/* Not "disabled": that would take the keyboard focus away during the check. */}
-      <button type="submit" aria-disabled={busy}>
-        {busy ? "Checking..." : "Check my agreement"}
-      </button>
-      <p className="small">Your file is not saved. It is gone as soon as the check ends.</p>
-    </form>
-  );
-}
+const Top = () => (
+  <header className="top wide">
+    <span className="name">RERA Agreement Checker</span>
+    <nav aria-label="Pages">
+      <a href="#ask">Ask a question</a>
+      <a href="https://github.com/MAYANK25K/rera-agreement-checker">Code</a>
+    </nav>
+  </header>
+);
 
-function Intro() {
-  return (
-    <>
-      <h1>Check your flat agreement</h1>
-      <p>
-        For flat buyers in Maharashtra. We compare eight clauses that protect you with the RERA
-        rules. You can also <a href="#ask">ask a question about the rules</a>.
-      </p>
-      <p className="warning">{WARNING}</p>
-    </>
-  );
-}
+const Foot = () => (
+  <footer className="foot-page wide">
+    <p>
+      <strong>{WARNING}</strong>
+    </p>
+    <p>Made by an independent developer. Not a service of MahaRERA.</p>
+  </footer>
+);
 
-// The empty status and alert boxes stay on the page, so a screen reader reads each new text.
-function Outcome({ busy, error, done }) {
-  return (
-    <>
-      <div role="alert">{error && <p className="error">{error}</p>}</div>
-      <p role="status" className="count">
-        {busy ? CHECKING : done && countLabels(done.rows)}
-      </p>
-      {done && (
-        <>
-          <p className="small">
-            File: {done.name}. Checked by: {done.checkedBy}
-          </p>
-          {done.unread.length > 0 && <p className="warning">{unreadText(done.unread)}</p>}
-          <Results rows={done.rows} />
-          <button type="button" onClick={() => downloadReport(done)}>
-            Download the report
-          </button>
-          <Vote key={done.id} id={done.id} about="check" rows={done.rows} />
-        </>
-      )}
-    </>
-  );
+function useCheck() {
+  const [now, setNow] = useState({ state: "start", error: "", done: null });
+  const turn = useRef(0); // a stopped check must not show its result later
+
+  async function check(file) {
+    const mine = ++turn.current;
+    setNow({ state: "working", error: "", done: null });
+    try {
+      const [answer] = await Promise.all([checkFile(file), openPdf(file)]);
+      const { clauses: rows, checked_by: checkedBy, unread = [], ...rest } = answer;
+      const done = { ...rest, name: file.name, rows, checkedBy, unread };
+      if (mine === turn.current) setNow({ state: "result", error: "", done });
+    } catch (problem) {
+      if (mine === turn.current) setNow({ state: "start", error: problem.message, done: null });
+    }
+  }
+  function startAgain() {
+    turn.current++;
+    setNow({ state: "start", error: "", done: null });
+  }
+  return { ...now, check, startAgain };
 }
 
 export function App() {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [done, setDone] = useState(null);
-
-  async function start(file) {
-    setBusy(true);
-    setError("");
-    setDone(null);
-    try {
-      const answer = await checkFile(file);
-      const { id, clauses: rows, checked_by: checkedBy, unread = [] } = answer;
-      setDone({ id, name: file.name, rows, checkedBy, unread });
-    } catch (problem) {
-      setError(problem.message);
-    }
-    setBusy(false);
-  }
+  const { state, error, done, check, startAgain } = useCheck();
+  const first = useRef(true);
+  useEffect(() => {
+    document.body.dataset.state = state;
+    if (state === "start" && !first.current) document.getElementById("file").focus();
+    first.current = false;
+  }, [state]);
 
   return (
-    <main>
-      <Intro />
-      <Upload busy={busy} onCheck={start} />
-      <Outcome busy={busy} error={error} done={done} />
-      <h2>What the four results mean</h2>
-      <Legend />
-      <Ask />
-    </main>
+    <>
+      <div hidden={state === "result"}>
+        <Top />
+        <main>
+          <Start busy={state === "working"} error={error} onCheck={check} onStop={startAgain} />
+          <Limits />
+          <Ask />
+        </main>
+        <Foot />
+      </div>
+      <Result done={done} onAgain={startAgain} />
+    </>
   );
 }

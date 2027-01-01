@@ -1,7 +1,8 @@
 // The right side of the page: the visitor's own agreement, with a marker on the chosen clause.
 //
-// result.js uses it. run.js draws a page only when it comes near the screen, and a page that is far
-// away is thrown out again, because a long agreement would fill the memory.
+// result.js uses it, on the online page and in the app. run.js draws a page only when it comes near
+// the screen, and a page that is far away is thrown out again, because a long agreement would fill
+// the memory.
 import { h } from "./dom.js";
 import { sign, strong } from "./list.js";
 import { short, title } from "./plain.js";
@@ -80,6 +81,7 @@ function scrollToPlace(page, top, jump) {
 
 export function goToPage(number) {
   calm();
+  if (!pages.children[number - 1]) return; // the app can have a result without its pages
   scrollToPlace(pages.children[number - 1], 0, false);
 }
 
@@ -109,7 +111,7 @@ function showMissing(row, pagesRead) {
   slip.hidden = false;
 }
 
-export function point(row, mark, jump = false) {
+export function point(row, mark = { places: [] }, jump = false) {
   clear();
   desk.classList.add("focus");
   const places = row.label === "missing" ? [] : mark.places.filter((place) => place.lines.length);

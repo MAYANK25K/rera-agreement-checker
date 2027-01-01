@@ -17,8 +17,8 @@ test("the meaning of Matches says that another sentence can change the clause", 
 });
 
 test("the page and the demo page show it beside the results", () => {
-  assert.match(read("./Results.jsx"), /\{BESIDE\}/);
-  assert.match(read("./App.jsx"), /<Results /);
+  assert.match(read("./Result.jsx"), /import\("\.\.\/demo\/result\.js"\)/);
+  assert.match(read("./App.jsx"), /<Result /);
   assert.match(read("../demo/checks.js"), /h\("p", .*, BESIDE\)/);
   assert.match(read("../demo/result.js"), /h\("p", [^)]*, BESIDE\)/);
 });
@@ -32,6 +32,6 @@ test("a result and an answer have their own reasons and the same kinds of words"
   assert.deepEqual(Object.keys(VOTES.check), Object.keys(VOTES.answer));
   const all = [...VOTES.check.reasons, ...VOTES.answer.reasons];
   assert.equal(new Set(all).size, all.length);
-  assert.match(read("./App.jsx"), /<Vote [^>]*about="check"/);
+  assert.match(read("./Result.jsx"), /<Vote [^>]*about="check"/);
   assert.match(read("./Ask.jsx"), /<Vote [^>]*about="answer"/);
 });

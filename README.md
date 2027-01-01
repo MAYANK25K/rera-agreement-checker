@@ -57,7 +57,7 @@ Each one gets one of four results: **matches**, **differs**, **missing** or **no
 |---|---|---|
 | Checks an agreement | Yes, by code alone | Yes, and a local language model reads the unclear clauses |
 | Answers questions about the rules, with quotes | No, it only shows saved answers | Yes, in English or Hinglish |
-| Where the PDF goes | Nowhere, it stays in the browser | Only into the memory of your computer |
+| Where the PDF goes | Nowhere, it stays in the browser | Only into the memory of your own computer |
 | What you need | A browser | Docker, and a graphics card for questions |
 
 ## How good is it?
@@ -127,8 +127,8 @@ flowchart LR
   is "I am not sure".
 - **No paid service.** The models run on one laptop with an 8 GB graphics card.
 
-Built with Python, FastAPI, PostgreSQL (pgvector and BM25), llama.cpp, Ollama, React for the app, and plain HTML, CSS
-and JavaScript for the online page. More pictures: [docs/design.md](docs/design.md).
+Built with Python, FastAPI, PostgreSQL (pgvector and BM25), llama.cpp, Ollama, React and pdf.js for the app, and
+plain HTML, CSS and JavaScript for the online page. Both share one result screen. More pictures: [docs/design.md](docs/design.md).
 
 ## Run it
 
@@ -141,7 +141,7 @@ docker compose up -d
 ```
 
 Open http://127.0.0.1:8000 and upload `evals/agreements/made/made-04.pdf`. Two clauses in it were changed.
-This is the check by code alone. The app has a simpler look than the online page. Questions, and the model step of the check, need model servers on your computer:
+This is the check by code alone. Questions, and the model step of the check, need model servers on your computer:
 [docs/run.md](docs/run.md).
 
 ## Five things that broke

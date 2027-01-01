@@ -81,6 +81,7 @@ export function showResult(found) {
   );
   write(rows.filter((row) => row.label === "differs" || row.label === "missing"), marks);
   showPages(found.sizes, markedPages(), pickPage);
+  at("side").scrollTop = 0; // the last result can have left it at its end
   choose(0, true);
 }
 
