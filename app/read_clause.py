@@ -23,7 +23,9 @@ FORM = schema(
     "clause", {"reason": TEXT, "quote": TEXT, "label": {"type": "string", "enum": LABELS}}
 )
 MOST_TOKENS = 500
-STOPPED = "The server stopped."
+STOPPED = "The server stopped or gave an odd reply."
+# A reply without content, a list in place of the form, or no token counts (review B3).
+ODD_REPLY = (RuntimeError, TypeError, KeyError, ValueError)
 
 
 def problem_of(reply, texts):
@@ -94,7 +96,7 @@ def decide(found, clause, rules, all_sentences, steps):
             mine = []
             try:
                 result = read_part(result, clause, part, rules, all_sentences, mine)
-            except RuntimeError:
+            except ODD_REPLY:
                 mine.append({"reply": None, "problem": STOPPED})
                 return found
             finally:
