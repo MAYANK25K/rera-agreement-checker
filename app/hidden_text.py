@@ -6,6 +6,7 @@ when its place on the drawing has dark and light points. Then we check twice: al
 """
 
 from ctypes import byref, c_int, c_uint
+from math import sqrt
 
 from pypdfium2 import raw
 
@@ -19,6 +20,9 @@ SMALLEST, LIGHTEST = 4, 210
 # between its darkest and its lightest point (0 is black, 255 is white).
 SCALE, CONTRAST = 2, 45
 DARK = 128
+# About one page of A2 size. A page of five metres would else need gigabytes of memory. On a larger
+# page small letters get too few points, so they count as hidden: a doubt, never "fine".
+MOST_POINTS = 8_000_000
 
 
 def is_light(text, n):
@@ -37,7 +41,9 @@ def loose_box(text, n):
 
 def draw(page):
     """The page as rows of gray points."""
-    image = page.render(scale=SCALE, grayscale=True)
+    width, height = page.get_size()
+    scale = min(SCALE, sqrt(MOST_POINTS / (width * height)))
+    image = page.render(scale=scale, grayscale=True)
     data = bytes(image.buffer)
     starts = range(0, image.height * image.stride, image.stride)
     return [data[start : start + image.width] for start in starts]

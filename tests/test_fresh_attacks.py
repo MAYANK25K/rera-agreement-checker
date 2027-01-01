@@ -3,9 +3,11 @@
 The full files are in evals/fresh_files.py and evals/fresh_honest.py, scored by evals/check_mend.py.
 """
 
+import pypdfium2
 import pytest
 
 from app.check import check_pages
+from app.hidden_text import MOST_POINTS, draw
 from app.read_agreement import read_agreement
 from evals import fresh_honest
 from evals.safety_cases import FORM
@@ -72,3 +74,10 @@ def test_a_small_change_in_the_amount_or_its_start_is_not_fine(clause, old, new)
     pages = {n: page.replace(old, new) for n, page in FORM.items()}
     assert pages != FORM
     assert {r["clause"]: r["label"] for r in check_pages(pages)}[clause] != "matches"
+
+
+def test_a_huge_page_is_drawn_small():
+    huge = build([show(["Words on a huge page."])]).replace(b"[0 0 595 842]", b"[0 0 9000 9000]")
+    with pypdfium2.PdfDocument(huge) as pdf:
+        rows = draw(pdf[0])
+    assert len(rows) * len(rows[0]) <= 1.01 * MOST_POINTS
