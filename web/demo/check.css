@@ -1,0 +1,37 @@
+/* The check itself: the sheet that takes the PDF, the waiting, and the list of clauses.
+   The sheet is the only thing to press on the first screen, so a visitor knows where to start. */
+[hidden] { display: none !important; }
+.unseen { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.unseen:focus-visible + .button { outline: 3px solid var(--stamp); outline-offset: 3px; }
+button.button { border: 0; margin: 0; }
+.button { cursor: pointer; }
+.big { font-size: 1.25rem; padding: 1rem 1.5rem; }
+.plain { padding: 0.625rem 1.125rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 3px; font-weight: 600; }
+.plain:hover { background: #dfe9e1; }
+.link { padding: 0; background: none; border: 0; color: var(--stamp); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+
+.sheet p:last-child { margin-bottom: 0; }
+.sheet.over { outline: 4px dashed var(--stamp); outline-offset: -0.75rem; }
+.drop { color: var(--soft); margin: 0.75rem 0 1.5rem; }
+.step { font-family: var(--form); font-size: 1.375rem; font-weight: 600; }
+progress { width: 100%; height: 0.75rem; accent-color: var(--stamp); margin-bottom: 0.75rem; }
+#problem:not(:empty) { margin-top: 1.5rem; }
+
+#result h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+#result h2:focus { outline: none; }
+.file { color: var(--soft); overflow-wrap: anywhere; margin-top: 0.5rem; }
+.warning { font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.clauses { margin-block: 1.5rem; }
+.clauses small { display: block; font-size: 1rem; font-weight: 400; color: var(--soft); }
+.differs .paper:first-child mark { border-color: var(--red); }
+
+.limits { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
+.limits h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+.limits ul { margin: 0; padding-left: 1.25rem; }
+
+@media (max-width: 52rem) {
+  .limits { grid-template-columns: minmax(0, 1fr); }
+  .big { padding-inline: 1rem; }
+  .clauses summary { align-items: flex-start; gap: 0.75rem; }
+}

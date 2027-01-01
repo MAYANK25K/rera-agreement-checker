@@ -1,6 +1,6 @@
-# Builds the demo page with recorded results and puts it on GitHub Pages, on every push to main.
-# evals/demo_page.py checks our own test agreements again by code and stops when a saved score is
-# older than the code. No model, no database and no upload: the page cannot check a visitor's file.
+# Builds the online page and puts it on GitHub Pages, on every push to main. evals/demo_page.py
+# checks our own test agreements again by code and stops when a saved score is older than the code.
+# No model and no database. The page checks a visitor's PDF inside the visitor's own browser.
 name: demo page
 on:
   push:

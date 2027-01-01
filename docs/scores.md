@@ -701,7 +701,7 @@ What the check does now:
   by code and fails when they get worse (`evals/agreement_gate.py`).
 - **Docker:** `docker compose up` starts the app and the database, and stores the rules once. The models run outside
   Docker. We ran it once: on 1 January 2027 one command built and started everything. The 743 pieces were the same as in the database of the laptop, a PDF, a question and a vote got a reply, the log held no text, and with the database stopped the check of a PDF still worked and a question got a clear message (503).
-- **A demo page** with saved results, marked as recorded (`evals/demo_page.py`), online since 2 January 2027: https://mayank25k.github.io/rera-agreement-checker/
+- **A demo page** that checks a PDF in the browser and shows saved results, marked as recorded (`evals/demo_page.py`), online since 2 January 2027: https://mayank25k.github.io/rera-agreement-checker/
 
 ## What is not good yet, in full
 
@@ -822,7 +822,7 @@ What the check does now:
 - `evals/agent.py`, `evals/links.py`, `evals/late_search.py`, `evals/page_search.py`, `evals/train_embedding.py`,
   `evals/similar_cache.py`: the extras of phase 10, none of them in the app
 - `evals/make_attacks.py`, `evals/make_drawn.py`, `evals/check_attacks.py`, `evals/check_model_attacks.py`: the attacks
-- `evals/demo_page.py` and `web/demo/`: the demo page with recorded results
+- `evals/demo_page.py`, `evals/demo_checker.py`, `app/in_browser.py` and `web/demo/`: the online page, its check in the browser and the recorded results
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 

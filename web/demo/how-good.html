@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- The page with the recorded results: our own test agreements, questions and all scores.
+     recorded.js reads data.json, which evals/demo_page.py makes, and fills the empty boxes. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Scores, recorded checks and mistakes of the RERA Agreement Checker." />
+    <meta name="theme-color" content="#e9f0ea" />
+    <title>How often is the RERA Agreement Checker right?</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="parts.css" />
+    <link rel="stylesheet" href="check.css" />
+    <script type="module" src="recorded.js"></script>
+  </head>
+  <body>
+    <header class="top wide">
+      <a class="name" href="./">RERA Agreement Checker</a>
+      <nav aria-label="Pages">
+        <a href="./">Check an agreement</a>
+        <a href="https://github.com/MAYANK25K/rera-agreement-checker">Code</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="wide" aria-labelledby="scores-title">
+        <h1 id="scores-title">How often is it right?</h1>
+        <p class="lead">Every score stands next to its weak spot.</p>
+        <div id="numbers"></div>
+      </section>
+
+      <section class="band" aria-labelledby="checks-title">
+        <div class="wide">
+          <h2 id="checks-title">Three checked agreements</h2>
+          <p class="lead">
+            We made them from the official model form and changed some clauses. No builder wrote
+            them. Wrong results are marked.
+          </p>
+          <div id="agreements"></div>
+        </div>
+      </section>
+
+      <section class="wide" aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions about the rules</h2>
+        <p class="lead">
+          On a laptop the tool also answers questions, with exact quotes. These are saved answers.
+          A second model marked them, and it can be wrong too.
+        </p>
+        <div id="answers"></div>
+      </section>
+      <noscript><p class="wide">Please turn on JavaScript to see the recorded results.</p></noscript>
+    </main>
+
+    <footer class="wide">
+      <p><strong>This is not legal advice. A lawyer must confirm.</strong></p>
+      <p id="recorded"></p>
+    </footer>
+  </body>
+</html>

@@ -33,14 +33,14 @@ Tests: `uv run pytest` and `npm --prefix web test`. GitHub runs both for every p
 
 ## The demo page
 
-A static page with recorded results. It needs no model and no database. `.github/workflows/demo.yml` puts it on https://mayank25k.github.io/rera-agreement-checker/ after every merge. To open it on your own computer:
+A static page that checks a PDF inside the browser, and a second page with recorded results and scores. It needs no model and no database. `.github/workflows/demo.yml` puts it on https://mayank25k.github.io/rera-agreement-checker/ after every merge. To open it on your own computer:
 
 ```
 uv run python -m evals.demo_page
 uv run python -m http.server 8090 -d web/dist-demo
 ```
 
-It needs no Node.js. Then open http://127.0.0.1:8090. Make the page again after a result file changes.
+The first build loads Python for browsers and a PDF library, about 9 MB, into `web/downloads/`. It needs no Node.js. Then open http://127.0.0.1:8090. Make the page again after a result file changes.
 
 ## With Docker, one command
 

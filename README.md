@@ -6,7 +6,9 @@ for sale were changed, with the sentence of the agreement next to the official M
 It is not legal advice. A lawyer must confirm every result.
 
 **Demo page:** https://mayank25k.github.io/rera-agreement-checker/
-It shows recorded results, so you cannot check your own file there. There is no video yet.
+Add your agreement as a PDF there, or try one of three examples. The check runs inside your browser, so the file is
+not sent anywhere. This page uses code alone. The app on your own computer adds a language model for unclear clauses
+and answers questions.
 
 ![The results page for an agreement that we made ourselves](docs/pictures/check-page.png)
 
