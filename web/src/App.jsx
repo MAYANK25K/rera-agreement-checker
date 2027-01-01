@@ -1,8 +1,9 @@
-// The whole page: choose a PDF, start the check, see the table, download the report.
+// The whole page: check a PDF, see the table, download the report, or ask about the rules.
 //
-// main.jsx shows it. check.js talks to the web API, Results.jsx draws the table and report.js
-// makes the report.
+// main.jsx shows it. check.js talks to the web API, Results.jsx draws the table, report.js
+// makes the report and Ask.jsx is the part for questions.
 import { useState } from "react";
+import { Ask } from "./Ask.jsx";
 import { checkFile } from "./check.js";
 import { downloadReport } from "./report.js";
 import { Legend, Results } from "./Results.jsx";
@@ -39,7 +40,7 @@ function Intro() {
       <h1>Check your flat agreement</h1>
       <p>
         For flat buyers in Maharashtra. We compare eight clauses that protect you with the RERA
-        rules.
+        rules. You can also <a href="#ask">ask a question about the rules</a>.
       </p>
       <p className="warning">{WARNING}</p>
     </>
@@ -94,6 +95,7 @@ export function App() {
       <Outcome busy={busy} error={error} done={done} />
       <h2>What the four results mean</h2>
       <Legend />
+      <Ask />
     </main>
   );
 }

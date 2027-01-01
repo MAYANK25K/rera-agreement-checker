@@ -1,12 +1,22 @@
 // The table with the eight clauses, and the two texts side by side when a row is opened.
 //
-// App.jsx shows it after a check. React puts all text in as text, so nothing from the PDF can
+// App.jsx shows it after a check, and Ask.jsx uses Badge and Source for an answer. React puts all text in as text, so nothing from the PDF can
 // run as a part of the page.
 import { Fragment, useState } from "react";
 import { LABELS, NOT_FOUND, clauseName, labelWord } from "./words.js";
 
-const Badge = ({ label }) => (
+export const Badge = ({ label }) => (
   <span className={`badge ${label.replace(" ", "-")}`}>{labelWord(label)}</span>
+);
+
+export const Source = ({ number, title, link, page }) => (
+  <p>
+    {number ? `[${number}]` : "Source:"}{" "}
+    <a href={link} target="_blank" rel="noreferrer">
+      {title}
+    </a>
+    , page {page}
+  </p>
 );
 
 export function Legend() {
@@ -37,13 +47,7 @@ function BothTexts({ row }) {
           <h3>The rule</h3>
           <p>{row.rule}</p>
           <blockquote>{row.rule_quote}</blockquote>
-          <p>
-            Source:{" "}
-            <a href={row.doc_link} target="_blank" rel="noreferrer">
-              {row.doc_title}
-            </a>
-            , page {row.rule_page}
-          </p>
+          <Source title={row.doc_title} link={row.doc_link} page={row.rule_page} />
         </section>
       </div>
     </>
