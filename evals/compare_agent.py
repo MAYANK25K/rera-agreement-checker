@@ -8,6 +8,7 @@ ones, and at most twice the median time. Writes phase-10-agent-scores.json.
 import statistics
 
 from evals.compare_rerank import RESULTS, read_json, write_json
+from evals.run_agent import questions
 from evals.trust_scores import compare
 
 OLD, NEW = (RESULTS / f"phase-10-answers-{way}.json" for way in ("checked", "agent"))
@@ -26,7 +27,16 @@ def counts(rows):
     }
 
 
+def check_whole(rows):
+    """Stops on the file of a stopped run: run_agent.py saves after every row, so it looks normal."""
+    asked, answered = {q["id"] for q in questions()}, {r["id"] for r in rows}
+    if asked - answered:
+        raise SystemExit(f"{len(asked - answered)} of {len(asked)} questions are missing in a file")
+
+
 def verdict(old, new):
+    for answers in (old, new):
+        check_whole(answers["rows"])
     gap = compare(old, new)
     was, now = counts(old["rows"]), counts(new["rows"])
     rule = {
