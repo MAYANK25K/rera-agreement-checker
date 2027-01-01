@@ -15,10 +15,9 @@ def run(monkeypatch, tmp_path, seconds_each, questions=5):
         now[0] += seconds_each
         return [1.0] * len(texts)
 
-    monkeypatch.setattr(timing, "OUT", tmp_path / "out.json")
     monkeypatch.setattr(timing, "clock", lambda: now[0])
     jobs = [(f"q-{n}", "Who pays?", [{"id": 1, "text": "The promoter."}]) for n in range(questions)]
-    timing.measure(jobs, scorer)
+    timing.measure(jobs, scorer, tmp_path / "out.json", "made")
     return json.loads((tmp_path / "out.json").read_text(encoding="utf-8"))
 
 
