@@ -1,0 +1,12 @@
+# Settings of the secret scan in checks.yml: the standard rules, and one place that is no secret.
+# The result files of evals/ name the model that counted the tokens in "token_model". The rule for
+# keys takes that name for a key.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "The name of a model in a result file"
+condition = "AND"
+paths = ['''^evals/results/.*\.json$''']
+regexTarget = "line"
+regexes = ['''"token_model":''']
