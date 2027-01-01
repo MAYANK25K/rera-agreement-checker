@@ -20,7 +20,10 @@ def shape(line):
 
 
 def is_broken_font(line):
-    """Old Marathi fonts without a proper font table come out as Latin-1 letters such as É and ¨."""
+    """Old Marathi fonts without a proper font table come out as Latin-1 letters such as É and ¨.
+    A line with two English words stays, because a bad clause between such letters must be read."""
+    if len(re.findall(r"[A-Za-z]{4,}", line)) >= 2:
+        return False
     letters = [c for c in line if not c.isspace()]
     odd = sum("À" <= c <= "ÿ" or c in "¦¨" for c in letters)
     return bool(letters) and odd / len(letters) > 0.2
@@ -31,21 +34,35 @@ def edge_lines(text):
     return set(lines[:EDGE] + lines[-EDGE:])
 
 
-def clean(pages):
-    """Drop page headers and footers, and lines in a broken font. Nothing else changes.
-
-    A header is an edge line whose shape is on at least a third of the pages, so a document
-    needs a few pages before anything counts as a header.
-    """
+def header_shapes(pages):
+    """A header is an edge line whose shape is on at least a third of the pages, so a document
+    needs a few pages before anything counts as a header."""
     seen = Counter(shape(line) for text in pages.values() for line in edge_lines(text))
-    limit = max(3, len(pages) / 3)
+    return {line for line, times in seen.items() if times >= max(3, len(pages) / 3)}
+
+
+def headers(pages):
+    """The header and footer lines of each page as one text, the same text only once. app/check.py
+    reads them apart, because a clause can stand there, and one page can have another number in it.
+    Lines without words, such as "Page 7", are left out, or every page would be new."""
+    shapes, found = header_shapes(pages), {}
+    for text in pages.values():
+        lines = [line for line in text.splitlines() if shape(line) in shapes]
+        lines = [line for line in lines if re.search(r"(?!page)[a-z]{4,}", line, re.IGNORECASE)]
+        found["\n".join(lines)] = True
+    return [text for text in found if text]
+
+
+def clean(pages):
+    """Drop page headers and footers, and lines in a broken font. Nothing else changes."""
+    shapes = header_shapes(pages)
     cleaned = {}
     for n, text in pages.items():
         edges = edge_lines(text)
         keep = [
             line
             for line in text.splitlines()
-            if not is_broken_font(line) and not (line in edges and seen[shape(line)] >= limit)
+            if not is_broken_font(line) and not (line in edges and shape(line) in shapes)
         ]
         cleaned[n] = "\n".join(keep)
     return cleaned

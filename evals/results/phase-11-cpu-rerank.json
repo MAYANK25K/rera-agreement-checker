@@ -1,0 +1,33 @@
+{
+ "model": "Qwen/Qwen3-Reranker-0.6B",
+ "device": "cpu",
+ "median": 55.7,
+ "slowest": 65.6,
+ "fast_enough": false,
+ "rows": [
+  {
+   "id": "q-001",
+   "seconds": 67.9
+  },
+  {
+   "id": "q-019",
+   "seconds": 55.7
+  },
+  {
+   "id": "q-037",
+   "seconds": 65.6
+  },
+  {
+   "id": "q-055",
+   "seconds": 55.8
+  },
+  {
+   "id": "q-073",
+   "seconds": 55.0
+  },
+  {
+   "id": "q-091",
+   "seconds": 54.0
+  }
+ ]
+}

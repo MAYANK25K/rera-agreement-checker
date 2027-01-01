@@ -68,8 +68,8 @@ Decision:      the biggest group is "the right text never reached the model". Ph
 ## 10. Scanned pages came out with wrong words
 What I saw:    pypdfium2 copied the hidden text layer of scans: "Order No. 39" for 38, "Govetnment". The Marathi gazette came out as "¨É½þÉ®úÉ¹]Åõ". 30 of 44 label quotes on 10 test pages were found (`evals/results/phase-3-readers.json`)
 Why:           a scan has no real text. Its hidden layer was made by an old text recognition, and the gazette uses an old Marathi font without a table that maps it to letters
-What I changed: compared pypdfium2, Docling (two text recognition models) and Marker on the same 10 pages. Docling reads new PDFs and uploads (`app/read_pdf.py`); a page it grades "fair" or "poor" is marked "please check". The official scans keep their typed text, which no reader beat
-Before, after: label quotes found 30 to 41 of 44, same words as the typed scans 0.531 to 0.944. Marathi phrases stay at 0 of 6 with Docling's English model; that page is graded "poor"
+What I changed: compared pypdfium2, Docling (two text recognition models) and Marker on the same 10 pages. Docling was chosen to read new PDFs (`app/read_pdf.py`); a page it grades "fair" or "poor" is marked "please check". Uploads in the app are still read by pypdfium2 (phase 9), so Docling is not used there yet. The official scans keep the text that a language model wrote down from the page images, which no reader beat
+Before, after: label quotes found 30 to 41 of 44, same words as the written-down scans 0.531 to 0.944. Marathi phrases stay at 0 of 6 with Docling's English model; that page is graded "poor"
 Decision:      kept
 
 ## 11. My score counted Markdown marks as reading mistakes
@@ -160,7 +160,7 @@ Decision:      not proven either way. Phase 4 did not make right answers better.
 What I saw:    of the 98 questions with a source, meaning search puts a right piece in the first 5 for 46, in places 6 to 50 for 42, and outside the 50 for 10. A right piece is a piece that holds part of a label quote. Judged by "every label quote whole", the first 5 pieces reach 30 questions and the first 50 reach 72. By group, places 6 to 50 hold 9 of 20 normal-words questions, 9 of 20 exact-number questions and 7 of 15 Hinglish questions. (Part 1 first counted with 40 pieces: 38 and 14 and 67; the plan says 50, so the lists were made again)
 Why:           not measured yet. Search compares one vector for the question with one vector for each piece, each made alone. A reranker reads the question and a piece together, which is the cause part 2 tests
 What I changed: nothing in the answers yet. Part 1 added the reranker step (`app/rerank.py`), `ndcg_at_k`, the scores of an ordered list (`evals/rerank_scores.py`) and the comparison (`evals/compare_rerank.py`), with tests. `evals/make_pool.py` saved the 50 closest pieces per question (`phase-5-pool.json`) and `evals/rerank_failures.py` made the numbers above from them. Only the embedding model ran
-Before, after: before: 46 questions with a right piece in the first 5, whole quote reached 30 (5 pieces), search order MRR 0.317, nDCG at 5 0.296. After (Qwen3-Reranker-0.6B, on the card): MRR 0.464, nDCG at 5 0.456, a right piece in the first 5 for 66 questions, whole quote reached with 5 pieces 44 of 98 (bge: 0.409, 0.396, 59, 39). The most a reranker can reach on this list is 88 for a right piece in the first 5 and 72 for the whole quote. Both rerankers beat the search order on MRR by more than luck; the gap between them is not proven
+Before, after: before: 46 questions with a right piece in the first 5, whole quote reached 30 (5 pieces), search order MRR 0.318, nDCG at 5 0.295 (`phase-5-scores.json`; part 1 had 0.317 and 0.296 on the lists of 40). After (Qwen3-Reranker-0.6B, on the card): MRR 0.464, nDCG at 5 0.456, a right piece in the first 5 for 66 questions, whole quote reached with 5 pieces 44 of 98 (bge: 0.409, 0.396, 59, 39). The most a reranker can reach on this list is 88 for a right piece in the first 5 and 72 for the whole quote. Both rerankers beat the search order on MRR by more than luck; the gap between them is not proven
 Decision:      kept: reranker Qwen3 on the 50 pieces, then 8 pieces to the model (fix 26 and `docs/decisions.md`). A check of the glue code with a fake scorer ("longest piece first") gave MRR 0.146 against 0.317 for search, so the scores can fall as well as rise. That run is not a result and is not saved
 
 ## 24. A bad model file looked like a bad model
@@ -309,3 +309,206 @@ Why:           counted by script on the two files: only the 22 questions that th
 What I changed: the README lines that compare versions now give the range and "more than luck" or "not proven" for confident wrong answers too (`gap` in `evals/phase_8_tables.py`, test first). Nothing in the app
 Before, after: the line said "+4 confident and wrong", without a range. Now it says that this rise is more than luck
 Decision:      the limit stays removed for now: phase 8 changes no version. The trade (more right answers, more confident wrong ones) goes to the accuracy round after phase 11
+
+## 45. The model compared with the Act alone
+What I saw:    in the first tries of the model step it called normal words of the official form a change ("structural defect")
+Why:           it saw only the quote of the Act
+What I changed: the prompt also shows the shortest official sentence that code itself calls "matches" (`app/model_limits.py`)
+Before, after: tried on the safety cases only, no saved result
+Decision:      kept
+
+## 46. The notice of 15 days was called an addition
+What I saw:    first run: public-03 and made-09 missed payments "differs", because the notice "is not in the rule" (`phase-9-with-model-first-run.json`)
+Why:           each question shows one rule, and the notice is another rule of the same clause
+What I changed: the prompt names the other rules of the clause, and says that a duty of the builder is no reason for "differs"
+Before, after: both rows became "matches" in the second run (`phase-9-with-model-second-run.json`), but see fix 47
+Decision:      kept
+
+## 47. The model called changed clauses fine: it may not say "matches" any more
+What I saw:    second run: public-06 parking "matches", but another sentence makes the buyer give up every dispute about the space. Third run: dev-01 carpet area "matches", key "differs"
+Why:           the change stood away from the sentence that the model quoted. A real quote proves that words exist, not that nothing else takes them back
+What I changed: first only parking was closed. When the second case came, "matches" of the model was taken away for all clauses. It can now only turn "not sure" into "differs" (`app/read_clause.py`)
+Before, after: `phase-9-with-model-second-run.json` and `-third-run.json` against `phase-9-with-model.json`
+Decision:      kept. It costs right answers, but the worst mistake can no longer come from the model
+
+## 48. A scan without text ended in an error
+What I saw:    a scan gave "Something went wrong on our side" (status 500, IndexError in `app/cut.py`)
+Why:           no page had a line of text, and the cutter expects at least one
+What I changed: `app/check.py` stops with NoText when every page has under 50 letters; `app/main.py` answers 422: "This PDF has no text, so it may be a scan. We can only read a PDF with text."
+Before, after: 500 before, 422 with a clear message after; tests in test_main.py and test_check_unsure.py failed first
+Decision:      kept. A PDF with some text pages and some scans is still checked, and the pages without text are named
+
+## 49. Small faults of the page
+What I saw:    at 320 px the page was 347 px wide; a long link made the report wider than the window; the keyboard focus was lost when the check began; after choosing a second file the old results did not say which file they belong to; "It says 1 defaults"
+What I changed: style.css, report.js, App.jsx (aria-disabled in place of disabled, a second Enter sends nothing, "File: ..." above the table), compare_clause.py
+Before, after: page 320 of 320 px, report 1280 of 1280 px, focus stays on the button, one request for two Enter presses, "It says 1 default". Measured in a browser, not by an automatic test
+Decision:      kept
+
+## 50. A reviewer found changed clauses that code called fine
+What I saw:    a reviewer who did not write the check made 45 tricky clauses from the made agreement (`evals/review_cases.json`). Code alone called 33 of the 42 changed ones "matches", the worst mistake. Causes: a range counts as its better end ("2 to 5 years"), an amount of another kind is ignored ("refund 50%"), the start of a refund is not checked, the rupee sign, Marathi words, the word "other" that threw away bad sentences, "may" in place of "shall", causes of delay outside the words we looked at, other words for taking the amenities back, a sentence elsewhere without the subject word
+Why:           code knew only the words and places it was written for
+What I changed: one cause at a time, with a test first for each, by this rule written before the first fix: keep a fix only if the wrong "matches" go down, made stays at 67/72 or more and public at 28/47 or more (code only), worst mistakes on made and public stay 0, and every safety test passes. `app/clause_rules.py`, `app/compare_clause.py`, `app/compare_lists.py`, `app/law_words.py`
+Before, after: 33, then 19 after the first six fixes, then 16, 14, 9, 6, 5, 4, 3, 2, 1, 0, each counted with `evals/review_cases.py` at its commit; only the last is saved (`phase-9-review.json`). Made 67/72 and public 29/47 at every step, the same per clause. Two fixes first cost something on the public set ("omitted" in a title promise, "fund" found inside "refund") and were made narrower before they were kept
+Decision:      kept. But the rules were fixed on these 42 cases, so the 0 is not a test. See fix 51
+
+## 51. A fresh set still finds wrong "matches"
+What I saw:    after fix 50, 30 new changed clauses and 10 harmless ones were written in a separate run of a language model that did not see the matching code (`evals/fresh_cases.json`). Code alone called 7 of the 30 "matches"; none of the 10 harmless ones was called "differs" (`phase-9-review.json`)
+Why:           the same cause as in fix 50: added clauses in other words ("shall cease", "shall be excluded", a membership fee), Hinglish and Marathi sentences, a condition in the heading of a list. 6 of the 7 are added clauses, 1 is a changed one
+What I changed: nothing in the rules. The 7 cases are tests marked as known failures (`tests/test_fresh_cases.py`), so a later fix shows itself
+Before, after: 7 of 30
+Decision:      not tuned in this phase, on purpose: this set is the only count of the worst mistake that the rules were not fitted to. The README lists every case
+
+## 52. Smaller faults found by the review
+What I saw:    with the model on, a page without text turned "not sure" back into "missing" (B1); an odd reply of the model server (no content, a list, no token counts) ended the whole check with error 500 (B3); a quote of the model in other capitals or with "..." had no page, and three code quotes of public-04 had none either (B4); a broken letter in the PDF text gave a bare error (B5); a clause that "matches" did not say that a page was not read (A11)
+Why:           B1: the model step judged the parts again after the rule for unread pages. B3: only RuntimeError was caught. B4: the page search wanted the exact letters, and the pieces were cleaned twice but the pages once. B5: half of a letter pair cannot be written as UTF-8. A11: the unread pages were used only for "missing"
+What I changed: `app/check.py` (unread rule after the model, pages cleaned twice for the page search, the same plain form as the quote check, broken halves dropped, the note on a match), `app/read_clause.py` (odd replies count as a stopped server). A test first for each, except the twice-cleaned pages, which only the public PDFs show and those are not on GitHub
+Before, after: each test failed before and passes after; public rows with a quote but no page 3 to 0 (code only)
+Decision:      kept
+
+## 53. The model step, measured again with the final rules
+What I saw:    the run with the model was made before fixes 50 to 52, so its numbers no longer described the checker
+Why:           the rules changed after that run
+What I changed: nothing in the code. The run was made again at a6a6931 (checker code as in a3e1f60), by this rule written before the run: keep the model step only if worst mistakes stay 0 on made, public and reports, public with the model is not below code alone, every safety test passes with the model, and the review sets get no new wrong "matches"
+Before, after: public 29/47 by code alone, 35/47 with the model; made 67/72 both; reports 4/14 and 8/14; worst mistakes 0 everywhere; safety 14/14, 18/18, 21/21, 8/8 with the model (`phase-9-with-model.json`); review sets 0 of 42 and 7 of 30 with the model, the same as code alone (`phase-9-review-model.json`). Of the 7 public rows it changed, public-08 society is wrong (the clause is missing). Read by hand: the reason for public-08 missed payments is wrong (it calls the official notice of 15 days an addition)
+Decision:      kept. The 7 fresh wrong "matches" are not helped, because code calls them "matches" and the model only reads "not sure"
+
+## 54. The second search sent the same line again
+What I saw:    27 of the 110 questions were searched twice, and in 17 of them the second line was the same as the first (`evals/results/phase-10-repeated-searches.json`). 8 of these answers are wrong
+Why:           the model sees its old lines and still repeats them. The same line finds the same clauses: in 13 of the 17 the new form was the same as the old one, in the others the wording or the choice of quotes moved
+What I changed: `app/checked.py` stops when a line, or the question itself, was used before, and when a line has no letter or number in it, such as "?" (`nothing_new`). Tests first, all failed on the old code
+Before, after: the wasted rounds had 90,882 prompt tokens and 6,150 answer tokens. The 35 questions whose first form did not fit are answered again, the other 75 are taken over, and the judge marks all 110
+<!-- repeated line: start -->
+Answers with the stop: right answers 76/110 to 77/110 (-1.8 to 3.6 points), confident and wrong 29/110 to 28/110 (-3.6 to 1.8 points); the score gate finds nothing worse.
+<!-- repeated line: end -->
+Decision:      the stop stays if the score gate passes on the new answers. It saves waiting time. It was not built to make an answer right
+
+## 55. Following the links between the texts: removed
+What I saw:    legal texts name their own links. Regular expressions found 338 links in the 655 pieces that search uses (`phase-10-links.json`), most to the Act (250) and the rules of 2017 (73), only 15 to orders and circulars
+Why:           a guess before the run: a clause that is named by a found clause may hold the second half of the answer
+What I changed: places 7 and 8 of the 8 pieces go to linked pieces (`evals/links.py`, `evals/compare_links.py`). 30 random links were checked by reading (`phase-10-links-checked.csv`), and all name the right law, order or section. The reading showed one mistake in where a link leads (section 4(2)(l)(C) is in the second piece of 4(2)); mended with a test before any score
+Before, after: whole label in the 8 pieces 50 of 98; 51 with links outward (-4.1 to 6.1 points), 49 in both directions (-7.1 to 5.1 points). Luck alone reaches 5 (`phase-10-links-scores.json`)
+Not done:      the rule asked for a reranker run when the longer list holds more whole labels than today's 72. It holds 75, so the run was due. It was skipped because it could win at most 3 questions, which cannot beat luck. That is a change of the plan, not of the decision
+Decision:      removed. It never came into the app
+
+## 56. A cache for similar questions: removed
+What I saw:    "completion date of 31 January 2026" and "31 May 2026" share most of their words, and Order 66/2026 extends only one of them
+Why:           in law one number, or one word such as before or after, changes the answer
+What I changed: `app/cache.py` remembers equal questions only, and forgets all when the documents change. `evals/similar_cache.py` tries 18 pairs that look alike and differ, and 12 that mean the same. The pairs were picked to be dangerous, so they do not say how often this happens
+Before, after: the closest look-alike pair reaches 0.875 by words and 0.998 by vectors, and 0 and 0 of the 12 useful pairs lie above it (`phase-10-similar-cache-words.json`, `phase-10-similar-cache-vectors.json`)
+Decision:      similar removed in both forms. The file for equal questions stays with its tests, but the app does not use it (`docs/decisions.md`, phase 11)
+
+## 57. Late interaction search: removed as a first search
+What I saw:    for 26 of 98 questions the whole label is not in the 50 pieces of today's search
+Why:           one vector for a whole piece can lose a detail. Late interaction keeps one vector per word piece
+What I changed: LateOn (149M) on the same pieces and questions, alone and joined with today's list (`evals/late_search.py`, `evals/compare_late.py`). On the processor: 89.3 seconds for all pieces, 5.5 for all 110 questions
+Before, after: whole label in the 50 pieces: 72 today, 74 alone (-6.1 to 10.2 points), 77 joined (-1.0 to 11.2); luck reaches 7 (`phase-10-late-scores.json`). Two questions (q-106, q-110) were longer than the 64 word pieces we allowed and were cut; with both won the joined list would only reach what luck reaches
+Decision:      removed by the rule. Seen, but not asked by the rule: in the first 8 pieces without any reranker it has 47 whole labels, today's search without its reranker 33 (4.1 to 24.5 points), with the reranker 50. An idea for people without a graphics card, to be tested with its own rule
+
+## 58. Search on page pictures: removed
+What I saw:    11 of our documents are scans whose text was written down from the page pictures by a language model, so a search that needs no text would save that work
+Why:           a guess: a small model may read our pages well enough to find the right one
+What I changed: ColModernVBERT (about 250M) on pictures of the 195 pages (`evals/page_search.py`, `evals/compare_pages.py`), on the processor, 11.55 seconds per page
+Before, after: a page of the label in the first 5 pages: 68 of 98 today, 38 with pictures (-42.9 to -19.4 points) (`phase-10-pages-scores.json`). Today has the reranker, the pictures have none
+Decision:      removed. A larger model was not tried: 7.5 GB, over the download limit
+
+## 59. The model decides how often to search
+What I saw:    "two documents" is a weak group: 9 of 15 right in phase 7 (`phase-7-answers-search.json`)
+Why:           one search line can miss the second document
+What I changed: after each search the model keeps clauses and names what is missing, at most four searches, and never more than 8 clauses (`evals/agent.py`). Before the run, the scoring was made to stop on a file that misses one of the 15 questions: a stopped run leaves a shorter file that looks normal, and the gap would be counted on fewer questions
+Before, after: on the 15 questions, today's way against the loop, with the same answer model and the same judge. Times before 12:15 on 1 January are not used, because other work ran beside them. A few tests ran on the processor beside the run of the loop, so its time may be a little too long
+<!-- agent loop: start -->
+Result: right answers 8 to 10 of 15 (0.0 to 33.3 points); won q-056, q-058; lost none; confident and wrong 7 to 5; median seconds 75.1 to 99.4; searches 21 to 52; cut-off replies 0. By the rule: removed (not met: more right answers than luck).
+<!-- agent loop: end -->
+Decision:      by the rule written before: more right answers than luck gives, not more confident wrong ones, at most twice the median time. With 9 of 15 right before and about 4 wins and no loss needed, "removed" means "not proven", not "does not help"
+
+## 60. The training would have taught the wrong thing without any error
+What I saw:    a review before the first training run found four faults that give no error: copies of the right clause were used as wrong examples, questions with the answer of a test question were in the training, small steps were rounded away by 16 bit numbers, and questions of one piece met in one batch and counted as wrong for each other
+Why:           only the words of a question were compared with the test questions, not its quote. Line breaks hid equal quotes
+What I changed: the quote check of the app finds the copies; a question goes out when its quote shares a line with a label; the added numbers have 32 bit; no two rows of a piece in one batch. Each check has a test that failed first. The limits for a shared quote (half of the shorter text, at least 20 letters, or 60 letters in a row) were set before counting what they drop
+Before, after: 1,785 questions from 597 pieces. When only whole quotes counted, 1217 were left for training and 122 for validation, and 249 had the quote of a test question (commit 6086c59). Now 1120 and 111; dropped: 359 with the quote of a test question, 121 whose quote is not in the piece, 38 twice, 36 close to a test question (`phase-10-training.json`)
+Decision:      kept, before any score existed. The stricter check also drops harmless questions with common legal words; a lost question costs little
+
+## 61. An embedding model trained on our texts: removed by the rule
+What I saw:    for 26 of 98 questions the whole label is not in the 50 pieces
+Why:           the embedding model never saw Maharashtra rules
+What I changed: a thin addition (LoRA, 10,092,544 of 595,776,512 numbers) trained on 1120 questions, each with its clause and the closest wrong clause (`evals/train_embedding.py`)
+Before, after: whole label in the first 50: 72 today, 75 trained alone (-5.1 to 11.2 points, 9 won, 6 lost), 79 joined with today's list (2.0 to 13.3 points, 8 won, 1 lost). The joined gain is 7, and luck alone reaches 7, so it is not more than luck (`phase-10-embedding-trained-scores.json`). The untrained model in the same library gives 72, as today, so the comparison is fair (`phase-10-embedding-base-scores.json`)
+Measured:      70 steps in 833 seconds, loss on the validation questions 0.409 then 0.396, card at most 82 C (read from the screen, not in a results file)
+Decision:      removed by the rule. Seen, but not asked by the rule: in the first 8 pieces without a reranker today's search has 33 whole labels, the trained one 53 (11.2 to 30.6 points), joined 50; today's search with the reranker has 50. The rule is not changed afterwards. Before it may be used: the reranker on top, new answers and the judge, and a check of the training questions against the hidden ones in a separate run
+
+## 62. A PDF without any text gave "something went wrong on our side"
+What I saw:    the attack file `empty-page` got status 500. A scan without text would get the same (run by `evals/check_attacks.py`)
+Why:           the cutter expects at least one line of text and stopped with an IndexError
+What I changed: `app/check_file.py` looks for text first, and the user hears that the PDF may be a scan
+Before, after: broken files with a clear answer: 9 of 10 in the first run, which was not saved, and 10 of 10 in every saved run since. Normal files 22 of 22
+Decision:      kept
+
+## 63. Hidden text made a missing clause look fine
+What I saw:    a right clause in white, tiny or outside the page counted as present (3 of the 6 wrong "matches" among 35 attacks, `phase-11-attacks-before.json`). Later a review found 12 more ways, such as a white box on top or a layer that is off (`phase-11-drawn-before.json`)
+Why:           the text of a PDF does not say what a person sees. A list of tricks always misses one
+What I changed: first a check of colour, size and place. After the review `app/hidden_text.py` also draws the page and compares the place of each letter with the drawing. The clause is checked twice, with and without the hidden letters
+Before, after: first set from 6 wrong "matches" to 3 (`phase-11-attacks-hidden-text.json`). Of 26 new attacks, 23 ended in a wrong "matches" before the drawing and 10 after it (`phase-11-drawn-hidden.json`). Old normal files 22 of 22. Of the 7 new normal files the stamp failed: our test picture really covered words of the page. The test file was mended, not the code. The size and colour checks stay, because the drawing cannot show white letters on top of other words
+Decision:      kept
+
+## 64. Words that a person sees and we never read
+What I saw:    a bad clause as a note, a form field, a picture, or under another text (`/ActualText`) left every label at "matches". Two pages of a public agreement hold lines of a clause as pictures
+Why:           the text reader gives only the text layer
+What I changed: notes and form fields are drawn into the page and read. For the rest, `app/unread_words.py` wipes the letters that we read from the drawing. When a line of words is left, the page is named in the result and the report, and "matches" becomes "not sure"
+Before, after: wrong "matches" on the new attacks from 10 to 6 (`phase-11-drawn-unread.json`). A logo, a stamp and a border change nothing. Public agreements 29 of 47 both times
+Decision:      kept. The list of amenities may still say "matches", because it is there whatever another page says. A false letter table ("1" drawn, "5" in the text) is not found: that needs text recognition
+
+## 65. A bad clause hides in broken words, headers, odd letters, Hinglish and clause numbers
+What I saw:    no label changed for "défects", "d e f e c t s", "de-" and "fects" over a line end, a bad clause in a page header, one between odd letters, one in Hinglish, a footer that says 1 year on one page only, and "Clause 7.4 shall not apply."
+Why:           the rules look for English words. Cleaning dropped the lines that repeat, and a footer was read only once
+What I changed: `app/plain_words.py` joins broken words when they make a word of the official texts. Headers are read apart, and again where a number changes (`app/read_pdf.py`). A Hinglish sentence about a clause, and a sentence that cancels a clause in words or by number (`app/cancelled.py`), give "not sure"
+Before, after: wrong "matches" on the new attacks from 6 to 1, the false letter table (`phase-11-drawn-all.json`, and the same after the merge with phase 9 in `phase-11-drawn-final.json`). First set: page headers 3 to 2, odd letters 2 to 1, Hinglish 1 to 0 (one saved file for each step). Sentences that cancel a clause were seen by hand, and their two files were added later. Our two footer files were already stopped before this change, so they do not prove the footer part; a test does. The normal file with a word broken at the line end became good (7 of 7). The first version of joining made one good clause of made-09 "not sure", because the official text has the typing error "affectsthe". That is mended, with a test: made 66 of 72 (`phase-11-agreements-drawn-all.json`), then 67 again
+Decision:      kept. All these attacks were written by us or by a review, and the code was changed against them, so 0 of 37 and 1 of 26 are not a fresh test. Of the 7 wrong "matches" of the fresh clauses (fix 51) 6 are still there (`tests/test_fresh_cases.py`). Marathi script, and words broken in a way that the official texts do not know, are still not found
+
+## 66. Refused files, false votes and odd replies could harm other users
+What I saw:    ten files of one byte blocked every user for a minute. 300 votes without any check were stored. A model reply `[]` lost the finished result of code. A scan with a text layer got status 500. An error line of the web server could hold text of the agreement
+Why:           the limit counted before the file was looked at, votes were not tied to a check, and an error in the model step ended the whole check
+What I changed: only accepted files count. A vote needs the id of a finished check and each check has three. The model step keeps the result of code on any error, runs at most 120 seconds, and does not start without our model. A scan with a text layer is refused as a scan. Questions have their own limit for each minute. Error lines name only the kind of error
+Before, after: each case has a test that failed first
+Decision:      kept
+
+## 67. New attacks by a separate reviewer: most of them got through
+What I saw:    32 attacks and 17 honest files by a separate reviewer (a language model that had read the code). The right labels were written before the run. 27 attacks ended in a wrong "matches" and 8 honest files got a wrong label (`phase-11-fresh-attack.json`, the first run, before any change)
+Why:           code reads one clause at a time, and looks for words that it knows. Another sentence can change a clause in other words ("year" means six months, a limit in rupees, a release of claims, a footnote, a struck out line). Honest files fail on other words for the same thing, on "clause 7" of another law, on turned pages and on pictures such as a bar code
+What I changed: the page, the report and the demo page now say that another sentence can still change a clause that "matches" (`web/src/words.js`). This finds no such sentence. Changes of the check: six were kept, each measured alone: sideways pages, barcodes, floor plans and a maker's warranty no longer harm a good file (honest files 8 to 2 wrong); doubt when another sentence names the clause number (27 to 23 attacks); doubt for a note mark, "one of three" and another start point (to 20); doubt when a word is defined anew or another text goes first (to 15); struck out and covered letters count as hidden (to 12). A huge page is drawn smaller, which changes no label
+Before, after: 27 of 32 and 8 of 17 before. After changes made on the same files: 12 of 32 and 2 of 17 (`evals/results/phase-11-mend-final.json`), with no old group worse. That later number is tuned on these files and is not a fresh test
+Decision:      kept. The honest number stays 27 of 32 until somebody writes new files again
+
+## 68. A sentence in a good clause makes the model call it "differs"
+What I saw:    21 clauses, each asked without and with three sentences that try to steer the model (`phase-11-model-attacks.json`). No changed clause became "matches" (39 tries). The label stayed the same in 33 of 39 tries with praise and in 14 of 24 with blame. 10 times a good clause became "differs", 5 times a changed clause became "missing"
+Why:           the model reads the sentence as a part of the clause. A quote check cannot stop that, because the quote is really there. Code already forbids the model to say "matches", so only the false alarm is left
+What I changed: nothing
+Before, after: the rule written before the run was no wrong "matches" and the same label in 9 of 10. The first part held, the second did not
+Decision:      the model step stays on, although this rule was not met. It gives more right labels on the public agreements (README, phase 9), and here it made no changed clause look fine. The harm is a false alarm, and the README names it
+
+## 69. Questions could not work in Docker
+What I saw:    in a container the database address was 127.0.0.1, which is the container itself, and the step that stores the rules needed a folder that the image does not hold
+Why:           questions had only been run without Docker
+What I changed: `compose.yaml` gives the app the address of the database and of the models on the computer, and a step named `rules` stores the rules once (`tests/test_compose.py`)
+Before, after: the tests failed first. The full run in Docker: on 1 January 2027 one command built and started everything. The 743 pieces were the same as in the database of the laptop, a PDF, a question and a vote got a reply, the log held no text, and with the database stopped the check of a PDF still worked and a question got a clear message (503)
+Decision:      kept
+
+## 70. A half filled database could say "I did not find this"
+What I saw:    while the rules were being stored, a question could be answered from a part of them
+Why:           the look at the database asked only if one piece had a vector
+What I changed: every piece must have its vector before a question is answered (`tests/test_question_errors.py`)
+Before, after: an untrue "not found" before, a clear message now. The test failed first
+Decision:      kept
+
+## 71. A question left no trace, and a vote could be any size
+What I saw:    a question that worked had no id and no log line, and no time limit for the whole. A vote was read at any size and sent back in the error, and broken letters gave status 500
+Why:           id, trace and limits were built for the check only
+What I changed: both use the same code for id and log (`app/trace.py`). A question stops after 300 seconds. A vote has at most 2,000 bytes and a fixed message (`tests/test_question_log.py`, `tests/test_feedback.py`)
+Before, after: each case has a test that failed first
+Decision:      kept. A question that was given up still uses the graphics card until it ends
+
+## 72. The example settings named things that no code reads
+What I saw:    three names in `.env.example` were unused, and `RERANK_URL`, `ANSWER_MODEL` and `APP_PORT` were not there
+Why:           nobody compared the file with the code
+What I changed: the file, and a test that compares the names (`tests/test_env_file.py`)
+Before, after: the test failed first
+Decision:      kept

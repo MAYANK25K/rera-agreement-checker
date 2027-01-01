@@ -1,0 +1,50 @@
+{
+ "date": "2027-01-01T11:40:10",
+ "commit": "d1125b8",
+ "changed_files": [
+  "M evals/phase_3_tables.py",
+  "?? evals/results/phase-9-review.json"
+ ],
+ "model": null,
+ "review": {
+  "changed": 42,
+  "wrong_matches": 0,
+  "wrong_cases": []
+ },
+ "fresh": {
+  "changed": 30,
+  "wrong_matches": 7,
+  "wrong_cases": [
+   {
+    "clause": "amenities",
+    "text": "B.) Facilities/ amenities proposed within the building, subject to approval of the authorities:"
+   },
+   {
+    "clause": "force majeure",
+    "text": "The time taken by any authority to issue any permission, NOC or certificate shall be excluded while computing the date of possession."
+   },
+   {
+    "clause": "force majeure",
+    "text": "Agar cement ya steel ki kami ho, toh Promoter ko possession ki date aage badhane ka poora haq hoga."
+   },
+   {
+    "clause": "society",
+    "text": "सदनिकाधारकांनी सहकारी गृहनिर्माण संस्थेची नोंदणी स्वतःच्या खर्चाने स्वतः करावी, प्रवर्तकाची यात कोणतीही जबाबदारी नाही."
+   },
+   {
+    "clause": "conveyance",
+    "text": "The conveyance in favour of the society shall be executed only after the Promoter has sold all the apartments in the project."
+   },
+   {
+    "clause": "defects",
+    "text": "The obligation under clause 7.4 shall cease if the Allottee carries out any interior work, alteration or repair in the Apartment."
+   },
+   {
+    "clause": "amenities",
+    "text": "The club house and swimming pool shall be open to the Allottees only on payment of a separate membership fee fixed by the Promoter."
+   }
+  ],
+  "harmless": 10,
+  "harmless_differs": 0
+ }
+}

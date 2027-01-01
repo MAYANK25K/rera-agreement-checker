@@ -1,4 +1,4 @@
-"""Writes the numbers about our labels and our starting points into the README.
+"""Writes the numbers of our labels and result files into the README, and two lines into docs/fixes.md.
 
 Run by hand after a label or result file changes: uv run python -m evals.fill_readme. It counts
 the rows in those files, so nobody types a number and the README cannot drift away from the data.
@@ -8,6 +8,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from evals import phase_10_runs as runs
 from evals.check_labels import read_rows
 from evals.phase_2_tables import SCORES_END, SCORES_START, score_numbers
 from evals.phase_3_tables import READ_END, READ_START, phase_3_numbers
@@ -16,9 +17,13 @@ from evals.phase_5_tables import P5_END, P5_START, phase_5_numbers
 from evals.phase_6_tables import P6_END, P6_START, phase_6_numbers
 from evals.phase_7_tables import P7_END, P7_START, phase_7_numbers
 from evals.phase_8_tables import P8_END, P8_START, phase_8_numbers
+from evals.phase_9_tables import P9_END, P9_START, phase_9_numbers
+from evals.phase_10_tables import P10_END, P10_START, phase_10_numbers
+from evals.phase_11_tables import P11_END, P11_START, phase_11_numbers
 
 EVALS = Path(__file__).parent
 README = EVALS.parent / "README.md"
+FIXES = EVALS.parent / "docs" / "fixes.md"
 RESULTS = EVALS / "results"
 START, END = "<!-- label numbers: start -->", "<!-- label numbers: end -->"
 AGREEMENTS = {
@@ -67,8 +72,18 @@ def fill(text):
     text = replace(text, P5_START, P5_END, phase_5_numbers())
     text = replace(text, P6_START, P6_END, phase_6_numbers())
     text = replace(text, P7_START, P7_END, phase_7_numbers())
-    return replace(text, P8_START, P8_END, phase_8_numbers())
+    text = replace(text, P8_START, P8_END, phase_8_numbers())
+    text = replace(text, P9_START, P9_END, phase_9_numbers())
+    text = replace(text, P10_START, P10_END, phase_10_numbers())
+    return replace(text, P11_START, P11_END, phase_11_numbers())
+
+
+def fill_fixes(text):
+    """The two phase 10 results in docs/fixes.md that wait for a run of the model."""
+    text = replace(text, runs.STOP_START, runs.STOP_END, runs.stop_text(*runs.stop_files()))
+    return replace(text, runs.AGENT_START, runs.AGENT_END, runs.agent_text(*runs.agent_files()))
 
 
 if __name__ == "__main__":
-    README.write_text(fill(README.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    for path, new in ((README, fill), (FIXES, fill_fixes)):
+        path.write_text(new(path.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")

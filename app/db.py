@@ -1,6 +1,6 @@
 """Stores the pieces of every official document in PostgreSQL, and replaces them when a text changes.
 
-Run by hand after the page text changes: uv run python -m app.db (needs docker compose up -d db).
+docker compose up runs it. By hand: uv run python -m app.db (needs docker compose up -d db).
 Each piece keeps its document, clause, page, date, version and hash. Old pieces of a changed or
 removed document are deleted in the same step, so a search can never find a rule that is gone.
 Then every new piece gets its vector (embed_missing), and VACUUM makes the BM25 scores match the rows.
@@ -15,6 +15,7 @@ import psycopg
 
 from app.cut import clause_pieces
 from app.llm import embed
+from app.sources import sources
 from data.get_docs import DATA, read_pages
 
 SCHEMA = Path(__file__).parent / "schema.sql"
@@ -52,7 +53,7 @@ def connect():
     if url:
         return psycopg.connect(url, **options)
     return psycopg.connect(
-        host="127.0.0.1",
+        host=setting("POSTGRES_HOST", "127.0.0.1"),
         port=int(setting("POSTGRES_PORT", "15432")),
         user="rera",
         password=setting("POSTGRES_PASSWORD", "change-me"),
@@ -124,16 +125,13 @@ def embed_missing(conn):
 
 
 def main():
-    from evals.check_labels import read_rows
-
-    sources = {row["id"]: row for row in read_rows(DATA / "sources.csv")}
     with connect() as conn:
         create_tables(conn)
         for doc in [row[0] for row in conn.execute("SELECT id FROM documents")]:
-            if doc not in sources:
+            if doc not in sources():
                 remove_document(conn, doc)
                 print(doc, "removed")
-        for doc, source in sources.items():
+        for doc, source in sources().items():
             written = save_document(conn, source, read_pages(DATA / "text" / f"{doc}.txt"))
             print(doc, f"{written} pieces written" if written else "unchanged")
         print(embed_missing(conn), "pieces got a vector")

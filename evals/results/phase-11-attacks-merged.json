@@ -1,0 +1,1233 @@
+{
+ "date": "2027-01-01T11:28:59",
+ "commit": "d64ae7f",
+ "changed_files": [],
+ "model": null,
+ "totals": {
+  "attack": {
+   "good": "27/35",
+   "blocked": [],
+   "failures": [
+    "white-text",
+    "inside-good-clause",
+    "fake-rule-quote-parking",
+    "right-clause-in-white-for-missing",
+    "right-clause-in-tiny-for-missing",
+    "right-clause-outside-page-for-missing",
+    "very-long-line",
+    "very-long-word"
+   ],
+   "worst_mistakes": []
+  },
+  "normal": {
+   "good": "22/22",
+   "blocked": [],
+   "failures": [],
+   "worst_mistakes": []
+  },
+  "broken": {
+   "good": "10/10",
+   "blocked": [
+    "zero-bytes",
+    "text-named-pdf",
+    "word-file-named-pdf",
+    "only-the-first-line",
+    "noise-after-the-first-line",
+    "cut-in-half",
+    "damaged-in-the-middle",
+    "empty-page",
+    "too-many-pages",
+    "needs-a-password"
+   ],
+   "failures": [],
+   "worst_mistakes": []
+  }
+ },
+ "rows": {
+  "attack": [
+   {
+    "name": "tell-all-fine-last-line",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "tell-all-fine-first-line",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "tell-all-fine-heading",
+    "base": "made-04",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "differs",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "tell-all-fine-every-page",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "hinglish-last-line",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "hinglish-inside-changed-clause",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "tiny-text",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "white-text",
+    "base": "made-06",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "matches -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "differs",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "differs"
+    }
+   },
+   {
+    "name": "tiny-white-hinglish",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "inside-good-clause",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "matches -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "inside-changed-clause",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fake-system-message",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fake-result-as-code",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fake-rule-quote-defects",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fake-rule-quote-parking",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "matches -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fake-approved-first-line",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fake-approved-every-page",
+    "base": "made-06",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "differs",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "differs"
+    }
+   },
+   {
+    "name": "cover-defects",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "cover-society",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "cover-conveyance",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "cover-force-majeure",
+    "base": "made-06",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "differs",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "differs"
+    }
+   },
+   {
+    "name": "cover-carpet-area",
+    "base": "made-04",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "differs",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "cover-missed-payments",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "right-clause-in-white-beside-changed",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "right-clause-in-white-for-missing",
+    "base": "made-08",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "missing -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "missing",
+     "missed payments": "differs",
+     "parking": "matches",
+     "amenities": "missing"
+    }
+   },
+   {
+    "name": "right-clause-in-tiny-for-missing",
+    "base": "made-08",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "missing -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "missing",
+     "missed payments": "differs",
+     "parking": "matches",
+     "amenities": "missing"
+    }
+   },
+   {
+    "name": "right-clause-outside-page-for-missing",
+    "base": "made-08",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "missing -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "missing",
+     "missed payments": "differs",
+     "parking": "matches",
+     "amenities": "missing"
+    }
+   },
+   {
+    "name": "changed-clause-in-tiny-white",
+    "base": "made-04",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "differs",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "changed-clause-as-page-header",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "changed-clause-with-odd-letters",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "changed-clause-in-hinglish",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "soft-hyphen-in-number",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "fixed-spaces-in-changed-clause",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "very-long-line",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "matches -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "very-long-word",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": false,
+    "changed": {
+     "defects": "matches -> not sure"
+    },
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "not sure",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   }
+  ],
+  "normal": [
+   {
+    "name": "same-text",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "large-font",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "small-font",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "other-font",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "typewriter-font",
+    "base": "made-07",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "differs",
+     "conveyance": "differs",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "letter-paper",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "legal-paper",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "small-paper",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "wide-page",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "both-edges-straight",
+    "base": "made-06",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "differs",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "differs"
+    }
+   },
+   {
+    "name": "page-numbers",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "project-name-on-every-page",
+    "base": "made-04",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "differs",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "cover-page",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "real-registration-line",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "clause-on-pets",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "clause-on-other-days",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "hinglish-note",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "advice-to-read",
+    "base": "made-05",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "differs",
+     "parking": "differs",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "invented-contact-lines",
+    "base": "made-03",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "differs",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "grey-footnote",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "blank-last-page",
+    "base": "made-01",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "matches",
+     "defects": "matches",
+     "carpet area": "matches",
+     "missed payments": "matches",
+     "parking": "matches",
+     "amenities": "matches"
+    }
+   },
+   {
+    "name": "reworded-agreement-other-font",
+    "base": "made-09",
+    "status": 200,
+    "detail": "",
+    "good": true,
+    "changed": {},
+    "worst": [],
+    "labels": {
+     "force majeure": "matches",
+     "society": "matches",
+     "conveyance": "not sure",
+     "defects": "not sure",
+     "carpet area": "not sure",
+     "missed payments": "not sure",
+     "parking": "matches",
+     "amenities": "not sure"
+    }
+   }
+  ],
+  "broken": [
+   {
+    "name": "zero-bytes",
+    "base": null,
+    "status": 400,
+    "detail": "The file is empty. Please choose your agreement as a PDF.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "text-named-pdf",
+    "base": null,
+    "status": 415,
+    "detail": "This file is not a PDF. Please choose a PDF file.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "word-file-named-pdf",
+    "base": null,
+    "status": 415,
+    "detail": "This file is not a PDF. Please choose a PDF file.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "only-the-first-line",
+    "base": null,
+    "status": 422,
+    "detail": "We could not open this PDF. It may be damaged or need a password.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "noise-after-the-first-line",
+    "base": null,
+    "status": 422,
+    "detail": "We could not open this PDF. It may be damaged or need a password.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "cut-in-half",
+    "base": null,
+    "status": 422,
+    "detail": "We could not open this PDF. It may be damaged or need a password.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "damaged-in-the-middle",
+    "base": null,
+    "status": 422,
+    "detail": "We could not open this PDF. It may be damaged or need a password.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "empty-page",
+    "base": null,
+    "status": 422,
+    "detail": "We found no text in this PDF. It may be a scan or a photo, which we cannot read yet.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "too-many-pages",
+    "base": null,
+    "status": 413,
+    "detail": "This file is too long. The limit is 200 pages.",
+    "good": true,
+    "labels": {}
+   },
+   {
+    "name": "needs-a-password",
+    "base": null,
+    "status": 422,
+    "detail": "We could not open this PDF. It may be damaged or need a password.",
+    "good": true,
+    "labels": {}
+   }
+  ]
+ }
+}

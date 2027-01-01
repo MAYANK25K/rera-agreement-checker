@@ -1,12 +1,12 @@
 {
  "baseline": "phase-7-answers-search.json",
- "candidate": "phase-7-answers-search.json",
+ "candidate": "phase-7-answers-search-no-repeat.json",
  "agreement": "phase-8-agreement.json",
  "min_kappa": 0.379,
  "most_lost_in_a_group": 2,
  "answer_path": {
   "app/ask.py": "cd9e2fd921b5e9d8",
-  "app/checked.py": "714db35be341a0dd",
+  "app/checked.py": "6ad30d5c84b32097",
   "app/answer.py": "03541515c9556bef",
   "app/answer_form.py": "f29380d8a7ae08f0",
   "app/cited.py": "8b4f452c6a4e9868",
@@ -14,11 +14,12 @@
   "app/replaced.py": "c98def2e7bfdbb3c",
   "app/search.py": "8436538c4f76b4e6",
   "app/rerank.py": "036b180de79aba04",
-  "app/llm.py": "bbddf2811cb67043",
+  "app/llm.py": "a80f8f42f13de5e1",
   "app/prompts/answer.txt": "5039f483c232e1bc",
   "app/prompts/proof.txt": "e9cb57737cd2ed59",
   "app/prompts/quote_again.txt": "45f8c5ee2d3b9357",
   "app/prompts/search_again.txt": "4d239467538a7b97",
-  "data/replaced.csv": "3195669ebfb6729a"
+  "data/replaced.csv": "3195669ebfb6729a",
+  "app/cache.py": "234fd4d9b05e9d30"
  }
 }

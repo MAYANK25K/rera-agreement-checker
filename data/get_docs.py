@@ -88,7 +88,7 @@ def write_pages(file, pages):
 
 
 def merge_pages(wanted, from_pdf, typed):
-    """Scans have no text or a bad one, so a page that was typed by hand wins."""
+    """Scans have no text or a bad one, so the text written down from its picture wins."""
     return {n: typed.get(n) or from_pdf[n] for n in wanted}
 
 

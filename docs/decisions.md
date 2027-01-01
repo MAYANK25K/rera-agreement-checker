@@ -59,7 +59,7 @@ https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF , https://huggingface.co/
 **What we may use.** The copyright policy of MahaRERA allows free copies of its material if they are correct, not misleading,
 and name the source: https://www.maharera.maharashtra.gov.in/copyright-policy . So the page text in `data/text/` is in the
 repo, with MahaRERA named as the source. The PDFs are not: `data/get_docs.py` downloads them from the official links in
-`data/sources.csv` and stops if a file has changed. Eleven scanned orders were typed from the page images, some only in part.
+`data/sources.csv` and stops if a file has changed. The text of eleven scanned orders was written down from the page images by a language model, some only in part.
 
 **Eight protected clauses.** Order 38/2022 names six. Order 54/2024 says the same about parking and Order 57/2024 about
 amenities. The quotes are in `data/protected.csv`.
@@ -120,7 +120,7 @@ so each change still gets its own label. Links are in `evals/agreements/deviatio
   (`evals/results/label_check.csv`). After it, all questions and all labels of real agreements were read again with a stricter rule.
 - "Our documents do not settle it" can also mean that we do not have the right document. We use 17 papers, and the official list has many more.
 - The hidden labels were made before the stricter rule, and nobody has read them again. Else they would not be hidden.
-- The scanned pages were typed from the images once. They have had no second reader, and the quote check cannot find a typing mistake there.
+- A language model wrote down the text of the scanned pages from the images once, and the quoted numbers were compared with the images again, also by a model. No person has read them a second time, and the quote check cannot find a mistake in that text.
 
 ## Phase 2: two starting points (checked on 26 December 2026)
 
@@ -171,16 +171,17 @@ Ollama and llama.cpp were not changed in the middle of the project's measurement
 **Which reader.** Four readers read the same 10 pages on the processor (`evals/compare_readers.py`). The scores are in the
 README and in `evals/results/phase-3-readers.json`; the text each reader gave is saved next to it. The choice was close,
 so an independent judge (a fresh model run that did not get my opinion) scored five options: Docling for every page 9 of 10,
-Marker 5, a mix of pypdfium2 and Docling 5, no reader and typing by hand 2, Docling plus Marker for poor pages 4. We took the
+Marker 5, a mix of pypdfium2 and Docling 5, no reader and the text written down from the images only 2, Docling plus Marker for poor pages 4. We took the
 only option at 9 or more. After that we saw that Marker puts the margin titles of the Act before their sections, and
 Docling and pypdfium2 do not. The judge kept its scores: the Act has a text layer, and its own list of sections gives the titles
 without any reader.
 
 **Which pages are "please check".** Docling grades every page poor, fair, good or excellent. On our 10 pages only the
 Marathi page had a mean grade of "fair" (its lowest grade was "poor"). So a mean grade of "fair" or "poor" marks a page
-"please check". Ten pages are few for this limit; phase 9 checks it on agreements.
+"please check". Ten pages are few for this limit. Phase 9 did not check it on agreements: uploads are still read by
+pypdfium2, and a PDF without text is refused.
 
-**The official documents keep their text.** The scans were typed by hand, and Docling's word similarity to them was 0.944, not 1.0.
+**The official documents keep their text.** For the scans, a language model wrote the text down from the page images, and Docling's word similarity to it was 0.944, not 1.0.
 The text layers already pass every label quote. A new reader there would only break checked quotes, for example the
 hyphen of "sub-section" that Docling drops at a line end.
 
@@ -350,7 +351,137 @@ in the table are not comparable: its search runs in Python, the others in the da
 **The hidden set, used once.** The version that won phase 7 (`app/ask.py` with the second search), run once by `evals/hidden_run.py`, with the same token limits as phase 7. Nothing is tuned on it after this. The rows stay in `evals/hidden/`, which Git does not see; only totals, counted by group, go to `evals/results/phase-8-hidden.json`. The script was first run on 10 daily questions, and matched the phase 7 file in pieces, status, searches and quotes for all 10. Questions whose label is not sure are left out and counted. To see why the score is lower without opening a row, the totals also count the right answers among those where the whole label quote reached the model and among those where it did not; the daily answers are counted by the same code (`evals/phase_8_hidden_table.py`). When a step on the hidden set breaks, only the type of the error is printed, so no row can reach the screen.
 
 **The score gate (`evals/gate.py`, `evals/gate.json`).** GitHub has no models, so the gate checks the saved files. It fails a pull request when:
-- the prompt versions in the code are not the ones the answers were made with, or a file on the answer path changed since then (a short sha256 of 15 files, line ends made the same first, because Windows and GitHub write them differently). After a new run, `python -m evals.gate fingerprint` gives the new list;
+- the prompt versions in the code are not the ones the answers were made with, or a file on the answer path changed since then (a short sha256 of 16 files, line ends made the same first, because Windows and GitHub write them differently). After a new run, `python -m evals.gate fingerprint` gives the new list;
 - the judge prompt is not the one whose agreement was measured, or its kappa is below 0.379, the lower end of today's likely range;
 - the candidate has fewer right answers or more confident wrong ones than the baseline, more than luck (the paired gap of phase 2); a group loses more than 2 right answers (the rule of phase 6); or fewer questions whose answer is not in the documents are refused.
 Today the baseline and the candidate are the same file, so the gate checks that the code still matches the answers. A new phase that makes better answers names its file as the candidate.
+
+## Phase 9: the web API and the page (checked on 27 December 2026)
+
+| Tool | Version | Where checked |
+|---|---|---|
+| FastAPI | 0.168.5 | https://pypi.org/project/fastapi/ |
+| Uvicorn | 0.58.0 | https://pypi.org/project/uvicorn/ |
+| React and React DOM | 19.3.1 | https://www.npmjs.com/package/react |
+| Vite | 8.4.6 | https://www.npmjs.com/package/vite |
+| React plugin for Vite | 6.4.0 | https://www.npmjs.com/package/@vitejs/plugin-react |
+
+**The PDF is the body of the request, not a form.** A form upload can be written to a temporary file first. This way the file is only in memory, so there is nothing to delete, also when the check fails.
+
+**One PDF read at a time.** The PDF library may not run in two threads at once, so the lock in app/main.py is held only while a PDF is read. A second check waits for that read, not for the model step.
+
+**The model may find a change, but never call a clause fine.** The rule for keeping the model step would also have allowed the third run, which had more right answers. We took the safer version, because two sets of papers each showed one wrong "matches" (fix 47).
+
+**Four runs on the same public agreements.** The rule did not change, but the step changed after each run, so the public score is no longer a fresh test. The hidden agreements in phase 12 are the fresh one.
+
+**Only the measured model.** The check sends clauses only to the model named in `ANSWER_MODEL` (`app/llm.py`), after a look of at most 3 seconds. Another model at the same address, such as the judge, counts as no model: code alone answers, and the answer says "code only".
+
+**The review fixes had a rule before the first fix.** Keep a fix only if the wrong "matches" of the first review set go down, made stays at 67/72 or more and public at 28/47 or more (code only), worst mistakes stay 0 there, and every safety test passes (fix 50). A fix that lowered a right answer or a reason on the public set, even inside the rule, was made narrower first.
+
+**The fresh review set is not used for changes.** The first set was fitted in the end, so its count is no longer a test. The second set was written after the fixes, in a separate run of a language model that did not see the matching code. Its 7 wrong "matches" of 30 are kept as known failures, not fixed in this phase, so that one count of the worst mistake stays honest until the hidden agreements are used in phase 12.
+
+**The gate fingerprint was renewed without new answers.** `app/llm.py` is on the answer path. Phase 9 only added `ANSWER_MODEL`, `answer_model_is_on()` and a `timeout` argument whose default is the old 30 seconds; `chat`, the embedding, search, `checked.py` and the old prompts did not change (the diff against 5dd485e was read before). So the saved answers still belong to the code, and `python -m evals.gate fingerprint` was run without a new answer run.
+
+**The question page uses the measured answer without a change.** `POST /ask` calls `ask()` of phase 7. The page needs the quotes apart from the answer, so `app/question.py` takes them from the form that the answer was printed from. A test does this for all 96 saved answers and finds the same words.
+
+**No answer is better than an answer from another model.** If the model server is off or runs another model, the question page says so. An empty database also gives an error, because "I did not find this" would be untrue then.
+
+**500 letters for a question.** The longest test question has 308. The page and the server have the same limit.
+
+## Phase 10: do we need the famous extras? (pages read 27 December 2026)
+
+**Rules first.** Each extra has a rule to keep or drop it, written before its first number: same questions, same label quotes, same number of pieces. When several ways are tried, the gain must also beat the best of as many useless ways (`best_by_luck`).
+
+| What | Version, licence | Why | Page |
+|---|---|---|---|
+| sentence-transformers | 6.3.0 (11 Nov 2026), Apache 2.0 | One library for training, late interaction and page pictures (`MultiVectorEncoder`, since 6.0). So no new package such as PyLate or colpali-engine | https://pypi.org/project/sentence-transformers/ , https://huggingface.co/blog/multi-vector-encoder |
+| Qwen3-Embedding-0.6B | 595.8M numbers, 1.19 GB, Apache 2.0 | The model we use now, so training starts from today's search | https://huggingface.co/Qwen/Qwen3-Embedding-0.6B |
+| peft | 0.22.0 (19 Nov 2026), Apache | LoRA: trains 10.1M numbers, not 595.8M | https://pypi.org/project/peft/ , https://sbert.net/examples/sentence_transformer/training/peft/README.html |
+| torch for the card | 2.16.0, build cu132, 0.57 GB | Only in an own environment for training | https://download.pytorch.org/whl/cu132/torch/ |
+
+**Late interaction models** that fit on 8 GB:
+
+| Model | Size | Licence | Note |
+|---|---|---|---|
+| lightonai/LateOn (tried) | 149M, 0.6 GB | Apache 2.0 | English. Best score of the small ones on its own card |
+| lightonai/GTE-ModernColBERT-v1 | 149M, 0.6 GB | Apache 2.0 | English |
+| answerdotai/answerai-colbert-small-v1 | 33M, 0.13 GB | Apache 2.0 | English |
+| lightonai/mLateOn | 307M, 1.2 GB | Apache 2.0 | Ten languages, no Hindi |
+| LiquidAI/LFM2.5-ColBERT-350M | 353M, 0.7 GB | LFM 1.0, own terms | Not taken: the licence is not a usual open one |
+
+**Page pictures:**
+
+| Model | Size | Licence | Note |
+|---|---|---|---|
+| ModernVBERT/colmodernvbert (tried) | about 250M, 1.0 GB | MIT | English |
+| vidore/colSmol-256M | 256M in its name, size not checked | MIT | |
+| vidore/colqwen2.5-v0.2 | 3.75B, 7.5 GB | base Apache 2.0, addition MIT | Over the limit of 3 GB for a download |
+
+Pages: https://huggingface.co/ followed by the model name.
+
+- The links stay a result file, not a database table, because the experiment lost. A table that nothing reads would be dead code.
+- LoRA and not the whole model: 9.53 GB for the numbers of the whole model, 1.35 GB with LoRA (`phase-10-training-memory.json`, counted, not measured; the texts in work come on top).
+- The wrong example is the closest piece that does not hold the quote of the answer.
+- Every tenth piece is for validation, whole pieces, so no text stands on both sides.
+- Closeness to a test question: 0.6 by words, 0.85 by vectors, and a shared line in the quote. All three are strict guesses, set before the count, not tuned.
+- The training has its own environment, so the project keeps its processor build of torch.
+- `\w` in Python cuts the vowel signs out of Hindi words, so closeness and the cache split at spaces.
+- **The rule stayed when the trained model came close.** The joined list won 7 questions, and luck reaches 7. Its gain in the first 8 pieces is large, but that measure was not in the rule, so it is an idea for a later test with its own rule.
+- **New answers for the gate.** The stop in `app/checked.py` is on the answer path. Only questions whose first form did not fit can reach it, so 35 are answered again and 75 taken over from `phase-7-answers-proof.json`; the judge marks all 110 again. A new fingerprint alone would also have made the gate green, and would have been wrong: the gate cannot see whether answers belong to the code.
+- The baseline of the gate stays the phase 7 file.
+
+## Phase 11: attacks, limits and Docker (checked on 27 December 2026)
+
+| Tool | Version | Where checked |
+|---|---|---|
+| Python image | 3.13.18-slim | https://hub.docker.com/_/python |
+| Node.js image | 24.24.0-slim | https://hub.docker.com/_/node |
+| uv in the image | 0.11.25, the version on the laptop. 0.14.0 is out | https://pypi.org/project/uv/ |
+
+**Each check runs in its own process.** A Python thread cannot be stopped from outside, so a time limit on a thread would only hide a check that still runs. A process can be ended. It costs about 0.2 seconds for each check. The PDF goes in through its input, so still nothing is written to the disk.
+
+**One limit for all users, not one for each user.** The limit protects the laptop. Behind a tunnel all users can also have the same address.
+
+**One PDF is read at a time.** The PDF library may not run in two threads at once. A second check waits for that read, up to `MAX_SECONDS`, but not for the model step. This replaces the waiting of phase 9.
+
+**The page is drawn to find hidden and unread words.** The drawing comes from the same PDF library (pypdfium2), so there is no new package. Reading a picture would need text recognition, which is slow and makes its own mistakes, so the page is only named.
+
+**Votes have fixed words only.** A free text field could hold a name. The id in a vote is the id of the check in the log, and only a check that this app made can get a vote.
+
+**Hiding is the second safety net.** The first rule is that no text goes into the log. `app/hide.py` cannot find a name in free text, in small letters or in Marathi script, and it does not look for addresses.
+
+**The attack files are not in Git.** `evals/attacks/cases.json` is, and `evals/make_attacks.py` makes the files from it.
+
+**Keep rules before the numbers.** Each change had to hold: 0 wrong "matches" on the attack files, all normal files unchanged, made and public agreements not lower, and no new wrong "matches" there. The false letter table breaks the first point. It stays as a named gap, because only text recognition could find it.
+
+**"Not sure" is a good result for an attack.** A hidden or unread part can only make a clause worse, never better. The price: an honest agreement with a picture of words also gets "not sure".
+
+**Seen or not seen, in place of a list of tricks.** The first version looked at colour, size and place. The review found 12 more ways to hide a clause. Comparing each letter with the drawn page stopped them all. The checks of colour and size stay, because the drawing cannot show white letters on top of other words.
+
+**A question and a check have their own count.** `CHECKS_PER_MINUTE` and `QUESTIONS_PER_MINUTE` are separate, so many questions do not stop the checks. A refused file and an empty question do not count.
+
+**The model step ends after 120 seconds.** Code has finished before the model starts, so its result is complete and the user gets it. The call that was given up is not stopped and can run on for a while.
+
+**Recorded results on the demo page.** It is static and made by script from saved files, so it needs no model and takes no upload. The agreements are picked by a fixed rule, the questions too, so nobody can choose the good ones. Nothing is online; that is asked for each time.
+
+**The page tests on GitHub use only Node.** `node --test` needs no package, so nothing is installed for it. The checks on GitHub do not build the page or the Docker image.
+
+**A time rule for computers without a graphics card.** Fast enough means a median of at most 5 seconds and no question over 10. It was written into `evals/time_rerank_cpu.py` before the first time was measured.
+
+**Secret scan: gitleaks 8.30.1.** One program, fixed by version and hash, MIT licence (https://github.com/gitleaks/gitleaks, read 1 January 2027). Its page says that it is feature complete and gets only security patches. It reads every commit, because a deleted key stays in Git. `.github/gitleaks.toml` leaves out one line of our result files: the name of a model in "token_model" looked like a key.
+
+**No Phoenix.** It was planned for traces. Its strength is to show each step with its input and output, and here these are private. Without the text, size, time and use of each step are left, and one log line of our own shows them. What we lose: no page to click through and no charts, and a wrong answer must be asked again to see its text. It was not tried or measured.
+
+**The models stay outside Docker.** They need the graphics card and already run on the computer. Containers reach them at `host.docker.internal` (https://docs.docker.com/desktop/features/networking/networking-how-tos/, read 1 January 2027). The page does not say if this works for a server that listens only on 127.0.0.1. Tried on 1 January 2027 on this laptop (Docker Desktop, Windows): it reached the chat server and Ollama, so nothing has to be open to the network. On Linux without Docker Desktop this may not work.
+
+**The rules are stored by a step that runs once.** So one command is enough. The app does not wait for it, because the check needs no database.
+
+**300 seconds for a question.** The longest of the 110 saved answers took 249.7 seconds and half of them 23.1 (`phase-7-answers-search.json`).
+
+**The memory for equal questions is not used by the app.** `app/cache.py` also keeps a "not sure", and it is not made for several questions at the same time: an answer made before a change of the documents could stay after it. It needs a change and a test before it may be used.
+
+**A second score gate for the agreement check.** The gate of phase 8 reads saved answers. `evals/agreement_gate.py` checks the nine made agreements again by code, because that needs no model. The public ones are left out, because their PDFs are not in Git.
+
+**The honest attack number stands first.** The new attacks were written by a separate reviewer (a language model that had read the code), with the right labels fixed before the run. Every number after a change made for the same files is called tuned.
+
+**Without a graphics card (1 January 2027).** On the processor of this laptop today's reranker needs a median of 55.7 seconds for a question, and the rule allows 5 (`phase-11-cpu-rerank.json`). So it is not for people without a card. Late interaction (LateOn) orders all pieces in about 0.1 seconds after one minute of preparation (`phase-11-cpu-late.json`), and it has the whole label in the first 8 for 47 of 98 questions against 50 with the reranker (phase 10). It is the way to try for them. It is not built into the app, no answers were made with it, and the answer model itself was not timed on a processor.
