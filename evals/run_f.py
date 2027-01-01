@@ -27,7 +27,11 @@ from evals.run import EVALS, documents, git, totals
 
 def answer_row(row, texts, search, tokens):
     start = time.time()
-    result = checked_answer(row["question"], texts, search)
+    return saved_row(row, checked_answer(row["question"], texts, search), start, tokens)
+
+
+def saved_row(row, result, start, tokens):
+    """What is kept of one answer. evals/run_agent.py saves its answers in the same shape."""
     sent, steps, sources = result["clauses"], result["steps"], label_sources(row)
     return {
         "id": row["id"],

@@ -1,0 +1,184 @@
+{
+ "found": "phase-10-embedding-trained.json",
+ "questions": 98,
+ "luck_best": {
+  "5": 8,
+  "8": 9,
+  "20": 9,
+  "50": 7
+ },
+ "ways": {
+  "today": {
+   "reached": {
+    "5": 30,
+    "8": 33,
+    "20": 53,
+    "50": 72
+   }
+  },
+  "alone": {
+   "reached": {
+    "5": 46,
+    "8": 53,
+    "20": 68,
+    "50": 75
+   },
+   "gap": [
+    -0.05102040816326531,
+    0.11224489795918367
+   ],
+   "net": 3,
+   "won": [
+    "q-005",
+    "q-034",
+    "q-051",
+    "q-054",
+    "q-066",
+    "q-072",
+    "q-073",
+    "q-103",
+    "q-104"
+   ],
+   "lost": [
+    "q-016",
+    "q-057",
+    "q-068",
+    "q-091",
+    "q-105",
+    "q-106"
+   ],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 1,
+    "hinglish": 2,
+    "two documents": -1,
+    "old against new": 2,
+    "trick": -1,
+    "sources disagree": 0
+   },
+   "more_than_luck": false,
+   "first_8_without_reranker": {
+    "gap": [
+     0.11224489795918367,
+     0.30612244897959184
+    ],
+    "net": 20,
+    "won": [
+     "q-005",
+     "q-007",
+     "q-008",
+     "q-009",
+     "q-010",
+     "q-013",
+     "q-015",
+     "q-020",
+     "q-034",
+     "q-036",
+     "q-037",
+     "q-038",
+     "q-039",
+     "q-043",
+     "q-044",
+     "q-046",
+     "q-048",
+     "q-052",
+     "q-053",
+     "q-058",
+     "q-073",
+     "q-098",
+     "q-101",
+     "q-109"
+    ],
+    "lost": [
+     "q-022",
+     "q-047",
+     "q-061",
+     "q-092"
+    ],
+    "net_by_group": {
+     "exact number": 8,
+     "normal words": 4,
+     "hinglish": 5,
+     "two documents": 0,
+     "old against new": 1,
+     "trick": 0,
+     "sources disagree": 2
+    },
+    "more_than_luck": true
+   }
+  },
+  "joined": {
+   "reached": {
+    "5": 38,
+    "8": 50,
+    "20": 64,
+    "50": 79
+   },
+   "gap": [
+    0.02040816326530612,
+    0.1326530612244898
+   ],
+   "net": 7,
+   "won": [
+    "q-005",
+    "q-034",
+    "q-051",
+    "q-054",
+    "q-072",
+    "q-073",
+    "q-103",
+    "q-104"
+   ],
+   "lost": [
+    "q-016"
+   ],
+   "net_by_group": {
+    "exact number": 0,
+    "normal words": 1,
+    "hinglish": 2,
+    "two documents": 0,
+    "old against new": 2,
+    "trick": 0,
+    "sources disagree": 2
+   },
+   "more_than_luck": false,
+   "first_8_without_reranker": {
+    "gap": [
+     0.10204081632653061,
+     0.25510204081632654
+    ],
+    "net": 17,
+    "won": [
+     "q-007",
+     "q-008",
+     "q-013",
+     "q-015",
+     "q-020",
+     "q-021",
+     "q-036",
+     "q-037",
+     "q-038",
+     "q-043",
+     "q-044",
+     "q-046",
+     "q-052",
+     "q-053",
+     "q-063",
+     "q-098",
+     "q-101"
+    ],
+    "lost": [],
+    "net_by_group": {
+     "exact number": 5,
+     "normal words": 4,
+     "hinglish": 5,
+     "two documents": 1,
+     "old against new": 0,
+     "trick": 1,
+     "sources disagree": 1
+    },
+    "more_than_luck": true
+   }
+  }
+ }
+}

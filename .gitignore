@@ -20,3 +20,6 @@ evals/attacks/files/
 
 # The votes of users stay on this computer (app/feedback.py).
 /feedback*.csv
+
+# A trained model of phase 10 (evals/train_embedding.py). It can be made again.
+data/models/

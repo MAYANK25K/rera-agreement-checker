@@ -351,7 +351,7 @@ in the table are not comparable: its search runs in Python, the others in the da
 **The hidden set, used once.** The version that won phase 7 (`app/ask.py` with the second search), run once by `evals/hidden_run.py`, with the same token limits as phase 7. Nothing is tuned on it after this. The rows stay in `evals/hidden/`, which Git does not see; only totals, counted by group, go to `evals/results/phase-8-hidden.json`. The script was first run on 10 daily questions, and matched the phase 7 file in pieces, status, searches and quotes for all 10. Questions whose label is not sure are left out and counted. To see why the score is lower without opening a row, the totals also count the right answers among those where the whole label quote reached the model and among those where it did not; the daily answers are counted by the same code (`evals/phase_8_hidden_table.py`). When a step on the hidden set breaks, only the type of the error is printed, so no row can reach the screen.
 
 **The score gate (`evals/gate.py`, `evals/gate.json`).** GitHub has no models, so the gate checks the saved files. It fails a pull request when:
-- the prompt versions in the code are not the ones the answers were made with, or a file on the answer path changed since then (a short sha256 of 15 files, line ends made the same first, because Windows and GitHub write them differently). After a new run, `python -m evals.gate fingerprint` gives the new list;
+- the prompt versions in the code are not the ones the answers were made with, or a file on the answer path changed since then (a short sha256 of 16 files, line ends made the same first, because Windows and GitHub write them differently). After a new run, `python -m evals.gate fingerprint` gives the new list;
 - the judge prompt is not the one whose agreement was measured, or its kappa is below 0.379, the lower end of today's likely range;
 - the candidate has fewer right answers or more confident wrong ones than the baseline, more than luck (the paired gap of phase 2); a group loses more than 2 right answers (the rule of phase 6); or fewer questions whose answer is not in the documents are refused.
 Today the baseline and the candidate are the same file, so the gate checks that the code still matches the answers. A new phase that makes better answers names its file as the candidate.
@@ -410,3 +410,45 @@ Today the baseline and the candidate are the same file, so the gate checks that 
 **No answer is better than an answer from another model.** If the model server is off or runs another model, the question page says so. An empty database also gives an error, because "I did not find this" would be untrue then.
 
 **500 letters for a question.** The longest test question has 308. The page and the server have the same limit.
+
+## Phase 10: do we need the famous extras? (pages read 27 December 2026)
+
+**Rules first.** Each extra has a rule to keep or drop it, written before its first number: same questions, same label quotes, same number of pieces. When several ways are tried, the gain must also beat the best of as many useless ways (`best_by_luck`).
+
+| What | Version, licence | Why | Page |
+|---|---|---|---|
+| sentence-transformers | 6.3.0 (11 Nov 2026), Apache 2.0 | One library for training, late interaction and page pictures (`MultiVectorEncoder`, since 6.0). So no new package such as PyLate or colpali-engine | https://pypi.org/project/sentence-transformers/ , https://huggingface.co/blog/multi-vector-encoder |
+| Qwen3-Embedding-0.6B | 595.8M numbers, 1.19 GB, Apache 2.0 | The model we use now, so training starts from today's search | https://huggingface.co/Qwen/Qwen3-Embedding-0.6B |
+| peft | 0.22.0 (19 Nov 2026), Apache | LoRA: trains 10.1M numbers, not 595.8M | https://pypi.org/project/peft/ , https://sbert.net/examples/sentence_transformer/training/peft/README.html |
+| torch for the card | 2.16.0, build cu132, 0.57 GB | Only in an own environment for training | https://download.pytorch.org/whl/cu132/torch/ |
+
+**Late interaction models** that fit on 8 GB:
+
+| Model | Size | Licence | Note |
+|---|---|---|---|
+| lightonai/LateOn (tried) | 149M, 0.6 GB | Apache 2.0 | English. Best score of the small ones on its own card |
+| lightonai/GTE-ModernColBERT-v1 | 149M, 0.6 GB | Apache 2.0 | English |
+| answerdotai/answerai-colbert-small-v1 | 33M, 0.13 GB | Apache 2.0 | English |
+| lightonai/mLateOn | 307M, 1.2 GB | Apache 2.0 | Ten languages, no Hindi |
+| LiquidAI/LFM2.5-ColBERT-350M | 353M, 0.7 GB | LFM 1.0, own terms | Not taken: the licence is not a usual open one |
+
+**Page pictures:**
+
+| Model | Size | Licence | Note |
+|---|---|---|---|
+| ModernVBERT/colmodernvbert (tried) | about 250M, 1.0 GB | MIT | English |
+| vidore/colSmol-256M | 256M in its name, size not checked | MIT | |
+| vidore/colqwen2.5-v0.2 | 3.75B, 7.5 GB | base Apache 2.0, addition MIT | Over the limit of 3 GB for a download |
+
+Pages: https://huggingface.co/ followed by the model name.
+
+- The links stay a result file, not a database table, because the experiment lost. A table that nothing reads would be dead code.
+- LoRA and not the whole model: 9.53 GB for the numbers of the whole model, 1.35 GB with LoRA (`phase-10-training-memory.json`, counted, not measured; the texts in work come on top).
+- The wrong example is the closest piece that does not hold the quote of the answer.
+- Every tenth piece is for validation, whole pieces, so no text stands on both sides.
+- Closeness to a test question: 0.6 by words, 0.85 by vectors, and a shared line in the quote. All three are strict guesses, set before the count, not tuned.
+- The training has its own environment, so the project keeps its processor build of torch.
+- `\w` in Python cuts the vowel signs out of Hindi words, so closeness and the cache split at spaces.
+- **The rule stayed when the trained model came close.** The joined list won 7 questions, and luck reaches 7. Its gain in the first 8 pieces is large, but that measure was not in the rule, so it is an idea for a later test with its own rule.
+- **New answers for the gate.** The stop in `app/checked.py` is on the answer path. Only questions whose first form did not fit can reach it, so 35 are answered again and 75 taken over from `phase-7-answers-proof.json`; the judge marks all 110 again. A new fingerprint alone would also have made the gate green, and would have been wrong: the gate cannot see whether answers belong to the code.
+- The baseline of the gate stays the phase 7 file.
