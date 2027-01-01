@@ -1,0 +1,102 @@
+{
+ "questions": 98,
+ "pieces_of_the_rule": 8,
+ "luck_best": 8,
+ "ways": {
+  "phase-5-order-qwen3-gpu.json": {
+   "reached": {
+    "5": 44,
+    "8": 50,
+    "12": 55,
+    "16": 56
+   }
+  },
+  "phase-10-embedding-trained.json": {
+   "reached": {
+    "5": 46,
+    "8": 53,
+    "12": 60,
+    "16": 63
+   },
+   "gap": [
+    -0.061224489795918366,
+    0.12244897959183673
+   ],
+   "net": 3,
+   "won": [
+    "q-005",
+    "q-024",
+    "q-034",
+    "q-036",
+    "q-043",
+    "q-044",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-073",
+    "q-101",
+    "q-109"
+   ],
+   "lost": [
+    "q-016",
+    "q-017",
+    "q-022",
+    "q-035",
+    "q-061",
+    "q-068",
+    "q-070",
+    "q-091",
+    "q-092"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 1,
+    "hinglish": 4,
+    "two documents": -2,
+    "old against new": 1,
+    "trick": -2,
+    "sources disagree": 2
+   },
+   "more_than_luck": false
+  },
+  "phase-5-order-qwen3-gpu.json+phase-10-embedding-trained.json": {
+   "reached": {
+    "5": 48,
+    "8": 54,
+    "12": 62,
+    "16": 63
+   },
+   "gap": [
+    -0.030612244897959183,
+    0.11224489795918367
+   ],
+   "net": 4,
+   "won": [
+    "q-021",
+    "q-024",
+    "q-036",
+    "q-043",
+    "q-044",
+    "q-048",
+    "q-101",
+    "q-109"
+   ],
+   "lost": [
+    "q-016",
+    "q-061",
+    "q-068",
+    "q-091"
+   ],
+   "net_by_group": {
+    "exact number": -1,
+    "normal words": 3,
+    "hinglish": 3,
+    "two documents": -2,
+    "old against new": 0,
+    "trick": -1,
+    "sources disagree": 2
+   },
+   "more_than_luck": false
+  }
+ }
+}

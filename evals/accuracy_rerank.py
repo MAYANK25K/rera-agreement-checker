@@ -1,7 +1,7 @@
 """Puts the reranker on top of a saved first list, and scores orders by the whole label in the first 8.
 
 Run by hand: uv run python -m evals.accuracy_rerank run NAME LISTS READS PIECES URL [SMALL], then
-score PIECES TODAY NEW [NEW ...]. LISTS is a file in evals/results/ with 50 piece ids per question, or
+score PIECES TODAY NEW [NEW ...], each given like LISTS. LISTS is a file in evals/results/ with 50 piece ids per question, or
 two joined with "+". READS is what the reranker reads: question or rewrite. An order is a result file
 accuracy-order-NAME.json. Only "run" needs the reranker server, and nothing needs the database.
 """
@@ -91,7 +91,7 @@ def score(pieces, *names):
     by_id = {p["id"]: p for p in searched_pieces(pieces)}
     questions = read_json(RESULTS / names[0]).get("questions", DAILY)
     rows = [r for r in read_rows(EVALS / questions) if label_sources(r)]
-    result = compare({name: order_of(name) for name in names}, rows, by_id)
+    result = compare({name: first_lists(name) for name in names}, rows, by_id)
     write_json(RESULTS / f"accuracy-orders-{Path(questions).stem}-scores.json", result)
     for name, way in result["ways"].items():
         print(name, way["reached"], way.get("gap"), way.get("net"), way.get("more_than_luck"))

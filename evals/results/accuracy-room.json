@@ -1,0 +1,531 @@
+{
+ "right_and_quote_sent": {
+  "True, True": 42,
+  "True, False": 22,
+  "False, True": 8,
+  "False, False": 26,
+  "True, None": 12
+ },
+ "wrong_with_the_quote": [
+  "q-007",
+  "q-011",
+  "q-016",
+  "q-020",
+  "q-035",
+  "q-041",
+  "q-059",
+  "q-107"
+ ],
+ "wrong_without_the_quote": [
+  "q-024",
+  "q-027",
+  "q-032",
+  "q-033",
+  "q-040",
+  "q-048",
+  "q-049",
+  "q-051",
+  "q-053",
+  "q-055",
+  "q-056",
+  "q-057",
+  "q-058",
+  "q-062",
+  "q-064",
+  "q-073",
+  "q-076",
+  "q-079",
+  "q-080",
+  "q-098",
+  "q-099",
+  "q-102",
+  "q-103",
+  "q-104",
+  "q-105",
+  "q-108"
+ ],
+ "wrong_but_passed_by_the_labeller": [
+  "q-007",
+  "q-011",
+  "q-016",
+  "q-020",
+  "q-024",
+  "q-032",
+  "q-035",
+  "q-048",
+  "q-049",
+  "q-076"
+ ],
+ "options": {
+  "today, 8 pieces": {
+   "whole_label_sent": 50,
+   "could_win": [
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-044"
+   ]
+  },
+  "today, 12 pieces": {
+   "whole_label_sent": 55,
+   "could_win": [
+    "q-048",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-044"
+   ]
+  },
+  "today, 16 pieces": {
+   "whole_label_sent": 56,
+   "could_win": [
+    "q-048",
+    "q-057",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-044"
+   ]
+  },
+  "today's order joined with trained, 8 pieces": {
+   "whole_label_sent": 54,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-061",
+    "q-091"
+   ]
+  },
+  "today's order joined with trained, 12 pieces": {
+   "whole_label_sent": 62,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-098",
+    "q-099",
+    "q-108"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-091"
+   ]
+  },
+  "today's order joined with trained, 16 pieces": {
+   "whole_label_sent": 63,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-098",
+    "q-099",
+    "q-108"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-091"
+   ]
+  },
+  "today, perfect reranker": {
+   "whole_label_sent": 72,
+   "could_win": [
+    "q-024",
+    "q-040",
+    "q-048",
+    "q-053",
+    "q-055",
+    "q-057",
+    "q-058",
+    "q-098",
+    "q-099",
+    "q-105",
+    "q-108"
+   ],
+   "could_lose": [
+    "q-034"
+   ],
+   "pairs_not_scored": 0
+  },
+  "today, no reranker, 8 pieces": {
+   "whole_label_sent": 33,
+   "could_win": [
+    "q-024"
+   ],
+   "could_lose": [
+    "q-008",
+    "q-009",
+    "q-010",
+    "q-013",
+    "q-015",
+    "q-017",
+    "q-034",
+    "q-037",
+    "q-038",
+    "q-039",
+    "q-044",
+    "q-046",
+    "q-052",
+    "q-070",
+    "q-091"
+   ]
+  },
+  "today, this reranker at best, 8 pieces": {
+   "whole_label_sent": 50,
+   "could_win": [
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-044"
+   ]
+  },
+  "today, no reranker, 12 pieces": {
+   "whole_label_sent": 39,
+   "could_win": [
+    "q-024",
+    "q-057"
+   ],
+   "could_lose": [
+    "q-008",
+    "q-009",
+    "q-010",
+    "q-013",
+    "q-017",
+    "q-034",
+    "q-038",
+    "q-039",
+    "q-044",
+    "q-046",
+    "q-052",
+    "q-070",
+    "q-091"
+   ]
+  },
+  "today, this reranker at best, 12 pieces": {
+   "whole_label_sent": 55,
+   "could_win": [
+    "q-048",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-044"
+   ]
+  },
+  "today, no reranker, 16 pieces": {
+   "whole_label_sent": 42,
+   "could_win": [
+    "q-024",
+    "q-053",
+    "q-057",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-008",
+    "q-009",
+    "q-010",
+    "q-013",
+    "q-017",
+    "q-034",
+    "q-038",
+    "q-039",
+    "q-044",
+    "q-046",
+    "q-052",
+    "q-070",
+    "q-091"
+   ]
+  },
+  "today, this reranker at best, 16 pieces": {
+   "whole_label_sent": 56,
+   "could_win": [
+    "q-048",
+    "q-057",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-044"
+   ]
+  },
+  "trained, perfect reranker": {
+   "whole_label_sent": 75,
+   "could_win": [
+    "q-024",
+    "q-040",
+    "q-048",
+    "q-051",
+    "q-053",
+    "q-055",
+    "q-058",
+    "q-073",
+    "q-098",
+    "q-099",
+    "q-103",
+    "q-104",
+    "q-108"
+   ],
+   "could_lose": [
+    "q-091"
+   ],
+   "pairs_not_scored": 2198
+  },
+  "trained, no reranker, 8 pieces": {
+   "whole_label_sent": 53,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-073",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-017",
+    "q-022",
+    "q-061",
+    "q-070",
+    "q-091",
+    "q-092"
+   ]
+  },
+  "trained, this reranker at best, 8 pieces": {
+   "whole_label_sent": 55,
+   "could_win": [
+    "q-048",
+    "q-073",
+    "q-098",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-044",
+    "q-061",
+    "q-091"
+   ]
+  },
+  "trained, no reranker, 12 pieces": {
+   "whole_label_sent": 60,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-073",
+    "q-098",
+    "q-099",
+    "q-103",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-022",
+    "q-061",
+    "q-091",
+    "q-092"
+   ]
+  },
+  "trained, this reranker at best, 12 pieces": {
+   "whole_label_sent": 60,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-051",
+    "q-073",
+    "q-098",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-044",
+    "q-091"
+   ]
+  },
+  "trained, no reranker, 16 pieces": {
+   "whole_label_sent": 63,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-073",
+    "q-098",
+    "q-099",
+    "q-103",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-022",
+    "q-061",
+    "q-091"
+   ]
+  },
+  "trained, this reranker at best, 16 pieces": {
+   "whole_label_sent": 65,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-051",
+    "q-073",
+    "q-098",
+    "q-099",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-044",
+    "q-091"
+   ]
+  },
+  "joined, perfect reranker": {
+   "whole_label_sent": 79,
+   "could_win": [
+    "q-024",
+    "q-040",
+    "q-048",
+    "q-051",
+    "q-053",
+    "q-055",
+    "q-057",
+    "q-058",
+    "q-073",
+    "q-098",
+    "q-099",
+    "q-103",
+    "q-104",
+    "q-105",
+    "q-108"
+   ],
+   "could_lose": [],
+   "pairs_not_scored": 1031
+  },
+  "joined, no reranker, 8 pieces": {
+   "whole_label_sent": 50,
+   "could_win": [
+    "q-024",
+    "q-053",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-009",
+    "q-010",
+    "q-017",
+    "q-034",
+    "q-039",
+    "q-070",
+    "q-091"
+   ]
+  },
+  "joined, this reranker at best, 8 pieces": {
+   "whole_label_sent": 55,
+   "could_win": [
+    "q-073",
+    "q-098",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-044"
+   ]
+  },
+  "joined, no reranker, 12 pieces": {
+   "whole_label_sent": 57,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-098"
+   ],
+   "could_lose": [
+    "q-009",
+    "q-034",
+    "q-091"
+   ]
+  },
+  "joined, this reranker at best, 12 pieces": {
+   "whole_label_sent": 60,
+   "could_win": [
+    "q-048",
+    "q-051",
+    "q-073",
+    "q-098",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-044"
+   ]
+  },
+  "joined, no reranker, 16 pieces": {
+   "whole_label_sent": 61,
+   "could_win": [
+    "q-024",
+    "q-048",
+    "q-053",
+    "q-058",
+    "q-098",
+    "q-099",
+    "q-108"
+   ],
+   "could_lose": [
+    "q-034",
+    "q-091"
+   ]
+  },
+  "joined, this reranker at best, 16 pieces": {
+   "whole_label_sent": 61,
+   "could_win": [
+    "q-048",
+    "q-051",
+    "q-057",
+    "q-073",
+    "q-098",
+    "q-104"
+   ],
+   "could_lose": [
+    "q-044"
+   ]
+  }
+ },
+ "second_search": {
+  "searched_again": 34,
+  "of_these_wrong": 11,
+  "could_win_with_both": [
+   "q-098"
+  ],
+  "same_line_twice_and_wrong": [
+   "q-040",
+   "q-053",
+   "q-056",
+   "q-076",
+   "q-079",
+   "q-098",
+   "q-099",
+   "q-103"
+  ]
+ },
+ "sizes": {
+  "tokens": {
+   "8": {
+    "median": 2091.5,
+    "most": 3565
+   },
+   "12": {
+    "median": 3292.0,
+    "most": 5472
+   },
+   "16": {
+    "median": 4518.5,
+    "most": 6928
+   }
+  },
+  "answer_minutes": {
+   "phase-7-answers-proof.json": 9.9,
+   "phase-7-answers-search.json": 18.5
+  },
+  "rerank_minutes": 2.5
+ }
+}
