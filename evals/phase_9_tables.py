@@ -10,6 +10,7 @@ from pathlib import Path
 
 RESULTS = Path(__file__).parent / "results"
 P9_START, P9_END = "<!-- phase 9: start -->", "<!-- phase 9: end -->"
+SETS = ("review", "fresh")
 
 
 def load(name):
@@ -47,8 +48,9 @@ def check_lines(code, model):
     return lines
 
 
-def worst_lines(code, review):
-    """The worst mistake alone: a changed clause called "matches", with every case."""
+def worst_lines(code, review, with_model):
+    """The worst mistake alone: a changed clause called "matches", with every case. with_model is
+    phase-9-review-model.json, or None when the review sets were not run with the model."""
     cases = [c for name in ("made", "public") for c in code[name]["totals"]["worst_mistake_cases"]]
     lines = [f"- Made and public agreements, code alone: {len(cases)}."]
     lines += [f"  - {c['agreement']}, {c['clause']}: {c['quote'][:120]}" for c in cases]
@@ -63,6 +65,9 @@ def worst_lines(code, review):
         'harmless rewordings were called "differs".'
     )
     lines += [f"  - {c['clause']}: {c['text']}" for c in fresh["wrong_cases"]]
+    if with_model:
+        counts = [f"{with_model[n]['wrong_matches']} of {with_model[n]['changed']}" for n in SETS]
+        lines.append(f"- With the model ({with_model['commit']}): {' and '.join(counts)}.")
     return lines
 
 
@@ -73,7 +78,8 @@ def clause_lines(code):
 
 
 def phase_9_numbers():
-    code, model, review = (load(f"phase-9-{n}.json") for n in ("code-only", "with-model", "review"))
+    names = ("code-only", "with-model", "review", "review-model")
+    code, model, review, review_model = (load(f"phase-9-{n}.json") for n in names)
     lines = check_lines(code, model) + ["", "**The worst mistake, every case**", ""]
-    lines += worst_lines(code, review) + [""] + clause_lines(code)
+    lines += worst_lines(code, review, review_model) + [""] + clause_lines(code)
     return "\n".join(lines)

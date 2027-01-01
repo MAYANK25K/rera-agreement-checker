@@ -45,6 +45,12 @@ def test_a_run_without_a_file_says_so():
 
 
 def test_every_wrong_match_of_the_fresh_set_is_listed():
-    text = "\n".join(worst_lines(CODE, REVIEW))
+    text = "\n".join(worst_lines(CODE, REVIEW, None))
     assert "1 of 30" in text and "No repair after any alteration." in text
     assert "0 of 42" in text and "0 of 10" in text
+    assert "with the model" not in text
+
+
+def test_the_review_sets_with_the_model_show_their_count():
+    text = "\n".join(worst_lines(CODE, REVIEW, REVIEW | {"commit": "def5678"}))
+    assert "With the model (def5678): 0 of 42 and 1 of 30" in text
