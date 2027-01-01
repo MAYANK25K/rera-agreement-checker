@@ -70,7 +70,11 @@ PARTS = {
     "carpet area": [
         {
             "row": 0,
-            "about": [r"carpet area", r"variation|vary|change|differ|tolerance|increase|reduc"],
+            # "the area of the Apartment may be 10% smaller" names no carpet area (review A10).
+            "about": [
+                r"carpet area|area of the (?:apartment|flat|unit|premises)",
+                r"variation|vary|change|differ|tolerance|increase|reduc|smaller|larger|\bless\b",
+            ],
             "limit": ("most", (3, "%")),
         },
         {
