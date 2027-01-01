@@ -12,6 +12,7 @@ from datetime import datetime
 
 from app.check import check_agreement
 from evals.check_labels import read_rows
+from evals.check_safety import safety
 from evals.run import EVALS, git
 
 FOLDER = EVALS / "agreements"
@@ -86,7 +87,9 @@ def check_sets(use_model=False):
 
 
 def main():
+    found = safety(use_model=False)
     result = about_run(None) | check_sets()
+    result["safety"] = {k: found[k] for k in ("passed", "worst_mistakes", "worst_cases")}
     path = EVALS / "results" / "phase-9-code-only.json"
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for name in ("made", "public"):
