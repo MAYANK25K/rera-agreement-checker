@@ -1,5 +1,10 @@
 # How to run it
 
+To only check an agreement you need none of this: use the online page, see [guide.md](guide.md). This page is about the app
+on your own computer, which also answers questions.
+
+![The app after a check of an agreement that we made ourselves](pictures/app.png)
+
 You need `uv` and Node.js. Run these in the project folder. The check itself needs no database, no model and no graphics card. If a chat server at `LLM_URL` (standard: http://127.0.0.1:8080/v1) runs the model in `ANSWER_MODEL` (standard: Qwen3.5-9B-Q4_K_M.gguf), this model also reads the clauses that code is not sure about. Then a check can take up to a minute, and the model step is stopped after two. With any other model the check is made by code alone.
 
 ```
@@ -31,7 +36,7 @@ curl -H "Content-Type: application/json" -d '{"question": "What is the GST rate 
 
 Tests: `uv run pytest` and `npm --prefix web test`. GitHub runs both for every pull request.
 
-## The demo page
+## The online page
 
 A static page that checks a PDF inside the browser, and a second page with recorded results and scores. It needs no model and no database. `.github/workflows/demo.yml` puts it on https://mayank25k.github.io/rera-agreement-checker/ after every merge. To open it on your own computer:
 

@@ -1,0 +1,31 @@
+/* The result of a PDF: the answer
+   left, the agreement right (pages.css), and the message to the builder. */
+.app[data-state="result"] { display: grid; grid-template: 100vh / minmax(25rem, 32rem) minmax(0, 1fr); height: 100vh; overflow: hidden; }
+
+#side { display: flex; flex-direction: column; overflow-y: auto; padding: 1.5rem 1rem 0 2.75rem; scrollbar-width: thin; scrollbar-color: #b4c0bc transparent; }
+#side header { display: flex; justify-content: space-between; gap: 1rem; color: var(--soft); font-size: 0.9375rem; }
+#side header span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#side header .link { flex: none; }
+#side h1 { margin: 1.6rem 0 1.35rem; }
+#list > p { padding-inline: 0.25rem; font-size: 0.9375rem; }
+#list > .miss { padding-inline: 1rem; }
+
+#side footer { margin-top: auto; padding-bottom: 1.25rem; color: var(--soft); font-size: 0.9063rem; }
+#side footer p { margin: 0.25rem 0 0; }
+#side footer { position: sticky; bottom: 0; padding-top: 1.75rem; background: linear-gradient(transparent, var(--desk) 1.1rem); }
+#side footer .go { width: 100%; }
+#side .ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+
+dialog { width: min(42rem, 94vw); padding: 2rem; color: inherit; border: 0; border-radius: 0.75rem; box-shadow: 0 30px 80px -20px #14203a80; }
+dialog::backdrop { background: #14203a66; }
+dialog h2 { font: 600 1.625rem/1.2 var(--title); }
+dialog p { margin-top: 0.35rem; color: var(--soft); }
+dialog textarea { width: 100%; height: min(24rem, 48vh); padding: 1rem; color: inherit; font: inherit; font-size: 1rem; border: 1px solid var(--line); border-radius: 0.4rem; resize: vertical; }
+dialog div { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+
+@media (max-width: 62rem) {
+  .app[data-state="result"] { display: block; height: auto; padding-inline: 1.25rem; overflow: visible; }
+  #side { min-height: 100vh; padding: 1.1rem 0 0; overflow: visible; }
+  #side h1 { font-size: 2rem; }
+  dialog { padding: 1.25rem; }
+}

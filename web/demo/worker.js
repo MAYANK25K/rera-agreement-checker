@@ -1,7 +1,8 @@
-// Checks the PDF in the background, so the page stays alive and the Stop button works.
+// Checks the PDF and draws its pages in the background, so the page stays alive while it works.
 //
-// run.js starts it and sends the bytes of one PDF. Back come {page, pages} for each page, then
-// {found}, or {broken} when Python itself stopped. Nothing in here sends anything to a server.
+// run.js starts it. For {bytes} back come {page, pages} for each page that is read, then {found}.
+// For {number, across} back comes {number, picture}. {broken} means that Python itself stopped.
+// Nothing in here sends anything to a server.
 import { start } from "./checker.js";
 import { loadPyodide } from "./python/pyodide.mjs";
 
@@ -18,9 +19,13 @@ ready.catch(() => {}); // the message below reports it, when there is a file to 
 
 self.onmessage = async ({ data }) => {
   try {
-    const check = await ready;
-    postMessage({ found: check(data, (page, pages) => postMessage({ page, pages })) });
+    const code = await ready;
+    if (data.bytes) {
+      postMessage({ found: code.check(data.bytes, (page, pages) => postMessage({ page, pages })) });
+    } else {
+      postMessage({ number: data.number, picture: code.draw(data.number, data.across) });
+    }
   } catch {
-    postMessage({ broken: true });
+    postMessage(data.bytes ? { broken: true } : { number: data.number, picture: null });
   }
 };

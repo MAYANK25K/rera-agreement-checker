@@ -1,0 +1,8 @@
+<!-- The sign of the page in the browser tab: one sheet of paper with a clause marked in yellow. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#4a3a9c"/>
+  <path d="M8 5h11l5 5v17H8z" fill="#fff"/>
+  <path d="M19 5v5h5z" fill="#c9c2ee"/>
+  <path d="M11 13h10M11 23h7" stroke="#16213d" stroke-width="2"/>
+  <path d="M10 18h12" stroke="#ffdd33" stroke-width="4.5"/>
+</svg>

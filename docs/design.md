@@ -1,6 +1,7 @@
 # Design
 
-Pictures of how the parts fit. Each one is updated when the code changes. More pictures come with the phases that build their parts.
+Pictures of how the parts fit. Each one is updated when the code changes. The project was built in phases 0 to 12, and
+"since phase 9" says when a part came. Pictures of the page itself are in [guide.md](guide.md).
 
 ## The big picture
 
@@ -15,7 +16,8 @@ flowchart LR
     Q --> M
 ```
 
-The check works with code alone. Questions need the database and all three models. Nothing leaves the computer.
+This is the app on your own computer. The check works with code alone. Questions need the database and all three models.
+Nothing leaves the computer. The online page has no server at all; see "The online page" at the end.
 
 ## How we test and improve
 
@@ -102,7 +104,8 @@ flowchart LR
 
 The solid path is what starting point C runs. The dotted path is the join of the two lists. It is measured, but it
 is not on the default path, because it did not beat meaning search alone (`docs/decisions.md`, phase 4).
-Word search stays as a tool, and phase 6 tests a router that sends a question naming a paper to it.
+Word search stays as a tool for the tests. The limit for "not found" in this picture was removed in phase 5, as the next
+part shows.
 
 ## How the pieces reach the model (since phase 5)
 
@@ -162,7 +165,8 @@ flowchart LR
 ```
 
 The same GitHub check also looks for secrets in every commit, checks the made agreements again by code
-(`evals/agreement_gate.py`) and runs the tests of the page with Node. It does not build the page or the Docker image.
+(`evals/agreement_gate.py`), builds the online page and runs its tests with Node. It does not build the page of the app
+or the Docker image.
 The gate has no model, so it reads the saved answer files named in `evals/gate.json`. A change to a file on the
 answer path (16 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
 the code: run the answers and the judge again, then `python -m evals.gate fingerprint`. A new phase that wins names
@@ -249,18 +253,32 @@ flowchart LR
 The app and the step `rules` reach the models at `host.docker.internal`. The check works without the database and the
 models; questions need all of them.
 
-## The demo page (since phase 11)
+## The online page
 
 ```mermaid
 flowchart LR
-    M[Made agreements] --> D[evals/demo_page.py<br>checks them again by code]
-    Q[Saved answers and scores<br>evals/results] --> D
-    D --> J[data.json] --> R[how-good.html<br>recorded results and scores]
-    C[app/ and data/ as a zip<br>Pyodide and pypdfium2] --> B[evals/demo_checker.py] --> W[web/dist-demo/python]
-    V[The visitor's PDF] --> I[index.html, main.js] --> K[worker.js in the browser<br>app/in_browser.py]
-    W --> K --> T[Eight results, results.js]
+    V[The visitor's PDF] --> I[main.js] --> K[worker.js:<br>Python in the browser]
+    K --> C[The same check as the app<br>app/check.py]
+    C --> M[Where is each clause, and<br>which words decide?<br>app/marks.py]
+    M --> T[result.js]
+    T --> L[The list<br>list.js, plain.js]
+    T --> D[The marked pages<br>desk.js]
+    D -->|draw page 7| K
+    T --> W[The message<br>mail.js]
 ```
 
-The first page checks a PDF with the same Python code as the app, without a model. It runs in a worker, so the page
-stays alive and the visitor can stop it. The PDF never leaves the browser. Questions need the models and the database,
-so they work only in the app. The second page shows recorded results and says so.
+The PDF never leaves the browser. The check runs in a worker, so the page stays alive and the visitor can stop it.
+`app/marks.py` finds the clause on its page again and gives its place in hundredths of the page, so the marker fits at
+every size. It only points, and never changes a result. A page is drawn when it comes near the screen and thrown away
+when it is far, because a long agreement would fill the memory. `plain.js` turns a reason of the code into an easy
+sentence, and when the amounts do not fit together it only repeats what the agreement says.
+
+```mermaid
+flowchart LR
+    A[Made agreements,<br>saved answers and scores] --> P[evals/demo_page.py] --> J[data.json] --> H[how-good.html]
+    B[app/ and data/ as a zip,<br>Pyodide and pypdfium2] --> E[evals/demo_checker.py] --> F[web/dist-demo]
+    P --> F --> G[GitHub Pages]
+```
+
+Questions need the models and the database, so they work only in the app. The second page shows recorded results and
+says so.

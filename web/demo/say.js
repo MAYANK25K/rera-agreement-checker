@@ -1,6 +1,6 @@
-// What the page says: before the check, during it, when it fails, and above the result.
+// What the page says when a file cannot be checked. The words for a result are in plain.js.
 //
-// main.js and results.js use it. Nothing here touches the page, so say.test.js can test it in Node.
+// main.js uses it. Nothing here touches the page, so say.test.js can test it in Node.
 import { MOST_BYTES } from "./words.js";
 
 // The kinds come from app/check_file.py.
@@ -21,13 +21,4 @@ export function refuse(bytes) {
   // Some programs write a few bytes before this mark, and PDF readers allow that.
   const first = new TextDecoder("latin1").decode(bytes.subarray(0, 1024));
   return first.includes("%PDF-") ? "" : "This file is not a PDF. Choose a PDF file.";
-}
-
-const ORDER = ["differs", "missing", "not sure", "matches"];
-export const problemsFirst = (rows) => [...rows].sort((a, b) => ORDER.indexOf(a.label) - ORDER.indexOf(b.label));
-
-export function headline(rows) {
-  const look = rows.filter((row) => row.label !== "matches").length;
-  if (!look) return `All ${rows.length} clauses match the rules`;
-  return `${look} of ${rows.length} clauses ${look === 1 ? "needs" : "need"} your attention`;
 }
