@@ -35,10 +35,10 @@ TEXTS = RESULTS / "phase-6-texts.json"
 PAIRS, TOKENS, SCORES = (RESULTS / f"phase-6-{n}.json" for n in ("pairs", "tokens", "scores"))
 
 
-def model_outputs():
+def model_outputs(path=TEXTS):
     """{question id: {method: output or None}} from the saved texts."""
     out = {}
-    for r in read_json(TEXTS)["rows"]:
+    for r in read_json(path)["rows"]:
         out.setdefault(r["id"], {})[r["method"]] = r["output"]
     return out
 

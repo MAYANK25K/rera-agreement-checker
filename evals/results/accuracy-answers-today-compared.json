@@ -1,0 +1,137 @@
+{
+ "against": "accuracy-answers-today.json",
+ "today": {
+  "questions": 110,
+  "right": 72,
+  "confident_and_wrong": 32,
+  "refused_outside": 9,
+  "whole_label_reached": 50,
+  "median_seconds": 16.3
+ },
+ "luck_best": 9,
+ "ways": {
+  "accuracy-answers-more.json": {
+   "counts": {
+    "questions": 110,
+    "right": 71,
+    "confident_and_wrong": 34,
+    "refused_outside": 8,
+    "whole_label_reached": 55,
+    "median_seconds": 18.55
+   },
+   "net": -1,
+   "gap": {
+    "gap_range": [
+     -0.09090909090909091,
+     0.06363636363636363
+    ],
+    "won": [
+     "q-024",
+     "q-026",
+     "q-027",
+     "q-036",
+     "q-041",
+     "q-059",
+     "q-071",
+     "q-097",
+     "q-102"
+    ],
+    "lost": [
+     "q-007",
+     "q-025",
+     "q-042",
+     "q-049",
+     "q-054",
+     "q-066",
+     "q-072",
+     "q-080",
+     "q-101",
+     "q-110"
+    ],
+    "net_by_group": {
+     "exact number": -1,
+     "normal words": 3,
+     "hinglish": -2,
+     "two documents": 0,
+     "old against new": -1,
+     "not in the documents": 0,
+     "trick": 1,
+     "sources disagree": -1
+    }
+   },
+   "rule": {
+    "not fewer right": false,
+    "not more confident wrong": false,
+    "not fewer right refusals": false,
+    "more right than luck": false,
+    "no group loses much": true,
+    "not too slow": true
+   },
+   "keep": false,
+   "not_worse": false
+  },
+  "accuracy-answers-r12n.json": {
+   "counts": {
+    "questions": 110,
+    "right": 78,
+    "confident_and_wrong": 28,
+    "refused_outside": 7,
+    "whole_label_reached": 72,
+    "median_seconds": 28.700000000000003
+   },
+   "net": 6,
+   "gap": {
+    "gap_range": [
+     -0.02727272727272727,
+     0.13636363636363635
+    ],
+    "won": [
+     "q-024",
+     "q-026",
+     "q-027",
+     "q-034",
+     "q-036",
+     "q-040",
+     "q-041",
+     "q-044",
+     "q-053",
+     "q-055",
+     "q-058",
+     "q-062",
+     "q-063",
+     "q-071"
+    ],
+    "lost": [
+     "q-010",
+     "q-025",
+     "q-052",
+     "q-054",
+     "q-070",
+     "q-074",
+     "q-101",
+     "q-109"
+    ],
+    "net_by_group": {
+     "exact number": -1,
+     "normal words": 5,
+     "hinglish": 2,
+     "two documents": 2,
+     "old against new": 0,
+     "not in the documents": 0,
+     "trick": 0,
+     "sources disagree": -2
+    }
+   },
+   "rule": {
+    "not fewer right": true,
+    "not more confident wrong": true,
+    "not fewer right refusals": false,
+    "more right than luck": false,
+    "no group loses much": true,
+    "not too slow": true
+   },
+   "keep": false,
+   "not_worse": false
+  }
+ }
+}

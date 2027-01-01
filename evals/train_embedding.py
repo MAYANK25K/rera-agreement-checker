@@ -1,12 +1,13 @@
 """Trains the embedding model on our own questions, and searches with it before and after.
 
-Run by hand on the card: python -m evals.train_embedding search NAME PIECES | train PIECES [SMALL].
+Run by hand on the card: python -m evals.train_embedding search NAME PIECES [QUESTIONS] | train PIECES [SMALL].
 "search" saves the first 50 pieces per test question for evals/compare_late.py; NAME is base or trained.
 SMALL trains on the 200 longest rows for ten steps, to see the memory. Only a thin addition (LoRA) is
 trained, the model stays as it is.
 """
 
 import sys
+from pathlib import Path
 
 from app.quotes import quote_problem
 from app.search import TASK
@@ -46,10 +47,11 @@ def load(name, device="cuda"):
     return model
 
 
-def search(name, path):
-    """The first 50 pieces per test question, in the same form as evals/late_search.py saves them."""
+def search(name, path, asked_file="questions.csv"):
+    """The first 50 pieces per test question, in the same form as evals/late_search.py saves them.
+    Other questions than the daily ones, such as the fresh ones, get a file of their own."""
     model, pieces = load(name), searched_pieces(path)
-    questions = read_rows(EVALS / "questions.csv")
+    questions = read_rows(EVALS / asked_file)
     texts = model.encode([p["text"] for p in pieces], batch_size=8)
     asked = model.encode([r["question"] for r in questions], prompt=QUERY)
     scores, ids = model.similarity(asked, texts).tolist(), [p["id"] for p in pieces]
@@ -57,7 +59,9 @@ def search(name, path):
         {"id": r["id"], "found": first_pieces(s, ids)}
         for r, s in zip(questions, scores, strict=True)
     ]
-    write_json(RESULTS / f"phase-10-embedding-{name}.json", {"model": MODEL, "rows": rows})
+    daily = asked_file == "questions.csv"
+    out = f"phase-10-embedding-{name}" if daily else f"accuracy-{Path(asked_file).stem}-{name}"
+    write_json(RESULTS / f"{out}.json", {"model": MODEL, "questions": asked_file, "rows": rows})
 
 
 def with_hard_wrong(model, rows, pieces, tests):

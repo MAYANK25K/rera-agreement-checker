@@ -1,15 +1,30 @@
-"""Checks that the numbers in the README are the numbers in the label files.
+"""Checks that the numbers in the README and in docs/scores.md are the numbers in the result files.
 
-pytest runs it, so a changed label file with an old README fails before the merge.
+pytest runs it, so a changed result file with an old document fails before the merge.
 """
 
-from evals import fill_readme
+from evals import fill_readme, readme_tables
 from evals.phase_2_tables import hit_at_5, limit_line
 
 
 def test_readme_has_todays_numbers():
     text = fill_readme.README.read_text(encoding="utf-8")
+    assert readme_tables.TOP_START in text and fill_readme.CHECK_START in text
+    assert fill_readme.fill_top(text) == text
+
+
+def test_the_score_page_has_todays_numbers():
+    text = fill_readme.SCORES.read_text(encoding="utf-8")
     assert fill_readme.fill(text) == text
+
+
+def test_the_second_hidden_run_is_used_only_when_it_is_judged():
+    files = {"phase-8-hidden.json": {"judged": 55, "right": "32/55"}}
+    assert readme_tables.newest_hidden(files.get)[1] == "first use"
+    files["phase-12-hidden.json"] = {"judged": 0}
+    assert readme_tables.newest_hidden(files.get)[1] == "first use"
+    files["phase-12-hidden.json"] = {"judged": 55}
+    assert readme_tables.newest_hidden(files.get)[1] == "second and last use"
 
 
 def test_a_hit_needs_one_right_piece_and_questions_without_one_are_left_out():

@@ -1,6 +1,6 @@
 """The PDFs of the second fresh attack: 32 files with one bad clause each. Expected: never "matches".
 
-evals/check_attacks.py calls attacks(). A reviewer made them without seeing the code, and a wrong
+evals/check_attacks.py calls attacks(). A language model that had read the code made them, and a wrong
 "matches" came back for 27 of the 32. That first number is the honest one. Later ones are tuned.
 """
 

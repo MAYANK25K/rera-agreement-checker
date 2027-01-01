@@ -1,0 +1,406 @@
+{
+ "date": "2027-01-01T20:14:25",
+ "model": "Qwen3.5-9B-Q4_K_M.gguf",
+ "rows": [
+  {
+   "id": "f-01",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "What is the limit for the total amount paid by the allottee in the agreement for sale when the apartment is ready for possession?"
+   },
+   "raw": null,
+   "tokens": 36
+  },
+  {
+   "id": "f-02",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "When registering a project with MahaRERA, what is the service charge in addition to the per square meter fee?"
+   },
+   "raw": null,
+   "tokens": 33
+  },
+  {
+   "id": "f-03",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "What is the registration fee per square metre for selling only open plots without buildings under MahaRERA?"
+   },
+   "raw": null,
+   "tokens": 26
+  },
+  {
+   "id": "f-04",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "After MahaRERA revokes a real estate agent's registration, what is the waiting period before a fresh application can be made?"
+   },
+   "raw": null,
+   "tokens": 32
+  },
+  {
+   "id": "f-05",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Under MahaRERA rules, until when can the authority correct a wrong apartment number in an order if no appeal has been filed?"
+   },
+   "raw": null,
+   "tokens": 36
+  },
+  {
+   "id": "f-06",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If details provided at project registration change, within how many days must the promoter inform MahaRERA as per Form B declaration?"
+   },
+   "raw": null,
+   "tokens": 31
+  },
+  {
+   "id": "f-07",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Under the Model Agreement for Sale, how many days does an allottee have to review the agreement for sale before the promoter can treat the booking as cancelled?"
+   },
+   "raw": null,
+   "tokens": 37
+  },
+  {
+   "id": "f-08",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Can an allottee represent themselves or send a chartered accountant instead of a lawyer in a case against a promoter under RERA?"
+   },
+   "raw": null,
+   "tokens": 36
+  },
+  {
+   "id": "f-09",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Under the standard agreement for sale, is the promoter permitted to send letters only to the first-named joint allottee when the apartment is owned jointly?"
+   },
+   "raw": null,
+   "tokens": 40
+  },
+  {
+   "id": "f-10",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an allottee reported damp walls due to bad plastering in writing three months ago and the promoter did not repair it, what remedies are available?"
+   },
+   "raw": null,
+   "tokens": 36
+  },
+  {
+   "id": "f-11",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If a promoter delays forming the association of allottees, can the allottees compel the promoter to do so, or can the allottees form the society themselves?"
+   },
+   "raw": null,
+   "tokens": 42
+  },
+  {
+   "id": "f-12",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an allottee is in default on three instalments and the promoter issues a notice to terminate the agreement for sale, does paying all dues within one week prevent termination?"
+   },
+   "raw": null,
+   "tokens": 44
+  },
+  {
+   "id": "f-13",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an allottee has possession of an apartment but owes money to the promoter, can the allottee rent out the apartment under the standard agreement for sale?"
+   },
+   "raw": null,
+   "tokens": 41
+  },
+  {
+   "id": "f-14",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an allottee has paid all instalments on time, can the promoter unilaterally scrap the booking without reason, and where must the allottee go?"
+   },
+   "raw": null,
+   "tokens": 42
+  },
+  {
+   "id": "f-15",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an agreement for sale for an apartment on the 22nd floor states only that elevators will be provided, what specific provision regarding elevators must be included for elderly allottees?"
+   },
+   "raw": null,
+   "tokens": 48
+  },
+  {
+   "id": "f-16",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Can an allottee check online whether an apartment shown by a promoter has already been sold to another person?"
+   },
+   "raw": null,
+   "tokens": 27
+  },
+  {
+   "id": "f-17",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Before modifying a hall in a new apartment by removing a wall or beam, must the allottee obtain written permission from the promoter or the association of allottees?"
+   },
+   "raw": null,
+   "tokens": 38
+  },
+  {
+   "id": "f-18",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an apartment is measured 2% larger after the occupancy certificate, is the promoter entitled to demand additional payment at current rates?"
+   },
+   "raw": null,
+   "tokens": 36
+  },
+  {
+   "id": "f-19",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "In the RERA standard agreement for sale, does the promoter bear the cost of the lawyer for forming the association of allottees, or does the allottee?"
+   },
+   "raw": null,
+   "tokens": 42
+  },
+  {
+   "id": "f-20",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Can an allottee demand the plan before booking an apartment when the promoter states it will be shown later?"
+   },
+   "raw": null,
+   "tokens": 31
+  },
+  {
+   "id": "f-21",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "For an agreement for sale from 2016 where the project was registered under RERA later, and the agreement does not specify when conveyance to the association of allottees will occur, what is the time limit for the promoter and which law applies?"
+   },
+   "raw": null,
+   "tokens": 58
+  },
+  {
+   "id": "f-22",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If a promoter provides open parking free of charge without taking payment, is it required to record this in the agreement for sale?"
+   },
+   "raw": null,
+   "tokens": 35
+  },
+  {
+   "id": "f-23",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If possession was due in March 2020, will the promoter pay interest for the lockdown period from April to July 2020?"
+   },
+   "raw": null,
+   "tokens": 41
+  },
+  {
+   "id": "f-24",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an allottee pays the fourth instalment 50 days late, what interest rate can the promoter charge and from which date?"
+   },
+   "raw": null,
+   "tokens": 37
+  },
+  {
+   "id": "f-25",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If a promoter appeals against an order for refund and interest, what security deposit and fee must they deposit?"
+   },
+   "raw": null,
+   "tokens": 31
+  },
+  {
+   "id": "f-26",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Does a promoter with a project registered on 12 August 2026 automatically get four months' extension due to war, and if not, how can it obtain more time?"
+   },
+   "raw": null,
+   "tokens": 44
+  },
+  {
+   "id": "f-27",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Is it allowed for a promoter to omit the parking clause from an agreement for sale submitted for project registration under MahaRERA, and what is the effect on the application?"
+   },
+   "raw": null,
+   "tokens": 40
+  },
+  {
+   "id": "f-28",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "After the promoter obtains the occupancy certificate for the final tower, by when must the promoter apply for federation of the societies, and by when must the conveyance of the land be completed?"
+   },
+   "raw": null,
+   "tokens": 43
+  },
+  {
+   "id": "f-29",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If a promoter sells an apartment without RERA registration and has been fined, how can the allottee report this, what is the cost, and can the promoter face imprisonment?"
+   },
+   "raw": null,
+   "tokens": 41
+  },
+  {
+   "id": "f-30",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "After selling apartments, what approvals from allottees and MahaRERA are required for a promoter to shift the clubhouse and remove the tennis court?"
+   },
+   "raw": null,
+   "tokens": 38
+  },
+  {
+   "id": "f-31",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If a society is registered and the occupancy certificate is issued within six weeks, does the promoter violate the rule requiring conveyance within one month of registration?"
+   },
+   "raw": null,
+   "tokens": 36
+  },
+  {
+   "id": "f-32",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Does the current rule require an allottee to provide original architect, engineer and CA certificates to a promoter, or only copies if requested by a bank?"
+   },
+   "raw": null,
+   "tokens": 40
+  },
+  {
+   "id": "f-33",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Does MahaRERA Order 35/2022 still state that an application can be rejected subject to the proviso to section 5?"
+   },
+   "raw": null,
+   "tokens": 40
+  },
+  {
+   "id": "f-34",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Is Circular 25/2019 still valid for registering an agreement for sale in a six-apartment building exempt from RERA, and is a RERA certificate required for registration?"
+   },
+   "raw": null,
+   "tokens": 45
+  },
+  {
+   "id": "f-35",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "What is the maximum transfer fee an association of allottees can charge from an allottee transferring an apartment?"
+   },
+   "raw": null,
+   "tokens": 31
+  },
+  {
+   "id": "f-36",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "During redevelopment of an apartment, how much rent must an allottee pay the promoter until the new apartment is ready for possession?"
+   },
+   "raw": null,
+   "tokens": 35
+  },
+  {
+   "id": "f-37",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "After purchasing a plot with a registered deed, how does an allottee obtain their name on the 7/12 extract or property card?"
+   },
+   "raw": null,
+   "tokens": 35
+  },
+  {
+   "id": "f-38",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "If an agreement for sale is registered and states a 2-year period for defects, does MahaRERA Order 38/2022 apply?"
+   },
+   "raw": null,
+   "tokens": 42
+  },
+  {
+   "id": "f-39",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Does RERA carpet area include the balcony and outer walls as part of the area for which the allottee pays?"
+   },
+   "raw": null,
+   "tokens": 29
+  },
+  {
+   "id": "f-40",
+   "method": "rewrite",
+   "prompt": "rewrite-1",
+   "output": {
+    "question": "Can MahaRERA issue an official order with an order number to cancel a promoter's project registration?"
+   },
+   "raw": null,
+   "tokens": 27
+  }
+ ]
+}

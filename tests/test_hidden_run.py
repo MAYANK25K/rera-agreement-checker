@@ -108,3 +108,10 @@ def test_each_step_refuses_the_wrong_model(monkeypatch):
         hr.check_model("answers")
     with pytest.raises(SystemExit):
         hr.check_model("judge")
+
+
+def test_the_last_run_keeps_the_first_hidden_result():
+    first, last = hr.PLACES["hidden"], hr.PLACES["final"]
+    assert first["questions"] == last["questions"]
+    assert first["rows"] != last["rows"] and first["totals"] != last["totals"]
+    assert last["rows"].parent == hr.HIDDEN
