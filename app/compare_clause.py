@@ -87,13 +87,26 @@ def worst(results):
     return min(results, key=lambda result: WORST_FIRST.index(result["label"]))
 
 
+def cancelled(quote, all_sentences):
+    """A sentence elsewhere that says the clause of this quote does not apply (review A10)."""
+    number = re.match(r"\s*(\d+(?:\.\d+)+|\d+)\b", quote)
+    if not number:
+        return None
+    n = re.escape(number.group(1))
+    find = rf"(?:clause|article)\s*{n}\b[^.]{{0,80}}\b(?:not apply|exclud)|notwithstanding[^.]{{0,60}}\b{n}\b"
+    return next((s["text"] for s in all_sentences if has(find, s["text"])), None)
+
+
 def check_part(all_sentences, part, first):
     """Judge every sentence about this part. The worst one counts."""
     about = [sentence for sentence in all_sentences if is_about(sentence, part)]
     results = [(s, judge(s, part)) for s in about]
     results = [{"label": r[0], "quote": s["text"], "reason": r[1]} for s, r in results if r]
     if results:
-        return worst(results)
+        found = worst(results)
+        if found["label"] == "matches" and (other := cancelled(found["quote"], all_sentences)):
+            return {"label": "not sure", "quote": other, "reason": "It may cancel this clause."}
+        return found
     if part.get("optional"):
         return {"label": "matches", "quote": "", "reason": "The agreement does not do this."}
     if not first:
