@@ -335,7 +335,7 @@ Decision:      kept. The list of amenities may still say "matches", because it i
 What I saw:    no label changed for "défects", "d e f e c t s", "de-" and "fects" over a line end, a bad clause in a page header, one between odd letters, one in Hinglish, a footer that says 1 year on one page only, and "Clause 7.4 shall not apply."
 Why:           the rules look for English words. Cleaning dropped the lines that repeat, and a footer was read only once
 What I changed: `app/plain_words.py` joins broken words when they make a word of the official texts. Headers are read apart, and again where a number changes (`app/read_pdf.py`). A Hinglish sentence about a clause, and a sentence that cancels a clause in words or by number (`app/cancelled.py`), give "not sure"
-Before, after: wrong "matches" on the new attacks from 6 to 1, the false letter table (`evals/results/phase-11-drawn-all.json`). Old attacks 6 before phase 11, 0 now. The first version of joining made one good clause of made-09 "not sure", because the official text has the typing error "affectsthe". That is mended, with a test
+Before, after: wrong "matches" on the new attacks from 6 to 1, the false letter table (`evals/results/phase-11-drawn-all.json`, and the same after the merge with phase 9 in `phase-11-drawn-final.json`). Old attacks 6 before phase 11, 0 now. The first version of joining made one good clause of made-09 "not sure", because the official text has the typing error "affectsthe". That is mended, with a test
 Decision:      kept. Marathi script, and words broken in a way that the official texts do not know, are still not found
 
 ## Refused files, false votes and odd replies could harm other users
