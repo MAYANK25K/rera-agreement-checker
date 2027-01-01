@@ -25,7 +25,7 @@ from app import llm
 from app.check import check_pages
 from app.check_file import check_file
 from app.checked import prompt
-from app.feedback import Vote, store
+from app.feedback import Vote, open_votes, store
 from app.hide import hide_record
 from app.trace import trace
 from app.upload import SETTINGS, count_request, read_upload, refuse
@@ -83,19 +83,22 @@ def run_check(data):
                 texts, use_model=True, steps=steps, seen=seen, unread_words=unread
             )
     except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
-        found["error"] = type(error).__name__
+        # The result of code is complete, so the user gets it. The log names the kind of error.
+        found["model_error"] = type(error).__name__
     return found | {"checked_by": checked_by(steps)}
 
 
 async def answer(request, note):
     """Return the clauses with their sources, and write the facts for the log into `note`."""
-    count_request()
     data = await read_upload(request)
+    count_request()  # a refused file costs nothing, so it must not block the next user
     note["bytes"] = len(data)
     found = await run_in_threadpool(run_check, data)
     note["pages"] = found["pages"]
     read = {"pages": found["pages"], "seconds": found["seconds"]}
     trace(log, note["id"], read, found["steps"])
+    if "model_error" in found:
+        note["problem"] = found["model_error"]
     if "error" in found:
         note["problem"] = found["error"].replace(" ", "-")
         refuse(found["error"])
@@ -104,6 +107,7 @@ async def answer(request, note):
         row |= {"doc_title": source["title"], "doc_link": source["link"]}
     labels = Counter(row["label"].replace(" ", "-") for row in found["clauses"])
     note["labels"] = ",".join(f"{label}:{n}" for label, n in labels.most_common())
+    open_votes(note["id"])
     return {name: found[name] for name in ("clauses", "checked_by", "unread")}
 
 

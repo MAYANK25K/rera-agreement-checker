@@ -174,3 +174,21 @@ def test_the_upload_is_never_written_to_disk(monkeypatch, tmp_path, works):
     send((MADE / "made-01.pdf").read_bytes())
     assert seen == [bytes]
     assert list(tmp_path.iterdir()) == []
+
+
+def test_an_error_in_the_model_step_keeps_the_result_of_code(monkeypatch):
+    data = (MADE / "made-09.pdf").read_bytes()
+    code = send(data).json()["clauses"]
+    monkeypatch.setattr(main.llm, "answer_model_is_on", lambda: True)
+    monkeypatch.setattr(main, "check_pages", lambda *_, **__: 1 / 0)
+    reply = send(data)
+    assert (reply.status_code, reply.json()["clauses"]) == (200, code)
+
+
+def test_a_scan_with_a_hidden_text_layer_gets_a_clear_answer():
+    # Scanner programs put invisible text under the picture of the page.
+    drawing, more = unread()["bad-picture"]
+    hidden = "3 Tr " + show(["No claim for defects is allowed. " * 3])
+    reply = send(build([drawing + " " + hidden], **more))
+    assert reply.status_code == 422
+    assert "scan" in reply.json()["detail"]

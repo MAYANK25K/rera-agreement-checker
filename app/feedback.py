@@ -18,6 +18,9 @@ from app.law_words import protected_rules
 FILE = Path(os.environ.get("FEEDBACK_FILE", Path(__file__).parent.parent / "feedback.csv"))
 # About 10,000 votes. More than that is not a real user, and the disk must not fill up.
 MOST_BYTES = 1_000_000
+# Votes that each finished check may still get. Only the last checks are kept, and no restart.
+VOTES_EACH, MOST_OPEN = 3, 1000
+open_ids = {}
 COLUMNS = ["date", "id", "vote", "clause", "reason"]
 # The page has the same words in web/src/words.js.
 REASONS = (
@@ -42,10 +45,20 @@ class Vote(BaseModel):
         return self
 
 
+def open_votes(check_id):
+    """A vote needs a real check. So the limit for checks is also a limit for votes."""
+    open_ids[check_id] = VOTES_EACH
+    if len(open_ids) > MOST_OPEN:
+        del open_ids[next(iter(open_ids))]  # the oldest
+
+
 def store(vote):
+    if not open_ids.get(vote.id):
+        raise HTTPException(409, "We do not know this check any more, or it has its votes already.")
     new = not FILE.exists()
     if not new and FILE.stat().st_size > MOST_BYTES:
         raise HTTPException(503, "The list of answers is full. Thank you anyway.")
     row = [date.today().isoformat(), vote.id, "up" if vote.up else "down", vote.clause, vote.reason]
+    open_ids[vote.id] -= 1
     with FILE.open("a", encoding="utf-8", newline="") as file:
         csv.writer(file).writerows([COLUMNS, row] if new else [row])

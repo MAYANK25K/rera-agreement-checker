@@ -23,6 +23,7 @@ TEXT = {"type": "string", "maxLength": 600}
 FORM = schema(
     "clause", {"reason": TEXT, "quote": TEXT, "label": {"type": "string", "enum": LABELS}}
 )
+KEYS = ("reason", "quote", "label")
 MOST_TOKENS = 500
 STOPPED = "The server stopped."
 
@@ -31,6 +32,8 @@ def problem_of(reply, texts):
     """What code can prove wrong in a reply, or "" when it may be used."""
     if reply is None:
         return "The form was cut off. Use a shorter reason and quote."
+    if not isinstance(reply, dict) or not all(isinstance(reply.get(k), str) for k in KEYS):
+        return "The reply does not have the three fields of the form."
     if reply["label"] != "differs":
         return ""  # nothing changes then, so the quote is not used
     problems = [quote_problem(reply["quote"], text) for text in texts]

@@ -19,6 +19,7 @@ DOWN = {"id": "1a2b3c4d", "up": False, "clause": "defects", "reason": "The resul
 @pytest.fixture(autouse=True)
 def votes(monkeypatch, tmp_path):
     monkeypatch.setattr(feedback, "FILE", tmp_path / "votes.csv")
+    monkeypatch.setattr(feedback, "open_ids", {DOWN["id"]: 3, "2a2b3c4d": 3})
     return tmp_path / "votes.csv"
 
 
@@ -50,6 +51,26 @@ def test_only_fixed_words_are_stored(votes, change):
     reply = client.post("/feedback", json=DOWN | change)
     assert reply.status_code == 422
     assert not votes.exists()
+
+
+def test_only_a_real_check_gets_votes_and_only_a_few(votes):
+    assert client.post("/feedback", json=DOWN | {"id": "00000000"}).status_code == 409
+    replies = [client.post("/feedback", json=DOWN).status_code for _ in range(4)]
+    assert replies == [200, 200, 200, 409]
+    assert len(rows(votes)) == 3
+
+
+def test_old_checks_are_forgotten(monkeypatch):
+    monkeypatch.setattr(feedback, "MOST_OPEN", 2)
+    for name in ("one", "two"):
+        feedback.open_votes(name)
+    assert list(feedback.open_ids) == ["one", "two"]
+
+
+def test_a_finished_check_can_get_a_vote():
+    data = Path("evals/agreements/made/made-01.pdf").read_bytes()
+    given = client.post("/check", content=data).json()["id"]
+    assert client.post("/feedback", json={"id": given, "up": True}).status_code == 200
 
 
 def test_a_full_file_takes_no_more_votes(votes, monkeypatch):

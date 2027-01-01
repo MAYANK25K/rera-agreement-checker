@@ -161,3 +161,9 @@ def test_official_wording_comes_from_sentences_that_code_calls_fine():
     assert "workmanship" in model_limits.official_words(parts["defects"][0])
     assert "registration of the Society" not in model_limits.official_words(parts["conveyance"][0])
     assert model_limits.official_words(parts["parking"][2]) == ""
+
+
+@pytest.mark.parametrize("reply", ["[]", "7", '{"label": "differs"}', '{"label": null}'])
+def test_a_reply_of_another_shape_keeps_the_result_of_code(model, reply):
+    model("differs", replies=[reply])
+    assert rows(*LIFTS) == rows(*LIFTS, use_model=False)

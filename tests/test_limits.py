@@ -52,8 +52,10 @@ def test_a_check_that_takes_too_long_is_stopped(monkeypatch):
 
 def test_too_many_requests_in_a_minute_are_refused(monkeypatch):
     monkeypatch.setitem(main.SETTINGS, "CHECKS_PER_MINUTE", 2)
-    assert [send(b"no pdf").status_code for _ in range(3)] == [415, 415, 429]
-    assert 0 < int(send(b"no pdf").headers["retry-after"]) <= 61
+    # A refused file does not count, or ten of them would block every user.
+    assert [send(b"no pdf").status_code for _ in range(3)] == [415, 415, 415]
+    assert [send().status_code for _ in range(3)] == [200, 200, 429]
+    assert 0 < int(send().headers["retry-after"]) <= 61
     assert client.get("/health").status_code == 200
 
 
