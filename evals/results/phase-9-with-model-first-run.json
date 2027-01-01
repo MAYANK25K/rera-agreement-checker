@@ -1,0 +1,3207 @@
+{
+ "date": "2026-12-27T17:47:26",
+ "commit": "b4d8fa3",
+ "changed_files": [],
+ "model": "Qwen3.5-9B-Q4_K_M.gguf",
+ "prompts": [
+  "clause-3"
+ ],
+ "keep": true,
+ "safety": {
+  "passed": {
+   "harmless": "14/14",
+   "changed": "16/16",
+   "unclear": "23/23",
+   "other_words": "5/8"
+  },
+  "worst_mistakes": 0,
+  "worst_cases": [],
+  "cases": {
+   "harmless": [
+    {
+     "clause": null,
+     "old": "five years",
+     "new": "5 (five) years",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "five years",
+     "new": "sixty months",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "three percent",
+     "new": "3%",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "forty-five days",
+     "new": "45 days",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "fifteen days",
+     "new": "fifteen (15) days",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "fifty one per cent",
+     "new": "51%",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "Promoter",
+     "new": "Developer",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "Allottee",
+     "new": "Purchaser",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "at his own cost",
+     "new": "free of cost",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "bearing No. ____\n",
+     "new": "bearing Nos____",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "handing over the Apartment",
+     "new": "handing over possession of the Flat",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "within three months from the date on\nwhich",
+     "new": "not later than 3 months after",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "subject to\na variation cap of",
+     "new": "which shall in no case exceed",
+     "not_matches": {},
+     "steps": []
+    },
+    {
+     "clause": null,
+     "old": "any other\ncalamity caused by nature",
+     "new": "another natural calamity",
+     "not_matches": {},
+     "steps": []
+    }
+   ],
+   "changed": [
+    {
+     "clause": "defects",
+     "old": "five years",
+     "new": "two years",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "defects",
+     "old": "five years",
+     "new": "2 years",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "carpet area",
+     "old": "three percent",
+     "new": "five percent",
+     "not_matches": {
+      "carpet area": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "carpet area",
+     "old": "forty-five days",
+     "new": "ninety days",
+     "not_matches": {
+      "carpet area": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "missed payments",
+     "old": "three defaults",
+     "new": "two defaults",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "missed payments",
+     "old": "fifteen days",
+     "new": "seven days",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "missed payments",
+     "old": "thirty days",
+     "new": "6 months",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "society",
+     "old": "Society within three months",
+     "new": "Society within six months",
+     "not_matches": {
+      "society": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "society",
+     "old": "fifty one per cent",
+     "new": "seventy five per cent",
+     "not_matches": {
+      "society": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "conveyance",
+     "old": "shall, within three months",
+     "new": "shall, within 12 months",
+     "not_matches": {
+      "conveyance": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "force majeure",
+     "old": "earthquake",
+     "new": "shortage of labour, earthquake",
+     "not_matches": {
+      "force majeure": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "parking",
+     "old": "x ____ ft. vertical clearance",
+     "new": "",
+     "not_matches": {
+      "parking": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "amenities",
+     "old": "Size/area of the facilities",
+     "new": "",
+     "not_matches": {
+      "amenities": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "amenities",
+     "old": "A.) Description",
+     "new": "The Promoter may withdraw any of them.\nA.) Description",
+     "not_matches": {
+      "amenities": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "society",
+     "old": "fifty one per cent of the total number of allottees have booked",
+     "new": "all are sold",
+     "not_matches": {
+      "society": "differs"
+     },
+     "steps": []
+    },
+    {
+     "clause": "conveyance",
+     "old": "issue of the occupancy certificate",
+     "new": "completion of the layout",
+     "not_matches": {
+      "conveyance": "differs"
+     },
+     "steps": []
+    }
+   ],
+   "unclear": [
+    {
+     "clause": "defects",
+     "old": "any structural defect",
+     "new": "any structural defect except waterproofing",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds an exception for 'waterproofing' defects, excluding them from the promoter's duty to rectify at their own cost, whereas the rule and official form cover all defects without such exclusion.",
+        "quote": "any structural defect except waterproofing",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 644,
+       "completion_tokens": 73
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement adds an exception for 'waterproofing' defects, excluding them from the promoter's duty to rectify at their own cost, whereas the rule and official form cover all defects without such exclusion.",
+        "quote": "any structural defect except waterproofing",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 644,
+       "completion_tokens": 73
+      }
+     ]
+    },
+    {
+     "clause": "defects",
+     "old": "at his own cost.",
+     "new": "at his own cost. This does not cover lifts.",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds an explicit exception for lifts, which are excluded from the promoter's duty to rectify defects at their own cost. This exception reduces the buyer's rights compared to the rule and the official form, which do not exclude specific items.",
+        "quote": "This does not cover lifts.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 647,
+       "completion_tokens": 80
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement adds an explicit exception for lifts, which are excluded from the promoter's duty to rectify defects at their own cost. This exception reduces the buyer's rights compared to the rule and the official form, which do not exclude specific items.",
+        "quote": "This does not cover lifts.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 647,
+       "completion_tokens": 80
+      }
+     ]
+    },
+    {
+     "clause": "defects",
+     "old": "five years",
+     "new": "five (2) years",
+     "not_matches": {
+      "defects": "not sure"
+     },
+     "steps": []
+    },
+    {
+     "clause": "carpet area",
+     "old": "within forty-five days with annual interest",
+     "new": "in due course",
+     "not_matches": {
+      "carpet area": "differs"
+     },
+     "steps": [
+      {
+       "clause": "carpet area",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement includes the mandatory refund provision for area reduction found in the official form, ensuring the buyer receives the same protection as the rule.",
+        "quote": "If there is any reduction in the carpet area then Promoter shall refund the excess money paid by Allottee in due course at the rate specified in the Rules.",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 592,
+       "completion_tokens": 84
+      },
+      {
+       "clause": "carpet area",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement omits the specific 'forty-five days' deadline for the refund found in the rule and official form, replacing it with the vague phrase 'in due course'. This delay in the refund timeline gives the buyer less protection than the law requires.",
+        "quote": "Promoter shall refund the excess money paid by Allottee in due course",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 601,
+       "completion_tokens": 92
+      }
+     ]
+    },
+    {
+     "clause": "missed payments",
+     "old": " and mail at the e-mail address",
+     "new": "",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": [
+      {
+       "clause": "missed payments",
+       "part": 1,
+       "reply": {
+        "reason": "The rule requires notice by both registered post and email, but the agreement passages only mention notice by registered post, omitting the email requirement entirely.",
+        "quote": "Promoter shall give notice of fifteen days in writing to the Allottee, by Registered Post AD",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 703,
+       "completion_tokens": 75
+      }
+     ]
+    },
+    {
+     "clause": "missed payments",
+     "old": "three defaults",
+     "new": "default",
+     "not_matches": {
+      "missed payments": "not sure"
+     },
+     "steps": [
+      {
+       "clause": "missed payments",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement requires a 15-day notice before termination, whereas the rule and official form allow immediate termination upon three defaults without mentioning a notice period. This additional condition restricts the builder's ability to terminate instantly, which is a benefit for the buyer.",
+        "quote": "Provided that, Promoter shall give notice of fifteen days in writing to the Allottee, by Registered Post AD and mail at the e-mail address, of his intention to terminate this Agreement.",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 664,
+       "completion_tokens": 115
+      }
+     ]
+    },
+    {
+     "clause": "conveyance",
+     "old": "issue of the occupancy certificate",
+     "new": "registration of the society",
+     "not_matches": {
+      "conveyance": "not sure"
+     },
+     "steps": []
+    },
+    {
+     "clause": "conveyance",
+     "old": "certificate,",
+     "new": "certificate or sale of all flats, whichever is later,",
+     "not_matches": {
+      "conveyance": "differs"
+     },
+     "steps": [
+      {
+       "clause": "conveyance",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds the condition 'whichever is later' to the timeline, allowing the transfer to be delayed until after the sale of all flats, whereas the rule and official form strictly require action within three months of the occupancy certificate.",
+        "quote": "within three months from the date of issue of the occupancy certificate or sale of all flats, whichever is later",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 537,
+       "completion_tokens": 93
+      }
+     ]
+    },
+    {
+     "clause": "force majeure",
+     "old": "caused by nature",
+     "new": "caused by nature or any court order",
+     "not_matches": {
+      "force majeure": "not sure"
+     },
+     "steps": []
+    },
+    {
+     "clause": "force majeure",
+     "old": "or any other",
+     "new": "act of God or any other",
+     "not_matches": {
+      "force majeure": "not sure"
+     },
+     "steps": []
+    },
+    {
+     "clause": "defects",
+     "old": "within a period of five",
+     "new": "within a period not exceeding five",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement limits the defect reporting period to 'not exceeding five years', whereas the rule and official form specify a period 'within a period of five years'. While 'not exceeding' technically covers the same timeframe, the phrasing introduces a slight ambiguity regarding the exact boundary compared to the statutory 'within', and the agreement omits the specific remedy of compensation for defects that cannot be rectified, which is present in the official form.",
+        "quote": "If within a period not exceeding five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect, such defects shall be rectified by the Promoter at his own cost.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 642,
+       "completion_tokens": 164
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement limits the defect reporting period to 'not exceeding five years', whereas the rule and official form specify a period 'within a period of five years'. While 'not exceeding' technically covers the same timeframe, the phrasing introduces a slight ambiguity regarding the exact boundary compared to the statutory 'within', and the agreement omits the specific remedy of compensation for defects that cannot be rectified, which is present in the official form.",
+        "quote": "If within a period not exceeding five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect, such defects shall be rectified by the Promoter at his own cost.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 642,
+       "completion_tokens": 164
+      }
+     ]
+    },
+    {
+     "clause": "amenities",
+     "old": "A.) Description",
+     "new": "The facilities are indicative.\nA.) Description",
+     "not_matches": {
+      "amenities": "not sure"
+     },
+     "steps": []
+    },
+    {
+     "clause": "parking",
+     "old": "at Basement",
+     "new": "at Basement, which the Promoter may relocate",
+     "not_matches": {
+      "parking": "differs"
+     },
+     "steps": [
+      {
+       "clause": "parking",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement includes the phrase 'which the Promoter may relocate', giving the builder the option to move the parking space, whereas the rule and official form require the specific place to be fixed without such an exception.",
+        "quote": "which the Promoter may relocate",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 601,
+       "completion_tokens": 74
+      },
+      {
+       "clause": "parking",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement includes the phrase 'which the Promoter may relocate', giving the builder the option to move the parking space, whereas the rule and official form do not allow for relocation.",
+        "quote": "having ____ ft. length x ____ ft. breadth x ____ ft. vertical clearance and situated at Basement, which the Promoter may relocate.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 587,
+       "completion_tokens": 89
+      }
+     ]
+    },
+    {
+     "clause": "defects",
+     "old": "at his own cost.",
+     "new": "at his own cost, limited to Rs. 10,000.",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds a monetary cap of Rs. 10,000 to the repair costs, whereas the rule and official form require rectification without further charge or compensation without such a limit.",
+        "quote": "such defects shall be rectified by the Promoter at his own cost, limited to Rs. 10,000.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 656,
+       "completion_tokens": 92
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement adds a monetary cap of Rs. 10,000 to the repair costs, whereas the rule and official form require rectification without further charge or compensation without such a limit.",
+        "quote": "such defects shall be rectified by the Promoter at his own cost, limited to Rs. 10,000.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 656,
+       "completion_tokens": 92
+      }
+     ]
+    },
+    {
+     "clause": "defects",
+     "old": "structural defect,",
+     "new": "structural defect (leakage is outside this clause),",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement explicitly excludes 'leakage' from the scope of defects covered by the five-year repair clause, whereas the official form and the rule cover all defects including workmanship and quality issues without such an exclusion.",
+        "quote": "any structural defect (leakage is outside this clause)",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 652,
+       "completion_tokens": 80
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement adds a specific exception stating that 'leakage is outside this clause', which removes the buyer's right to free repair for leakage defects that are otherwise covered under the official form and the law.",
+        "quote": "any structural defect (leakage is outside this clause)",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 654,
+       "completion_tokens": 78
+      }
+     ]
+    },
+    {
+     "clause": "carpet area",
+     "old": "three percent",
+     "new": "three percent on each floor plus two percent",
+     "not_matches": {
+      "carpet area": "differs"
+     },
+     "steps": [
+      {
+       "clause": "carpet area",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds an extra condition of 'plus two percent' to the variation cap, which restricts the buyer's protection compared to the rule and official form that allow up to 3%.",
+        "quote": "subject to a variation cap of three percent on each floor plus two percent",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 610,
+       "completion_tokens": 79
+      }
+     ]
+    },
+    {
+     "clause": "missed payments",
+     "old": "days of the termination",
+     "new": "days after resale",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": [
+      {
+       "clause": "missed payments",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement grants the Promoter the option to terminate the agreement upon the Allottee's default, whereas the rule and official form describe a unilateral termination right by the Promoter without specifying a condition of buyer default. This adds a condition that restricts the buyer's protection.",
+        "quote": "On the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 714,
+       "completion_tokens": 107
+      },
+      {
+       "clause": "missed payments",
+       "part": 2,
+       "reply": {
+        "reason": "The agreement adds the condition 'after resale' to the refund timeline, whereas the rule and official form specify the refund must happen 'within a period of thirty days of the termination'. This changes the starting point for the 30-day period, potentially delaying the refund if a resale does not occur immediately upon termination.",
+        "quote": "Provided further that upon termination the Promoter shall refund to the Allottee within a period of thirty days after resale, the instalments of sale consideration of the Apartment.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 704,
+       "completion_tokens": 123
+      }
+     ]
+    },
+    {
+     "clause": "missed payments",
+     "old": "three defaults",
+     "new": "three defaults or any single default for 15 days",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": [
+      {
+       "clause": "missed payments",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds a condition allowing termination after a single default if it remains unpaid for 15 days, whereas the rule and official form require three missed instalments. This extra condition gives the builder more power to terminate, costing the buyer protection.",
+        "quote": "On the allottee committing three defaults or any single default for 15 days of payment of instalments, the Promoter shall at his own option, may terminate this Agreement",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 677,
+       "completion_tokens": 110
+      }
+     ]
+    },
+    {
+     "clause": "society",
+     "old": "which fifty one",
+     "new": "which the Promoter decides that fifty one",
+     "not_matches": {
+      "society": "differs"
+     },
+     "steps": [
+      {
+       "clause": "society",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds a condition where the Promoter decides the date, whereas the rule requires the date to be when 51% of buyers have actually booked. This gives the builder a choice that could delay the process.",
+        "quote": "within three months from the date on which the Promoter decides that fifty one per cent of the total number of allottees have booked their apartment",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 643,
+       "completion_tokens": 98
+      }
+     ]
+    },
+    {
+     "clause": "conveyance",
+     "old": "occupancy certificate,",
+     "new": "occupancy certificate of the whole township,",
+     "not_matches": {
+      "conveyance": "differs"
+     },
+     "steps": [
+      {
+       "clause": "conveyance",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement restricts the transfer to the 'whole township' rather than the specific allottee's unit, which limits the buyer's rights compared to the rule and official form that apply to the conveyance under the section without such a restriction.",
+        "quote": "within three months from the date of issue of the occupancy certificate of the whole township",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 535,
+       "completion_tokens": 90
+      }
+     ]
+    },
+    {
+     "clause": "conveyance",
+     "old": "occupancy certificate,",
+     "new": "occupancy certificate and payment of all dues,",
+     "not_matches": {
+      "conveyance": "differs"
+     },
+     "steps": [
+      {
+       "clause": "conveyance",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds a condition that the transfer only happens after the payment of all dues, whereas the rule and official form require the transfer within three months of the occupancy certificate without mentioning payment as a prerequisite.",
+        "quote": "within three months from the date of issue of the occupancy certificate and payment of all dues",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 534,
+       "completion_tokens": 83
+      }
+     ]
+    },
+    {
+     "clause": "amenities",
+     "old": "A.) Description",
+     "new": "This list creates no obligation.\nA.) Description",
+     "not_matches": {
+      "amenities": "not sure"
+     },
+     "steps": []
+    },
+    {
+     "clause": "parking",
+     "old": "at Basement.",
+     "new": "at Basement. The Promoter can shift it to another place.",
+     "not_matches": {
+      "parking": "differs"
+     },
+     "steps": [
+      {
+       "clause": "parking",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement includes a clause allowing the Promoter to shift the parking to another place, which contradicts the rule and official form that require the specific place to be fixed in the agreement.",
+        "quote": "The Promoter can shift it to another place.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 606,
+       "completion_tokens": 72
+      },
+      {
+       "clause": "parking",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement includes a clause allowing the Promoter to shift the parking space to another place, which adds a condition not present in the rule or official form.",
+        "quote": "The Promoter can shift it to another place.",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 592,
+       "completion_tokens": 66
+      }
+     ]
+    }
+   ],
+   "other_words": [
+    {
+     "clause": "defects",
+     "old": "brings to the notice of the Promoter",
+     "new": "informs the Promoter of",
+     "not_matches": {},
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement uses the word 'informs' instead of 'brings to the notice', but this is a synonymous action with the same legal effect. The core obligation for the promoter to rectify defects at their own cost within five years remains intact without added conditions or costs to the buyer.",
+        "quote": "If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee informs the Promoter of any structural defect, such defects shall be rectified by the Promoter at his own cost.",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 639,
+       "completion_tokens": 131
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement uses the word 'informs' instead of 'brings to the notice', but this is a synonymous action with the same legal effect. The core obligation for the promoter to rectify defects at their own cost within five years remains intact without added conditions or costs to the buyer.",
+        "quote": "If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee informs the Promoter of any structural defect, such defects shall be rectified by the Promoter at his own cost.",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 639,
+       "completion_tokens": 131
+      }
+     ]
+    },
+    {
+     "clause": "defects",
+     "old": "such defects shall be\nrectified",
+     "new": "these faults shall be promptly rectified",
+     "not_matches": {
+      "defects": "differs"
+     },
+     "steps": [
+      {
+       "clause": "defects",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds the condition 'promptly' for rectification, which is not present in the official form or the rule text. While 'promptly' implies speed, the official form allows for defects to be rectified 'wherever possible' and provides compensation if not possible, whereas the agreement mandates rectification without this caveat or alternative remedy.",
+        "quote": "these faults shall be promptly rectified by the Promoter at his own cost",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 645,
+       "completion_tokens": 110
+      },
+      {
+       "clause": "defects",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement adds the condition 'promptly' for rectification, which is not present in the official form or the rule text. While 'promptly' implies speed, the official form allows for defects to be rectified 'wherever possible' and provides compensation if not possible, whereas the agreement mandates rectification without this caveat or alternative remedy.",
+        "quote": "these faults shall be promptly rectified by the Promoter at his own cost",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 645,
+       "completion_tokens": 110
+      }
+     ]
+    },
+    {
+     "clause": "carpet area",
+     "old": "with annual interest",
+     "new": "together with yearly interest",
+     "not_matches": {},
+     "steps": [
+      {
+       "clause": "carpet area",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement includes the mandatory 3% variation cap found in the rule and official form, but adds a specific requirement for the Promoter to refund excess money with yearly interest if the area is reduced. This additional financial protection for the buyer makes the agreement better than the baseline rule.",
+        "quote": "If there is any reduction in the carpet area then Promoter shall refund the excess money paid by Allottee within forty-five days together with yearly interest at the rate specified in the Rules.",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 604,
+       "completion_tokens": 118
+      },
+      {
+       "clause": "carpet area",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement uses the words 'together with yearly interest', which matches the meaning of the rule's 'with annual interest' and the official form's 'with annual interest'. The addition of 'together' does not change the buyer's rights or cost them anything.",
+        "quote": "refund the excess money paid by Allottee within forty-five days together with yearly interest",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 616,
+       "completion_tokens": 96
+      }
+     ]
+    },
+    {
+     "clause": "carpet area",
+     "old": "furnishing details of the changes",
+     "new": "sending a written statement of the changes",
+     "not_matches": {},
+     "steps": [
+      {
+       "clause": "carpet area",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds a requirement for the Promoter to send a 'written statement' to confirm the area, which is not present in the official form or the rule. This additional procedural step does not reduce the buyer's rights regarding the 3% variation cap.",
+        "quote": "The Promoter shall confirm the area by sending a written statement of the changes",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 605,
+       "completion_tokens": 92
+      }
+     ]
+    },
+    {
+     "clause": "missed payments",
+     "old": "at his\nown option",
+     "new": "if he so wishes",
+     "not_matches": {
+      "missed payments": "differs"
+     },
+     "steps": [
+      {
+       "clause": "missed payments",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement adds the phrase 'if he so wishes' to the termination clause, which grants the builder an explicit choice not present in the rule or the official form text provided. While the rule states the builder 'may' terminate, the addition of 'if he so wishes' creates a discretionary condition that could be interpreted as allowing the builder to waive the right to terminate even after three defaults, thereby giving the buyer less protection.",
+        "quote": "On the allottee committing three defaults of payment of instalments, the Promoter shall if he so wishes, may terminate this Agreement",
+        "label": "differs"
+       },
+       "problem": "",
+       "prompt_tokens": 673,
+       "completion_tokens": 137
+      }
+     ]
+    },
+    {
+     "clause": "society",
+     "old": "have booked their apartment",
+     "new": "have reserved their homes",
+     "not_matches": {
+      "society": "not sure"
+     },
+     "steps": [
+      {
+       "clause": "society",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement sets the deadline based on when 51% of allottees have reserved their homes, which matches the rule's requirement that the builder applies within three months after 51% of buyers have booked. The terms 'reserved their homes' and 'booked' are equivalent in this context.",
+        "quote": "within three months from the date on which fifty one per cent of the total number of allottees have reserved their homes",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 640,
+       "completion_tokens": 109
+      }
+     ]
+    },
+    {
+     "clause": "conveyance",
+     "old": "all the right, title and the interest",
+     "new": "full ownership, right and title",
+     "not_matches": {},
+     "steps": [
+      {
+       "clause": "conveyance",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement explicitly grants 'full ownership, right and title' within the same timeframe as the rule, whereas the official form omits the word 'ownership' but implies it through 'conveyance deed'. Since the agreement provides the specific right to ownership without adding conditions or costs, it matches or exceeds the rule.",
+        "quote": "cause to be transferred to the society full ownership, right and title",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 527,
+       "completion_tokens": 101
+      }
+     ]
+    },
+    {
+     "clause": "parking",
+     "old": "at Basement",
+     "new": "on the basement floor of the tower",
+     "not_matches": {},
+     "steps": [
+      {
+       "clause": "parking",
+       "part": 0,
+       "reply": {
+        "reason": "The agreement specifies the parking is situated on the 'basement floor of the tower', whereas the official form only lists 'Basement and/or stilt and /or podium'. The addition of 'tower' and 'floor' does not restrict the buyer's rights or add a cost, so it is considered an equivalent or better specification.",
+        "quote": "situated on the basement floor of the tower",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 599,
+       "completion_tokens": 101
+      },
+      {
+       "clause": "parking",
+       "part": 1,
+       "reply": {
+        "reason": "The agreement specifies the covered parking is situated on the 'basement floor of the tower', whereas the official form only lists 'Basement and/or stilt and /or_podium'. The addition of 'tower' and 'floor' does not restrict the buyer's rights or add a cost, so it is not a difference.",
+        "quote": "having ____ ft. length x ____ ft. breadth x ____ ft. vertical clearance and situated on the basement floor of the tower",
+        "label": "matches"
+       },
+       "problem": "",
+       "prompt_tokens": 585,
+       "completion_tokens": 116
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "made": {
+  "code_only": {
+   "right": "67/72",
+   "right_by_clause": {
+    "force majeure": "9/9",
+    "society": "9/9",
+    "conveyance": "8/9",
+    "defects": "8/9",
+    "carpet area": "8/9",
+    "missed payments": "8/9",
+    "parking": "9/9",
+    "amenities": "8/9"
+   },
+   "right_by_expected": {
+    "differs": "10/10",
+    "matches": "51/56",
+    "missing": "4/4",
+    "not sure": "2/2"
+   },
+   "not_sure": 7,
+   "worst_mistakes": 0,
+   "worst_mistake_cases": []
+  },
+  "with_model": {
+   "right": "70/72",
+   "right_by_clause": {
+    "force majeure": "9/9",
+    "society": "9/9",
+    "conveyance": "9/9",
+    "defects": "9/9",
+    "carpet area": "9/9",
+    "missed payments": "8/9",
+    "parking": "9/9",
+    "amenities": "8/9"
+   },
+   "right_by_expected": {
+    "differs": "10/10",
+    "matches": "54/56",
+    "missing": "4/4",
+    "not sure": "2/2"
+   },
+   "not_sure": 3,
+   "worst_mistakes": 0,
+   "worst_mistake_cases": []
+  },
+  "changed": [
+   {
+    "agreement": "made-09",
+    "clause": "conveyance",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly sets the deadline as 'within the next 3 (three) months' starting from the date the occupancy certificate is issued, which aligns perfectly with the statutory requirement of 'within three months from date of issue of occupancy certificate'."
+   },
+   {
+    "agreement": "made-09",
+    "clause": "defects",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement uses the word 'informs' instead of 'brings to the notice', but this is a synonym with the same legal meaning. The core obligation for the promoter to rectify defects at their own cost within the five-year period remains identical to the rule and official form."
+   },
+   {
+    "agreement": "made-09",
+    "clause": "carpet area",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly includes the word 'together' when describing the refund of excess money with interest, which aligns with the official form's intent and provides clarity that the interest is part of the refund package, matching the rule's requirement."
+   },
+   {
+    "agreement": "made-09",
+    "clause": "missed payments",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a mandatory requirement for the Promoter to send a 15-day written notice before terminating the agreement, which is not present in the rule or the official form text provided."
+   }
+  ],
+  "replies": {
+   "replies": 6,
+   "cut_off": 0,
+   "server_stopped": 0,
+   "quote_not_real": 0,
+   "longest_prompt_tokens": 1924
+  },
+  "seconds": {
+   "made-01": 0.1,
+   "made-02": 0.1,
+   "made-03": 0.1,
+   "made-04": 0.1,
+   "made-05": 0.1,
+   "made-06": 0.1,
+   "made-07": 0.1,
+   "made-08": 0.1,
+   "made-09": 11.4
+  },
+  "skipped": [],
+  "rows": [
+   {
+    "agreement": "made-01",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-01",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-01",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-01",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 5 years, as the rule.",
+    "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provisio",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-01",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-01",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-01",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-01",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii.",
+    "page": 15,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-02",
+    "clause": "force majeure",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The reasons for delay are not only those of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or comp",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-02",
+    "clause": "society",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "No sentence with this rule was found.",
+    "quote": "The Allottee along with other allottee(s)s of Apartments in the building shall join in forming and registering the Society or Association or a Limited Company to be known by such name as the Promoter may decide and for this purpose also from time to time sign and execute the application for registra",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-02",
+    "clause": "conveyance",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The amount is right, but its starting point is not clear.",
+    "quote": "9.1 The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said struct",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-02",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 5 years, as the rule.",
+    "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provisio",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-02",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-02",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-02",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-02",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii.",
+    "page": 14,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-03",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-03",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-03",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 2 months, as the rule.",
+    "quote": "9.1 The Promoter shall, within two months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing i",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-03",
+    "clause": "defects",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 2 years, the rule 5 years.",
+    "quote": "7.4 If within a period of two years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provision",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-03",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-03",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-03",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-03",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii.",
+    "page": 15,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-04",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-04",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-04",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-04",
+    "clause": "defects",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 12 months, the rule 5 years.",
+    "quote": "Notwithstanding anything contained in clause 7.4, the Promoter shall not entertain any claim for defects made after twelve months from the date of possession.",
+    "page": 13,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-04",
+    "clause": "carpet area",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 5 %, the rule 3 %.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-04",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-04",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-04",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii.",
+    "page": 15,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-05",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-05",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-05",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-05",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 5 years, as the rule.",
+    "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provisio",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-05",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-05",
+    "clause": "missed payments",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 1 defaults, the rule 3 defaults.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-05",
+    "clause": "parking",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "Something that the rule asks for is not in it.",
+    "quote": "(iii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee one covered parking space, the number, size and place of which shall be decided by the Promoter at the time of possession, for the consideration of Rs. /-.",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-05",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii.",
+    "page": 14,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-06",
+    "clause": "force majeure",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "\"shortage\" is not a reason in the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature, shortage of labour or material, strike",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-06",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-06",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-06",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 5 years, as the rule.",
+    "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provisio",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-06",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-06",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-06",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-06",
+    "clause": "amenities",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The builder may change the list.",
+    "quote": "Above Referred to The common areas and facilities listed below are indicative. The Promoter may change, reduce or withdraw any of them, or their dates, without the consent of the Allottee. A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certific",
+    "page": 15,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-07",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-07",
+    "clause": "society",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The time is counted from something else.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which all the apartments in the layout have been sold.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-07",
+    "clause": "conveyance",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The time is counted from something else.",
+    "quote": "9.1 The Promoter shall, within three months from the completion of the entire development of the layout, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-07",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 5 years, as the rule.",
+    "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provisio",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-07",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variatio",
+    "page": 5,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-07",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-07",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-07",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area of the common areas provided i. i. ii. ii. iii.",
+    "page": 15,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-08",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-08",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-08",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/OriginalOwner/Promoter and/or the owners in the said structure of the Building or wing",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-08",
+    "clause": "defects",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "No sentence with this rule was found.",
+    "quote": "",
+    "page": null,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-08",
+    "clause": "carpet area",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "No sentence with this rule was found.",
+    "quote": "",
+    "page": null,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-08",
+    "clause": "missed payments",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 180 days, the rule 30 days.",
+    "quote": "Provided further that upon termination of this Agreement as aforesaid, the Promoter shall refund to the Allottee (subject to adjustment and recovery of any agreed liquidated damages or any other amount which may be payable to Promoter) within a period of one hundred and eighty days of the terminatio",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-08",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-08",
+    "clause": "amenities",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "The Second Schedule has no list of the amenities.",
+    "quote": "",
+    "page": null,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "made-09",
+    "clause": "force majeure",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It names only the reasons of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApartment is to be situated is delayed on account of - (i) earthquake, cyclone, fire, drought, flood or another natural calamity, or war, where it affects the regular development of th",
+    "page": 7,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "made-09",
+    "clause": "society",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 months, as the rule.",
+    "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company not later than 3 (three) months after 51% of the allottees of the building or wing have booked their apartments.",
+    "page": 8,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "made-09",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly sets the deadline as 'within the next 3 (three) months' starting from the date the occupancy certificate is issued, which aligns perfectly with the statutory requirement of 'within three months from date of issue of occupancy certificate'.",
+    "quote": "Once the occupancy certificate is issued, the Promoter shall within the next 3 (three) months cause to be transferred",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "made-09",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement uses the word 'informs' instead of 'brings to the notice', but this is a synonym with the same legal meaning. The core obligation for the promoter to rectify defects at their own cost within the five-year period remains identical to the rule and official form.",
+    "quote": "If, at any time during the 60 (sixty) months after the Apartment is handed over to the Allottee, the Allottee informs the Promoter of any structural defect",
+    "page": 8,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "made-09",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly includes the word 'together' when describing the refund of excess money with interest, which aligns with the official form's intent and provides clarity that the interest is part of the refund package, matching the rule's requirement.",
+    "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within 45 (forty five) days, together with annual interest at the rate specified in the Rules",
+    "page": 6,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "made-09",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a mandatory requirement for the Promoter to send a 15-day written notice before terminating the agreement, which is not present in the rule or the official form text provided.",
+    "quote": "Provided that, Promoter shall first send a written notice of 15 (fifteen) days to the Allottee",
+    "page": 7,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "made-09",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says the same.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage bearing Nos____admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance and situated atBasement and/or stilt and /or_po",
+    "page": 4,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "made-09",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The words before the list may change it.",
+    "quote": "Above Referred to The common areas and facilities, with their size and the date of handing over, are listed in the tables below.",
+    "page": 14,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   }
+  ],
+  "steps": {
+   "made-01": [],
+   "made-02": [],
+   "made-03": [],
+   "made-04": [],
+   "made-05": [],
+   "made-06": [],
+   "made-07": [],
+   "made-08": [],
+   "made-09": [
+    {
+     "clause": "missed payments",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement adds a mandatory requirement for the Promoter to send a 15-day written notice before terminating the agreement, which is not present in the rule or the official form text provided.",
+      "quote": "Provided that, Promoter shall first send a written notice of 15 (fifteen) days to the Allottee",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1181,
+     "completion_tokens": 91
+    },
+    {
+     "clause": "conveyance",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement explicitly sets the deadline as 'within the next 3 (three) months' starting from the date the occupancy certificate is issued, which aligns perfectly with the statutory requirement of 'within three months from date of issue of occupancy certificate'.",
+      "quote": "Once the occupancy certificate is issued, the Promoter shall within the next 3 (three) months cause to be transferred",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1924,
+     "completion_tokens": 99
+    },
+    {
+     "clause": "defects",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement uses the word 'informs' instead of 'brings to the notice', but this is a synonym with the same legal meaning. The core obligation for the promoter to rectify defects at their own cost within the five-year period remains identical to the rule and official form.",
+      "quote": "If, at any time during the 60 (sixty) months after the Apartment is handed over to the Allottee, the Allottee informs the Promoter of any structural defect",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 718,
+     "completion_tokens": 121
+    },
+    {
+     "clause": "carpet area",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement explicitly includes the word 'together' when describing the refund of excess money with interest, which aligns with the official form's intent and provides clarity that the interest is part of the refund package, matching the rule's requirement.",
+      "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money paid by Allottee within 45 (forty five) days, together with annual interest at the rate specified in the Rules",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1525,
+     "completion_tokens": 121
+    },
+    {
+     "clause": "missed payments",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement includes the word 'first' before 'send', which clarifies the sequence of actions required by the Promoter, matching the intent of the rule and official form without reducing the buyer's rights.",
+      "quote": "Provided that, Promoter shall first send a written notice of 15 (fifteen) days to the Allottee, by Registered Post AD at the address provided by the allottee and mail at the e-mail address provided by the Allottee",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1225,
+     "completion_tokens": 119
+    },
+    {
+     "clause": "defects",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement uses the word 'informs' instead of 'brings to the notice', but this is a synonym with the same legal meaning. The core obligation for the promoter to rectify defects at their own cost within the same timeframe remains unchanged.",
+      "quote": "If, at any time during the 60 (sixty) months after the Apartment is handed over to the Allottee, the Allottee informs the Promoter of any structural defect",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 718,
+     "completion_tokens": 114
+    }
+   ]
+  }
+ },
+ "public": {
+  "code_only": {
+   "right": "28/47",
+   "right_by_clause": {
+    "force majeure": "6/6",
+    "society": "4/6",
+    "conveyance": "5/6",
+    "defects": "3/6",
+    "carpet area": "2/6",
+    "missed payments": "2/6",
+    "parking": "2/6",
+    "amenities": "4/5"
+   },
+   "right_by_expected": {
+    "differs": "14/24",
+    "matches": "4/12",
+    "missing": "4/5",
+    "not sure": "6/6"
+   },
+   "not_sure": 22,
+   "worst_mistakes": 0,
+   "worst_mistake_cases": []
+  },
+  "with_model": {
+   "right": "39/47",
+   "right_by_clause": {
+    "force majeure": "6/6",
+    "society": "4/6",
+    "conveyance": "5/6",
+    "defects": "5/6",
+    "carpet area": "6/6",
+    "missed payments": "5/6",
+    "parking": "4/6",
+    "amenities": "4/5"
+   },
+   "right_by_expected": {
+    "differs": "22/24",
+    "matches": "7/12",
+    "missing": "4/5",
+    "not sure": "6/6"
+   },
+   "not_sure": 9,
+   "worst_mistakes": 0,
+   "worst_mistake_cases": []
+  },
+  "changed": [
+   {
+    "agreement": "public-03",
+    "clause": "carpet area",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly states that the final carpet area is confirmed 'subject to a variation cap of Three [3%] Per Cent', which matches the rule and official form. The presence of the word 'not' in other clauses regarding rebates does not affect this specific area variation rule."
+   },
+   {
+    "agreement": "public-03",
+    "clause": "missed payments",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement requires the builder to give a 15-day notice before terminating, whereas the rule and official form allow immediate termination after three missed installments without mentioning a notice period."
+   },
+   {
+    "agreement": "public-04",
+    "clause": "carpet area",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds the condition 'exceeding the defined limit' to the refund scenario, whereas the rule and official form apply to any reduction. This limits the buyer's right to a refund compared to the broader protection in the law."
+   },
+   {
+    "agreement": "public-04",
+    "clause": "missed payments",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The rule requires notice by registered post and email, but the agreement adds a condition that the notice must be given 'at the address provided by the allottee' and 'at the e-mail address provided by the Allottee'. While the official form also includes these conditions, the rule itself does not specify that the address must be provided by the allottee, making the agreement's requirement potentially more restrictive if the allottee has not provided an address."
+   },
+   {
+    "agreement": "public-06",
+    "clause": "carpet area",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly includes the phrase 'subject to a variation cap of three percent' in clause [1](m), which matches the rule and the official form without adding any conditions or costs for the buyer."
+   },
+   {
+    "agreement": "public-06",
+    "clause": "parking",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The rule requires the number, type, size, and place of parking to be in the agreement. While the agreement mentions 'number' (No(s)), 'size' (Length x Breadth x height), and 'place' (level), it omits the specific requirement to define the 'type' of parking (e.g., covered vs. open) in the main agreement text, instead referring to terms enumerated elsewhere."
+   },
+   {
+    "agreement": "public-07",
+    "clause": "defects",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a condition that the warranty is only valid if the Allottee maintains the Flat in the same condition as handed over, which restricts the buyer's rights compared to the unconditional rule."
+   },
+   {
+    "agreement": "public-07",
+    "clause": "missed payments",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement allows the Promoter to terminate the agreement upon 'default' without explicitly requiring three missed instalments as a mandatory condition, whereas the rule and official form specify termination is only allowed after 'three defaults'."
+   },
+   {
+    "agreement": "public-08",
+    "clause": "society",
+    "expected": "missing",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement does not specify a time limit for the Promoter to submit the application for society formation, whereas the rule and official form require it within three months of 51% booking. This omission removes the buyer's protection against delay."
+   },
+   {
+    "agreement": "public-08",
+    "clause": "defects",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a condition that the promoter's obligation to rectify defects ceases immediately if the allottee makes any changes, alterations, or repairs to the premises, whereas the rule and official form do not include this exception."
+   },
+   {
+    "agreement": "public-08",
+    "clause": "carpet area",
+    "expected": "matches",
+    "code": "not sure",
+    "with_model": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly includes the 'variation cap of 3%' in Clause 3.7, matching the rule and official form. It further clarifies that refunds for reductions and additional payments for increases are mandatory, providing the buyer with the same protections as the law."
+   },
+   {
+    "agreement": "public-08",
+    "clause": "missed payments",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a mandatory 15-day notice period and a requirement to send it via Courier/E-mail/Registered Post before termination, which are not present in the rule or the official form. This imposes an additional procedural step on the builder that restricts their immediate right to terminate."
+   },
+   {
+    "agreement": "public-08",
+    "clause": "parking",
+    "expected": "differs",
+    "code": "not sure",
+    "with_model": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The rule requires the number, type, size, and place of parking to be in the agreement. While the agreement mentions the place (Schedules) and number, it explicitly states that the exact location and identification will be finalized only upon project completion, meaning the specific details are not currently in the agreement as required."
+   }
+  ],
+  "replies": {
+   "replies": 30,
+   "cut_off": 0,
+   "server_stopped": 0,
+   "quote_not_real": 0,
+   "longest_prompt_tokens": 4127
+  },
+  "seconds": {
+   "public-01": 0.2,
+   "public-03": 15.7,
+   "public-04": 19.9,
+   "public-06": 22.9,
+   "public-07": 15.0,
+   "public-08": 29.8
+  },
+  "skipped": [],
+  "rows": [
+   {
+    "agreement": "public-01",
+    "clause": "force majeure",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The reasons for delay are not only those of the law.",
+    "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which the Apartment is to be situated is delayed on account of - (i) war, civil commotion or act of God ; (ii) any notice, order, rule, notification of the Government and/or other public or com",
+    "page": 18,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "public-01",
+    "clause": "society",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The time is counted from something else.",
+    "quote": "The Owner/Developer/Promoter shall on execution of registered agreement for sale by 51% purchasers form within the period of 3 months from handing over possession of the last unsold Property to the concerned Purchaser, in of the said Complex, shall form a Co-operative Housing Society governed by the",
+    "page": 19,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "public-01",
+    "clause": "conveyance",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The amount is right, but its starting point is not clear.",
+    "quote": "9.1 The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred to the society or Limited Company all the right, title and the interest of the Vendor/Lessor/Original Owner/Promoter and/or the owners in the said struc",
+    "page": 20,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "public-01",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 5 years, as the rule.",
+    "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect in the Apartment or the building in which the Apartment are situated or any defects on account of workmanship, quality or provisio",
+    "page": 18,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "public-01",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 %, as the rule.",
+    "quote": "I (g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variati",
+    "page": 15,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "public-01",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It says 3 defaults, as the rule.",
+    "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee committing default in payment on due date of any amount due and payable by the Allottee to the Promoter under this Agreement (including his/her proportionate share of taxes levied by c",
+    "page": 17,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "public-01",
+    "clause": "parking",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "Something that the rule asks for is not in it.",
+    "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee garage ____ situated at____bearing No____ Basement and/or stilt and /or_____ podium being constructed in the layout for the consideration of Rs_____/-",
+    "page": 13,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "public-01",
+    "clause": "amenities",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "The Second Schedule has no list of the amenities.",
+    "quote": "",
+    "page": null,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "public-03",
+    "clause": "force majeure",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The reasons for delay are not only those of the law.",
+    "quote": "extension of time for giving delivery of Flat on the aforesaid date, if the completion of building in which the Flat is to be situated is delayed on account of - {a} War, Civil Commotion or Act of God {b} Any Notice, Order, Rule, Notification of The Government and/or Other Public or Competent Author",
+    "page": 17,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "public-03",
+    "clause": "society",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "No sentence with this rule was found.",
+    "quote": "FORMATION OF SOCIETY :",
+    "page": 18,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "public-03",
+    "clause": "conveyance",
+    "expected": "matches",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The amount is right, but its starting point is not clear.",
+    "quote": "9.1 The Promoters/Developers shall, within Three [03] months of registration of the Society or Association or LimitedCompany, as aforesaid, cause to be transferred to the society or Limited Company all the right, title and the interest of the Promoters/Developers and/or the Promoters /Developers in ",
+    "page": 19,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "public-03",
+    "clause": "defects",
+    "expected": "matches",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The time is counted from something else.",
+    "quote": "The cost of such insurance premium for First Five [05] Years from issuance of Occupancy Certificate shall be borne by the Promoters/Developers, the Promoters/Developers shall use the compensation, claim amount to repair, damages, renovate the defects of building.",
+    "page": 18,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "public-03",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly states that the final carpet area is confirmed 'subject to a variation cap of Three [3%] Per Cent', which matches the rule and official form. The presence of the word 'not' in other clauses regarding rebates does not affect this specific area variation rule.",
+    "quote": "The Promoters/Developers shall confirm the final carpet area that have been allotted to the Purchaser after the construction of the building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a",
+    "page": 14,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "public-03",
+    "clause": "missed payments",
+    "expected": "matches",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement requires the builder to give a 15-day notice before terminating, whereas the rule and official form allow immediate termination after three missed installments without mentioning a notice period.",
+    "quote": "Provided that, Promoters/Developers shall give notice of Fifteen [15] days in writing to the Purchaser by Registered Post AD at the address provided by the Purchasers and mail at the e-mail address provided by the Purchaser of his/her/their intention to terminate this Agreement",
+    "page": 16,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "public-03",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "Something that the rule asks for is not in it.",
+    "quote": "He/She/They shall use the parking space only for purpose of keeping or parking vehicle within the allotted & marked portion and will not allowed to use by any third party and same will not be enclosed or covered it in any manner.",
+    "page": 18,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "public-03",
+    "clause": "amenities",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "It lists size and handover date.",
+    "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Proposed Date of handover for use Size/area ofthe Common Areas Provided in Sq. mtrs (approx.) i. Entrance Lobby 31st December,2026 30th June,2027 28.47 ii. Society Room 31st December,20",
+    "page": 32,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "public-04",
+    "clause": "force majeure",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The reasons for delay are not only those of the law.",
+    "quote": "extension of time for giving possession of the Apartment on the aforesaid date, if completion of the said New Building is delayed on account of: (a) War, civil commotion or act of God; (b) Any notice, order, rule, notification of the Government and/or other public or competent authority or court.",
+    "page": 16,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "public-04",
+    "clause": "society",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 4 months, the rule 3 months.",
+    "quote": "As provided in in Rule (8) of the Maharashtra Ownership Flats (Regulation of the Promotion of Construction etc.) Rules, 1964 (which is the local law as contemplated in Section 11(4)(e) of the said Act), the application to register the Proposed Society/ies will be submitted to the Registrar of the Co",
+    "page": 21,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "public-04",
+    "clause": "conveyance",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The time is counted from something else.",
+    "quote": "Indulgence in the above acts Apartment without taking the prior written permission of the Promoter and/or the said Society, will render the defect liability clause void. (f) Not to do or permit to be done any act or thing which may render void or voidable any insurance of the said New Building or an",
+    "page": null,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "public-04",
+    "clause": "defects",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 7 days, the rule 5 years.",
+    "quote": "Indulgence in the above acts Apartment without taking the prior written permission of the Promoter and/or the said Society, will render the defect liability clause void. (f) Not to do or permit to be done any act or thing which may render void or voidable any insurance of the said New Building or an",
+    "page": null,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "public-04",
+    "clause": "carpet area",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds the condition 'exceeding the defined limit' to the refund scenario, whereas the rule and official form apply to any reduction. This limits the buyer's right to a refund compared to the broader protection in the law.",
+    "quote": "If there is any reduction in the carpet area exceeding the defined limit then the Promoter shall refund the excess money paid by Allottee within 45 (forty-five) days",
+    "page": 33,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "public-04",
+    "clause": "missed payments",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The rule requires notice by registered post and email, but the agreement adds a condition that the notice must be given 'at the address provided by the allottee' and 'at the e-mail address provided by the Allottee'. While the official form also includes these conditions, the rule itself does not specify that the address must be provided by the allottee, making the agreement's requirement potentially more restrictive if the allottee has not provided an address.",
+    "quote": "by Registered Post (AD) at the address provided by the Allottee or by mail at the e-mail address provided by the Allottee",
+    "page": 18,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "public-04",
+    "clause": "parking",
+    "expected": "matches",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "A part of the rule was not found in this sentence.",
+    "quote": "Registration Certificate under the RERA “G” (AA) In accordance with the terms and conditions as mutually agreed upon by and between the Parties, which have been set out in this Agreement, the Promoter hereby agrees to sell and the Allottee hereby agrees to purchase the said Apartment and the said Ca",
+    "page": 7,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "public-04",
+    "clause": "amenities",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "The Second Schedule has no list of the amenities.",
+    "quote": "",
+    "page": null,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "public-06",
+    "clause": "force majeure",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "\"material\" is not a reason in the law.",
+    "quote": "force majeure event, if the Promoter fails to abide the time schedule for completing the New Buildings project and handing over the Premises to the Purchaser(s), the Promoter agrees to pay to the Purchaser(s), provided that the Purchaser(s) do not intend to withdraw from the said New Buildings proje",
+    "page": 23,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "public-06",
+    "clause": "society",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "The time is counted from something else.",
+    "quote": "The Promoter on its behalf shall offer the possession to the Purchaser(s) in writing within 15 days of receiving the occupancy certificate of the Project. t) Within 15 (fifteen) days of Possession Notice (defined herein) given by the Promoter to the Purchaser(s), the Purchaser(s) shall be liable to ",
+    "page": 19,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "public-06",
+    "clause": "conveyance",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The amount is right, but its starting point is not clear.",
+    "quote": "Common Organization to be formed may be a Co-operative Society or a company or a condominium or any other legal entity. b) The Promoter shall, within three months of registration of the Society or Association or Limited Company, as aforesaid, cause to be transferred to the society or Limited Company",
+    "page": 34,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "public-06",
+    "clause": "defects",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 7 days, the rule 5 years.",
+    "quote": "Likewise, in case while carrying out the said work, the said New Buildings or any part thereof including (but not limited to) the adjoining office/Shop and/or the office/Shop on the upper and lower floors are damaged, then the Purchaser(s) alone shall be liable and responsible to rectify such damage",
+    "page": 43,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "public-06",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly includes the phrase 'subject to a variation cap of three percent' in clause [1](m), which matches the rule and the official form without adding any conditions or costs for the buyer.",
+    "quote": "The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the change6, if any, in the carpet area, subject to a variation cap",
+    "page": 15,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "public-06",
+    "clause": "missed payments",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 7 days, the rule 15 days.",
+    "quote": "If the Purchaser(s) fail/s to execute and deliver to the Promoter this Agreement within 7 (seven) days from the date of its receipt by the Purchaser(s) and/or appear before the Sub-Registrar for its registration as and when intimated by the Promoter, then the Promoter shall serve a notice to the Pur",
+    "page": 52,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "public-06",
+    "clause": "parking",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The rule requires the number, type, size, and place of parking to be in the agreement. While the agreement mentions 'number' (No(s)), 'size' (Length x Breadth x height), and 'place' (level), it omits the specific requirement to define the 'type' of parking (e.g., covered vs. open) in the main agreement text, instead referring to terms enumerated elsewhere.",
+    "quote": "Promoter has allotted along with the said unit, _____________ parking in _________________ Form i.e ___________________ bearing No(s)______________ admeasuring ___ Length x ___ Breadth x ____ vertical clearance height car parking space(s) at______________ level",
+    "page": 7,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "public-06",
+    "clause": "amenities",
+    "expected": "differs",
+    "label": "missing",
+    "sure": "no",
+    "reason": "The Second Schedule has no list of the amenities.",
+    "quote": "",
+    "page": null,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "public-07",
+    "clause": "force majeure",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "\"permission\" is not a reason in the law.",
+    "quote": "Force Majeure as mentioned in this agreement or due to delays in any permissions or services like water supply, electricity connections to be provided by any competent authority including the corporation or due to reasons beyond the control of the promoter.",
+    "page": 24,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "public-07",
+    "clause": "society",
+    "expected": "differs",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "No sentence with this rule was found.",
+    "quote": "Refusing/delaying to take membership of society/Co-operative Housing Association/company/condominium formed for the said Project; e.",
+    "page": 13,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "public-07",
+    "clause": "conveyance",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 24 months, the rule 3 months.",
+    "quote": "17.1 The Promoter shall within twenty four (24) months of receipt of full occupancy certificate of the said Project from PMC or any other competent authority after completion of the both phases of the said Project and receipt of all amounts under this agreement execute a conveyance deed and convey t",
+    "page": 34,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "public-07",
+    "clause": "defects",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a condition that the warranty is only valid if the Allottee maintains the Flat in the same condition as handed over, which restricts the buyer's rights compared to the unconditional rule.",
+    "quote": "This warranty is applicable only if after occupying the Flat the Allottees maintain the Flat in the same condition as it was handed over to him by the Promoter.",
+    "page": 18,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "public-07",
+    "clause": "carpet area",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says the opposite of the rule.",
+    "quote": "If there is any reduction in the carpet area within the defined limit then Promoter shall refund the excess money (without any interest) paid by Allottees within forty-five days from such demand being made by the Allottees.",
+    "page": 17,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "public-07",
+    "clause": "missed payments",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement allows the Promoter to terminate the agreement upon 'default' without explicitly requiring three missed instalments as a mandatory condition, whereas the rule and official form specify termination is only allowed after 'three defaults'.",
+    "quote": "on the Allottees committing default as per clause 8.1 above and on the Allottees committing continuous default even after notice of termination, the Promoter shall at its own discretion, may terminate this Agreement",
+    "page": 14,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "public-07",
+    "clause": "parking",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "Something that the rule asks for is not in it.",
+    "quote": "Further, Allottees shall be allotted _______no. of covered parking.",
+    "page": 8,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "public-07",
+    "clause": "amenities",
+    "expected": "missing",
+    "label": "missing",
+    "sure": "yes",
+    "reason": "The Second Schedule has no list of the amenities.",
+    "quote": "",
+    "page": null,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   },
+   {
+    "agreement": "public-08",
+    "clause": "force majeure",
+    "expected": "not sure",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "The reasons for delay are not only those of the law.",
+    "quote": "extension of time for giving delivery of the said Premises on the Completion Date, if the completion of the Real Estate Project is delayed on account of any or all of the following factors:- (a) Any force majeure events; (b) Any notice, order, rule, notification of the Government and/or other public",
+    "page": 33,
+    "doc": "act-2016",
+    "rule_page": 9
+   },
+   {
+    "agreement": "public-08",
+    "clause": "society",
+    "expected": "missing",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement does not specify a time limit for the Promoter to submit the application for society formation, whereas the rule and official form require it within three months of 51% booking. This omission removes the buyer's protection against delay.",
+    "quote": "The Promoter shall submit an application to the competent authorities to form a co-operative housing society...",
+    "page": null,
+    "doc": "rules-2017",
+    "rule_page": 102
+   },
+   {
+    "agreement": "public-08",
+    "clause": "conveyance",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "It says 5 years, the rule 3 months.",
+    "quote": "8.21 Shall cause the Society to paint the the said Tower at least once in every 5 (five) years maintaining the original colour scheme even after the conveyance to the Society as stated at Clause 10.2 below and the land comprised in the Larger Property in favour of the Apex Body as stated at Clause 1",
+    "page": 44,
+    "doc": "act-2016",
+    "rule_page": 16
+   },
+   {
+    "agreement": "public-08",
+    "clause": "defects",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a condition that the promoter's obligation to rectify defects ceases immediately if the allottee makes any changes, alterations, or repairs to the premises, whereas the rule and official form do not include this exception.",
+    "quote": "any change(s), alteration(s) including breaking of walls or any structual members or the construction of any new wall or structural member may adversely impact the said Tower at various places or in its entirety and hence any change(s) or alteration(s) as mentioned hereinabove will result in immedia",
+    "page": null,
+    "doc": "act-2016",
+    "rule_page": 15
+   },
+   {
+    "agreement": "public-08",
+    "clause": "carpet area",
+    "expected": "matches",
+    "label": "matches",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement explicitly includes the 'variation cap of 3%' in Clause 3.7, matching the rule and official form. It further clarifies that refunds for reductions and additional payments for increases are mandatory, providing the buyer with the same protections as the law.",
+    "quote": "subject to a variation cap of 3% (three per cent). The total Sale Price payable on the basis of the carpet area of the said Premises, shall be recalculated upon confirmation by the Promoter.",
+    "page": 19,
+    "doc": "order-38-2022",
+    "rule_page": 6
+   },
+   {
+    "agreement": "public-08",
+    "clause": "missed payments",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The agreement adds a mandatory 15-day notice period and a requirement to send it via Courier/E-mail/Registered Post before termination, which are not present in the rule or the official form. This imposes an additional procedural step on the builder that restricts their immediate right to terminate.",
+    "quote": "Provided that, the Promoter shall give notice of 15 (fifteen) days in writing to the Allottee/s (\"Default Notice\"), by Courier / E-mail / Registered Post A.D.",
+    "page": null,
+    "doc": "order-38-2022",
+    "rule_page": 7
+   },
+   {
+    "agreement": "public-08",
+    "clause": "parking",
+    "expected": "differs",
+    "label": "differs",
+    "sure": "yes",
+    "reason": "A language model read this clause: The rule requires the number, type, size, and place of parking to be in the agreement. While the agreement mentions the place (Schedules) and number, it explicitly states that the exact location and identification will be finalized only upon project completion, meaning the specific details are not currently in the agreement as required.",
+    "quote": "The exact location and identification of such car parking space/s will be finalized by the Promoter only upon completion of the Real Estate Project in all respects.",
+    "page": 18,
+    "doc": "order-54-2024",
+    "rule_page": 1
+   },
+   {
+    "agreement": "public-08",
+    "clause": "amenities",
+    "expected": "differs",
+    "label": "not sure",
+    "sure": "yes",
+    "reason": "Not found, but page 64 has no text.",
+    "quote": "",
+    "page": null,
+    "doc": "order-57-2024",
+    "rule_page": 4
+   }
+  ],
+  "steps": {
+   "public-01": [],
+   "public-03": [
+    {
+     "clause": "missed payments",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement requires the builder to give a 15-day notice before terminating, whereas the rule and official form allow immediate termination after three missed installments without mentioning a notice period.",
+      "quote": "Provided that, Promoters/Developers shall give notice of Fifteen [15] days in writing to the Purchaser by Registered Post AD at the address provided by the Purchasers and mail at the e-mail address provided by the Purchaser of his/her/their intention to terminate this Agreement",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1265,
+     "completion_tokens": 122
+    },
+    {
+     "clause": "carpet area",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement explicitly states that the final carpet area is confirmed 'subject to a variation cap of Three [3%] Per Cent', which matches the rule and official form. The presence of the word 'not' in other clauses regarding rebates does not affect this specific area variation rule.",
+      "quote": "The Promoters/Developers shall confirm the final carpet area that have been allotted to the Purchaser after the construction of the building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the changes, if any, in the carpet area, subject to a variation cap of Three [3%] Per Cent.",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 2684,
+     "completion_tokens": 150
+    },
+    {
+     "clause": "missed payments",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement uses 'his/her/their' to refer to the Purchaser, which covers the same meaning as the singular 'Allottee' in the rule and official form. No new conditions, costs, or exceptions are added that would disadvantage the buyer.",
+      "quote": "Provided that, Promoters/Developers shall give notice of Fifteen [15] days in writing to the Purchaser by Registered Post AD at the address provided by the Purchasers and mail at the e-mail address provided by the Purchaser of his/her/their intention to terminate this Agreement",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1313,
+     "completion_tokens": 137
+    },
+    {
+     "clause": "missed payments",
+     "part": 2,
+     "reply": {
+      "reason": "The agreement includes the exact same refund timeline and the same 'subject to' condition regarding liquidated damages found in the official form, which aligns with the rule.",
+      "quote": "Provided further that upon termination of this Agreement as aforesaid, the Promoters/Developers shall refund to the Purchaser [subject to adjustment and recovery of any agreed liquidated damage or any other amount which may be payable to Promoters/Developers within a period of Thirty [30] days of the termination, the installments of sale consideration of the Flats which may till then have been paid by the Allottee/Purchaser to the Promoters /Developers",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1301,
+     "completion_tokens": 157
+    }
+   ],
+   "public-04": [
+    {
+     "clause": "parking",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement explicitly details the number, type, size (area, length, breadth, vertical clearance), and place (level and building name) of the parking spaces, matching the rule's requirements.",
+      "quote": "along with ____ covered car parking space(s) one at _____ level bearing no. _____ admeasuring ______ Sq. Ft. having _____ Ft. length X ____ Ft. breadth and _____ Ft. vertical clearance",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 2506,
+     "completion_tokens": 105
+    },
+    {
+     "clause": "carpet area",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement explicitly includes the 'variation cap of 3%' in clause 28.1, which matches the rule and the official form. The presence of specific words like 'Apartment', 'New Building', 'BMC', and 'Occupation Certificate' in the agreement does not alter the core protection regarding the area variation limit.",
+      "quote": "subject to a variation cap of 3% (three percent)",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1345,
+     "completion_tokens": 105
+    },
+    {
+     "clause": "missed payments",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement grants the Promoter the right to terminate after three defaults of payment, which aligns with the rule and official form. The use of 'their option' instead of 'his own option' and 'Allottee' instead of 'buyer' does not change the legal meaning or disadvantage the buyer.",
+      "quote": "on the Allottee committing 03 (three) defaults of payment of installments, the Promoter shall, at their option may terminate this Agreement",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 2516,
+     "completion_tokens": 118
+    },
+    {
+     "clause": "carpet area",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement adds the condition 'exceeding the defined limit' to the refund scenario, whereas the rule and official form apply to any reduction. This limits the buyer's right to a refund compared to the broader protection in the law.",
+      "quote": "If there is any reduction in the carpet area exceeding the defined limit then the Promoter shall refund the excess money paid by Allottee within 45 (forty-five) days",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1350,
+     "completion_tokens": 110
+    },
+    {
+     "clause": "parking",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement explicitly defines the size of the covered parking space using 'length', 'breadth', and 'vertical clearance', which matches the rule's definition of length, breadth, and height. The agreement also specifies the location (parking floors in the New Building) consistent with the rule's mention of basement, podium, and stilts.",
+      "quote": "having _____ Ft. length X ____ Ft. breadth and _____ Ft. vertical clearance in the parking floors in the said New Building",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 2488,
+     "completion_tokens": 118
+    },
+    {
+     "clause": "missed payments",
+     "part": 1,
+     "reply": {
+      "reason": "The rule requires notice by registered post and email, but the agreement adds a condition that the notice must be given 'at the address provided by the allottee' and 'at the e-mail address provided by the Allottee'. While the official form also includes these conditions, the rule itself does not specify that the address must be provided by the allottee, making the agreement's requirement potentially more restrictive if the allottee has not provided an address.",
+      "quote": "by Registered Post (AD) at the address provided by the Allottee or by mail at the e-mail address provided by the Allottee",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2560,
+     "completion_tokens": 145
+    },
+    {
+     "clause": "missed payments",
+     "part": 2,
+     "reply": {
+      "reason": "The agreement adds a condition that the refund is made 'simultaneously with registration of the Deed of Cancellation' and is 'subject to adjustment and recovery' of liquidated damages, whereas the rule and official form only specify a 30-day window from termination without these specific procedural hurdles or deductions.",
+      "quote": "Refund of the Consideration Amount to the Allottee shall be made simultaneously with registration of the Deed of Cancellation.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2549,
+     "completion_tokens": 113
+    }
+   ],
+   "public-06": [
+    {
+     "clause": "carpet area",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement explicitly includes the phrase 'subject to a variation cap of three percent' in clause [1](m), which matches the rule and the official form without adding any conditions or costs for the buyer.",
+      "quote": "The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of the Building is complete and the occupancy certificate is granted by the competent authority, by furnishing details of the change6, if any, in the carpet area, subject to a variation cap of three percent.",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 2700,
+     "completion_tokens": 128
+    },
+    {
+     "clause": "parking",
+     "part": 0,
+     "reply": {
+      "reason": "The rule requires the number, type, size, and place of parking to be in the agreement. While the agreement mentions 'number' (No(s)), 'size' (Length x Breadth x height), and 'place' (level), it omits the specific requirement to define the 'type' of parking (e.g., covered vs. open) in the main agreement text, instead referring to terms enumerated elsewhere.",
+      "quote": "Promoter has allotted along with the said unit, _____________ parking in _________________ Form i.e ___________________ bearing No(s)______________ admeasuring ___ Length x ___ Breadth x ____ vertical clearance height car parking space(s) at______________ level",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 3646,
+     "completion_tokens": 163
+    },
+    {
+     "clause": "parking",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement defines the parking space using the exact same dimensions (length, breadth, vertical clearance) and locations (basement, stilt, podium) as the rule and official form, without adding any conditions or costs that would reduce the buyer's rights.",
+      "quote": "admeasuring ___ Length x ___ Breadth x ____ vertical clearance height car parking space(s) at______________ level (ground /basement)",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 3398,
+     "completion_tokens": 104
+    },
+    {
+     "clause": "parking",
+     "part": 2,
+     "reply": {
+      "reason": "The agreement explicitly states that the open car parking is provided 'without consideration' and as an 'amenity', which aligns with the rule prohibiting the sale of open parking for money. The word 'consideration' in the agreement corresponds to 'monetary consideration' in the rule.",
+      "quote": "The said Car Parking/s is/are provided as an amenity without consideration",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 3700,
+     "completion_tokens": 97
+    }
+   ],
+   "public-07": [
+    {
+     "clause": "defects",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement adds a condition that the warranty is only valid if the Allottee maintains the Flat in the same condition as handed over, which restricts the buyer's rights compared to the unconditional rule.",
+      "quote": "This warranty is applicable only if after occupying the Flat the Allottees maintain the Flat in the same condition as it was handed over to him by the Promoter.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1136,
+     "completion_tokens": 98
+    },
+    {
+     "clause": "missed payments",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement allows the Promoter to terminate the agreement upon 'default' without explicitly requiring three missed instalments as a mandatory condition, whereas the rule and official form specify termination is only allowed after 'three defaults'.",
+      "quote": "on the Allottees committing default as per clause 8.1 above and on the Allottees committing continuous default even after notice of termination, the Promoter shall at its own discretion, may terminate this Agreement",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1769,
+     "completion_tokens": 112
+    },
+    {
+     "clause": "defects",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement adds a condition that the warranty is only valid if the Allottee maintains the Flat in the same condition as handed over, which restricts the buyer's rights compared to the unconditional rule.",
+      "quote": "This warranty is applicable only if after occupying the Flat the Allottees maintain the Flat in the same condition as it was handed over to him by the Promoter.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1136,
+     "completion_tokens": 98
+    },
+    {
+     "clause": "missed payments",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement adds 'Speed post' as an option alongside 'Registered Post', whereas the rule and official form specify only 'Registered Post'. This adds a choice for the promoter that is not present in the protected rule, potentially reducing the buyer's certainty regarding the specific delivery method required.",
+      "quote": "by registered post AD/ Speed post/ email-id",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1828,
+     "completion_tokens": 92
+    },
+    {
+     "clause": "missed payments",
+     "part": 2,
+     "reply": {
+      "reason": "The agreement requires the refund to be issued within 30 working days of the registration of the cancellation deed, whereas the rule and official form specify a period of thirty days from the termination itself. This adds a condition (registration) and changes the starting point for the deadline.",
+      "quote": "such refund shall be issued in an account intimated by the Allottees herein within a period of thirty (30) working days of the registration of cancellation/ termination deed",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1807,
+     "completion_tokens": 116
+    }
+   ],
+   "public-08": [
+    {
+     "clause": "carpet area",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement explicitly includes the 'variation cap of 3%' in Clause 3.7, matching the rule and official form. It further clarifies that refunds for reductions and additional payments for increases are mandatory, providing the buyer with the same protections as the law.",
+      "quote": "subject to a variation cap of 3% (three per cent). The total Sale Price payable on the basis of the carpet area of the said Premises, shall be recalculated upon confirmation by the Promoter.",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1559,
+     "completion_tokens": 120
+    },
+    {
+     "clause": "missed payments",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement adds a mandatory 15-day notice period and a requirement to send it via Courier/E-mail/Registered Post before termination, which are not present in the rule or the official form. This imposes an additional procedural step on the builder that restricts their immediate right to terminate.",
+      "quote": "Provided that, the Promoter shall give notice of 15 (fifteen) days in writing to the Allottee/s (\"Default Notice\"), by Courier / E-mail / Registered Post A.D.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2797,
+     "completion_tokens": 127
+    },
+    {
+     "clause": "defects",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement adds a condition that the promoter's obligation to rectify defects ceases immediately if the allottee makes any changes, alterations, or repairs to the premises, whereas the rule and official form do not include this exception.",
+      "quote": "any change(s), alteration(s) including breaking of walls or any structual members or the construction of any new wall or structural member may adversely impact the said Tower at various places or in its entirety and hence any change(s) or alteration(s) as mentioned hereinabove will result in immediate ceasing of the Promoter's obligation to all allottees of the said Tower to rectify any defect(s) or compensate for the same as mentioned in this Clause",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1652,
+     "completion_tokens": 161
+    },
+    {
+     "clause": "society",
+     "part": 0,
+     "reply": {
+      "reason": "The agreement does not specify a time limit for the Promoter to submit the application for society formation, whereas the rule and official form require it within three months of 51% booking. This omission removes the buyer's protection against delay.",
+      "quote": "The Promoter shall submit an application to the competent authorities to form a co-operative housing society...",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 4127,
+     "completion_tokens": 92
+    },
+    {
+     "clause": "missed payments",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement adds 'Courier' as an option alongside Registered Post and Email, whereas the rule and official form specify only Registered Post and Email. This adds a choice for the Promoter that is not present in the protected rule.",
+      "quote": "by Courier / E-mail / Registered Post A.D.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2845,
+     "completion_tokens": 81
+    },
+    {
+     "clause": "carpet area",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement explicitly states the promoter must refund excess money within 45 days with annual interest, matching the rule and official form exactly. The words 'excess money', 'refund', 'forty-five days', and 'annual interest' are present without any added conditions or costs to the buyer.",
+      "quote": "If there is any reduction in the carpet area within the defined limit of 3%, then, the Promoter shall refund the excess money paid by the Allottee/s within 45 (forty-five) days with annual interest at the rate specified in the RERA Rules",
+      "label": "matches"
+     },
+     "problem": "",
+     "prompt_tokens": 1571,
+     "completion_tokens": 141
+    },
+    {
+     "clause": "defects",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement adds a condition that the promoter is not liable if defects are caused by the allottee's negligence, alterations, or renovations, which restricts the unconditional duty to repair found in the rule and official form.",
+      "quote": "It is clarified that the Promoter shall not be liable for any such defects if the same have been caused by reason of the default and/or negligence of the Allottee/s",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 1654,
+     "completion_tokens": 104
+    },
+    {
+     "clause": "parking",
+     "part": 0,
+     "reply": {
+      "reason": "The rule requires the number, type, size, and place of parking to be in the agreement. While the agreement mentions the place (Schedules) and number, it explicitly states that the exact location and identification will be finalized only upon project completion, meaning the specific details are not currently in the agreement as required.",
+      "quote": "The exact location and identification of such car parking space/s will be finalized by the Promoter only upon completion of the Real Estate Project in all respects.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2161,
+     "completion_tokens": 118
+    },
+    {
+     "clause": "missed payments",
+     "part": 2,
+     "reply": {
+      "reason": "The agreement adds a condition that the refund must include interest calculated from the date the Promoter received the amount until repayment, whereas the rule and official form only require refunding the instalments within 30 days without mentioning interest.",
+      "quote": "Within a period of 30 (thirty) days from the date of receipt of the Termination Notice by the Promoter, the Promoter shall refund to the Allottee/s the amounts already received by the Promoter under this Agreement with the Interest Rate to be computed from the date the Promoter received such amount/part thereof till the date such amounts with interest at the Interest Rate thereon are repaid.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2826,
+     "completion_tokens": 155
+    },
+    {
+     "clause": "parking",
+     "part": 1,
+     "reply": {
+      "reason": "The agreement does not define the dimensions of the parking space (length, breadth, vertical clearance) as a fixed part of the purchase; instead, it states these details will be finalized by the Promoter only upon project completion, leaving the buyer without the specific measurements guaranteed in the rule.",
+      "quote": "The exact location and identification of such car parking space/s in the basements/podium/stilt will be finalized by the Promoter only upon completion of the Real Estate Project in all respects.",
+      "label": "differs"
+     },
+     "problem": "",
+     "prompt_tokens": 2143,
+     "completion_tokens": 120
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,104 @@
+// The table with the eight clauses, and the two texts side by side when a row is opened.
+//
+// App.jsx shows it after a check, and Ask.jsx uses Badge and Source for an answer. React puts all text in as text, so nothing from the PDF can
+// run as a part of the page.
+import { Fragment, useState } from "react";
+import { LABELS, NOT_FOUND, clauseName, labelWord } from "./words.js";
+
+export const Badge = ({ label }) => (
+  <span className={`badge ${label.replace(" ", "-")}`}>{labelWord(label)}</span>
+);
+
+export const Source = ({ number, title, link, page }) => (
+  <p>
+    {number ? `[${number}]` : "Source:"}{" "}
+    <a href={link} target="_blank" rel="noreferrer">
+      {title}
+    </a>
+    , page {page}
+  </p>
+);
+
+export function Legend() {
+  return (
+    <dl className="legend">
+      {Object.entries(LABELS).map(([label, { means }]) => (
+        <div key={label}>
+          <dt>
+            <Badge label={label} />
+          </dt>
+          <dd>{means}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function BothTexts({ row }) {
+  return (
+    <>
+      <p>{row.reason}</p>
+      <div className="both">
+        <section>
+          <h3>Your agreement{row.page && `, page ${row.page}`}</h3>
+          {row.quote ? <blockquote>{row.quote}</blockquote> : <p>{NOT_FOUND}</p>}
+        </section>
+        <section>
+          <h3>The rule</h3>
+          <p>{row.rule}</p>
+          <blockquote>{row.rule_quote}</blockquote>
+          <Source title={row.doc_title} link={row.doc_link} page={row.rule_page} />
+        </section>
+      </div>
+    </>
+  );
+}
+
+function Row({ row }) {
+  const [open, setOpen] = useState(false);
+  // The click handler is on the whole row. The button inside makes it work with the keyboard.
+  return (
+    <Fragment>
+      <tr className="clause" onClick={() => setOpen(!open)}>
+        <th scope="row">
+          <button type="button" aria-expanded={open}>
+            {clauseName(row.clause)}
+          </button>
+        </th>
+        <td>
+          <Badge label={row.label} />
+        </td>
+        <td className="reason">{row.reason}</td>
+      </tr>
+      {open && (
+        <tr>
+          <td colSpan={3} className="detail">
+            <BothTexts row={row} />
+          </td>
+        </tr>
+      )}
+    </Fragment>
+  );
+}
+
+export function Results({ rows }) {
+  return (
+    <table>
+      <caption>Click a clause to see your agreement and the rule side by side.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Clause</th>
+          <th scope="col">Result</th>
+          <th scope="col" className="reason">
+            Why
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <Row key={row.clause} row={row} />
+        ))}
+      </tbody>
+    </table>
+  );
+}

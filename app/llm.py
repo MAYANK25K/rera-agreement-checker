@@ -10,6 +10,8 @@ import time
 import httpx
 
 LLM_URL = os.environ.get("LLM_URL", "http://127.0.0.1:8080/v1")
+# The model that the check of an agreement was measured with. Set it when another one is measured.
+ANSWER_MODEL = os.environ.get("ANSWER_MODEL", "Qwen3.5-9B-Q4_K_M.gguf")
 EMBED_URL = os.environ.get("EMBED_URL", "http://127.0.0.1:11434")
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "qwen3-embedding:0.6b")
 # A 30,000-token prompt can take a minute on this laptop before the first word.
@@ -37,11 +39,20 @@ def chat(messages, max_tokens=700, **extra):
     return reply["choices"][0]["message"]["content"], reply["usage"]
 
 
-def model_name():
+def model_name(timeout=30):
     """The model file that the chat server runs now, saved with every result."""
-    reply = httpx.get(f"{LLM_URL}/models", timeout=30)
+    reply = httpx.get(f"{LLM_URL}/models", timeout=timeout)
     reply.raise_for_status()
     return reply.json()["data"][0]["id"].replace("\\", "/").rsplit("/", 1)[-1]
+
+
+def answer_model_is_on():
+    """A quick look, so a check without a server does not wait for three tries. Another model at
+    this address, such as the judge, counts as off: it was never measured for this work."""
+    try:
+        return model_name(timeout=3) == ANSWER_MODEL
+    except (httpx.HTTPError, ValueError, LookupError):
+        return False
 
 
 def count_tokens(text):

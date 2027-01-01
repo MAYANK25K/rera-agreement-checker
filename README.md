@@ -1,15 +1,14 @@
 # RERA Agreement Checker
 
 This tool helps flat buyers, brokers and lawyers in Maharashtra check an agreement for sale.
-It will compare the protected clauses with the official MahaRERA rules and quote both texts.
-It will also answer questions about the rules, with exact quotes, or say "I did not find this".
+It compares the protected clauses with the official MahaRERA rules and quotes both texts.
+It also answers questions about the rules, with exact quotes, or says "I did not find this".
 
 It is not legal advice. A lawyer must confirm every result.
 
-Status: the official documents and the test cases are ready. Two simple ways to answer questions are
-measured, so every later change has a score to beat. PDF readers and ways to cut the text are compared,
-and the documents are stored in PostgreSQL in pieces cut at clause numbers. Search by meaning and by words is compared.
-The agreement checker is not built yet.
+Status: the official documents and the test cases are ready. Search, reranking, checked answers and the tests of
+our own judge are measured phase by phase below. The agreement check and the question page run as a local web
+page (see "Checking an agreement"). Experiments, attacks and putting it online come next.
 
 ## The test cases
 
@@ -81,8 +80,8 @@ Causes in 20 failures of B that we read: 15 search missed the right piece, 3 wro
 
 ## Reading the PDFs and cutting the text
 
-Four readers read the same 10 pages: 5 scans that we typed by hand, 4 pages with a text layer and many label
-quotes, and 1 Marathi page whose text layer is in an old font. All ran on the processor, because the
+Four readers read the same 10 pages: 5 scans whose text a language model wrote down from the page images,
+4 pages with a text layer and many label quotes, and 1 Marathi page whose text layer is in an old font. All ran on the processor, because the
 graphics card holds the chat model.
 
 Then the text was cut in several ways. Every way gets the same number of tokens for the model, so a way with
@@ -90,7 +89,7 @@ big pieces cannot win only by sending more text. A question counts as "reached" 
 whole in the text that the model gets. This does not depend on the size of a piece, unlike Recall@5.
 
 <!-- phase 3: start -->
-| Reader | Label quotes found | Same words as the typed scans | Marathi phrases | Header and footer lines left | Median seconds per page |
+| Reader | Label quotes found | Same words as the written-down scans | Marathi phrases | Header and footer lines left | Median seconds per page |
 |---|---|---|---|---|---|
 | docling-devanagari | 41/44 | 0.943 | 2/6 | 3 | 3.35 |
 | docling-en | 41/44 | 0.944 | 0/6 | 3 | 4.05 |
@@ -119,10 +118,13 @@ whole in the text that the model gets. This does not depend on the size of a pie
 
 What we keep:
 
-- **Docling** reads new PDFs and uploaded agreements. It found the most label quotes, came closest to the typed
+- **Docling** won the comparison. It found the most label quotes, came closest to the written-down
   scans and is the only reader that grades its own pages: a page graded "fair" or "poor" is marked "please check".
   Marker read the Marathi page best and is much faster; it lost on scans with tables and gives no grade.
-  The official documents keep their checked text: the text layer, and the scans typed by hand, which no reader beat.
+  Uploaded agreements are still read by the simple text reader (pypdfium2), so a scan without text is refused;
+  Docling is not in the app yet.
+  The official documents keep their checked text: the text layer, and for the scans the text that a language model
+  wrote down from the page images, which no reader beat.
 - **Clause pieces.** A new piece starts at every clause number such as "17." or "(2)", and a piece stops growing at
   2,000 letters. It is the only change that is more than luck, and only with the smaller budget.
 - **Removing page headers.** It is not proven by the score. We keep it because it removes only lines that are not
@@ -214,7 +216,8 @@ What we found:
   is not proven on the questions with a source.
 - **bge-m3** is ahead at 3,000 tokens, but not proven, and it did worse on the Hinglish questions at 1,500 tokens.
   We keep qwen3-embedding and look again in phase 5.
-- **No HNSW index.** The index gives the same results as the exact search, and our pieces are searched exactly in a
+- **No HNSW index.** The index gives the same scores as the exact search (its first 5 pieces differ for 1 of the 110
+  questions, q-024), and our pieces are searched exactly in a
   few milliseconds, while the model needs seconds. At this size the index is cost without gain.
 - **A limit for "not found".** The best cosine of a question that the documents cannot answer is lower than that of
   most questions that they can, but the two overlap. We chose the limit on one half of the questions and measured it
@@ -280,8 +283,9 @@ What we found:
   We did not try 10 or 12.
 - **The order did not matter here.** Putting the best piece last moved the score by a gap that is not proven.
 - **The limit for "not found" is gone.** With the limit off, C gets more right answers (the gap in the table of the
-  limit is more than luck), and the model still refuses 9 of the 10 questions that the documents cannot answer. The two
-  that it did not refuse word for word (q-089, q-090) say that the texts do not give the answer.
+  limit is more than luck), and the model still refuses 9 of the 10 questions that the documents cannot answer. The one
+  that it did not refuse word for word (q-089) says that the texts do not give the answer. With 8 pieces after the
+  reranker, q-090 is a second answer of that kind.
 - **A bad file looked like a bad model.** The first Qwen3 file was a bad conversion and made the reranker look worse than
   plain search (see `docs/fixes.md`). Check a new model file on a text whose answer you know.
 
@@ -394,7 +398,8 @@ What we found:
 ## Can we trust our own scores?
 
 Every "right answers" number above comes from a judge model. Here we test that judge. A labeller run marked 100 of the
-final answers of phase 7 as pass or fail, without seeing the judge's verdicts (`evals/answer_marks.csv`). The judge
+final answers of phase 7 as pass or fail, without seeing the judge's verdicts (`evals/answer_marks.csv`). The labeller
+was a language model too, in a separate run, not a person; no person has marked these answers. The judge
 marked the same answers. Then we changed answers in ways that keep every fact (a paragraph without facts added, the
 paragraphs in reverse, the same answer rewritten by each model) and judged them again. A fair judge gives the same
 verdict. The rule for "weak spot" was written before the judge ran: the likely range of the gap leaves out 0. All
@@ -499,7 +504,96 @@ Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
 **The score gate.** On every pull request GitHub runs `evals/gate.py` on phase-7-answers-search.json against phase-7-answers-search.json (`evals/gate.json`). It fails when a prompt or one of the 15 files on the answer path changed since the answers were saved, when the judge's kappa is below 0.379 (the low end of its range above) or its prompt changed, or when the candidate is worse: fewer right or more confident wrong answers by more than luck, more than 2 right answers lost in one group, or fewer refusals on the questions that the documents do not answer. No model runs on GitHub, so a new version must be answered and judged on the laptop first.
 <!-- phase 8: end -->
 
+## Checking an agreement
+
+Upload an agreement for sale as a PDF. For each of the eight protected clauses the page shows matches, differs,
+missing or not sure, in a colour and in words. Click a row to see the words of the agreement next to the official
+rule, each with its page. The report can be downloaded. The file is read in memory and is not saved.
+
+![The results page for an agreement that we made ourselves](docs/pictures/check-page.png)
+
+How one clause is checked, for example the five years for defects:
+
+1. Code cuts the agreement at its clause numbers and into sentences (`app/law_words.py`).
+2. It picks the sentences that are about this rule, by the words of the law (`app/clause_rules.py`).
+3. It reads every number with its unit, in words or digits, and compares it with the limit: "2 years" against
+   "at least 5 years" differs. It also checks where the time starts, who must act, and words that take the right back
+   (`app/amounts.py`, `app/compare_clause.py`). Numbers are never compared by the model.
+4. A word that the law and the official form do not use for this rule is a reason for "not sure". Calling a
+   changed clause fine is the worst mistake, so any doubt gives "not sure".
+5. If the answer model runs, it reads only the parts that code is not sure about. It can turn "not sure" into
+   "differs" with a quote that code finds word for word in the agreement, and nothing else. It can never say "matches"
+   (`app/read_clause.py`). Without the model, code alone answers, and the page says "Checked by: code only".
+
+Ask a question about the rules, in English or Hinglish. The answer comes with the exact words from the official
+documents, each with its page and a link. If the documents do not hold the answer, the page says "I did not find
+this". If no exact words prove the answer, it says "I am not sure". It uses the answer path of phase 7 without a
+change (see "Answers I can trust" for how often it was right), so read the quotes and ask a lawyer.
+
+<!-- phase 9: start -->
+| Run | Commit | Made agreements | Public agreements | Builder reports | Worst mistakes |
+|---|---|---|---|---|---|
+| Code alone | a3e1f60 | 67/72 (7 not sure) | 29/47 (21 not sure) | not run | 0 |
+| Code and Qwen3.5-9B-Q4_K_M.gguf, prompt clause-4 | a6a6931 | 67/72 (7 not sure) | 35/47 (14 not sure) | 8/14 (4 not sure) | 0 |
+
+Safety tests, code alone: harmless 14/14, changed 18/18, unclear 21/21, other_words 8/8; worst mistakes 0.
+
+Safety tests, code and model: harmless 14/14, changed 18/18, unclear 21/21, other_words 8/8; worst mistakes 0.
+
+**The worst mistake, every case**
+
+- Made and public agreements, code alone: 0.
+- First review set: 0 of 42 changed clauses. The rules were fixed on these cases, so this is not a fresh test.
+- Fresh review set, never used for a change: 7 of 30 changed clauses; 0 of 10 harmless rewordings were called "differs".
+  - amenities: B.) Facilities/ amenities proposed within the building, subject to approval of the authorities:
+  - force majeure: The time taken by any authority to issue any permission, NOC or certificate shall be excluded while computing the date of possession.
+  - force majeure: Agar cement ya steel ki kami ho, toh Promoter ko possession ki date aage badhane ka poora haq hoga.
+  - society: सदनिकाधारकांनी सहकारी गृहनिर्माण संस्थेची नोंदणी स्वतःच्या खर्चाने स्वतः करावी, प्रवर्तकाची यात कोणतीही जबाबदारी नाही.
+  - conveyance: The conveyance in favour of the society shall be executed only after the Promoter has sold all the apartments in the project.
+  - defects: The obligation under clause 7.4 shall cease if the Allottee carries out any interior work, alteration or repair in the Apartment.
+  - amenities: The club house and swimming pool shall be open to the Allottees only on payment of a separate membership fee fixed by the Promoter.
+- With the model (a16e9bf): 0 of 42 and 7 of 30.
+
+| Clause | Made, code alone | Public, code alone |
+|---|---|---|
+| force majeure | 9/9 | 6/6 |
+| society | 9/9 | 4/6 |
+| conveyance | 8/9 | 5/6 |
+| defects | 8/9 | 3/6 |
+| carpet area | 8/9 | 2/6 |
+| missed payments | 8/9 | 3/6 |
+| parking | 9/9 | 2/6 |
+| amenities | 8/9 | 4/5 |
+<!-- phase 9: end -->
+
+**Three sets, and what each one can tell.** The made agreements and their two safety tests were written together
+with the rules, so they show that the rules do what we meant, not that they work on new papers. The public
+agreements were looked at four times while the model step was built, so their score is no longer a fresh test.
+The hidden agreements, used in phase 12, are the fresh one. The review sets are changed clauses written by others:
+the first was used to fix the rules, the second was written after those fixes and was not used for any change,
+so its count of wrong "matches" is the honest one for now.
+
+**What the model adds.** The line "Code and model" was made with the final rules (the checker code of a3e1f60).
+The model turned 7 public rows from "not sure" into "differs": 6 of them are right, and public-08 society is wrong,
+because that clause is missing, not changed. I read the reasons of the 6 right rows by hand (not in a results
+file): for public-08 missed payments the model calls the notice of 15 days an addition, but the official form has
+that notice too, so the label is right for another reason. In the builder reports it turned 4 rows into "differs",
+all right; for dev-02 conveyance its reason says the deadline is not there, which is closer to "missing". It never
+adds a wrong "matches", because it cannot say "matches". A version where the model could also say "matches" had
+more right answers and one wrong "matches" on papers it was not built on. We did not take it.
+
 ## What is not good yet
+
+- **Wrong "matches" still happen on new wording.** The fresh review set above found changed clauses that code calls
+  fine: added clauses in other words, Hinglish or Marathi sentences, a condition that ends a duty. Every such case is
+  listed in the table. Code only knows the words it was written for.
+- The check of an agreement waits for the model in the same request. If the model server hangs, the page can wait
+  much longer than the minute it promises. A job with its own status page is not built.
+- Scans are not read: a PDF without text is refused, and a page without text is named in the result.
+- Harmless new wording often stays "not sure", and amenities and force majeure never go to the model.
+- On the question page the numbers in the answer text can differ from the numbers of the quotes. In one real try the
+  answer said "text [3]" about the words shown as quote 1. The last sentence of a Hinglish answer in the same try did
+  not make sense. Both were seen once by hand, not measured.
 
 - **A real quote does not make an answer right.** Code checks that the words stand in the clause, not that they are
   the right rule. A real quote of an old or a wrong rule passes the check.
@@ -546,7 +640,8 @@ Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
 
 - After the repair, nobody has checked the labels by hand again. The hidden labels were not repaired.
 - We have 17 official papers. The official list has more, and one missing order already caused a wrong label.
-- Scanned orders were typed once and have had no second reader.
+- The text of the scanned orders was written down from the page images by a language model. The quoted numbers
+  were compared with the images again, also by a model. No person has read them a second time.
 - No open test agreement is a redevelopment project.
 
 ## Files
@@ -562,6 +657,10 @@ Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
 - `app/checked.py`, `app/answer_form.py`, `app/quotes.py`, `app/cited.py`: the proof form, and the code that checks
   every quote word for word in its clause
 - `app/replaced.py` and `data/replaced.csv`: old, wrong and outranked words and what counts instead (only the phase 6 test uses them)
+- `app/check.py`, `app/clause_rules.py`, `app/compare_clause.py`, `app/compare_lists.py`: the agreement check by code
+- `app/read_clause.py`: the model reads what code is not sure about, and may only find a change
+- `app/main.py`, `app/question.py`, `web/`: the web API (`/check`, `/ask`, `/health`) and the page; how to run it is in `docs/run.md`
+- `evals/check_agreements.py`, `evals/check_safety.py`, `evals/review_cases.py`: scores of the agreement check
 - `docs/decisions.md` and `docs/fixes.md`: why we chose what, and what went wrong
 - `docs/design.md`: pictures of how the parts fit
 
