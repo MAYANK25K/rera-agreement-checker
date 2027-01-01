@@ -126,7 +126,8 @@ PARTS = {
         },
         {
             "row": 3,
-            "about": [PARKING_DEAL, r"open (?:car )?parking"],
+            # "The Allottee shall pay Rs. 5,00,000 for the open parking" names no sale (A4).
+            "about": [rf"{PARKING_DEAL}|\bpay\b.{{0,80}}parking", r"open (?:car )?parking"],
             # A price in any form: "Rs", "₹" or "INR" (review A4).
             "wrong": r"(?<!without )(?<!without any )consideration|\bprice\b|\bRs\b|₹|\bINR\b",
             "optional": True,
