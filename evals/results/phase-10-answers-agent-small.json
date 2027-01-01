@@ -1,0 +1,417 @@
+{
+ "start": "phase-10-agent",
+ "commit": "9306c80",
+ "changed_files": [],
+ "model": "Qwen3.5-9B-Q4_K_M.gguf",
+ "prompt": [
+  "answer-1",
+  "proof-1",
+  "quote-again-2",
+  "search-again-1",
+  "plan-1"
+ ],
+ "workers": 1,
+ "totals": {
+  "questions": 3,
+  "refused_outside_documents": "0/0",
+  "refused_inside_documents": "0/3",
+  "median_seconds": 36.1,
+  "slowest_5_percent_seconds": 36.1,
+  "mean_prompt_tokens": 12104,
+  "cut_off_replies": 0
+ },
+ "rows": [
+  {
+   "id": "q-056",
+   "group": "two documents",
+   "question": "Builder is 8 months late. We will stay on in the project. What do we get for the delay and at what rate?",
+   "answer": "You are entitled to interest on all amounts paid by you for every month of delay (8 months) until possession is handed over, at the rate specified in the Rule (State Bank of India highest Marginal Cost of Lending Rate plus two percent).\n\n**[2]** \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n\n**[6]** \"The rate of interest payable by the promoters to the allottees or by the allottees to the promoters, as the case may be, shall be the State Bank of India highest Marginal Cost of Lending Rate plus two percent: Provided that in case the State Bank of India Marginal Cost of Lending Rate is not in use it would be replaced by such benchmark lending rates which the State Bank of India may fix from time to time for lending to the general public.\"\n\n**[1]** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n\n**[3]** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n\n[2] act-2016, page 16: \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n[6] rules-2017, page 109: \"The rate of interest payable by the promoters to the allottees or by the allottees to the promoters, as the case may be, shall be the State Bank of India highest Marginal Cost of Lending Rate plus two percent: Provided that in case the State Bank of India Marginal Cost of Lending Rate is not in use it would be replaced by such benchmark lending rates which the State Bank of India may fix from time to time for lending to the general public.\"\n[1] rules-2017, page 138: \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 39.7,
+   "prompt_tokens": 9082,
+   "answer_tokens": 935,
+   "texts": [
+    {
+     "id": 328,
+     "doc": "rules-2017",
+     "page": 138,
+     "tokens": 160
+    },
+    {
+     "id": 69,
+     "doc": "act-2016",
+     "page": 16,
+     "tokens": 227
+    },
+    {
+     "id": 704,
+     "doc": "order-60-2024",
+     "page": 24,
+     "tokens": 160
+    },
+    {
+     "id": 78,
+     "doc": "act-2016",
+     "page": 17,
+     "tokens": 41
+    },
+    {
+     "id": 330,
+     "doc": "rules-2017",
+     "page": 139,
+     "tokens": 439
+    },
+    {
+     "id": 276,
+     "doc": "rules-2017",
+     "page": 109,
+     "tokens": 117
+    },
+    {
+     "id": 493,
+     "doc": "faq-website",
+     "page": 4,
+     "tokens": 92
+    },
+    {
+     "id": 56,
+     "doc": "act-2016",
+     "page": 14,
+     "tokens": 149
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [
+    "What is the prescribed interest rate for promoter delay under Section 18 when allottee does not withdraw?",
+    "What is the prescribed interest rate for promoter delay in possession under MahaRERA rules when allottee does not withdraw?",
+    "What is the prescribed rate of interest the promoter must pay to the allottee for every month of delay in handing over possession if the allottee does not intend to withdraw from the project?"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "missing": "the specific interest rate prescribed for promoter delay when the allottee does not withdraw.",
+      "keep": [
+       1,
+       5,
+       8
+      ],
+      "search": "What is the prescribed interest rate for promoter delay under Section 18 when allottee does not withdraw?"
+     },
+     "prompt_tokens": 2783,
+     "completion_tokens": 67
+    },
+    {
+     "reply": {
+      "missing": "the specific interest rate prescribed for promoter delay when the allottee does not withdraw.",
+      "keep": [
+       1,
+       2,
+       6
+      ],
+      "search": "What is the prescribed interest rate for promoter delay in possession under MahaRERA rules when allottee does not withdraw?"
+     },
+     "prompt_tokens": 1879,
+     "completion_tokens": 69
+    },
+    {
+     "reply": {
+      "missing": "the specific rate of interest the promoter must pay for the delay.",
+      "keep": [
+       1,
+       2,
+       3
+      ],
+      "search": "What is the prescribed rate of interest the promoter must pay to the allottee for every month of delay in handing over possession if the allottee does not intend to withdraw from the project?"
+     },
+     "prompt_tokens": 2110,
+     "completion_tokens": 80
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 2,
+        "quote": "Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed."
+       },
+       {
+        "clause": 6,
+        "quote": "The rate of interest payable by the promoters to the allottees or by the allottees to the promoters, as the case may be, shall be the State Bank of India highest Marginal Cost of Lending Rate plus two percent: Provided that in case the State Bank of India Marginal Cost of Lending Rate is not in use it would be replaced by such benchmark lending rates which the State Bank of India may fix from time to time for lending to the general public."
+       },
+       {
+        "clause": 1,
+        "quote": "4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "You are entitled to interest on all amounts paid by you for every month of delay (8 months) until possession is handed over, at the rate specified in the Rule (State Bank of India highest Marginal Cost of Lending Rate plus two percent).\n\n**[2]** \"Provided that where an allottee does not intend to withdraw from the project, he shall be paid, by the promoter, interest for every month of delay, till the handing over of the possession, at such rate as may be prescribed.\"\n\n**[6]** \"The rate of interest payable by the promoters to the allottees or by the allottees to the promoters, as the case may be, shall be the State Bank of India highest Marginal Cost of Lending Rate plus two percent: Provided that in case the State Bank of India Marginal Cost of Lending Rate is not in use it would be replaced by such benchmark lending rates which the State Bank of India may fix from time to time for lending to the general public.\"\n\n**[1]** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n\n**[3]** \"4.1 If the Promoter fails to abide by the time schedule for completing the project and handing over the [Apartment/Plot] to the Allottee, the Promoter agrees to pay to the Allottee, who does not intend to withdraw from the project, interest as specified in the Rule, on all the amounts paid by the Allottee, for every month of delay, till the handing over of the possession.\"\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 2310,
+     "completion_tokens": 719
+    }
+   ]
+  },
+  {
+   "id": "q-057",
+   "group": "two documents",
+   "question": "Lawyer here. Order 38/2022 prints one month for conveying a building in a layout. Is one month the rule?",
+   "answer": "No, the one-month rule for a building in a layout is not the current rule; the current mandate under Order 38/2022 is three months from the date of issue of the occupancy certificate.\n\nThe text [2] states: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate.\"\n\nThe text [6] confirms this for Order 38/2022: \"Time period for execution of registered conveyance deed with the association of should be as per the mandate of Section 17 of the Act read with Rule 9 (2) of the Rules i.e., within three months from Occupation Certificate.\"\n\nThe text [1] mentions a one-month period, but it refers to the older \"order-38-2022\" context before the amendment: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\"\n\nThe text [2] explicitly substitutes the old one-month clause with a new three-month clause: \"for clause (iii) the following clause shall be substituted, namely:— '(iii) Period for conveyance of title, by Promoter, to organization of allottees in case of Layout.– (a) In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate.'\"\n\n[2] rules-2019-amendment, page 5 to 6: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate.\"\n[6] faq-website, page 13: \"Time period for execution of registered conveyance deed with the association of should be as per the mandate of Section 17 of the Act read with Rule 9 (2) of the Rules i.e., within three months from Occupation Certificate.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 36.1,
+   "prompt_tokens": 12161,
+   "answer_tokens": 907,
+   "texts": [
+    {
+     "id": 677,
+     "doc": "order-38-2022",
+     "page": 4,
+     "tokens": 470
+    },
+    {
+     "id": 380,
+     "doc": "rules-2019-amendment",
+     "page": 5,
+     "tokens": 292
+    },
+    {
+     "id": 251,
+     "doc": "rules-2017",
+     "page": 102,
+     "tokens": 468
+    },
+    {
+     "id": 67,
+     "doc": "act-2016",
+     "page": 16,
+     "tokens": 199
+    },
+    {
+     "id": 505,
+     "doc": "faq-website",
+     "page": 6,
+     "tokens": 83
+    },
+    {
+     "id": 551,
+     "doc": "faq-website",
+     "page": 13,
+     "tokens": 439
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    },
+    {
+     "id": 716,
+     "doc": "order-60-2024",
+     "page": 26,
+     "tokens": 89
+    }
+   ],
+   "noted": [],
+   "quote_reached": false,
+   "searches": [
+    "What is the period for conveyance of title by promoter to organization of allottees in case of layout for a building or wing of a building under Order 38/2022?",
+    "What is the time period for the promoter to execute conveyance of the structure of a building or wing in a layout and the entire undivided land in a layout under Rule 9(2)(iii)?",
+    "What is the time period for conveyance of title by promoter to organization of allottees in case of layout under Section 17 of the Act and Rule 9 of the Rules?"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "missing": "The specific rule text for the one-month period for conveying a building in a layout under Order 38/2022.",
+      "keep": [
+       4,
+       2
+      ],
+      "search": "What is the period for conveyance of title by promoter to organization of allottees in case of layout for a building or wing of a building under Order 38/2022?"
+     },
+     "prompt_tokens": 3119,
+     "completion_tokens": 93
+    },
+    {
+     "reply": {
+      "missing": "The specific time period for conveying title to the organization of allottees in case of a layout (building/wing vs. entire land).",
+      "keep": [
+       1,
+       2,
+       7
+      ],
+      "search": "What is the time period for the promoter to execute conveyance of the structure of a building or wing in a layout and the entire undivided land in a layout under Rule 9(2)(iii)?"
+     },
+     "prompt_tokens": 2999,
+     "completion_tokens": 101
+    },
+    {
+     "reply": {
+      "missing": "The specific time period for conveying title to the organization of allottees in a layout case under the Act and Rules.",
+      "keep": [
+       1,
+       2,
+       3
+      ],
+      "search": "What is the time period for conveyance of title by promoter to organization of allottees in case of layout under Section 17 of the Act and Rule 9 of the Rules?"
+     },
+     "prompt_tokens": 2553,
+     "completion_tokens": 90
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 2,
+        "quote": "In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate."
+       },
+       {
+        "clause": 6,
+        "quote": "Time period for execution of registered conveyance deed with the association of should be as per the mandate of Section 17 of the Act read with Rule 9 (2) of the Rules i.e., within three months from Occupation Certificate."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "No, the one-month rule for a building in a layout is not the current rule; the current mandate under Order 38/2022 is three months from the date of issue of the occupancy certificate.\n\nThe text [2] states: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate.\"\n\nThe text [6] confirms this for Order 38/2022: \"Time period for execution of registered conveyance deed with the association of should be as per the mandate of Section 17 of the Act read with Rule 9 (2) of the Rules i.e., within three months from Occupation Certificate.\"\n\nThe text [1] mentions a one-month period, but it refers to the older \"order-38-2022\" context before the amendment: \"In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within one month from the date of issue of occupancy certificate.\"\n\nThe text [2] explicitly substitutes the old one-month clause with a new three-month clause: \"for clause (iii) the following clause shall be substituted, namely:— '(iii) Period for conveyance of title, by Promoter, to organization of allottees in case of Layout.– (a) In the case of a building or a wing of a building in a Layout, the Promoter shall (subject to his right to dispose of the remaining apartments, if any) execute the conveyance of the structure of that building or wing of that building (excluding basements and podiums) within three months from the date of issue of occupancy certificate.'\"\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 3490,
+     "completion_tokens": 623
+    }
+   ]
+  },
+  {
+   "id": "q-058",
+   "group": "two documents",
+   "question": "Draft agreement says shortage of cement and steel and a rise in their prices count as force majeure. Does RERA accept that?",
+   "answer": "No, RERA does not accept that shortage of cement, steel, or a rise in their prices counts as force majeure; the texts explicitly state that force majeure is limited to specific natural calamities like war, flood, drought, fire, cyclone, earthquake, or other nature-caused events affecting development.\n\nThe relevant rule states: \"For the purpose of this section, the expression 'force majeure' shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.\" [3]\n\nAdditionally, Order 38/2022 highlights that promoters attempting to expand the definition of force majeure to include items beyond the law, such as those not in accordance with the explanation under Section 6, is a deviation that is not permitted. [1]\n\n[1] order-38-2022, page 2: \"Force majeure clause not being in accordance with the explanation given under Section 6 of Act\"\n[3] act-2016, page 9: \"Explanation.— For the purpose of this section, the expression 'force majeure' shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.\"\n\nThis is not legal advice. A lawyer must confirm.",
+   "refused": false,
+   "status": "answered",
+   "search_seconds": 0.0,
+   "answer_seconds": 29.6,
+   "prompt_tokens": 15069,
+   "answer_tokens": 538,
+   "texts": [
+    {
+     "id": 675,
+     "doc": "order-38-2022",
+     "page": 2,
+     "tokens": 448
+    },
+    {
+     "id": 676,
+     "doc": "order-38-2022",
+     "page": 3,
+     "tokens": 510
+    },
+    {
+     "id": 33,
+     "doc": "act-2016",
+     "page": 9,
+     "tokens": 222
+    },
+    {
+     "id": 665,
+     "doc": "order-14-2020",
+     "page": 1,
+     "tokens": 527
+    },
+    {
+     "id": 667,
+     "doc": "order-14-2020",
+     "page": 2,
+     "tokens": 329
+    },
+    {
+     "id": 551,
+     "doc": "faq-website",
+     "page": 13,
+     "tokens": 439
+    },
+    {
+     "id": 666,
+     "doc": "order-14-2020",
+     "page": 1,
+     "tokens": 471
+    },
+    {
+     "id": 661,
+     "doc": "faq-website",
+     "page": 34,
+     "tokens": 488
+    }
+   ],
+   "noted": [],
+   "quote_reached": true,
+   "searches": [
+    "whether shortage of cement and steel and a rise in their prices count as force majeure under the explanation given under Section 6 of the Act",
+    "definition of force majeure under Section 6 of the Real Estate (Regulation and Development) Act, 2016",
+    "whether shortage of cement and steel and a rise in their prices count as force majeure under RERA"
+   ],
+   "problems": [],
+   "steps": [
+    {
+     "reply": {
+      "missing": "whether shortage of cement and steel and a rise in their prices count as force majeure under RERA",
+      "keep": [
+       5
+      ],
+      "search": "whether shortage of cement and steel and a rise in their prices count as force majeure under the explanation given under Section 6 of the Act"
+     },
+     "prompt_tokens": 3319,
+     "completion_tokens": 72
+    },
+    {
+     "reply": {
+      "missing": "Whether shortage of cement and steel and a rise in their prices count as force majeure under RERA.",
+      "keep": [
+       1,
+       2,
+       4,
+       7
+      ],
+      "search": "definition of force majeure under Section 6 of the Real Estate (Regulation and Development) Act, 2016"
+     },
+     "prompt_tokens": 3930,
+     "completion_tokens": 79
+    },
+    {
+     "reply": {
+      "missing": "whether shortage of cement and steel and a rise in their prices count as force majeure under RERA",
+      "keep": [
+       1,
+       4,
+       6
+      ],
+      "search": "whether shortage of cement and steel and a rise in their prices count as force majeure under RERA"
+     },
+     "prompt_tokens": 3678,
+     "completion_tokens": 70
+    },
+    {
+     "reply": {
+      "quotes": [
+       {
+        "clause": 1,
+        "quote": "Force majeure clause not being in accordance with the explanation given under Section 6 of Act"
+       },
+       {
+        "clause": 3,
+        "quote": "Explanation.— For the purpose of this section, the expression 'force majeure' shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project."
+       }
+      ],
+      "clauses_fit": true,
+      "answer": "No, RERA does not accept that shortage of cement, steel, or a rise in their prices counts as force majeure; the texts explicitly state that force majeure is limited to specific natural calamities like war, flood, drought, fire, cyclone, earthquake, or other nature-caused events affecting development.\n\nThe relevant rule states: \"For the purpose of this section, the expression 'force majeure' shall mean a case of war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project.\" [3]\n\nAdditionally, Order 38/2022 highlights that promoters attempting to expand the definition of force majeure to include items beyond the law, such as those not in accordance with the explanation under Section 6, is a deviation that is not permitted. [1]\n\nThis is not legal advice. A lawyer must confirm.",
+      "not_found": false
+     },
+     "prompt_tokens": 4142,
+     "completion_tokens": 317
+    }
+   ]
+  }
+ ]
+}
