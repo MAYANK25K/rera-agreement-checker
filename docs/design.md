@@ -2,6 +2,39 @@
 
 Pictures of how the parts fit. Each one is updated when the code changes. More pictures come with the phases that build their parts.
 
+## The big picture
+
+```mermaid
+flowchart LR
+    U[Web page<br>web/] --> A[Web API<br>app/main.py]
+    A -->|PDF| C[Agreement check by code<br>app/check.py]
+    A -->|question| Q[Answer path<br>app/ask.py]
+    C -.->|not sure| M[Answer model<br>on this computer]
+    Q --> D[(PostgreSQL:<br>official rules)]
+    Q --> K[Embedding model<br>and reranker]
+    Q --> M
+```
+
+The check works with code alone. Questions need the database and all three models. Nothing leaves the computer.
+
+## How we test and improve
+
+```mermaid
+flowchart LR
+    F[Real failure] --> W[Cause, found<br>by reading]
+    W --> R[Rule to keep it,<br>written first]
+    R --> C[One change]
+    C --> S[Score on the<br>same cases]
+    S --> G{Rule met?}
+    G -->|yes| K[Keep]
+    G -->|no| X[Remove]
+    K --> L[docs/fixes.md]
+    X --> L
+    L --> F
+```
+
+What each idea scored is in `docs/ideas.md`.
+
 ## How a document gets in
 
 ```mermaid
