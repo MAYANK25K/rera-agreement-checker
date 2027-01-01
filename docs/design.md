@@ -255,7 +255,12 @@ models; questions need all of them.
 flowchart LR
     M[Made agreements] --> D[evals/demo_page.py<br>checks them again by code]
     Q[Saved answers and scores<br>evals/results] --> D
-    D --> J[web/demo/data.json] --> P[web/dist-demo, plain HTML, CSS and JavaScript<br>with the fixed words of web/src]
+    D --> J[data.json] --> R[how-good.html<br>recorded results and scores]
+    C[app/ and data/ as a zip<br>Pyodide and pypdfium2] --> B[evals/demo_checker.py] --> W[web/dist-demo/python]
+    V[The visitor's PDF] --> I[index.html, main.js] --> K[worker.js in the browser<br>app/in_browser.py]
+    W --> K --> T[Eight results, results.js]
 ```
 
-It shows recorded results and says so. It has no upload, and it stops when the saved scores do not fit the code.
+The first page checks a PDF with the same Python code as the app, without a model. It runs in a worker, so the page
+stays alive and the visitor can stop it. The PDF never leaves the browser. Questions need the models and the database,
+so they work only in the app. The second page shows recorded results and says so.

@@ -12,6 +12,7 @@ from evals.phase_7_tables import RESULTS, count, load
 CHECKS = "phase-9-with-model.json"
 FRESH = "phase-11-fresh-attack.json"
 NOT_YET = "Not saved yet"
+ONLINE = "Public blank agreements, by code alone"  # web/demo/main.js looks for this name
 
 
 def score(name, value, weak):
@@ -50,6 +51,11 @@ def agreement_scores(checks):
             "Public blank agreements",
             public["right"],
             f"{public_weak}{public['not_sure']} got 'Not sure', so the buyer must read those alone.",
+        ),
+        score(
+            ONLINE,
+            checks["public"]["code_only"]["right"],
+            "This is the check of this page. It has no language model, so it is right less often.",
         ),
         score(
             "Lists of builders about their own changes",

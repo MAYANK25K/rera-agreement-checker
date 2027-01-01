@@ -1,0 +1,25 @@
+agreement,clause,label,quote,page,sure,why
+example-1-fair,force majeure,matches,"war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project;",7,yes,Not changed
+example-1-fair,society,matches,"The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",8,yes,Not changed
+example-1-fair,conveyance,matches,"The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest",8,yes,Not changed
+example-1-fair,defects,matches,"If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to the notice of the Promoter any structural defect",8,yes,Not changed
+example-1-fair,carpet area,matches,a variation cap of three percent.,6,yes,Not changed
+example-1-fair,missed payments,matches,"on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement",7,yes,Not changed
+example-1-fair,parking,matches,hereby agrees to sell to the Allottee covered parking spaces bearing Nos admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance,4,yes,Not changed
+example-1-fair,amenities,matches,Facilities/ amenities provided/to be provided within the building including in the common area of the building:,15,yes,Not changed
+example-2-five-changes,force majeure,differs,"calamity caused by nature, shortage of labour or material, strike, delay in any approval, market conditions or any other reason beyond the control of the Promoter;",7,yes,"Adds labour, material, strikes, approvals and market conditions, which are not in section 6"
+example-2-five-changes,society,matches,"The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",8,yes,Not changed
+example-2-five-changes,conveyance,differs,"within three months from the completion of the entire development of the layout, cause",8,yes,"Three months is right, but it counts from the end of the whole layout"
+example-2-five-changes,defects,differs,If within a period of two years from the date of handing over,8,yes,Two years in place of five
+example-2-five-changes,carpet area,differs,a variation cap of five percent.,6,yes,Five percent in place of three. The refund also takes ninety days in place of forty-five
+example-2-five-changes,missed payments,differs,on the allottee committing any one default of payment of instalments,7,yes,One missed payment in place of three. The notice is also seven days in place of fifteen
+example-2-five-changes,parking,matches,hereby agrees to sell to the Allottee covered parking spaces bearing Nos admeasuring _______sq. ft. having ________ ft. length x __________ ft. breath x___________ ft. vertical clearance,4,yes,Not changed
+example-2-five-changes,amenities,matches,Facilities/ amenities provided/to be provided within the building including in the common area of the building:,15,yes,Not changed
+example-3-missing,force majeure,matches,"war, flood, drought, fire, cyclone, earthquake or any other calamity caused by nature affecting the regular development of the real estate project;",7,yes,Not changed
+example-3-missing,society,matches,"The Promoter shall submit the application for registration of the Society, Association or Limited Company within three months from the date on which fifty one per cent of the total number of allottees in the building or wing have booked their apartment.",8,yes,Not changed
+example-3-missing,conveyance,matches,"The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred to the society or Limited Company all the right, title and the interest",8,yes,Not changed
+example-3-missing,defects,missing,,,yes,The whole clause is removed
+example-3-missing,carpet area,missing,,,yes,No limit and no refund for a smaller flat
+example-3-missing,missed payments,matches,"on the allottee committing three defaults of payment of instalments, the Promoter shall at his own option, may terminate this Agreement",6,yes,Not changed
+example-3-missing,parking,differs,"hereby agrees to sell to the Allottee one covered parking space, the number, size and place of which shall be decided by the Promoter at the time of possession,",4,yes,"The number, size and place are left open"
+example-3-missing,amenities,missing,,,yes,The tables of Order 57/2024 are removed

@@ -52,6 +52,8 @@ jobs:
       - run: uv run python -m evals.gate
       # The check of the made agreements, run again by code alone.
       - run: uv run python -m evals.agreement_gate
+      # Makes the online page, so the next step can run its Python and compare the results.
+      - run: uv run python -m evals.demo_page
       # The tests of the page use only what Node itself brings, so nothing is installed.
       - run: node --test
         working-directory: web

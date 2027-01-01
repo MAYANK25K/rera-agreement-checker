@@ -1,8 +1,9 @@
 """Builds the static demo page from the saved results: web/demo/data.json, then web/dist-demo/.
 
 Run after any result changes: uv run python -m evals.demo_page. No model, no database and no
-Node.js. Only our own made agreements are shown, and code checks them again here. This only writes
-files. .github/workflows/demo.yml runs it and puts them online.
+Node.js. Only our own made agreements are shown, and code checks them again here.
+evals/demo_checker.py adds what the page needs to check a visitor's PDF in the browser. This only
+writes files. .github/workflows/demo.yml runs it and puts them online.
 """
 
 import json
@@ -10,6 +11,7 @@ import shutil
 
 from app.check import check_agreement
 from data.get_docs import DATA
+from evals import demo_checker
 from evals.check_agreements import FOLDER, about_run, count_right, is_worst
 from evals.check_labels import read_rows
 from evals.demo_questions import questions, source_link
@@ -18,6 +20,9 @@ from evals.phase_7_tables import load
 
 WEB = DATA.parent / "web"
 PAGE = WEB / "dist-demo"
+SHARED = ["words.js", "report.js"]
+# Three agreements with invented names for a visitor without a PDF. They are not test data.
+EXAMPLES = DATA.parent / "evals" / "examples"
 RULE = (
     "The first agreement with a clause that differs, the first with a missing clause, and the one "
     "where our results are furthest from the answer key."
@@ -82,10 +87,13 @@ def build():
 
 
 def copy_page():
-    """The page is plain HTML, CSS and JavaScript. It shares only the fixed words with the app."""
+    """The page is plain HTML, CSS and JavaScript. It shares the words and the report with the app."""
     shutil.rmtree(PAGE, ignore_errors=True)
     shutil.copytree(WEB / "demo", PAGE, ignore=shutil.ignore_patterns("*.test.js"))
-    shutil.copy(WEB / "src" / "words.js", PAGE)
+    for name in SHARED:
+        shutil.copy(WEB / "src" / name, PAGE)
+    shutil.copytree(EXAMPLES / "made", PAGE / "examples")
+    demo_checker.build(PAGE / "python")
 
 
 def main():
