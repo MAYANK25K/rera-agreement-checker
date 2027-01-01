@@ -33,7 +33,7 @@ Tests: `uv run pytest` and `npm --prefix web test`. GitHub runs both for every p
 
 ## The demo page
 
-A static page with recorded results. It needs no model and no database, and it is not online.
+A static page with recorded results. It needs no model and no database. `.github/workflows/demo.yml` puts it on https://mayank25k.github.io/rera-agreement-checker/ after every merge. To open it on your own computer:
 
 ```
 uv run python -m evals.demo_page

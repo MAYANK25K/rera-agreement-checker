@@ -495,3 +495,5 @@ Pages: https://huggingface.co/ followed by the model name.
 **The judge stayed as it was.** It often fails an answer for one missing part. A softer judge would give a higher number and no better app.
 
 **The hidden questions are used up.** They were used in phase 8 and once more for this release. A later version needs new ones.
+
+**The demo page is online, the app is not (2 January 2027).** GitHub Pages is free for a public repository and serves only files. So the page shows recorded results, and nobody can send us an agreement through it. It is built again from the code at every merge with the official page actions (https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).

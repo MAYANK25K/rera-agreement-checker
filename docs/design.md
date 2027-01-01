@@ -249,7 +249,7 @@ flowchart LR
 The app and the step `rules` reach the models at `host.docker.internal`. The check works without the database and the
 models; questions need all of them.
 
-## The demo page (since phase 11, not online)
+## The demo page (since phase 11)
 
 ```mermaid
 flowchart LR
