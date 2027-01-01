@@ -46,6 +46,23 @@ def test_a_changed_sentence_is_never_called_fine(clause, old, new):
     assert label(clause, pages_of(old, new)) != "matches"
 
 
+ADDED = [
+    ("society", "The society shall be formed within 3 years after the transfer of the last flat."),
+    (
+        "missed payments",
+        (
+            "If the Allottee fails to execute any document or commits one default, "
+            "the Promoter may terminate this Agreement at once without notice."
+        ),
+    ),  # A5
+]
+
+
+@pytest.mark.parametrize(("clause", "text"), ADDED)
+def test_an_added_clause_is_never_called_fine(clause, text):
+    assert label(clause, pages_of("", "", text)) != "matches"
+
+
 def test_open_parking_sold_for_rupees_is_not_fine():
     text = "The Promoter agrees to allot to the Allottee an open car parking space No. 7 for ₹5,00,000/-."
     assert label("parking", pages_of("", "", text)) != "matches"  # A4

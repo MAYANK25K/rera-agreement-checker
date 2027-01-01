@@ -7,6 +7,9 @@ inside the clause). The first part of a clause is its main rule. This file has o
 BUYER = r"(?:allottee|purchaser|buyer)"
 # The law puts the duty on the builder: "may", or the buyer acting, is not the same (review A7).
 BUILDER_SHALL = [r"promoter|developer|builder", r"\bshall\b"]
+# A buyer who never signs has no agreement yet, so that case is another subject. Only the words
+# of the official form, so "fails to execute any document" in a default clause is judged (A5).
+UNSIGNED = r"fails? to execute (?:and (?:deliver|register)|(?:this|the said) agreement)"
 # The parking must stand near the promise. The sale of the flat can name it far behind, as a price.
 PARKING_DEAL = (
     r"\b(?:sell|allot|allots|allotted)\b.{0,80}(?:parking|garage)"
@@ -26,7 +29,7 @@ PARTS = {
         {
             "row": 0,
             "about": [r"society|association", r"form|regist|appl"],
-            "other": r"transfer|convey",
+            "other": r"transferred|\bconvey",  # not "the transfer of the last flat" (A5)
             "limit": ("most", (3, "months")),
             "start": r"\b51 %.*book|majority.*book",
             "wrong_start": r"(?<!\b51) %|possession|occupancy|completion|last|\bsold\b|unsold|minimum",
@@ -85,8 +88,7 @@ PARTS = {
         {
             "row": 0,
             "about": [r"default|instal?lment", r"terminat|cancel"],
-            # A buyer who never signs has no agreement yet, so that case is another subject.
-            "other": r"fails to execute",
+            "other": UNSIGNED,
             "limit": ("least", (3, "defaults")),
             # Ending the agreement on one default is the opposite of the rule (review A2).
             "wrong": r"(?<!without )\bany (?:one |single )?default\b",
@@ -95,14 +97,14 @@ PARTS = {
         {
             "row": 1,
             "about": [r"notice", r"terminat|cancel"],
-            "other": r"fails to execute",
+            "other": UNSIGNED,
             "limit": ("least", (15, "days")),
             "needs": [r"regist?ered post|\bRPAD\b", r"e-?mail"],
         },
         {
             "row": 2,
             "about": [r"refund|return|pay back", r"terminat|cancel"],
-            "other": r"fails to execute",
+            "other": UNSIGNED,
             "limit": ("most", (30, "days")),
             "start": r"terminat|cancel",
             "wrong_start": REFUND_LATE,
