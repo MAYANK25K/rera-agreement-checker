@@ -87,11 +87,11 @@ PARTS = {
     "missed payments": [
         {
             "row": 0,
-            "about": [r"default|instal?lment", r"terminat|cancel"],
+            "about": [r"default|instal?lment|payment", r"terminat|cancel|forfeit"],
             "other": UNSIGNED,
             "limit": ("least", (3, "defaults")),
-            # Ending the agreement on one default is the opposite of the rule (review A2).
-            "wrong": r"(?<!without )\bany (?:one |single )?default\b",
+            # Ending the agreement on one default is the opposite of the rule (review A2, A10).
+            "wrong": r"(?<!without )\bany (?:one |single )?default\b|\bdelays? any (?:1 )?payment",
             "silent": "not sure",
         },
         {

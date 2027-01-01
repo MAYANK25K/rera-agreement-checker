@@ -86,6 +86,10 @@ ADDED = [
     ),
     ("parking", "The Allottee shall pay Rs. 5,00,000 for the open car parking space No. 7."),  # A4
     ("defects", "Clause 7.4 shall not apply to lifts, pumps and waterproofing."),  # A10
+    (
+        "missed payments",
+        "If the Allottee delays any one payment, the booking shall stand forfeited at once.",
+    ),
 ]
 
 
