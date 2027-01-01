@@ -22,15 +22,15 @@ It is not legal advice. A lawyer must confirm every result.
 whole documents in the prompt, or a simple search.
 
 <!-- before and now: start -->
-| Questions | Start: no search | Start: simple search | Now | Hidden questions, first use |
+| Questions | Start: no search | Start: simple search | Now | Hidden questions, second and last use |
 |---|---|---|---|---|
 | Right answers | 53/110 | 46/110 | 77/110 | 32/55 |
 | Likely range, in 100 | 39.1 to 57.3 | 32.7 to 50.9 | 60.9 to 78.2 | 45.5 to 70.9 |
-| Confident and wrong | 39/110 | 37/110 | 28/110 | 19/55 |
-| Refused, although the documents have the answer | 21/100 | 29/100 | 7/100 | 4/50 |
-| Refused, when the documents do not have the answer | 9/10 | 10/10 | 7/10 | 5/5 |
+| Confident and wrong | 39/110 | 37/110 | 28/110 | 20/55 |
+| Refused, although the documents have the answer | 21/100 | 29/100 | 7/100 | 3/50 |
+| Refused, when the documents do not have the answer | 9/10 | 10/10 | 7/10 | 4/5 |
 
-The version that answered the hidden questions has 76/110 on the daily ones. Hidden against daily: -26.4 to 4.5 points. When search found the whole rule, 22/28 hidden answers are right, and 5/21 when it did not.
+The version that answered the hidden questions has 77/110 on the daily ones. Hidden against daily: -27.3 to 3.6 points. When search found the whole rule, 22/29 hidden answers are right, and 5/20 when it did not.
 
 | Agreement check | Code alone | Code and model (now) |
 |---|---|---|
@@ -42,6 +42,7 @@ The version that answered the hidden questions has 76/110 on the daily ones. Hid
 <!-- before and now: end -->
 
 - The gain over both starting points is more than luck. The hidden score is lower, and that gap can be luck.
+  The first use of the hidden questions, before phase 9, also gave 32 of 55.
 - The public agreements were looked at again and again while the check was built, so their score is not a fresh test.
   The run with the model is older than the attack tests. Code alone gives the same counts after them.
 - All tables, with ranges and groups: [docs/scores.md](docs/scores.md). Every idea, kept or removed:

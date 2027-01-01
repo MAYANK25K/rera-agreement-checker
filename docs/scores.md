@@ -755,7 +755,8 @@ What the check does now:
 - The judge makes mistakes both ways. Some failures that we read had all needed facts ("judge too strict" above). q-012 refuses in other words and still passes in both. Phase 8 measured it against a blind labeller (see "Can we trust our own scores?"): it passes some answers that miss a needed fact or add a wrong rule, and fails some that hold the fact only inside a quote.
 - The judge prompt was not changed after that. Every earlier score uses it, and a stricter prompt tuned on the same 100 marks
   would be tested on the rows it was tuned on. It needs a split of the marks.
-- The hidden questions were answered once and score lower than the daily ones, mostly where the whole label quote did
+- The hidden questions were answered twice, in phase 8 and for the release, and gave 32 of 55 both times
+  (`evals/results/phase-12-hidden.json` holds the last totals). That is lower than the daily ones, mostly where the whole label quote did
   not reach the model (see the table). With 55 questions the gap is not proven to be more than luck.
 - The score gate reads saved files. It cannot tell whether an answer file was really made by the code that its
   fingerprint names; it trusts whoever made the run.

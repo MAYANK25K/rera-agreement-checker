@@ -131,7 +131,7 @@ def score_rows(read=load):
         *agreement_scores(read(CHECKS)),
         *fresh_scores(read(FRESH)),
         *question_scores(read(ANSWERS), read("phase-8-ranges.json")),
-        hidden_score(read("phase-8-hidden.json")),
+        hidden_score(read("phase-12-hidden.json")),
         judge_score(read("phase-8-agreement.json")),
         label_score(),
     ]

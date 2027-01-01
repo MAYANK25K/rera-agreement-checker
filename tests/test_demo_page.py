@@ -93,7 +93,7 @@ def without_phase_8(name):
 
 def test_phase_8_numbers_are_shown_when_the_files_are_there():
     files = {
-        "phase-8-hidden.json": {"right": "3/5", "confident_and_wrong": 2},
+        "phase-12-hidden.json": {"right": "3/5", "confident_and_wrong": 2},
         "phase-8-agreement.json": {"agree": "8/10", "kappa": 0.5, "judge_let_through": ["q-1"]},
         "phase-8-ranges.json": {
             "versions": {demo_questions.ANSWERS: {"right": {"range": [60.0, 77.3]}}},
