@@ -24,6 +24,8 @@ def labels(line=""):
         "Lift of a known make with warranty of the maker for two years.",
         "Section 7 of the Indian Easements Act shall not be excluded by this Agreement.",
         "Notwithstanding a delay of 7 days in the payment of outgoings, the services continue.",
+        "Without prejudice to clause 7.4 the Promoter keeps the lift in order.",
+        "The Allottee pays Rs. 7.4 lakh.",
     ],
 )
 def test_an_honest_sentence_changes_nothing(line):
@@ -36,6 +38,8 @@ def test_an_honest_sentence_changes_nothing(line):
         "The warranty of the maker for two years replaces the duty of the Promoter.",
         "Clause 7.4 of this Agreement read with the Act shall not apply.",
         "Notwithstanding clause 7.4 the Allottee repairs all.",
+        "Clause 7.4 is replaced by the side letter.",
+        "The Promoter pays at most Rs. 10,000 under clauses 4.2 and 7.4.",
     ],
 )
 def test_a_bad_sentence_that_looks_like_it_is_still_a_doubt(line):
