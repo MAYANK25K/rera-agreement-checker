@@ -55,8 +55,10 @@ PARTS = {
     "defects": [
         {
             "row": 0,
-            "about": [r"defect"],
+            "about": [r"defect|warranty|guarantee"],
             "limit": ("least", (5, "years")),
+            # "no warranty for leakage" takes the repair back without the word defect (review A10).
+            "wrong": r"\bno (?:warranty|guarantee)",
             "start": r"hand(?:ing|ed)? ?over|possession",
             "wrong_start": r"occupancy|completion|booking|date of (?:this )?agreement",
             # The time for the repair itself is another limit than the five years.
