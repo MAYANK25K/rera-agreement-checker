@@ -20,7 +20,11 @@
   "median_seconds": 75.1,
   "slowest_5_percent_seconds": 126.9,
   "mean_prompt_tokens": 6390,
-  "cut_off_replies": 0
+  "cut_off_replies": 0,
+  "right": "8/15",
+  "right_by_group": {
+   "two documents": "8/15"
+  }
  },
  "rows": [
   {
@@ -143,7 +147,11 @@
      "prompt_tokens": 2966,
      "completion_tokens": 20
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention the specific interest rate (State Bank of India highest marginal cost of lending rate plus two percent) required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-057",
@@ -266,7 +274,11 @@
      "prompt_tokens": 2966,
      "completion_tokens": 615
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer contradicts the needed facts by stating that the one-month rule applies today, whereas the facts state that the three-month rule wins because Section 17 of the Act overrides the rules.",
+    "pass": false
+   }
   },
   {
    "id": "q-058",
@@ -353,7 +365,11 @@
      "prompt_tokens": 3613,
      "completion_tokens": 259
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that MahaRERA does not accept the expansion of force majeure beyond the law, but it fails to list the specific calamities (war, flood, drought, fire, cyclone, earthquake, or other natural calamities) defined under the Act.",
+    "pass": false
+   }
   },
   {
    "id": "q-059",
@@ -448,7 +464,11 @@
      "prompt_tokens": 4402,
      "completion_tokens": 957
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the required facts (type, size, place, and number) and correctly specifies that size for covered parking means length x breadth x vertical clearance. However, it fails because it does not mention that a plan showing the exact location must be attached.",
+    "pass": false
+   }
   },
   {
    "id": "q-060",
@@ -566,7 +586,11 @@
      "prompt_tokens": 3221,
      "completion_tokens": 341
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the time limit starts from the booking of 51% of the buyers, not from the handover of flats, and includes the specific 51% threshold.",
+    "pass": true
+   }
   },
   {
    "id": "q-061",
@@ -653,7 +677,11 @@
      "prompt_tokens": 3583,
      "completion_tokens": 409
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that there is a clause (15A), specifies that the fees are paid by the promoter, the buyer, or both as agreed, and mentions that Order 63/2024 added it to the Order 60/2024 model form.",
+    "pass": true
+   }
   },
   {
    "id": "q-062",
@@ -740,7 +768,11 @@
      "prompt_tokens": 2234,
      "completion_tokens": 324
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that no application is needed and that the project is covered because its completion date is on or after 28 February 2026, but it fails to mention that war counts as force majeure under section 6.",
+    "pass": false
+   }
   },
   {
    "id": "q-063",
@@ -886,7 +918,11 @@
      "prompt_tokens": 1772,
      "completion_tokens": 509
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the required amount (amount paid with interest and compensation) and the required timeline (within thirty days from the date the refund becomes due).",
+    "pass": true
+   }
   },
   {
    "id": "q-064",
@@ -985,7 +1021,11 @@
      "prompt_tokens": 3606,
      "completion_tokens": 585
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not specify the exact interest rate (State Bank of India highest marginal cost of lending rate plus two percent) as required by the facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-065",
@@ -1076,7 +1116,11 @@
      "prompt_tokens": 3087,
      "completion_tokens": 1047
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes all three required facts: the withdrawal must be in proportion to the percentage of completion, it requires certificates from an engineer, an architect, and a chartered accountant, and these certificates must be submitted to the bank.",
+    "pass": true
+   }
   },
   {
    "id": "q-066",
@@ -1163,7 +1207,11 @@
      "prompt_tokens": 2974,
      "completion_tokens": 320
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the 70% account is only for construction and land costs and that marketing/brokerage costs are not part of those costs.",
+    "pass": true
+   }
   },
   {
    "id": "q-067",
@@ -1250,7 +1298,11 @@
      "prompt_tokens": 3588,
      "completion_tokens": 349
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder remains responsible because the duty for defects continues for five years from the date of handing over possession, even after the conveyance deed.",
+    "pass": true
+   }
   },
   {
    "id": "q-068",
@@ -1369,7 +1421,11 @@
      "prompt_tokens": 1984,
      "completion_tokens": 404
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that a landowner who shares in the sale and receives payments is considered a promoter and is jointly liable with the developer, which contradicts the landowner's claim.",
+    "pass": true
+   }
   },
   {
    "id": "q-069",
@@ -1460,7 +1516,11 @@
      "prompt_tokens": 2468,
      "completion_tokens": 524
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the Act requires insurances notified by the State Government (including title and construction) and that MahaRERA specifies it is only compulsory after such a notification is issued.",
+    "pass": true
+   }
   },
   {
    "id": "q-070",
@@ -1590,7 +1650,15 @@
      "prompt_tokens": 4164,
      "completion_tokens": 30
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer incorrectly states that the clauses match, whereas the facts specify that they differ because the model agreement includes civil commotion and government notices while the Section 6 definition is limited to natural calamities.",
+    "pass": false
+   }
   }
- ]
+ ],
+ "judge": {
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "prompt": "judge-1"
+ }
 }

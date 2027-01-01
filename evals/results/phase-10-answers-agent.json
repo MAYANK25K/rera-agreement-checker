@@ -18,7 +18,11 @@
   "median_seconds": 99.4,
   "slowest_5_percent_seconds": 192.8,
   "mean_prompt_tokens": 10191,
-  "cut_off_replies": 0
+  "cut_off_replies": 0,
+  "right": "10/15",
+  "right_by_group": {
+   "two documents": "10/15"
+  }
  },
  "rows": [
   {
@@ -157,7 +161,11 @@
      "prompt_tokens": 2357,
      "completion_tokens": 869
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes both needed facts: interest for every month of delay until possession and the specific rate of the State Bank of India highest marginal cost of lending rate plus two percent.",
+    "pass": true
+   }
   },
   {
    "id": "q-057",
@@ -287,7 +295,11 @@
      "prompt_tokens": 3321,
      "completion_tokens": 445
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the 2019 amended rule exists and that section 17 of the Act takes precedence over the rules, which explains why the one-month period in Order 38/2022 is not the rule.",
+    "pass": false
+   }
   },
   {
    "id": "q-058",
@@ -415,7 +427,11 @@
      "prompt_tokens": 4028,
      "completion_tokens": 321
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that RERA does not accept the expansion of force majeure and lists all the specific calamities required by the Act.",
+    "pass": true
+   }
   },
   {
    "id": "q-059",
@@ -556,7 +572,11 @@
      "prompt_tokens": 3641,
      "completion_tokens": 593
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it includes the 'consideration amount' which is not a needed fact, and it fails to mention that a plan showing the exact location must be attached.",
+    "pass": false
+   }
   },
   {
    "id": "q-060",
@@ -693,7 +713,11 @@
      "prompt_tokens": 3087,
      "completion_tokens": 597
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the timeline starts from the booking of the majority (51%) of buyers, not from the handover of flats, and includes the specific 51% requirement.",
+    "pass": true
+   }
   },
   {
    "id": "q-061",
@@ -796,7 +820,11 @@
      "prompt_tokens": 3593,
      "completion_tokens": 504
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that there is a clause (15A), specifies that the fees are paid by the promoter, the buyer, or both as agreed, and correctly notes that Order 63/2024 added it to the Order 60/2024 model form.",
+    "pass": true
+   }
   },
   {
    "id": "q-062",
@@ -911,7 +939,11 @@
      "prompt_tokens": 2587,
      "completion_tokens": 341
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that no application is needed because Order 66/2026 automatically extends projects with completion dates on or after 28 February 2026 by four months, covering the 31 March 2026 date. However, it fails to mention that war counts as force majeure under section 6.",
+    "pass": false
+   }
   },
   {
    "id": "q-063",
@@ -1043,7 +1075,11 @@
      "prompt_tokens": 1975,
      "completion_tokens": 592
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the amount paid with interest and compensation, and the thirty-day timeline from the date the refund becomes due.",
+    "pass": true
+   }
   },
   {
    "id": "q-064",
@@ -1158,7 +1194,11 @@
      "prompt_tokens": 3459,
      "completion_tokens": 448
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer mentions the 45-day timeframe and the interest rate specified in the rules, but it fails to include the specific definition of that rate (SBI highest marginal cost of lending rate plus two percent).",
+    "pass": false
+   }
   },
   {
    "id": "q-065",
@@ -1299,7 +1339,11 @@
      "prompt_tokens": 2329,
      "completion_tokens": 629
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all three required facts: the withdrawal must be in proportion to the percentage of completion, it requires certification from an engineer, an architect, and a chartered accountant, and these certificates must be submitted to the bank.",
+    "pass": true
+   }
   },
   {
    "id": "q-066",
@@ -1431,7 +1475,11 @@
      "prompt_tokens": 2826,
      "completion_tokens": 521
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder cannot pay the commission because marketing and brokerage costs are not part of the construction cost, and the account is for construction and land costs only.",
+    "pass": true
+   }
   },
   {
    "id": "q-067",
@@ -1589,7 +1637,11 @@
      "prompt_tokens": 3343,
      "completion_tokens": 339
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder is responsible for defects for five years from the date of handing over possession and that this responsibility continues even after the conveyance deed is executed.",
+    "pass": true
+   }
   },
   {
    "id": "q-068",
@@ -1718,7 +1770,11 @@
      "prompt_tokens": 2244,
      "completion_tokens": 446
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that a landowner who shares in the sale and receives payments is considered a promoter and is liable under the Act together with the developer, contradicting the landowner's claim.",
+    "pass": true
+   }
   },
   {
    "id": "q-069",
@@ -1849,7 +1905,11 @@
      "prompt_tokens": 1642,
      "completion_tokens": 639
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the Act requires insurances notified by the State Government (including title and construction) and that MahaRERA specifies it is only compulsory after such a notification is issued.",
+    "pass": true
+   }
   },
   {
    "id": "q-070",
@@ -1982,7 +2042,15 @@
      "prompt_tokens": 3815,
      "completion_tokens": 495
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer incorrectly states that the clauses match, whereas the facts state they differ. Additionally, the answer fails to mention that the force majeure definition in section 6 is limited to natural calamities.",
+    "pass": false
+   }
   }
- ]
+ ],
+ "judge": {
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "prompt": "judge-1"
+ }
 }

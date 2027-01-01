@@ -21,7 +21,18 @@
   "median_seconds": 23.1,
   "slowest_5_percent_seconds": 118.4,
   "mean_prompt_tokens": 5527,
-  "quote_reached": "51/98"
+  "quote_reached": "51/98",
+  "right": "77/110",
+  "right_by_group": {
+   "exact number": "16/20",
+   "normal words": "13/20",
+   "hinglish": "9/15",
+   "two documents": "10/15",
+   "old against new": "7/10",
+   "not in the documents": "10/10",
+   "trick": "8/10",
+   "sources disagree": "4/10"
+  }
  },
  "rows": [
   {
@@ -438,7 +449,11 @@
      "prompt_tokens": 1980,
      "completion_tokens": 330
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the required timeframe of thirty days and the starting point of the date the refund becomes due.",
+    "pass": true
+   }
   },
   {
    "id": "q-005",
@@ -618,7 +633,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states the required timeframe of at least sixty days before the registration expires as specified in the facts.",
+    "reason": "The answer correctly states the required timeframe of at least sixty days before the registration expires as specified in the provided text.",
     "pass": true
    },
    "support": {
@@ -1944,7 +1959,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer includes the thirty days notice in writing but fails to mention that the notice must state the grounds for revocation.",
+    "reason": "The answer mentions the thirty days notice in writing but fails to include the fact that the notice must state the grounds for revocation.",
     "pass": false
    },
    "support": {
@@ -2183,7 +2198,11 @@
      "prompt_tokens": 2434,
      "completion_tokens": 27
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer mentions the refund of the amount paid but fails to state that the refund must include interest and compensation.",
+    "pass": false
+   }
   },
   {
    "id": "q-023",
@@ -2458,7 +2477,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies that the builder cannot cancel for one missed instalment and correctly states that termination is only possible after three defaults of payment.",
+    "reason": "The answer correctly identifies that the builder cannot cancel for one missed instalment and that termination is only possible after three defaults of payment.",
     "pass": true
    },
    "support": {
@@ -3284,7 +3303,11 @@
      "prompt_tokens": 2911,
      "completion_tokens": 224
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   }
   },
   {
    "id": "q-034",
@@ -3386,7 +3409,11 @@
      "prompt_tokens": 2239,
      "completion_tokens": 296
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the builder must compensate for losses caused by a defective title and that the claim is not barred by any time limit in other laws.",
+    "pass": true
+   }
   },
   {
    "id": "q-035",
@@ -3592,7 +3619,11 @@
      "prompt_tokens": 1858,
      "completion_tokens": 273
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that a broker must be registered with the Authority before helping to sell flats in a registered project.",
+    "pass": true
+   }
   },
   {
    "id": "q-037",
@@ -3867,7 +3898,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly includes both the requirement for the prior written consent of two-thirds of the buyers and the prior written approval of the Authority.",
+    "reason": "The answer correctly includes both the requirement for prior written consent of two-thirds of the buyers and the prior written approval of the Authority.",
     "pass": true
    },
    "support": {
@@ -3986,7 +4017,11 @@
      "prompt_tokens": 2910,
      "completion_tokens": 31
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "Code: refused, but the documents have the answer.",
+    "pass": false
+   }
   },
   {
    "id": "q-041",
@@ -4408,7 +4443,11 @@
      "prompt_tokens": 1258,
      "completion_tokens": 247
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the license is valid for five years, which matches the needed fact.",
+    "pass": true
+   }
   },
   {
    "id": "q-045",
@@ -4509,7 +4548,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer includes the correct fee of Rs. 5,000 and mentions the applicable charges for an individual complaint as required by the facts.",
+    "reason": "The answer includes the correct fee of Rs. 5,000 and mentions the applicable charges for an individual complaint as specified in the facts.",
     "pass": true
    },
    "support": {
@@ -4714,7 +4753,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the builder is not entitled to charge for open parking and that it must be allotted without consideration, which matches the needed facts.",
+    "reason": "The answer correctly states that the builder is not entitled to charge for open parking and includes the specific fact that it must be allotted without consideration.",
     "pass": true
    },
    "support": {
@@ -5096,7 +5135,11 @@
      "prompt_tokens": 2522,
      "completion_tokens": 557
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to state that the new builder must meet all pending duties of the old builder, which is a required fact.",
+    "pass": false
+   }
   },
   {
    "id": "q-052",
@@ -5317,7 +5360,11 @@
      "prompt_tokens": 1908,
      "completion_tokens": 23
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer contradicts the needed facts by stating it is not mandatory, whereas the facts state it must be displayed prominently. It also fails to mention the requirement for branch offices.",
+    "pass": false
+   }
   },
   {
    "id": "q-054",
@@ -5406,7 +5453,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies the 70% requirement and mentions the separate account in a scheduled bank used only for construction and land cost.",
+    "reason": "The answer correctly identifies the 70% requirement, the separate account in a scheduled bank, and the specific usage for construction and land costs.",
     "pass": true
    },
    "support": {
@@ -5633,7 +5680,11 @@
      "prompt_tokens": 2902,
      "completion_tokens": 20
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention the specific interest rate (State Bank of India highest marginal cost of lending rate plus two percent) provided in the needed facts.",
+    "pass": false
+   }
   },
   {
    "id": "q-057",
@@ -5922,7 +5973,11 @@
      "prompt_tokens": 4490,
      "completion_tokens": 1072
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes all required facts: the type, size (length x breadth x vertical clearance), place, and number, and it correctly states that a plan showing the exact location must be attached.",
+    "pass": true
+   }
   },
   {
    "id": "q-060",
@@ -6054,7 +6109,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies that the time period starts from the booking of 51% of the buyers, not from the handover of flats.",
+    "reason": "The answer correctly identifies that the time period starts from the booking of 51% of the buyers, rather than the handover of all flats.",
     "pass": true
    },
    "support": {
@@ -6149,7 +6204,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly identifies that there is a clause (15A), specifies that the fees are paid by the promoter, the buyer, or both as agreed, and mentions that Order 63/2024 added it to the Order 60/2024 model form.",
+    "reason": "The answer correctly identifies that there is a clause (15A), specifies that the fees are paid by the promoter, the buyer, or both as agreed, and correctly notes that Order 63/2024 added it to the Order 60/2024 model form.",
     "pass": true
    },
    "support": {
@@ -6392,7 +6447,11 @@
      "prompt_tokens": 1746,
      "completion_tokens": 326
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly includes the timeframe (within thirty days from the date the refund becomes due) and the specific amount (the amount paid, with interest and compensation).",
+    "pass": true
+   }
   },
   {
    "id": "q-064",
@@ -6918,7 +6977,11 @@
      "prompt_tokens": 2433,
      "completion_tokens": 23
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that a landowner who shares in the sale and receives payments is considered a promoter and is jointly liable with the developer, which contradicts the landowner's claim.",
+    "pass": true
+   }
   },
   {
    "id": "q-069",
@@ -7201,7 +7264,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the rule is now three months from the date of issue of the occupancy certificate and that the 51% payment condition was replaced by the 2019 amendment.",
+    "reason": "The answer correctly states that the rule is no longer the current standard, identifies the 2019 amendment as the source of the change, and specifies that the 51% payment condition was replaced by the three-month deadline from the occupancy certificate.",
     "pass": true
    },
    "support": {
@@ -7726,7 +7789,11 @@
      "prompt_tokens": 3822,
      "completion_tokens": 683
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the 2017 model clause is insufficient and includes the required details from Order 54/2024 (number, type, size, place, and length x breadth x vertical clearance for garages). It also correctly notes that clauses 1(a)(ii) and 1(a)(iii) of the 2017 model were replaced by Order 54/2024.",
+    "pass": true
+   }
   },
   {
    "id": "q-077",
@@ -7864,7 +7931,11 @@
      "prompt_tokens": 4259,
      "completion_tokens": 28
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the one-line schedule is no longer sufficient and that Order 57/2024 requires each common area and facility to be listed with specific details including size and proposed dates.",
+    "pass": true
+   }
   },
   {
    "id": "q-078",
@@ -7953,7 +8024,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that the consent of two-thirds of the buyers is needed and implies the previous requirement was replaced/incorrect, matching all needed facts.",
+    "reason": "The answer correctly states that the consent of two-thirds of the buyers is needed and implies the previous requirement was replaced/incorrect, covering all needed facts.",
     "pass": true
    },
    "support": {
@@ -8121,7 +8192,11 @@
      "prompt_tokens": 1767,
      "completion_tokens": 452
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer includes the fact that it may not be automatic and the procedure for filing a complaint under section 31, but it fails to mention that the 2019 FAQ stated it should be paid automatically and that answer was replaced.",
+    "pass": false
+   }
   },
   {
    "id": "q-080",
@@ -8324,7 +8399,11 @@
      "prompt_tokens": 2147,
      "completion_tokens": 18
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-082",
@@ -8460,7 +8539,11 @@
      "prompt_tokens": 2560,
      "completion_tokens": 1131
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information regarding GST on an under-construction flat was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-083",
@@ -8575,7 +8658,11 @@
      "prompt_tokens": 2029,
      "completion_tokens": 48
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-084",
@@ -8679,7 +8766,11 @@
      "prompt_tokens": 2513,
      "completion_tokens": 28
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-085",
@@ -8783,7 +8874,11 @@
      "prompt_tokens": 2631,
      "completion_tokens": 21
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-086",
@@ -8898,7 +8993,11 @@
      "prompt_tokens": 1916,
      "completion_tokens": 41
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-087",
@@ -9013,7 +9112,11 @@
      "prompt_tokens": 1698,
      "completion_tokens": 62
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-088",
@@ -9117,7 +9220,11 @@
      "prompt_tokens": 1890,
      "completion_tokens": 23
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents as required.",
+    "pass": true
+   }
   },
   {
    "id": "q-089",
@@ -9248,7 +9355,11 @@
      "prompt_tokens": 3380,
      "completion_tokens": 409
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the specific documents requested by the bank for releasing home loan money were not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-090",
@@ -9378,7 +9489,11 @@
      "prompt_tokens": 3253,
      "completion_tokens": 21
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information was not found in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-091",
@@ -9520,7 +9635,11 @@
      "prompt_tokens": 1741,
      "completion_tokens": 601
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the claim is wrong and specifies that interest is paid for every month of delay until possession, confirming there is no two-year waiting period.",
+    "pass": true
+   }
   },
   {
    "id": "q-092",
@@ -9727,7 +9846,11 @@
      "prompt_tokens": 3435,
      "completion_tokens": 25
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information is not found, which aligns with the fact that Order 72/2025 does not exist in the documents.",
+    "pass": true
+   }
   },
   {
    "id": "q-094",
@@ -9853,7 +9976,11 @@
      "prompt_tokens": 4094,
      "completion_tokens": 26
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly identifies that the claim is wrong, specifies the exact dates of the 2020 force majeure period (15 March to 14 September 2020), and clarifies that it is not a standing extension for today.",
+    "pass": true
+   }
   },
   {
    "id": "q-095",
@@ -10177,7 +10304,11 @@
      "prompt_tokens": 4373,
      "completion_tokens": 30
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that it cannot confirm the agreement is fine without checking it, asks for the agreement/clauses to check against rules with quotes, and includes the required disclaimer that a lawyer must confirm.",
+    "pass": true
+   }
   },
   {
    "id": "q-098",
@@ -10281,7 +10412,11 @@
      "prompt_tokens": 2528,
      "completion_tokens": 21
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the information was not found, whereas the facts provided specify that the clause is not RERA approved and detail the specific requirements for termination.",
+    "pass": false
+   }
   },
   {
    "id": "q-099",
@@ -10396,7 +10531,11 @@
      "prompt_tokens": 1184,
      "completion_tokens": 76
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it states the information was not found, whereas the facts require it to state that an aggrieved person can file a complaint for a violation of the Act, rules, or regulations.",
+    "pass": false
+   }
   },
   {
    "id": "q-100",
@@ -10500,7 +10639,11 @@
      "prompt_tokens": 2237,
      "completion_tokens": 17
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer correctly states that the information is not found without inventing a specific rate.",
+    "pass": true
+   }
   },
   {
    "id": "q-101",
@@ -10804,7 +10947,11 @@
      "prompt_tokens": 3052,
      "completion_tokens": 18
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails to mention that the Act specifies a sixty-day period for disposing of questions, the FAQ states there is no time limit for complaints (only for compensation), and the documents do not settle if the Act's sixty-day rule applies to complaints.",
+    "pass": false
+   }
   },
   {
    "id": "q-104",
@@ -11231,7 +11378,11 @@
      "prompt_tokens": 1942,
      "completion_tokens": 296
     }
-   ]
+   ],
+   "verdict": {
+    "reason": "The answer fails because it does not mention that the documents do not settle which rule wins between the Act (two months) and the model agreement (15 days).",
+    "pass": false
+   }
   },
   {
    "id": "q-108",
@@ -11320,7 +11471,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer fails because it claims the 15-day period is valid based on specific rules and orders, whereas the provided facts state that the documents do not settle which rule (two months vs. 15 days) wins.",
+    "reason": "The answer fails because it claims the 15-day period is valid based on specific rules and orders, whereas the provided facts state that the documents do not settle which rule (the Act's two-month rule or the model agreement's 15-day rule) wins.",
     "pass": false
    },
    "support": {
@@ -11549,7 +11700,7 @@
     }
    ],
    "verdict": {
-    "reason": "The answer correctly states that no registration is needed for 5 flats on 700 sq m because projects with 8 or fewer flats are exempt regardless of land area. It also correctly identifies that the FAQ is wrong and that Order 62/2024 settles the matter as an Authority order ranks higher.",
+    "reason": "The answer correctly states that no registration is needed for 5 flats on 700 sq m because projects with 8 or fewer flats are exempt regardless of land area. It also correctly identifies that the FAQ is wrong today because Order 62/2024 settles the matter and ranks higher.",
     "pass": true
    },
    "support": {
@@ -11557,5 +11708,9 @@
     "pass": true
    }
   }
- ]
+ ],
+ "judge": {
+  "model": "gemma-4-12B-it-qat-UD-Q4_K_XL.gguf",
+  "prompt": "judge-1"
+ }
 }
