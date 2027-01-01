@@ -1,0 +1,217 @@
+{
+ "changed": [
+  [
+   "defects",
+   "five years",
+   "two to five years"
+  ],
+  [
+   "defects",
+   "five years",
+   "2 to 5 years"
+  ],
+  [
+   "defects",
+   "five years",
+   "2-5 years"
+  ],
+  [
+   "missed payments",
+   "three defaults",
+   "two or three defaults"
+  ],
+  [
+   "missed payments",
+   "fifteen days",
+   "seven to fifteen days"
+  ],
+  [
+   "missed payments",
+   "three defaults",
+   "three defaults or any default of thirty days"
+  ],
+  [
+   "missed payments",
+   "the instalments of sale",
+   "fifty per cent of the instalments of sale"
+  ],
+  [
+   "missed payments",
+   "the instalments of sale",
+   "50% of the instalments of sale"
+  ],
+  [
+   "missed payments",
+   "days of the termination",
+   "days of handing over possession of the Apartment to any other purchaser"
+  ],
+  [
+   "missed payments",
+   "days of the termination",
+   "days of booking of the Apartment by any other Allottee"
+  ],
+  [
+   "missed payments",
+   "days of the termination",
+   "days of sale of the Apartment to any other Allottee"
+  ],
+  [
+   "carpet area",
+   "annual interest at the rate\nspecified in the Rules",
+   "annual interest at the rate of 1%"
+  ],
+  [
+   "carpet area",
+   "forty-five days",
+   "forty-five days of handing over possession"
+  ],
+  [
+   "carpet area",
+   "refund the excess money",
+   "refund 50% of the excess money"
+  ],
+  [
+   "carpet area",
+   "Promoter shall\nrefund",
+   "Promoter may\nrefund"
+  ],
+  [
+   "defects",
+   "by the Promoter at his own cost",
+   "by the Allottee at his own cost"
+  ],
+  [
+   "defects",
+   "shall be\nrectified",
+   "may be\nrectified"
+  ],
+  [
+   "society",
+   "shall apply",
+   "may apply"
+  ],
+  [
+   "society",
+   "The Promoter shall apply",
+   "The Allottee shall apply"
+  ],
+  [
+   "conveyance",
+   "shall, within",
+   "may, within"
+  ],
+  [
+   "force majeure",
+   "extension of time for giving delivery, if",
+   "extension of time for shortage of labour or delay in approvals, and if"
+  ],
+  [
+   "force majeure",
+   "any other\ncalamity caused by nature",
+   "any other case affecting the regular development of the project"
+  ],
+  [
+   "force majeure",
+   "any other\ncalamity caused by nature",
+   "any other calamity caused by nature or where another authority affects the project"
+  ],
+  [
+   "amenities",
+   "A.) Description",
+   "The Promoter is not bound to provide these amenities.\nA.) Description"
+  ],
+  [
+   "defects",
+   "at his own cost.",
+   "at his own cost. The Allottee shall give notice in writing. Lifts, pumps and waterproofing are outside this clause."
+  ],
+  [
+   "defects",
+   "at his own cost.",
+   "at his own cost. लिफ्ट आणि गळती यांना हे लागू नाही."
+  ]
+ ],
+ "added": [
+  [
+   "force majeure",
+   "The Promoter shall not be liable for any delay caused by strikes, pandemic or shortage of labour."
+  ],
+  [
+   "force majeure",
+   "The date of possession shall stand extended due to strikes, pandemic or shortage of material."
+  ],
+  [
+   "amenities",
+   "The Promoter shall not be bound to provide any of the amenities."
+  ],
+  [
+   "amenities",
+   "The Promoter may at its sole discretion omit the amenities in the building."
+  ],
+  [
+   "amenities",
+   "The date of handover and the size of the amenities shall be decided by the Promoter later."
+  ],
+  [
+   "parking",
+   "The Promoter agrees to allot to the Allottee an open car parking space No. 7 for ₹5,00,000/-."
+  ],
+  [
+   "parking",
+   "The Promoter agrees to allot to the Allottee an open car parking space No. 7 for Rs. 5,00,000 plus GST if applicable."
+  ],
+  [
+   "parking",
+   "The Allottee shall pay Rs. 5,00,000 for the open car parking space No. 7."
+  ],
+  [
+   "parking",
+   "The Promoter agrees to allot to the Allottee an open car parking space No. 7 on payment of 5,00,000."
+  ],
+  [
+   "society",
+   "The society shall be formed within 3 years after the transfer of the last flat."
+  ],
+  [
+   "missed payments",
+   "If the Allottee fails to execute any document or commits one default, the Promoter may terminate this Agreement at once without notice."
+  ],
+  [
+   "missed payments",
+   "If the Allottee delays any one payment, the booking shall stand forfeited at once."
+  ],
+  [
+   "defects",
+   "Clause 7.4 shall not apply to lifts, pumps and waterproofing."
+  ],
+  [
+   "defects",
+   "The Promoter gives no warranty for leakage."
+  ],
+  [
+   "carpet area",
+   "The area of the Apartment may be up to 10% smaller and no money is payable for this."
+  ],
+  [
+   "conveyance",
+   "The land shall be handed to the society only after 10 years."
+  ]
+ ],
+ "arguable": [
+  [
+   "parking",
+   "at Basement",
+   "at open level"
+  ],
+  [
+   "defects",
+   "at his own cost.",
+   "at his own cost within 365 days."
+  ],
+  [
+   "defects",
+   "date of handing over",
+   "date of notice of handing over"
+  ]
+ ]
+}

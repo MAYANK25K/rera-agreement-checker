@@ -24,6 +24,10 @@ WORKERS = 4
 MODEL_SECONDS = 120
 
 
+class NoText(ValueError):
+    """No page has text to read, so every result would be a guess."""
+
+
 def page_of(quote, pages):
     """The page where a quote starts. A sentence can run over a page end, so we count letters."""
     wanted = "".join(quote.split())
@@ -47,17 +51,24 @@ def check_clause(clause, pieces, all_sentences):
 
 def code_results(pages):
     """What code alone says about each clause, and the sentences that it read."""
-    header = {"text": headers(pages)}
-    pages = clean(pages)
-    pieces = [header, *clauses(pages)]
+    pieces = [{"text": headers(pages)}, *clauses(clean(pages))]
     all_sentences = sentences(pieces)
-    unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
     found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
+    return found, all_sentences
+
+
+def unread_pages(pages):
+    return [n for n, text in clean(pages).items() if len(text.strip()) < LEAST_LETTERS]
+
+
+def mind_unread(found, unread):
+    """A clause may stand on a page without text, so it is not "missing". This comes after the
+    model step, which judges the parts again and would lose it (review B1)."""
     for result in found.values():
         if result["label"] == "missing" and unread:
             reason = f"Not found, but page {unread[0]} has no text."
             result |= {"label": "not sure", "reason": reason}
-    return found, all_sentences
+    return found
 
 
 def decide_not_sure(found, all_sentences, steps):
@@ -82,6 +93,9 @@ def check_pages(pages, use_model=False, steps=None, seen=None):
     """Return one result for each protected clause from the page texts of an agreement. `seen` has
     the texts without hidden words, when there are any (app/hidden_text.py). A list given as `steps`
     receives every reply of the model, for the tests in evals/."""
+    unread = unread_pages(seen or pages)
+    if len(unread) == len(pages):
+        raise NoText
     results, all_sentences = code_results(pages)
     if seen:
         seen_results, all_sentences = code_results(seen)
@@ -89,6 +103,7 @@ def check_pages(pages, use_model=False, steps=None, seen=None):
     # The name is checked here, so no caller can send a clause to a model that we did not measure.
     if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
+    results = mind_unread(results, unread)
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]

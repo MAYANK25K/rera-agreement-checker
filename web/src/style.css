@@ -20,11 +20,12 @@ a { color: var(--main); }
 
 .warning { border-left: 4px solid var(--ink); padding-left: 0.75rem; font-weight: 600; }
 .error { background: #fde8e6; border: 1px solid #8f1d14; border-radius: 6px; padding: 0.75rem; }
-.small { color: var(--soft); font-size: 0.9375rem; margin: 0; }
+.small { color: var(--soft); font-size: 0.9375rem; margin: 0; overflow-wrap: anywhere; }
 .count { font-weight: 600; min-height: 1.55em; }
 
 form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   justify-items: start;
   background: #fff;
@@ -44,7 +45,7 @@ form button, main > button {
   padding: 0.625rem 1.25rem;
   cursor: pointer;
 }
-button:disabled { background: var(--soft); cursor: wait; }
+button[aria-disabled="true"] { background: var(--soft); cursor: wait; }
 
 table { width: 100%; border-collapse: collapse; background: #fff; margin-bottom: 1.25rem; }
 caption { text-align: left; color: var(--soft); padding-bottom: 0.5rem; }

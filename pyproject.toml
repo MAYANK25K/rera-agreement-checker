@@ -13,6 +13,9 @@ dependencies = [
 
 [dependency-groups]
 dev = ["fpdf2>=2.9", "pytest>=9.2", "ruff>=0.17"]
+ragas = [
+    "ragas==0.4.4",
+]
 read = [
     "docling==2.159.2",
     "onnxruntime>=1.23",

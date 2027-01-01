@@ -5,11 +5,18 @@ inside the clause). The first part of a clause is its main rule. This file has o
 """
 
 BUYER = r"(?:allottee|purchaser|buyer)"
+# The law puts the duty on the builder: "may", or the buyer acting, is not the same (review A7).
+BUILDER_SHALL = [r"promoter|developer|builder", r"\bshall\b"]
+# A buyer who never signs has no agreement yet, so that case is another subject. Only the words
+# of the official form, so "fails to execute any document" in a default clause is judged (A5).
+UNSIGNED = r"fails? to execute (?:and (?:deliver|register)|(?:this|the said) agreement)"
 # The parking must stand near the promise. The sale of the flat can name it far behind, as a price.
 PARKING_DEAL = (
     r"\b(?:sell|allot|allots|allotted)\b.{0,80}(?:parking|garage)"
     r"|(?:parking|garage).{0,80}\b(?:sold|allotted)\b"
 )
+# A refund counted from a later event, such as the sale of the flat to someone else (review A3).
+REFUND_LATE = r"possession|hand(?:ing|ed)? ?over|\bsale of the|\bsold\b|resale|booking|allotment"
 
 # about: a sentence belongs to the part when all of these are in it, and nothing of "other".
 # subject: enough for a sentence in Hinglish, whose verbs we do not know.
@@ -24,12 +31,13 @@ PARTS = {
             "row": 0,
             "about": [r"society|association", r"form|regist|appl"],
             "subject": r"society|association",
-            "other": r"transfer|convey",
+            "other": r"transferred|\bconvey",  # not "the transfer of the last flat" (A5)
             "limit": ("most", (3, "months")),
             "start": r"\b51 %.*book|majority.*book",
             "wrong_start": r"(?<!\b51) %|possession|occupancy|completion|last|\bsold\b|unsold|minimum",
             # The official form gives the buyer some days to sign and return papers.
             "skip": r"within \d+ days of the same being forwarded",
+            "needs": BUILDER_SHALL,
         },
     ],
     "conveyance": [
@@ -39,6 +47,7 @@ PARTS = {
             "limit": ("most", (3, "months")),
             "start": r"occupancy certificate",
             "wrong_start": r"possession|completion|\bsold\b|unsold|last (?:flat|apartment|unit)|full payment",
+            "needs": BUILDER_SHALL,
         },
     ],
     "defects": [
@@ -71,6 +80,9 @@ PARTS = {
             "row": 1,
             "about": [r"refund|return|pay back", r"excess|carpet area"],
             "limit": ("most", (45, "days")),
+            # The law names no start, so a start here is only a doubt, never "differs".
+            "start": "",
+            "wrong_start": REFUND_LATE,
             "needs": [r"interest"],
             "wrong": r"without (?:any )?interest",
         },
@@ -80,23 +92,26 @@ PARTS = {
             "row": 0,
             "about": [r"default|instal?lment", r"terminat|cancel"],
             "subject": r"default|instal?lment|\bkist",
-            # A buyer who never signs has no agreement yet, so that case is another subject.
-            "other": r"fails to execute",
+            "other": UNSIGNED,
             "limit": ("least", (3, "defaults")),
+            # Ending the agreement on one default is the opposite of the rule (review A2).
+            "wrong": r"(?<!without )\bany (?:one |single )?default\b",
             "silent": "not sure",
         },
         {
             "row": 1,
             "about": [r"notice", r"terminat|cancel"],
-            "other": r"fails to execute",
+            "other": UNSIGNED,
             "limit": ("least", (15, "days")),
             "needs": [r"regist?ered post|\bRPAD\b", r"e-?mail"],
         },
         {
             "row": 2,
             "about": [r"refund|return|pay back", r"terminat|cancel"],
-            "other": r"fails to execute",
+            "other": UNSIGNED,
             "limit": ("most", (30, "days")),
+            "start": r"terminat|cancel",
+            "wrong_start": REFUND_LATE,
         },
     ],
     "parking": [
@@ -117,7 +132,8 @@ PARTS = {
         {
             "row": 3,
             "about": [PARKING_DEAL, r"open (?:car )?parking"],
-            "wrong": r"(?<!without )(?<!without any )consideration|\bprice\b|\bRs\b",
+            # A price in any form: "Rs", "₹" or "INR" (review A4).
+            "wrong": r"(?<!without )(?<!without any )consideration|\bprice\b|\bRs\b|₹|\bINR\b",
             "optional": True,
         },
     ],

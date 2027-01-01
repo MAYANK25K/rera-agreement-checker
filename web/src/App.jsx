@@ -18,13 +18,15 @@ function count(rows) {
 function Upload({ busy, onCheck }) {
   const send = (event) => {
     event.preventDefault();
+    if (busy) return;
     onCheck(event.target.elements.file.files[0]);
   };
   return (
     <form onSubmit={send}>
       <label htmlFor="file">Your agreement for sale (PDF, up to {MOST_BYTES / 1024 ** 2} MB)</label>
       <input id="file" name="file" type="file" accept="application/pdf,.pdf" required />
-      <button type="submit" disabled={busy}>
+      {/* Not "disabled": that would take the keyboard focus away during the check. */}
+      <button type="submit" aria-disabled={busy}>
         {busy ? "Checking..." : "Check my agreement"}
       </button>
       <p className="small">Your file is not saved. It is gone as soon as the check ends.</p>
@@ -55,7 +57,9 @@ function Outcome({ busy, error, done }) {
       </p>
       {done && (
         <>
-          <p className="small">Checked by: {done.checkedBy}</p>
+          <p className="small">
+            File: {done.name}. Checked by: {done.checkedBy}
+          </p>
           <Results rows={done.rows} />
           <button type="button" onClick={() => downloadReport(done.rows, done.name, done.checkedBy)}>
             Download the report

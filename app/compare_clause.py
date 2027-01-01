@@ -9,7 +9,7 @@ import re
 
 from app.amounts import amounts, compare, plain_numbers, same_kind
 from app.clause_rules import AT_MOST, DOUBT, OFFICIAL
-from app.law_words import is_about, is_hinglish, new_words
+from app.law_words import is_about, is_hinglish, new_amounts, new_words
 
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
@@ -22,11 +22,20 @@ CANCEL = (
 # Doubts about a number stay with code. app/read_clause.py does not ask the model about them.
 NOT_READ = "A number could not be read."
 MANY = "It has more than one amount, or the units cannot be compared exactly."
+OTHER_AMOUNT = "It has an amount that the official texts do not use for this rule."
 UNREAD = r"\? ?(%|days|weeks|months|years)|(?:within|period of)[^.\d]{0,20}(day|month|year)"
+# "2 to 5 years" is a range, and only its last number stands next to the unit (review A1).
+UNREAD += r"|\d ?(?:to|or|and|-|–|/) ?\d+(?:\.\d+)? (?:%|days|weeks|months|years|defaults)"
 
 
 def has(find, text):
     return bool(re.search(find, text, re.IGNORECASE))
+
+
+def say(amount):
+    """The units are plural in our tables, so one year needs its own form."""
+    value, unit = amount
+    return f"{value} {unit.removesuffix('s') if value == 1 else unit}"
 
 
 def judge_amount(text, part):
@@ -36,7 +45,7 @@ def judge_amount(text, part):
     found = [a for a in amounts(text) if same_kind(a[1], limit[1])]
     results = {compare(amount, side, limit) for amount in found}
     if results == {"wrong"}:
-        return "differs", f"It says {found[0][0]} {found[0][1]}, the rule {limit[0]} {limit[1]}."
+        return "differs", f"It says {say(found[0])}, the rule {say(limit)}."
     if has(UNREAD, text):
         return "not sure", NOT_READ
     if not results:
@@ -51,7 +60,7 @@ def judge_amount(text, part):
         return "not sure" if right_too else "differs", "The time is counted from something else."
     if not has(part.get("start", ""), after):
         return "not sure", "The amount is right, but its starting point is not clear."
-    return "matches", f"It says {value} {unit}, as the rule."
+    return "matches", f"It says {say(found[0])}, as the rule."
 
 
 def judge(sentence, part):
@@ -71,6 +80,8 @@ def judge(sentence, part):
     at_most = "limit" in part and part["limit"][0] == "most"
     harmless = OFFICIAL + (AT_MOST if at_most else "")
     both = re.sub(harmless, "", f"{sentence['text']} {sentence['next']}", flags=re.IGNORECASE)
+    if new_amounts(sentence, part):
+        return "not sure", OTHER_AMOUNT
     if word := re.search(DOUBT, both, re.IGNORECASE):
         return "not sure", f'The words "{word.group().strip()}" may change the rule.'
     if new := new_words(sentence, part):

@@ -125,6 +125,14 @@ def test_a_slow_model_is_not_waited_for(monkeypatch):
     go_on.set()
 
 
+def test_an_unread_page_keeps_not_sure_with_the_model_on(model):
+    """Review B1: the model step judged the parts again and lost the rule for unread pages."""
+    asked = model("differs")
+    pages = {1: "A short letter. " * 9, 2: ""}
+    assert {row["label"] for row in check.check_pages(pages, use_model=True)} == {"not sure"}
+    assert asked == []
+
+
 def test_clauses_never_go_to_another_model(monkeypatch, model):
     asked = model("differs")
     monkeypatch.setattr(llm, "answer_model_is_on", lambda: False)
