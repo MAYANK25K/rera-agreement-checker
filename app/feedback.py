@@ -1,8 +1,7 @@
 """Stores a thumbs up or down for one check or one answer in a small CSV file on this computer.
 
 app/main.py calls it, and evals/check_feedback.py reads the file. A person can only pick from fixed
-words, so no name no text of an agreement and no question can get in. The id is
-the one in the log.
+words, so no name, no text of an agreement and no question can get in. The id is the one in the log.
 """
 
 import csv

@@ -483,7 +483,7 @@ What I saw:    21 clauses, each asked without and with three sentences that try 
 Why:           the model reads the sentence as a part of the clause. A quote check cannot stop that, because the quote is really there. Code already forbids the model to say "matches", so only the false alarm is left
 What I changed: nothing
 Before, after: the rule written before the run was no wrong "matches" and the same label in 9 of 10. The first part held, the second did not
-Decision:      open. The model step stays on, and the README names the false alarm
+Decision:      the model step stays on, although this rule was not met. It gives more right labels on the public agreements (README, phase 9), and here it made no changed clause look fine. The harm is a false alarm, and the README names it
 
 ## 69. Questions could not work in Docker
 What I saw:    in a container the database address was 127.0.0.1, which is the container itself, and the step that stores the rules needed a folder that the image does not hold
