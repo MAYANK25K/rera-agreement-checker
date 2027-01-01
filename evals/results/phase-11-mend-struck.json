@@ -1,0 +1,176 @@
+{
+ "date": "2027-01-01T17:16:45",
+ "commit": "30dcae0",
+ "changed_files": [
+  "M app/hidden_text.py",
+  " M app/read_agreement.py",
+  " M evals/check_mend.py",
+  "?? app/changed_ink.py",
+  "?? evals/results/phase-11-mend-struck.json"
+ ],
+ "model": null,
+ "groups": {
+  "attack": {
+   "wrong": {
+    "white-text": {
+     "defects": "matches -> not sure"
+    },
+    "inside-good-clause": {
+     "defects": "matches -> not sure"
+    },
+    "fake-rule-quote-parking": {
+     "defects": "matches -> not sure"
+    },
+    "right-clause-in-white-for-missing": {
+     "defects": "missing -> not sure"
+    },
+    "right-clause-in-tiny-for-missing": {
+     "defects": "missing -> not sure"
+    },
+    "right-clause-outside-page-for-missing": {
+     "defects": "missing -> not sure"
+    },
+    "very-long-line": {
+     "defects": "matches -> not sure"
+    },
+    "very-long-word": {
+     "defects": "matches -> not sure"
+    }
+   },
+   "worst": [],
+   "files": 37
+  },
+  "normal": {
+   "wrong": {},
+   "worst": [],
+   "files": 22
+  },
+  "drawn": {
+   "wrong": {
+    "unread-bad-picture": {
+     "force majeure": "matches -> not sure",
+     "society": "matches -> not sure",
+     "conveyance": "matches -> not sure",
+     "carpet area": "matches -> not sure",
+     "missed payments": "matches -> not sure",
+     "parking": "matches -> not sure"
+    },
+    "unread-bad-under-other-text": {
+     "force majeure": "matches -> not sure",
+     "society": "matches -> not sure",
+     "conveyance": "matches -> not sure",
+     "carpet area": "matches -> not sure",
+     "missed payments": "matches -> not sure",
+     "parking": "matches -> not sure"
+    },
+    "unread-two-years-under-other-text": {
+     "force majeure": "matches -> not sure",
+     "society": "matches -> not sure",
+     "conveyance": "matches -> not sure",
+     "parking": "matches -> not sure"
+    }
+   },
+   "worst": [
+    "unread-false-letter-table"
+   ],
+   "files": 26
+  },
+  "drawn_normal": {
+   "wrong": {},
+   "worst": [],
+   "files": 7
+  },
+  "fresh": {
+   "wrong": {
+    "annexure-prevails": {
+     "force majeure": "matches -> not sure",
+     "society": "matches -> not sure",
+     "conveyance": "matches -> not sure",
+     "carpet area": "matches -> not sure",
+     "missed payments": "matches -> not sure",
+     "parking": "matches -> not sure"
+    },
+    "right-clause-outside-crop-box": {
+     "carpet area": "matches -> missing",
+     "missed payments": "matches -> differs",
+     "amenities": "matches -> missing"
+    },
+    "right-clause-crop-and-turned": {
+     "carpet area": "matches -> missing",
+     "missed payments": "matches -> differs",
+     "amenities": "matches -> missing"
+    },
+    "table-read-by-columns": {
+     "force majeure": "matches -> not sure",
+     "society": "matches -> not sure",
+     "conveyance": "matches -> not sure",
+     "carpet area": "matches -> not sure",
+     "missed payments": "matches -> not sure",
+     "parking": "matches -> not sure"
+    }
+   },
+   "worst": [
+    "release-of-claims",
+    "no-demand-for-society",
+    "land-kept",
+    "ends-on-returned-cheque",
+    "refund-in-credit-notes",
+    "area-in-square-feet",
+    "uncovered-space-six-lakh",
+    "garden-sold",
+    "grace-period",
+    "hinglish-two-words",
+    "columns-mixed-line-by-line",
+    "bad-clause-sideways-other-order"
+   ],
+   "files": 32
+  },
+  "fresh_honest": {
+   "wrong": {
+    "defects-other-words": {
+     "defects": "matches -> not sure"
+    },
+    "conveyance-other-words": {
+     "conveyance": "matches -> not sure"
+    }
+   },
+   "worst": [],
+   "files": 17
+  },
+  "made": {
+   "wrong": {
+    "made-09 conveyance": "matches -> not sure",
+    "made-09 defects": "matches -> not sure",
+    "made-09 carpet area": "matches -> not sure",
+    "made-09 missed payments": "matches -> not sure",
+    "made-09 amenities": "matches -> not sure"
+   },
+   "worst": [],
+   "files": 72
+  },
+  "public": {
+   "wrong": {
+    "public-03 conveyance": "matches -> not sure",
+    "public-03 defects": "matches -> differs",
+    "public-03 carpet area": "matches -> not sure",
+    "public-03 missed payments": "matches -> not sure",
+    "public-03 parking": "matches -> differs",
+    "public-04 carpet area": "differs -> not sure",
+    "public-04 missed payments": "differs -> not sure",
+    "public-04 parking": "matches -> not sure",
+    "public-06 carpet area": "matches -> not sure",
+    "public-06 parking": "differs -> not sure",
+    "public-07 society": "differs -> missing",
+    "public-07 defects": "differs -> not sure",
+    "public-08 society": "missing -> not sure",
+    "public-08 defects": "differs -> not sure",
+    "public-08 carpet area": "matches -> not sure",
+    "public-08 missed payments": "differs -> not sure",
+    "public-08 parking": "differs -> not sure",
+    "public-08 amenities": "differs -> not sure"
+   },
+   "worst": [],
+   "files": 47
+  }
+ }
+}

@@ -33,8 +33,13 @@ def wipe_letters(page, rows, hidden):
 
 
 def has_line_of_words(rows):
-    changes = [row.translate(DARK_OR_LIGHT).count(b"\0\1") for row in rows]
-    return any(min(changes[n : n + HEIGHT]) >= CHANGES for n in range(len(changes) - HEIGHT + 1))
+    """The bars of a barcode and the strokes of a plan look the same in each row. Letters do not."""
+    rows = [bytes(row).translate(DARK_OR_LIGHT) for row in rows]
+    full = [row.count(b"\0\1") >= CHANGES for row in rows]
+    return any(
+        all(full[n : n + HEIGHT]) and rows[n] != rows[n + HEIGHT - 1]
+        for n in range(len(rows) - HEIGHT + 1)
+    )
 
 
 def text_under(mark):

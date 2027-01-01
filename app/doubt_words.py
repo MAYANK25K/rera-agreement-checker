@@ -10,6 +10,11 @@ DOUBT = (
     r"\bexcept|\bexclu|\bunless\b|notwithstanding|\bnot\b|\bno (?!\W)|\bonly\b|subject to|deduct"
     r"|\blater\b|extension|extended|\bunsold\b|\bdecide"
 )
+# "Lift with a warranty of the maker for two years" is not the duty of the builder.
+MAKER = (
+    r"^(?!.*(?:promoter|developer|builder|defect)).*(?:warranty|guarantee).*(?:maker|manufactur)"
+    r"|^(?!.*(?:promoter|developer|builder|defect)).*(?:maker|manufactur).*(?:warranty|guarantee)"
+)
 # Other words for the same thing. They never change a rule.
 SAME_WORDS = (
     "an and or of in on at to by from for with within as is are be shall will has have which that "
