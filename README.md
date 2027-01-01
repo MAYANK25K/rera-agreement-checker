@@ -1,27 +1,72 @@
 # RERA Agreement Checker
 
-This tool helps flat buyers, brokers and property lawyers in Maharashtra see which protected clauses of an agreement
-for sale were changed, with the sentence of the agreement next to the official MahaRERA rule.
+**Before you sign for a flat in Maharashtra, see what the builder changed in the agreement.**
+
+Builders must use the model agreement of MahaRERA, the state's real estate authority, and some of its clauses may not
+be changed. A buyer gets a long PDF and cannot see what is different. This tool reads the PDF, compares eight clauses
+that protect the buyer with the official rules, and marks the words that differ on the buyer's own pages.
+
+**Try it: https://mayank25k.github.io/rera-agreement-checker/** No sign-up. The file stays in your browser.
 
 It is not legal advice. A lawyer must confirm every result.
 
-**Demo page:** https://mayank25k.github.io/rera-agreement-checker/
-Add your agreement as a PDF there, or try one of three examples. The check runs inside your browser, so the file is
-not sent anywhere. This page uses code alone. The app on your own computer adds a language model for unclear clauses
-and answers questions.
+![The result: a list of clauses on the left, the agreement with the marked words on the right](docs/pictures/3-result.png)
 
-![The results page for an agreement that we made ourselves](docs/pictures/check-page.png)
+## How it looks in use
 
-- **Check an agreement.** Upload the PDF. Each of eight protected clauses gets one of four results: matches, differs,
-  missing or not sure. Click a clause to see both texts, the page and a link to the official document. The file stays in
-  memory and is gone after the check.
-- **Ask a question** about the rules, in English or Hinglish. The answer comes with quotes that code has found word for
-  word in the official text, or it says "I did not find this".
+**1. Choose your agreement.** Or try one of three examples that we made.
 
-## Before and after
+![The first page, with the button to choose a PDF](docs/pictures/1-start.png)
 
-110 questions for daily work, and 55 hidden ones that are kept apart. "Start" is the two simple ways we began with:
-whole documents in the prompt, or a simple search.
+**2. Wait a few seconds.** Your browser reads the PDF page by page. Nothing is sent to a server.
+
+![Small pages fill up while the PDF is read](docs/pictures/2-reading.png)
+
+**3. See what differs, and where.** Press a clause: your agreement opens at that page, with the words marked, next to
+the rule and a link to the official document. This is the picture at the top.
+
+**4. See what is not there.** A clause that we did not find is named too.
+
+![A clause about free repairs that was not found in the agreement](docs/pictures/4-missing.png)
+
+**5. Ask the builder.** The tool writes a message with each point, its page and its rule. You can change it and copy it.
+It sends nothing. You can also download a report.
+
+![The message to the builder, ready to copy](docs/pictures/5-message.png)
+
+It also works on a phone. The whole walk, step by step: [docs/guide.md](docs/guide.md).
+
+## What it checks
+
+| Clause | The question behind it |
+|---|---|
+| Carpet area | How much smaller may the flat become? |
+| Free repairs | How long must the builder repair defects for free? |
+| Missed payments | When may the builder cancel the agreement? |
+| Reasons for delay | For which reasons may the builder be late? |
+| Housing society | When does the builder form the society? |
+| Handing over the building | When do the building and land go to the society? |
+| Parking space | Are number, type, size and place written down? |
+| Amenities | Are the common areas listed, with size and date? |
+
+Each one gets one of four results: **matches**, **differs**, **missing** or **not sure**.
+
+## Two ways to use it
+
+| | Online page | App on your own computer |
+|---|---|---|
+| Checks an agreement | Yes, by code alone | Yes, and a local language model reads the unclear clauses |
+| Answers questions about the rules, with quotes | No, it only shows saved answers | Yes, in English or Hinglish |
+| Where the PDF goes | Nowhere, it stays in the browser | Only into the memory of your computer |
+| What you need | A browser | Docker, and a graphics card for questions |
+
+## How good is it?
+
+On blank agreements of real builders, the online page is right for 29 of 47 clauses, and the app with its model for 35
+of 47. So treat a result as a hint where to look, not as an answer.
+
+110 questions for daily work, and 55 hidden ones that are kept apart, test the answers. "Start" is the two simple ways
+we began with: whole documents in the prompt, or a simple search.
 
 <!-- before and now: start -->
 | Questions | Start: no search | Start: simple search | Now | Hidden questions, second and last use |
@@ -65,18 +110,25 @@ tests in `tests/` and `evals/review_cases.json`, so they cannot come back withou
 
 ```mermaid
 flowchart LR
-    U[Web page] -->|PDF| C[Code compares<br>eight clauses]
-    C -->|not sure| M[Local language model:<br>may only say differs]
-    C --> R[Results with<br>both texts]
-    M --> R
-    U -->|question| S[(Database:<br>closest 50 pieces)]
+    U[Your PDF] --> C[Code compares<br>eight clauses]
+    C --> R[Results, marked on<br>your own pages]
+    C -.->|not sure, app only| M[Local language model:<br>may only say differs]
+    M -.-> R
+    Q[Question, app only] --> S[(Database:<br>closest 50 pieces)]
     S --> K[Reranker<br>keeps 8]
     K --> W[Local language model<br>answers and proves]
     W --> P[Code checks<br>every quote]
 ```
 
-Numbers such as 3%, 45 days and 5 years are compared by code, never by a model. Everything runs on one laptop with an
-8 GB graphics card, and no paid service is used. More pictures: [docs/design.md](docs/design.md).
+- **Code compares the numbers, never a model.** 3%, 45 days and 5 years are read and compared by plain Python.
+- **The online page runs the same Python inside the browser** (with Pyodide). A test compares it with the computer in
+  every pull request.
+- **Every quote in an answer is checked word for word** against the official text. If it cannot be proven, the answer
+  is "I am not sure".
+- **No paid service.** The models run on one laptop with an 8 GB graphics card.
+
+Built with Python, FastAPI, PostgreSQL (pgvector and BM25), llama.cpp, Ollama, React for the app, and plain HTML, CSS
+and JavaScript for the online page. More pictures: [docs/design.md](docs/design.md).
 
 ## Run it
 
@@ -89,7 +141,7 @@ docker compose up -d
 ```
 
 Open http://127.0.0.1:8000 and upload `evals/agreements/made/made-04.pdf`. Two clauses in it were changed.
-This is the check by code alone. Questions, and the model step of the check, need model servers on your computer:
+This is the check by code alone. The app has a simpler look than the online page. Questions, and the model step of the check, need model servers on your computer:
 [docs/run.md](docs/run.md).
 
 ## Five things that broke
@@ -132,11 +184,17 @@ This is the check by code alone. Questions, and the model step of the check, nee
 
 The full list is at the end of [docs/scores.md](docs/scores.md#what-is-not-good-yet-in-full).
 
-## More
+## Documents
 
-- [docs/run.md](docs/run.md): start it, settings, what to do when it is slow, wrong or down
-- [docs/decisions.md](docs/decisions.md) and [docs/fixes.md](docs/fixes.md): why we chose what, and what went wrong
-- [The files and what they do](docs/scores.md#files), and how to run the tests
+| Read this | To learn |
+|---|---|
+| [docs/guide.md](docs/guide.md) | How to use the online page, with pictures |
+| [docs/design.md](docs/design.md) | How the parts fit, with diagrams |
+| [docs/run.md](docs/run.md) | How to start the app, its settings, and what to do when it is slow, wrong or down |
+| [docs/scores.md](docs/scores.md) | Every measured number, and [what each file does](docs/scores.md#files) |
+| [docs/decisions.md](docs/decisions.md) | Why we chose what, with sources |
+| [docs/fixes.md](docs/fixes.md) | What went wrong, and what we did |
+| [docs/ideas.md](docs/ideas.md) | Every idea, kept or removed |
 
 Source of all rules: Maharashtra Real Estate Regulatory Authority, https://www.maharera.maharashtra.gov.in. Every paper
-with its link and date is in `data/sources.csv`.
+with its link and date is in `data/sources.csv`. This project is not a service of MahaRERA.

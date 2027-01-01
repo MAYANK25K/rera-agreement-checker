@@ -10,6 +10,7 @@ import json
 import shutil
 
 from app.check import check_agreement
+from app.deciding_words import lacks, words
 from data.get_docs import DATA
 from evals import demo_checker
 from evals.check_agreements import FOLDER, about_run, count_right, is_worst
@@ -71,16 +72,19 @@ def labels(rows):
     return {row["label"] for row in rows}
 
 
+def shown(name, rows):
+    """`marks` are the words that decide each result, so the page can name them."""
+    marks = {row["clause"]: {"words": words(row), "lacks": lacks(row)} for row in rows}
+    return {"name": name, "right": count_right(rows), "rows": rows, "marks": marks}
+
+
 def build():
     checks = check_made()
     stop_if_old(checks, load(CHECKS)["made"]["code_only"])
     run = about_run(None)
     return {
         "check_run": {"date": run["date"][:10], "commit": run["commit"], "rule": RULE},
-        "agreements": [
-            {"name": name, "right": count_right(checks[name]), "rows": checks[name]}
-            for name in pick_agreements(checks)
-        ],
+        "agreements": [shown(name, checks[name]) for name in pick_agreements(checks)],
         "scores": score_rows(),
         "score_run": score_run(),
     } | questions()

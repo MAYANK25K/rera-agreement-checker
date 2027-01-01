@@ -8,10 +8,11 @@
     <meta name="description" content="Scores, recorded checks and mistakes of the RERA Agreement Checker." />
     <meta name="theme-color" content="#e9f0ea" />
     <title>How often is the RERA Agreement Checker right?</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="list.css" />
     <link rel="stylesheet" href="parts.css" />
-    <link rel="stylesheet" href="check.css" />
     <script type="module" src="recorded.js"></script>
   </head>
   <body>
@@ -24,7 +25,7 @@
     </header>
 
     <main>
-      <section class="wide" aria-labelledby="scores-title">
+      <section class="wide plain" aria-labelledby="scores-title">
         <h1 id="scores-title">How often is it right?</h1>
         <p class="lead">Every score stands next to its weak spot.</p>
         <div id="numbers"></div>
@@ -32,16 +33,16 @@
 
       <section class="band" aria-labelledby="checks-title">
         <div class="wide">
-          <h2 id="checks-title">Three checked agreements</h2>
-          <p class="lead">
-            We made them from the official model form and changed some clauses. No builder wrote
-            them. Wrong results are marked.
-          </p>
-          <div id="agreements"></div>
+        <h2 id="checks-title">Three checked agreements</h2>
+        <p class="lead">
+          We made them from the official model form and changed some clauses. No builder wrote
+          them. Wrong results are marked.
+        </p>
+        <div class="results" id="agreements"></div>
         </div>
       </section>
 
-      <section class="wide" aria-labelledby="questions-title">
+      <section class="wide plain" aria-labelledby="questions-title">
         <h2 id="questions-title">Questions about the rules</h2>
         <p class="lead">
           On a laptop the tool also answers questions, with exact quotes. These are saved answers.
@@ -52,7 +53,7 @@
       <noscript><p class="wide">Please turn on JavaScript to see the recorded results.</p></noscript>
     </main>
 
-    <footer class="wide">
+    <footer class="foot-page wide">
       <p><strong>This is not legal advice. A lawyer must confirm.</strong></p>
       <p id="recorded"></p>
     </footer>

@@ -16,7 +16,7 @@ test("the browser's Python gives the same results as the computer", { skip: !bui
   const folder = new URL("python/", page);
   const { loadPyodide } = await import(new URL("pyodide.mjs", folder));
   const read = (name) => new Uint8Array(readFileSync(new URL(name, folder)));
-  const check = await start(loadPyodide, read, { indexURL: fileURLToPath(folder) });
+  const { check, draw } = await start(loadPyodide, read, { indexURL: fileURLToPath(folder) });
   const { agreements } = JSON.parse(readFileSync(new URL("data.json", page), "utf8"));
   assert.ok(agreements.length);
   for (const { name, rows } of agreements) {
@@ -24,7 +24,14 @@ test("the browser's Python gives the same results as the computer", { skip: !bui
     const found = check(new Uint8Array(readFileSync(new URL(`${name}.pdf`, made))), (n) => heard.push(n));
     assert.deepEqual(found.clauses, rows.map(({ expected, ...row }) => row), name);
     assert.equal(heard.length, found.pages);
+    assert.equal(found.sizes.length, found.pages);
+    const marked = Object.values(found.marks).filter(({ places }) => places.length);
+    assert.equal(marked.length, rows.filter(({ page }) => page).length, name);
   }
+  const { width, height, pixels } = draw(1, 300);
+  assert.equal(width, 300);
+  assert.equal(pixels.length, width * height * 4);
+  assert.ok(pixels.some((value) => value < 100)); // black letters, so the page is not empty
   const broken = check(new TextEncoder().encode("%PDF-1.7 nothing"), () => {});
   assert.equal(broken.error, "cannot open");
 });

@@ -1,0 +1,47 @@
+/* The visitor's own agreement: its pages, the yellow marker, and the small pages at the right edge.
+   desk.js makes the parts. While a clause is open, a white veil lies over all other words. */
+#agreement { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; min-height: 0; }
+#desk { position: relative; overflow-y: auto; padding-left: 2rem; scrollbar-width: none; }
+#desk:focus-visible { outline-offset: -3px; }
+#pages { max-width: 52rem; margin: 0 auto; padding: 2.5rem 0 40vh; }
+.page { position: relative; margin-bottom: 1.5rem; overflow: clip; background: var(--paper); box-shadow: 0 1px 1px #14203a26, 0 14px 40px -12px #14203a40; }
+.page canvas { display: block; width: 100%; height: 100%; }
+
+.page::after { content: ""; position: absolute; inset: 0; background: #ffffffa8; opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+.focus .page::after { opacity: 1; }
+.focus .lit::after { mask: linear-gradient(#000 var(--from), transparent 0 var(--to), #000 0); }
+
+.line { position: absolute; background: var(--pale); mix-blend-mode: multiply; }
+.line.fine { background: var(--fine); }
+.line.key { background: var(--marker); border-radius: 2px 5px 3px 6px; transform-origin: left; animation: mark 0.4s 0.45s both cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes mark { from { transform: scaleX(0); } }
+
+.tag { position: absolute; z-index: 1; display: flex; align-items: center; gap: 0.5rem; max-width: 82%; padding: 0.3rem 0.7rem 0.3rem 0.4rem; font-size: 0.9375rem; line-height: 1.3; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0.4rem; box-shadow: 0 4px 12px -4px #14203a55; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.focus .tag { opacity: 1; }
+.tag .sign { width: 1.15rem; height: 1.15rem; }
+.tag b { font-weight: 600; }
+
+/* Up to 200 small pages must fit into the height of the screen. */
+#rail { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: clamp(0px, 20vh / var(--pages, 20), 3px); padding: 3rem 0 3rem 0.9rem; min-height: 0; }
+#rail button { position: relative; flex: 0 1 1.1rem; width: 0.8rem; min-height: 2px; background: var(--paper); }
+#rail button::before { content: ""; position: absolute; inset: -2px -2.4rem -1px -6px; }
+#rail .marked { min-height: 6px; background: var(--marker); }
+#rail .now { outline: 2px solid var(--ink); outline-offset: 1px; }
+#rail .now::after { content: attr(data-n); position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); font-size: 0.8125rem; font-weight: 600; }
+
+#slip { position: absolute; top: 50%; left: calc(50% - 1.25rem); width: min(27rem, 80%); padding: 1.75rem 1.9rem; transform: translate(-50%, -50%); background: var(--pale); box-shadow: 0 18px 44px -14px #14203a66; }
+#slip p { margin-bottom: 0.75rem; }
+#slip .slip-title { display: flex; gap: 0.6rem; align-items: flex-start; font: 600 1.375rem/1.3 var(--title); }
+#slip .sign { margin-top: 0.25rem; }
+#slip .soft { margin: 0; font-size: 0.9375rem; }
+#back { display: none; }
+
+/* On a small screen the pages open over the list, larger than the screen so they can be read. */
+@media (max-width: 62rem) {
+  #agreement, .see #rail { display: none; }
+  .app.see { overflow: hidden; }
+  .see #agreement { position: fixed; inset: 0; z-index: 2; display: block; background: var(--desk); }
+  .see #desk { height: 100%; padding: 0; overflow: auto; }
+  .see #pages { width: 155vw; max-width: none; margin: 0; padding-top: 1rem; }
+  .see #back { position: absolute; inset: auto 1rem 1rem; display: block; }
+}

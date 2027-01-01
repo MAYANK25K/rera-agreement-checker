@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- The page where a visitor checks a PDF. Plain HTML, CSS and JavaScript, no library.
-     main.js shows one of three states: choose a file, wait, or read the result. -->
+     main.js shows one of three states: choose a file, wait, or read the result beside the agreement.
+     data-on says in which of them a part is there. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -8,39 +9,40 @@
     <meta name="description" content="Check your flat agreement against the MahaRERA rules, inside your own browser." />
     <meta name="theme-color" content="#e9f0ea" />
     <title>Check your flat agreement against the MahaRERA rules</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="base.css" />
-    <link rel="stylesheet" href="parts.css" />
-    <link rel="stylesheet" href="check.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="list.css" />
+    <link rel="stylesheet" href="desk.css" />
+    <link rel="stylesheet" href="pages.css" />
     <script type="module" src="main.js"></script>
   </head>
-  <body>
-    <header class="top wide">
-      <a class="name" href="./">RERA Agreement Checker</a>
-      <nav aria-label="Pages">
-        <a href="how-good.html">How often is it right?</a>
-        <a href="https://github.com/MAYANK25K/rera-agreement-checker">Code</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero wide" id="start">
-        <div>
-          <h1>What did the builder change in your flat agreement?</h1>
-          <p class="lead">
-            Add the PDF. You see which of the eight clauses that protect flat buyers in
-            Maharashtra differ from the MahaRERA rules.
-          </p>
-        </div>
-
-        <div class="sheet" id="sheet">
-          <div id="choose">
+  <body class="app" data-state="start">
+    <div id="home" data-on="start working">
+      <header class="top wide">
+        <span class="name">RERA Agreement Checker</span>
+        <nav aria-label="Pages">
+          <a href="how-good.html">How often is it right?</a>
+          <a href="https://github.com/MAYANK25K/rera-agreement-checker">Code</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero wide">
+          <div>
+            <h1>What did the builder change in your flat agreement?</h1>
+            <p class="lead">
+              Add the PDF. You see which of the eight clauses that protect flat buyers in
+              Maharashtra differ from the MahaRERA rules.
+            </p>
+          </div>
+          <div class="sheet" id="sheet">
+          <div id="choose" data-on="start">
             <input class="unseen" id="file" type="file" accept="application/pdf,.pdf" aria-describedby="private" />
-            <label class="button big" for="file">Choose your agreement (PDF)</label>
-            <p class="drop">or drop the file here</p>
+            <label class="go" for="file">Choose your agreement (PDF)</label>
+            <p>or drop the file here</p>
             <p id="private">
-              <strong>Your file stays on your computer.</strong> This browser does the whole check
-              and sends the file nowhere.
+              <strong>Your file stays on your computer.</strong> This browser does the whole check and
+              sends the file nowhere.
             </p>
             <p id="examples">
               No PDF at hand? Try one that we made:
@@ -50,39 +52,69 @@
               <button class="link" type="button" value="example-3-missing">clauses missing</button>.
             </p>
           </div>
-          <div id="working" hidden>
-            <p class="step" id="step" role="status"></p>
-            <progress id="bar" aria-labelledby="step"></progress>
-            <p class="note" id="wait"></p>
-            <button class="plain" type="button" id="stop">Stop</button>
+          <div id="working" data-on="working" hidden>
+            <p id="step" role="status"></p>
+            <div id="sheets" aria-hidden="true"></div>
+            <p id="wait"></p>
+            <button class="small" type="button" id="stop">Stop</button>
           </div>
-          <div id="problem" role="alert"></div>
-        </div>
-      </section>
+            <div id="problem" role="alert"></div>
+          </div>
+        </section>
+        <section class="band">
+          <div class="wide limits">
+            <div>
+              <h2>The eight clauses</h2>
+              <ul id="clauses"></ul>
+            </div>
+            <div>
+              <h2>What it cannot do</h2>
+              <p>It checks only these eight clauses. Everything else you must read yourself.</p>
+              <p>It cannot read a scan, a photo or an agreement in Marathi.</p>
+              <p id="real">It can be wrong.</p>
+              <p><a href="how-good.html">See all scores and mistakes</a></p>
+            </div>
+          </div>
+        </section>
+        <noscript><p class="wide">Please turn on JavaScript. The check runs in your browser.</p></noscript>
+      </main>
+      <footer class="foot-page wide">
+        <p><strong>This is not legal advice. A lawyer must confirm.</strong></p>
+        <p>Made by an independent developer. Not a service of MahaRERA.</p>
+      </footer>
+    </div>
 
-      <section class="wide" id="result" aria-labelledby="result-title" hidden></section>
-
-      <section class="band" aria-labelledby="clauses-title">
-        <div class="wide limits">
-          <div>
-            <h2 id="clauses-title">The eight clauses</h2>
-            <ul id="clauses"></ul>
-          </div>
-          <div>
-            <h2>What it cannot do</h2>
-            <p>It checks only these eight clauses. Everything else you must read yourself.</p>
-            <p>It cannot read a scan, a photo or an agreement in Marathi.</p>
-            <p id="real"></p>
-            <p><a href="how-good.html">See all scores and mistakes</a></p>
-          </div>
-        </div>
-      </section>
-      <noscript><p class="wide">Please turn on JavaScript. The check runs in your browser.</p></noscript>
+    <main id="side" data-on="result" hidden>
+      <header>
+        <span id="name"></span>
+        <button class="link" type="button" id="again">Check another</button>
+      </header>
+      <h1 id="title" tabindex="-1"></h1>
+      <div id="list"></div>
+      <footer>
+        <button class="go" type="button" id="write">Write to the builder</button>
+        <p class="ends">
+          <span>This is not legal advice. A lawyer must confirm.</span>
+          <button class="link" type="button" id="report">Download report</button>
+        </p>
+      </footer>
     </main>
 
-    <footer class="wide">
-      <p><strong>This is not legal advice. A lawyer must confirm.</strong></p>
-      <p>Made by an independent developer. Not a service of MahaRERA.</p>
-    </footer>
+    <section id="agreement" data-on="result" aria-label="Your agreement" hidden>
+      <div id="desk" tabindex="0" role="group" aria-label="The pages of your agreement"><div id="pages"></div></div>
+      <div id="rail" aria-hidden="true"></div>
+      <div id="slip" hidden></div>
+      <button class="go" type="button" id="back">Back to the list</button>
+    </section>
+
+    <dialog id="mail" aria-labelledby="mail-title">
+      <h2 id="mail-title">Message to the builder</h2>
+      <p>Change anything you like. Nothing is sent from here.</p>
+      <textarea id="text" aria-labelledby="mail-title"></textarea>
+      <div>
+        <button class="go" type="button" id="copy">Copy the message</button>
+        <button class="link" type="button" id="close">Close</button>
+      </div>
+    </dialog>
   </body>
 </html>

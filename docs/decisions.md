@@ -505,3 +505,9 @@ Pages: https://huggingface.co/ followed by the model name.
 **We did not choose a small server or a second checker in JavaScript.** A server would receive private agreements. A second checker would slowly give other results than the first. The price is a first load of about 16 MB, and no language model, so more clauses are right only in the app (`docs/scores.md`).
 
 **The files for the browser come from our own page.** They are fixed by version and hash (`evals/demo_checker.py`), so the page still loads nothing from other sites. `web/demo/checker.test.js` runs the same Python in every pull request and compares it with the computer.
+
+**The result is shown on the visitor's own pages (2 January 2027).** The first online page put each clause into a list with two quotes. It was hard to see which clause was wrong and where it stands. Now the agreement itself is next to the list, with the clause marked. The pages are drawn by the PDF library that reads them, so nothing new is loaded. We did not show the PDF in the browser's own viewer, because a page cannot put a marker into it.
+
+**The heading says "Ask about", not "wrong".** The check can be wrong, so the page tells the buyer what to ask, and the message to the builder asks for a correction or a reason. Nothing is sent from the page.
+
+**Short names on the result, full names on the first page.** "Free repairs" is quicker to read in a list than "Free repair of building defects". The app keeps the full names.
