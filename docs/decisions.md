@@ -497,3 +497,5 @@ Pages: https://huggingface.co/ followed by the model name.
 **The hidden questions are used up.** They were used in phase 8 and once more for this release. A later version needs new ones.
 
 **The demo page is online, the app is not (2 January 2027).** GitHub Pages is free for a public repository and serves only files. So the page shows recorded results, and nobody can send us an agreement through it. It is built again from the code at every merge with the official page actions (https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+**The demo page has no library.** It only shows saved texts, so plain HTML, CSS and JavaScript are enough, and GitHub builds it without Node.js. It uses the fonts of the visitor's computer and loads nothing from other sites. The app keeps React, and both share `web/src/words.js`.

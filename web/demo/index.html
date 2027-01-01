@@ -1,14 +1,77 @@
 <!doctype html>
-<!-- The empty demo page. Vite adds the script and the style, and main.jsx fills the box. -->
+<!-- The demo page with recorded results. Plain HTML, CSS and JavaScript, no library.
+     main.js reads data.json, which evals/demo_page.py makes, and fills the empty boxes. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Check your flat agreement: recorded examples</title>
+    <meta name="description" content="Recorded checks of flat agreements against the MahaRERA rules." />
+    <meta name="theme-color" content="#e9f0ea" />
+    <title>What did the builder change in your flat agreement?</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="parts.css" />
+    <script type="module" src="main.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="./main.jsx"></script>
+    <header class="top wide">
+      <a class="name" href="#start">RERA Agreement Checker</a>
+      <nav aria-label="On this page">
+        <a href="#checks">Agreements</a>
+        <a href="#questions">Questions</a>
+        <a href="#scores">Scores</a>
+        <a href="https://github.com/MAYANK25K/rera-agreement-checker">Code</a>
+      </nav>
+    </header>
+
+    <main id="start">
+      <section class="hero wide">
+        <div>
+          <h1>What did the builder change in your flat agreement?</h1>
+          <p class="lead">
+            Eight clauses protect flat buyers in Maharashtra. This tool finds them in the
+            agreement and puts each one next to the official MahaRERA rule.
+          </p>
+          <p class="note">
+            This page shows recorded results. You cannot check your own file here, because the
+            tool runs on a laptop.
+          </p>
+          <p><a class="button" href="#checks">See a checked agreement</a></p>
+        </div>
+        <div id="example"></div>
+      </section>
+
+      <section class="wide" id="checks" aria-labelledby="checks-title">
+        <h2 id="checks-title">Three checked agreements</h2>
+        <p class="lead">
+          We made them from the official model form and changed some clauses. No builder wrote
+          them. Choose one, then choose a clause.
+        </p>
+        <div id="agreements"></div>
+      </section>
+
+      <section class="band" id="questions" aria-labelledby="questions-title">
+        <div class="wide">
+          <h2 id="questions-title">Questions about the rules</h2>
+          <p class="lead">
+            The tool also answers questions in English and Hinglish, with exact quotes. A second
+            model marked each answer, and it can be wrong too. Wrong answers are shown as well.
+          </p>
+          <div id="answers"></div>
+        </div>
+      </section>
+
+      <section class="wide" id="scores" aria-labelledby="scores-title">
+        <h2 id="scores-title">How often is it right?</h2>
+        <p class="lead">Every score stands next to its weak spot.</p>
+        <div id="numbers"></div>
+      </section>
+      <noscript><p class="wide">Please turn on JavaScript to see the recorded results.</p></noscript>
+    </main>
+
+    <footer class="wide">
+      <p><strong>This is not legal advice. A lawyer must confirm.</strong></p>
+      <p id="recorded"></p>
+    </footer>
   </body>
 </html>
