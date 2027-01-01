@@ -1,4 +1,4 @@
-"""The fresh review set: changed clauses written by an agent that did not read the matching code.
+"""The fresh review set: changed clauses by a language model that did not see that code.
 
 The rules were not changed after its run, so it is our honest count of the worst mistake. The cases
 that code calls "matches" today are marked as known failures (strict): when a fix catches one, the
