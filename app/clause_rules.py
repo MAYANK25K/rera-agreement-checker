@@ -5,6 +5,8 @@ inside the clause). The first part of a clause is its main rule. This file has o
 """
 
 BUYER = r"(?:allottee|purchaser|buyer)"
+# The law puts the duty on the builder: "may", or the buyer acting, is not the same (review A7).
+BUILDER_SHALL = [r"promoter|developer|builder", r"\bshall\b"]
 # The parking must stand near the promise. The sale of the flat can name it far behind, as a price.
 PARKING_DEAL = (
     r"\b(?:sell|allot|allots|allotted)\b.{0,80}(?:parking|garage)"
@@ -30,6 +32,7 @@ PARTS = {
             "wrong_start": r"(?<!\b51) %|possession|occupancy|completion|last|\bsold\b|unsold|minimum",
             # The official form gives the buyer some days to sign and return papers.
             "skip": r"within \d+ days of the same being forwarded",
+            "needs": BUILDER_SHALL,
         },
     ],
     "conveyance": [
@@ -39,6 +42,7 @@ PARTS = {
             "limit": ("most", (3, "months")),
             "start": r"occupancy certificate",
             "wrong_start": r"possession|completion|\bsold\b|unsold|last (?:flat|apartment|unit)|full payment",
+            "needs": BUILDER_SHALL,
         },
     ],
     "defects": [

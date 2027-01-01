@@ -35,6 +35,9 @@ IN_PLACE = [
     ),
     ("carpet area", "forty-five days", "forty-five days of handing over possession"),
     ("defects", "at his own cost.", "at his own cost. लिफ्ट आणि गळती यांना हे लागू नाही."),  # A9
+    ("society", "shall apply", "may apply"),  # A7
+    ("society", "The Promoter shall apply", "The Allottee shall apply"),
+    ("conveyance", "shall, within", "may, within"),
 ]
 
 
