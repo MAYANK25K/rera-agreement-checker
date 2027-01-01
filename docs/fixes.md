@@ -378,7 +378,7 @@ Why:           the model sees its old lines and still repeats them. The same lin
 What I changed: `app/checked.py` stops when a line, or the question itself, was used before, and when a line has no letter or number in it, such as "?" (`nothing_new`). Tests first, all failed on the old code
 Before, after: the wasted rounds had 90,882 prompt tokens and 6,150 answer tokens. The 35 questions whose first form did not fit are answered again, the other 75 are taken over, and the judge marks all 110
 <!-- repeated line: start -->
-Answers with the stop: not run yet.
+Answers with the stop: right answers 76/110 to 77/110 (-1.8 to 3.6 points), confident and wrong 29/110 to 28/110 (-3.6 to 1.8 points); the score gate finds nothing worse.
 <!-- repeated line: end -->
 Decision:      the stop stays if the score gate passes on the new answers. It saves waiting time. It was not built to make an answer right
 
@@ -415,9 +415,9 @@ Decision:      removed. A larger model was not tried: 7.5 GB, over the download 
 What I saw:    "two documents" is a weak group: 9 of 15 right in phase 7 (`phase-7-answers-search.json`)
 Why:           one search line can miss the second document
 What I changed: after each search the model keeps clauses and names what is missing, at most four searches, and never more than 8 clauses (`evals/agent.py`). Before the run, the scoring was made to stop on a file that misses one of the 15 questions: a stopped run leaves a shorter file that looks normal, and the gap would be counted on fewer questions
-Before, after: on the 15 questions, today's way against the loop, with the same answer model and the same judge. Times before 12:15 on 1 January are not used, because other work ran beside them
+Before, after: on the 15 questions, today's way against the loop, with the same answer model and the same judge. Times before 12:15 on 1 January are not used, because other work ran beside them. A few tests ran on the processor beside the run of the loop, so its time may be a little too long
 <!-- agent loop: start -->
-Result: not run yet.
+Result: right answers 8 to 10 of 15 (0.0 to 33.3 points); won q-056, q-058; lost none; confident and wrong 7 to 5; median seconds 75.1 to 99.4; searches 21 to 52; cut-off replies 0. By the rule: removed (not met: more right answers than luck).
 <!-- agent loop: end -->
 Decision:      by the rule written before: more right answers than luck gives, not more confident wrong ones, at most twice the median time. With 9 of 15 right before and about 4 wins and no loss needed, "removed" means "not proven", not "does not help"
 
