@@ -11,10 +11,10 @@ from app import llm, read_clause
 from app.clause_rules import PARTS
 from app.compare_clause import check_part, worst
 from app.compare_lists import check_amenities, check_force_majeure
-from app.hidden_text import UNSEEN, seen_pages, trust_only_seen
+from app.hidden_text import UNSEEN, trust_only_seen
 from app.law_words import clauses, protected_rules, sentences
+from app.read_agreement import read_agreement
 from app.read_pdf import clean, headers
-from data.get_docs import pdf_pages
 
 # A page with less text than this is a scan or a picture, so a clause may be hidden there.
 LEAST_LETTERS = 50
@@ -89,10 +89,22 @@ def decide_not_sure(found, all_sentences, steps):
     return found | {clause: job.result() for clause, job in jobs.items() if job in in_time}
 
 
-def check_pages(pages, use_model=False, steps=None, seen=None):
+def mind_unread_words(found, unread):
+    """Words that we could not read may cancel a clause, so none is called fine. The list of
+    amenities is the exception: it is there, whatever another page says."""
+    for clause, result in found.items():
+        reason = f"Page {unread[0]} shows words that we could not read." if unread else ""
+        if unread and result["label"] == "missing":
+            result["reason"] += f" {reason}"
+        elif unread and result["label"] == "matches" and clause != "amenities":
+            result |= {"label": "not sure", "reason": f"{reason} The rest is as the rule."}
+    return found
+
+
+def check_pages(pages, use_model=False, steps=None, seen=None, unread_words=()):
     """Return one result for each protected clause from the page texts of an agreement. `seen` has
-    the texts without hidden words, when there are any (app/hidden_text.py). A list given as `steps`
-    receives every reply of the model, for the tests in evals/."""
+    the texts without hidden words, when there are any. `unread_words` are the pages with words that
+    we could not read. The list `steps` receives every reply of the model, for the tests in evals/."""
     unread = unread_pages(seen or pages)
     if len(unread) == len(pages):
         raise NoText
@@ -103,7 +115,7 @@ def check_pages(pages, use_model=False, steps=None, seen=None):
     # The name is checked here, so no caller can send a clause to a model that we did not measure.
     if use_model and llm.answer_model_is_on():
         results = decide_not_sure(results, all_sentences, [] if steps is None else steps)
-    results = mind_unread(results, unread)
+    results = mind_unread_words(mind_unread(results, unread), unread_words)
     rows = []
     for clause, found in results.items():
         rule = protected_rules()[clause][found.pop("row")]
@@ -119,4 +131,5 @@ def check_pages(pages, use_model=False, steps=None, seen=None):
 
 def check_agreement(file, use_model=False, steps=None):
     """Read the PDF with the simple text reader. Scans need the slow reader, which comes later."""
-    return check_pages(pdf_pages(file), use_model, steps, seen_pages(file))
+    read = read_agreement(file)
+    return check_pages(read["texts"], use_model, steps, read["seen"], read["unread"])

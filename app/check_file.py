@@ -13,8 +13,7 @@ from pathlib import Path
 import pypdfium2
 
 from app.check import NoText, check_pages
-from app.hidden_text import seen_pages
-from data.get_docs import pdf_pages
+from app.read_agreement import read_agreement
 
 ROOT = Path(__file__).parent.parent
 
@@ -40,10 +39,9 @@ def answer(data, most_pages):
             pages = len(pdf)
         if pages > most_pages:
             return {"pages": pages, "error": "too many pages"}
-        texts = pdf_pages(data)
-        seen = seen_pages(data)
-        found = check_pages(texts, seen=seen)
-        return {"pages": pages, "texts": texts, "seen": seen, "clauses": found}
+        read = read_agreement(data)
+        found = check_pages(read["texts"], seen=read["seen"], unread_words=read["unread"])
+        return {"pages": pages, "clauses": found} | read
     except NoText:
         return {"pages": pages, "error": "no text"}
     except pypdfium2.PdfiumError:

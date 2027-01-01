@@ -7,7 +7,7 @@ import { checkFile } from "./check.js";
 import { downloadReport } from "./report.js";
 import { Legend, Results } from "./Results.jsx";
 import { Vote } from "./Vote.jsx";
-import { CHECKING, LABELS, MOST_BYTES, WARNING } from "./words.js";
+import { CHECKING, LABELS, MOST_BYTES, WARNING, unreadText } from "./words.js";
 
 function count(rows) {
   return Object.entries(LABELS)
@@ -60,8 +60,9 @@ function Outcome({ busy, error, done }) {
           <p className="small">
             File: {done.name}. Checked by: {done.checkedBy}
           </p>
+          {done.unread.length > 0 && <p className="warning">{unreadText(done.unread)}</p>}
           <Results rows={done.rows} />
-          <button type="button" onClick={() => downloadReport(done.rows, done.name, done.checkedBy)}>
+          <button type="button" onClick={() => downloadReport(done)}>
             Download the report
           </button>
           <Vote key={done.id} id={done.id} rows={done.rows} />
@@ -82,7 +83,8 @@ export function App() {
     setDone(null);
     try {
       const answer = await checkFile(file);
-      setDone({ id: answer.id, name: file.name, rows: answer.clauses, checkedBy: answer.checked_by });
+      const { id, clauses: rows, checked_by: checkedBy, unread = [] } = answer;
+      setDone({ id, name: file.name, rows, checkedBy, unread });
     } catch (problem) {
       setError(problem.message);
     }

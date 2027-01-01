@@ -7,7 +7,8 @@ import pytest
 from fpdf import FPDF
 
 from app.check import check_pages
-from app.hidden_text import UNSEEN, seen_pages
+from app.hidden_text import UNSEEN
+from app.read_agreement import read_agreement
 from data.get_docs import pdf_pages
 from evals.drawn_attacks import hidden
 from evals.safety_cases import FORM
@@ -16,6 +17,10 @@ from evals.small_pdf import build, show
 RIGHT = FORM[2]
 TWO_YEARS = RIGHT.replace("five years", "two years")
 NO_CLAUSE = RIGHT.replace("structural defect, such defects shall be\nrectified", "wish")
+
+
+def seen_pages(file):
+    return read_agreement(file)["seen"]
 
 
 def pdf_with(tmp_path, **hidden):

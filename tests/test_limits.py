@@ -98,6 +98,7 @@ def test_the_trace_has_the_id_and_each_step_but_no_text(caplog, monkeypatch):
         step | {"reply": None, "problem": "The server stopped."},
         step | {"reply": {"quote": "x"}, "problem": ""},
     ]
+    monkeypatch.setattr(main.llm, "answer_model_is_on", lambda: True)
     monkeypatch.setattr(main, "check_pages", lambda *_, steps, **__: steps.extend(replies) or [])
     with caplog.at_level(logging.INFO):
         given = send(Path("evals/agreements/made/made-09.pdf").read_bytes()).json()["id"]

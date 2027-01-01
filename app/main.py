@@ -75,10 +75,13 @@ def run_check(data):
     found = read_file(data) | {"steps": steps}
     found["seconds"] = round(time.monotonic() - start, 2)
     texts, seen = found.pop("texts", {}), found.pop("seen", None)
+    unread = found.setdefault("unread", [])
     try:
-        if any(row["label"] == "not sure" for row in found.get("clauses", [])):
-            # Without our answer model this gives the same rows again.
-            found["clauses"] = check_pages(texts, use_model=True, steps=steps, seen=seen)
+        unsure = any(row["label"] == "not sure" for row in found.get("clauses", []))
+        if unsure and llm.answer_model_is_on():
+            found["clauses"] = check_pages(
+                texts, use_model=True, steps=steps, seen=seen, unread_words=unread
+            )
     except Exception as error:  # noqa: BLE001 - any kind of error can hold the text
         found["error"] = type(error).__name__
     return found | {"checked_by": checked_by(steps)}
@@ -101,7 +104,7 @@ async def answer(request, note):
         row |= {"doc_title": source["title"], "doc_link": source["link"]}
     labels = Counter(row["label"].replace(" ", "-") for row in found["clauses"])
     note["labels"] = ",".join(f"{label}:{n}" for label, n in labels.most_common())
-    return {"clauses": found["clauses"], "checked_by": found["checked_by"]}
+    return {name: found[name] for name in ("clauses", "checked_by", "unread")}
 
 
 @app.post("/check")

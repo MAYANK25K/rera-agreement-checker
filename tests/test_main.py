@@ -12,6 +12,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import llm, main, upload
+from evals.drawn_attacks import unread
+from evals.small_pdf import build, show
 
 MADE = Path("evals/agreements/made")
 # One empty page, as a scan looks to a program that reads only text.
@@ -69,8 +71,21 @@ def test_api_answers_without_a_chat_server():
 def test_answer_says_what_did_the_check(monkeypatch, step, start):
     data = (MADE / "made-09.pdf").read_bytes()  # code is not sure about some of its clauses
     assert send(data).json()["checked_by"] == "code only"
+    monkeypatch.setattr(main.llm, "answer_model_is_on", lambda: True)
     monkeypatch.setattr(main, "check_pages", lambda _, steps, **__: steps.append(step) or [])
     assert send(data).json()["checked_by"].startswith(start)
+
+
+def test_without_our_model_nothing_runs_outside_the_time_limit(monkeypatch):
+    monkeypatch.setattr(main.llm, "answer_model_is_on", lambda: False)
+    monkeypatch.setattr(main, "check_pages", lambda *_, **__: 1 / 0)
+    assert send((MADE / "made-09.pdf").read_bytes()).status_code == 200
+
+
+def test_the_answer_names_the_pages_with_words_that_we_could_not_read():
+    drawing, more = unread()["bad-picture"]
+    body = send(build([show(["A first page with words. " * 3]), drawing], **more)).json()
+    assert body["unread"] == [2]
 
 
 def test_the_model_does_not_run_when_code_is_sure(monkeypatch):
@@ -91,6 +106,7 @@ def test_two_checks_overlap_after_the_pdf_is_read(monkeypatch):
         return []
 
     monkeypatch.setattr(main, "check_file", read)
+    monkeypatch.setattr(main.llm, "answer_model_is_on", lambda: True)
     monkeypatch.setattr(main, "check_pages", check)
     with ThreadPoolExecutor(2) as pool:
         answers = list(pool.map(main.run_check, [b"one", b"two"]))

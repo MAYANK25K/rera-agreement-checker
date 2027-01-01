@@ -43,3 +43,10 @@ export const CLAUSES = {
 // A new clause or label from the API still shows its own name and does not break the page.
 export const clauseName = (clause) => CLAUSES[clause] ?? clause;
 export const labelWord = (label) => LABELS[label]?.word ?? label;
+
+// A person sees these words, but they are a picture or drawn lines. Nothing to say gives "".
+export function unreadText(pages = []) {
+  if (!pages.length) return "";
+  const where = pages.length > 1 ? `Pages ${pages.join(", ")} have` : `Page ${pages[0]} has`;
+  return `${where} words that we could not read, such as a picture. Please read them yourself.`;
+}
