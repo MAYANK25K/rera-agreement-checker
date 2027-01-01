@@ -18,7 +18,7 @@ flowchart LR
 The official documents keep their checked page text, because every label quote is tested against it.
 For the scans, a language model wrote that text down from the page images. Docling was chosen for new official PDFs
 that have no checked text yet (dotted: not used by the app so far). An uploaded agreement is read by pypdfium2 in
-memory and never stored; see "How an agreement is checked" below. When the text of a document changes, its hash changes,
+memory and never stored; see "How an agreement is read" and "How an agreement is checked" below. When the text of a document changes, its hash changes,
 and `app/db.py` deletes the old pieces and writes the new ones in one step.
 
 ## The database tables
@@ -109,12 +109,12 @@ flowchart TD
     W -.-> S
 ```
 
-`app/ask.py` is the one door: the page of phase 9 and the attacks of phase 11 call `ask(question, conn)`. The dotted
+`app/ask.py` is the one door: the question page calls `ask(question, conn)`. The dotted
 path is the second search; the constant `SEARCH_AGAIN` in `app/ask.py` says whether the default takes it (fix 37). The
 old and the new clauses of a second search take turns, and still 8 go to the model.
 Since phase 10 the second search also stops when the model repeats a line or the question itself, or writes a line
-without a letter or number (fix 54). None of the extras of phase 10 is on this path; `app/cache.py` can wrap `ask()`,
-but no page uses it yet.
+without a letter or number (fix 54). None of the extras of phase 10 is on this path, and the app does not use
+`app/cache.py`.
 
 ## How a score is guarded (since phase 8)
 
@@ -128,7 +128,9 @@ flowchart LR
     G -->|none of these| OK[Pass]
 ```
 
-The check has no model, so it reads the saved answer files named in `evals/gate.json`. A change to a file on the
+The same GitHub check also looks for secrets in every commit, checks the made agreements again by code
+(`evals/agreement_gate.py`) and runs the tests of the page with Node. It does not build the page or the Docker image.
+The gate has no model, so it reads the saved answer files named in `evals/gate.json`. A change to a file on the
 answer path (16 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
 the code: run the answers and the judge again, then `python -m evals.gate fingerprint`. A new phase that wins names
 its answer file as the candidate; the old winner stays the baseline until the pull request is merged.
@@ -137,21 +139,90 @@ its answer file as the candidate; the old winner stays the baseline until the pu
 
 ```mermaid
 flowchart LR
-    P[PDF in the request body,<br>in memory] --> T[Page text, pypdfium2<br>one read at a time]
-    T -->|every page empty| X[422: may be a scan]
-    T --> S[Clean, cut at clause numbers,<br>sentences: app/law_words.py]
-    S --> C[Each protected clause:<br>app/check.py]
+    P[Page texts: all text and seen text,<br>app/read_agreement.py] --> S[Join broken words, clean, cut at<br>clause numbers, sentences]
+    S --> C[Each protected clause, for<br>both texts: app/check.py]
     C --> N[Numbers, start, who acts,<br>doubt words: compare_clause.py]
     C --> L[Lists: force majeure,<br>amenities: compare_lists.py]
-    N --> R{not sure?}
-    L --> R
+    N --> H[Hidden or cancelled?<br>Then not sure]
+    L --> H
+    H --> R{not sure?}
     R -->|yes, and the measured<br>model runs| M[Model may prove a change<br>with a real quote: read_clause.py]
-    R -->|no| O[Result with both quotes<br>and pages]
-    M --> O
+    R -->|no| W[Unread words or an empty page:<br>doubt the clause or name the page]
+    M --> W
+    W --> O[Result with both quotes<br>and pages]
     Q[Question: POST /ask] --> A[app/ask.py, the answer<br>path of phase 7]
 ```
 
 Code decides first. The model sees only what code is not sure about, and code checks its quote word for word; its
-"matches" changes nothing. A page without text turns "missing" into "not sure" and is named next to a "matches".
+"matches" changes nothing. It never gets a clause that is hidden or cancelled by its number, and after 120 seconds the
+result of code counts. A page without text turns "missing" into "not sure" and is named next to a "matches". A page
+with words that we could not read turns "matches" into "not sure", but not for the list of amenities.
 The answer says "Checked by" with the model and prompt, or "code only". The question page calls the same `ask()`
-that was scored in phase 7, so the saved scores stay valid for it.
+of phase 7. Since phase 10 that path also stops at a repeated search line, so its answers are scored again (fix 54).
+
+## How an agreement is read (since phase 11)
+
+```mermaid
+flowchart LR
+    B[PDF in the request body] --> U[Size, first bytes, checks per minute<br>app/upload.py]
+    U -->|refused| X[400, 413, 415 or 429<br>with a clear message]
+    U --> F[Own process with a time limit<br>app/check_file.py]
+    F --> N[Notes and form fields<br>drawn into the page]
+    N --> D[Draw the page<br>app/hidden_text.py]
+    D --> A[All text]
+    D --> S[Seen text: letters that<br>show on the drawing]
+    D --> W[Wipe the letters that we read.<br>A line of words left?<br>app/unread_words.py]
+    A --> C[app/check.py]
+    S --> C
+    W --> C
+```
+
+The text inside a PDF does not say what a person sees, so the drawing decides. The clauses are checked with all text and
+with the seen text, and hidden words can make a result worse, never better. The PDF and its texts are only in memory.
+If every page is empty for a person, the user hears that the file may be a scan (422). One way around this is known: a
+false letter table, where the drawn "1" is a "5" in the text.
+
+## What stays after a check or a question (since phase 11)
+
+```mermaid
+flowchart LR
+    R[Request] --> I[One id, 8 signs]
+    I --> AN[Answer and its header]
+    I --> L[Log: one line with sizes,<br>result and seconds]
+    I --> T[Trace: one line for each step<br>app/trace.py]
+    L --> H[Hide private details<br>app/hide.py]
+    T --> H
+    AN --> V[Vote with this id<br>app/feedback.py]
+    V --> C[(feedback.csv)]
+    C --> K[A person checks each thumbs down<br>evals/check_feedback.py]
+    K -->|real| E[New test case]
+```
+
+Only log lines and votes stay. A vote has fixed words, so no text of a person can get in, and it needs the id of a
+check or an answer that this app finished. The question is not stored, so a thumbs down for an answer does not say which
+question it was.
+
+## What runs in Docker (since phase 11)
+
+```mermaid
+flowchart LR
+    U[Browser] --> A[app]
+    A --> D[(db)]
+    R[rules: stores the rules<br>once, then ends] --> D
+    A --> H[On the computer itself:<br>answer model 8080, reranker 8081,<br>Ollama 11434]
+    R --> H
+```
+
+The app and the step `rules` reach the models at `host.docker.internal`. The check works without the database and the
+models; questions need all of them.
+
+## The demo page (since phase 11, not online)
+
+```mermaid
+flowchart LR
+    M[Made agreements] --> D[evals/demo_page.py<br>checks them again by code]
+    Q[Saved answers and scores<br>evals/results] --> D
+    D --> J[web/demo/data.json] --> P[web/dist-demo, a static page<br>with the parts of web/src]
+```
+
+It shows recorded results and says so. It has no upload, and it stops when the saved scores do not fit the code.

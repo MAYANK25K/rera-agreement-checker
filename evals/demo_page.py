@@ -1,0 +1,93 @@
+"""Builds the static demo page from the saved results: web/demo/data.json, then web/dist-demo/.
+
+Run by hand after any result changes: uv run python -m evals.demo_page. It needs Node.js and, one
+time, "npm ci" in web/. No model and no database. Only our own made agreements are shown, and code
+checks them again here. Nothing goes online: this only writes files on this machine.
+"""
+
+import json
+import shutil
+import subprocess
+
+from app.check import check_agreement
+from data.get_docs import DATA
+from evals.check_agreements import FOLDER, about_run, count_right, is_worst
+from evals.check_labels import read_rows
+from evals.demo_questions import questions, source_link
+from evals.demo_scores import CHECKS, score_rows, score_run
+from evals.phase_7_tables import load
+
+WEB = DATA.parent / "web"
+RULE = (
+    "The first agreement with a clause that differs, the first with a missing clause, and the one "
+    "where our results are furthest from the answer key."
+)
+
+
+def check_made():
+    """Every made agreement with our eight results, each next to the label of the answer key."""
+    checks = {}
+    for label in read_rows(FOLDER / "made.csv"):
+        checks.setdefault(label["agreement"], {})[label["clause"]] = label["label"]
+    for name, expected in checks.items():
+        rows = check_agreement(FOLDER / "made" / f"{name}.pdf")
+        checks[name] = [
+            row | {"expected": expected[row["clause"]]} | source_link(row["doc"]) for row in rows
+        ]
+    return checks
+
+
+def stop_if_old(checks, saved):
+    """The score table is from a saved file. It must say the same as the checks on the page."""
+    now = count_right([row for rows in checks.values() for row in rows])
+    if now != saved["right"]:
+        raise SystemExit(
+            f"{CHECKS} is older than the code: it says {saved['right']} and the code now gets "
+            f"{now}. Run evals.check_with_model again, or name the newer file in demo_scores.py."
+        )
+
+
+def pick_agreements(checks):
+    """See RULE. "Matches" for a changed clause is the worst mistake, so it counts before all others."""
+
+    def first_with(label):
+        return next((name for name, rows in checks.items() if label in labels(rows)), None)
+
+    def mistakes(name):
+        rows = checks[name]
+        wrong = sum(row["label"] != row["expected"] for row in rows)
+        return sum(map(is_worst, rows)), wrong
+
+    picked = [first_with("differs"), first_with("missing"), max(checks, key=mistakes)]
+    return [name for name in dict.fromkeys(picked) if name]
+
+
+def labels(rows):
+    return {row["label"] for row in rows}
+
+
+def build():
+    checks = check_made()
+    stop_if_old(checks, load(CHECKS)["made"]["code_only"])
+    run = about_run(None)
+    return {
+        "check_run": {"date": run["date"][:10], "commit": run["commit"], "rule": RULE},
+        "agreements": [
+            {"name": name, "right": count_right(checks[name]), "rows": checks[name]}
+            for name in pick_agreements(checks)
+        ],
+        "scores": score_rows(),
+        "score_run": score_run(),
+    } | questions()
+
+
+def main():
+    text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
+    (WEB / "demo" / "data.json").write_text(text, encoding="utf-8")
+    # On Windows npm is a script and not a program, so its full path is needed.
+    subprocess.run([shutil.which("npm"), "run", "build:demo"], cwd=WEB, check=True)
+    print("The page is in", WEB / "dist-demo")
+
+
+if __name__ == "__main__":
+    main()

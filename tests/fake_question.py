@@ -10,7 +10,7 @@ from contextlib import nullcontext
 import pytest
 from fastapi.testclient import TestClient
 
-from app import ask, checked, llm, main, question
+from app import ask, checked, llm, main, question, upload
 
 WORDS = "within forty-five days of the change"
 CLAUSES = [
@@ -36,6 +36,8 @@ class Rules:
 @pytest.fixture(autouse=True)
 def parts(monkeypatch):
     """Every outside part as a fake that works. A test replaces the one that it breaks."""
+    upload.recent.clear()
+    upload.asked.clear()
     monkeypatch.setattr(llm, "answer_model_is_on", lambda: True)
     monkeypatch.setattr(question, "connect", lambda: nullcontext(Rules()))
     monkeypatch.setattr(ask, "question_vector", lambda words: [0.0])

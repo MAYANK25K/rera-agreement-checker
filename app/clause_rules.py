@@ -4,36 +4,37 @@ app/check.py reads this table. Each part belongs to one row of data/protected.cs
 inside the clause). The first part of a clause is its main rule. This file has only patterns.
 """
 
+from app.doubt_words import MAKER
+
 BUYER = r"(?:allottee|purchaser|buyer)"
-# The law puts the duty on the builder: "may", or the buyer acting, is not the same (review A7).
 BUILDER_SHALL = [r"promoter|developer|builder", r"\bshall\b"]
-# A buyer who never signs has no agreement yet, so that case is another subject. Only the words
-# of the official form, so "fails to execute any document" in a default clause is judged (A5).
+# A buyer who never signs is another subject. Only the official words (A5).
 UNSIGNED = r"fails? to execute (?:and (?:deliver|register)|(?:this|the said) agreement)"
-# The parking must stand near the promise. The sale of the flat can name it far behind, as a price.
+# The parking must stand near the promise.
 PARKING_DEAL = (
     r"\b(?:sell|allot|allots|allotted)\b.{0,80}(?:parking|garage)"
     r"|(?:parking|garage).{0,80}\b(?:sold|allotted)\b"
 )
 # A refund counted from a later event, such as the sale of the flat to someone else (review A3).
 REFUND_LATE = r"possession|hand(?:ing|ed)? ?over|\bsale of the|\bsold\b|resale|booking|allotment"
+TO_OTHERS = r"hand(?:ing|ed)? ?over[^.,;]{0,60}?\bto (?:the )?(?:promoter|developer|builder|society|contractor)"
 
 # about: a sentence belongs to the part when all of these are in it, and nothing of "other".
 # limit: the amount in the law, and if it is the "most" or the "least" that is allowed.
 # start: must follow the amount. wrong_start: the time is counted from something else.
 # needs: without it we are not sure. must: without it the clause differs. wrong: breaks the rule.
 # skip: an amount in the same sentence that is about something else.
-# silent: the label when the subject is there but no amount. optional: it may be left out.
+# subject: enough in Hinglish. silent: the label without an amount. optional: it may be left out.
 PARTS = {
     "society": [
         {
             "row": 0,
             "about": [r"society|association", r"form|regist|appl"],
+            "subject": r"society|association",
             "other": r"transferred|\bconvey",  # not "the transfer of the last flat" (A5)
             "limit": ("most", (3, "months")),
             "start": r"\b51 %.*book|majority.*book",
             "wrong_start": r"(?<!\b51) %|possession|occupancy|completion|last|\bsold\b|unsold|minimum",
-            # The official form gives the buyer some days to sign and return papers.
             "skip": r"within \d+ days of the same being forwarded",
             "needs": BUILDER_SHALL,
         },
@@ -56,12 +57,12 @@ PARTS = {
         {
             "row": 0,
             "about": [r"defect|warranty|guarantee"],
+            "other": MAKER,
             "limit": ("least", (5, "years")),
-            # "no warranty for leakage" takes the repair back without the word defect (review A10).
+            # It takes the repair back without the word defect (review A10).
             "wrong": r"\bno (?:warranty|guarantee)",
             "start": r"hand(?:ing|ed)? ?over|possession",
-            "wrong_start": r"occupancy|completion|booking|date of (?:this )?agreement",
-            # The time for the repair itself is another limit than the five years.
+            "wrong_start": rf"occupancy|completion|booking|date of (?:this )?agreement|{TO_OTHERS}",
             "skip": r"rectif.{0,60}within \d+ days|within \d+ days.{0,40}rectif",
         },
         {
@@ -76,6 +77,7 @@ PARTS = {
     "carpet area": [
         {
             "row": 0,
+            "subject": r"carpet area",
             # "the area of the Apartment may be 10% smaller" names no carpet area (review A10).
             "about": [
                 r"carpet area|area of the (?:apartment|flat|unit|premises)",
@@ -98,6 +100,7 @@ PARTS = {
         {
             "row": 0,
             "about": [r"default|instal?lment|payment", r"terminat|cancel|forfeit"],
+            "subject": r"default|instal?lment|\bkist",
             "other": UNSIGNED,
             "limit": ("least", (3, "defaults")),
             # Ending the agreement on one default is the opposite of the rule (review A2, A10).
@@ -124,6 +127,7 @@ PARTS = {
         {
             "row": 0,
             "about": [PARKING_DEAL],
+            "subject": r"parking|garage",
             # The introduction of the official form names the parking once, without details.
             "other": r"if applicable",
             "needs": [r"\bnos?\b|number", r"situated|basement|stilt|podium|level|open"],

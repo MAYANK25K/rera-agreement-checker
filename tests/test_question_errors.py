@@ -11,7 +11,7 @@ from contextlib import nullcontext
 import psycopg
 import pytest
 
-from app import ask, llm, question
+from app import ask, llm, question, upload
 from tests.fake_question import Rules, client, model_says, parts, proof, send  # noqa: F401 - parts is used by pytest
 
 
@@ -60,6 +60,16 @@ def test_no_database_or_an_empty_one_is_not_called_not_found(monkeypatch, connec
     assert "rules" in reply.json()["detail"]
 
 
+def test_half_stored_rules_count_as_none(monkeypatch):
+    """docker compose up stores the rules while the app runs. An answer from a half of them would
+    be an untrue "I did not find this", so the question to the database is about every piece."""
+    asked = []
+    monkeypatch.setattr(Rules, "execute", lambda self, query: asked.append(query) or self)
+    monkeypatch.setattr(question, "connect", lambda: nullcontext(Rules(loaded=None)))
+    assert send().status_code == 503
+    assert asked == ["SELECT bool_and(embedding IS NOT NULL) FROM pieces"]
+
+
 @pytest.mark.parametrize("part", ["question_vector", "rerank", "checked_answer"])
 def test_a_server_that_does_not_reply_gives_a_friendly_error(monkeypatch, part):
     monkeypatch.setattr(ask, part, fail(RuntimeError("the model server did not answer")))
@@ -76,3 +86,14 @@ def test_a_failed_question_never_shows_or_logs_the_text(monkeypatch, caplog, err
     assert reply.status_code in (500, 503)
     assert "Flat 12" not in reply.text + caplog.text
     assert error.__name__ in caplog.text
+
+
+def test_too_many_questions_in_a_minute_are_refused(monkeypatch):
+    monkeypatch.setitem(upload.SETTINGS, "QUESTIONS_PER_MINUTE", 2)
+    monkeypatch.setattr(llm, "answer_model_is_on", lambda: False)
+    # An empty question costs nothing, so it does not count.
+    assert [send(" ").status_code for _ in range(3)] == [400, 400, 400]
+    assert [send().status_code for _ in range(3)] == [503, 503, 429]
+    assert 0 < int(send().headers["retry-after"]) <= 61
+    assert "questions" in send().json()["detail"]
+    assert not upload.recent  # the checks of agreements have their own count

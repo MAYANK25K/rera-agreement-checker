@@ -23,20 +23,29 @@ const missing = { ...row, label: "missing", quote: "", page: null };
 
 test("the report has the result, both texts, their pages and the warning", () => {
   const by = "code and model-x.gguf, prompt clause-4";
-  const html = buildReport([row], "my.pdf", "27 December 2026", by);
+  const html = buildReport({ rows: [row], name: "my.pdf", checkedBy: by }, "27 December 2026");
   const wanted = [`Checked by: ${by}`, "Differs", row.quote, "page 8", row.rule_quote, "page 15", "my.pdf", WARNING];
   for (const text of wanted) assert.ok(html.includes(text), text);
 });
 
 test("a clause that is not there says so", () => {
-  const html = buildReport([missing], "my.pdf", "today", "code only");
+  const html = buildReport({ rows: [missing], name: "my.pdf", checkedBy: "code only" }, "today");
   assert.ok(html.includes("We did not find this in your agreement."));
   assert.ok(!html.includes("null"));
 });
 
+test("pages with words that we could not read are named", () => {
+  const html = (unread) => buildReport({ rows: [row], name: "a", checkedBy: "b", unread }, "today");
+  assert.ok(html([3, 7]).includes("Pages 3, 7 have words that we could not read"));
+  assert.ok(!html([]).includes("could not read"));
+});
+
 test("text from the PDF and the file name stay text", () => {
   const bad = `<img src=x onerror="alert('1')">&`;
-  const html = buildReport([{ ...row, quote: bad, reason: bad }], bad, "today", bad);
+  const html = buildReport(
+    { rows: [{ ...row, quote: bad, reason: bad }], name: bad, checkedBy: bad },
+    "today",
+  );
   assert.ok(!html.includes("<img"));
   assert.ok(html.includes("&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;&amp;"));
 });

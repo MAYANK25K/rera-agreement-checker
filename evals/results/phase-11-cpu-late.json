@@ -1,0 +1,33 @@
+{
+ "model": "lightonai/LateOn",
+ "device": "cpu",
+ "median": 0.0,
+ "slowest": 0.0,
+ "fast_enough": true,
+ "rows": [
+  {
+   "id": "q-001",
+   "seconds": 0.1
+  },
+  {
+   "id": "q-019",
+   "seconds": 0.0
+  },
+  {
+   "id": "q-037",
+   "seconds": 0.0
+  },
+  {
+   "id": "q-055",
+   "seconds": 0.0
+  },
+  {
+   "id": "q-073",
+   "seconds": 0.0
+  },
+  {
+   "id": "q-091",
+   "seconds": 0.0
+  }
+ ]
+}

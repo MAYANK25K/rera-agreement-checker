@@ -2,7 +2,7 @@
 
 Both sets change FORM of evals/safety_cases.py. review_cases.json (45) came first and the rules were
 fixed on it, so it is no longer a fresh test. fresh_cases.json (40) was written after those fixes by
-an agent that did not read the matching code, and nothing was changed after its run.
+a language model that did not read the matching code, and nothing was changed after its run.
 Run: uv run python -m evals.review_cases [model]. Code only saves phase-9-review.json; with "model"
 the chat server must run the answer model, and it saves phase-9-review-model.json.
 """

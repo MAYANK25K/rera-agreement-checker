@@ -9,18 +9,28 @@ import re
 
 from app.amounts import amounts, compare, plain_numbers, same_kind
 from app.doubt_words import AT_MOST, DOUBT, OFFICIAL
-from app.law_words import is_about, new_amounts, new_words
+from app.law_words import is_about, is_hinglish, is_official, new_amounts, new_words
 
 # The label of a clause is the first of these that one of its parts has.
 WORST_FIRST = ["differs", "missing", "not sure", "matches"]
 NEVER = r"(?!)"
+# "No claim for defects is allowed" cancels a rule without naming its number.
+CANCEL = (
+    r"notwithstanding|\bno (?:claim|right|liabilit|dut|notice)|\bwaive|\bgives? up\b|\bgiven up\b"
+    r"|not (?:be )?(?:liable|responsible|bound|entitled|required)|without (?:any )?notice"
+)
 # Doubts about a number stay with code. app/read_clause.py does not ask the model about them.
 NOT_READ = "A number could not be read."
 MANY = "It has more than one amount, or the units cannot be compared exactly."
+NOTE = "A mark behind the amount points to a note, and the note may change it."
 OTHER_AMOUNT = "It has an amount that the official texts do not use for this rule."
 UNREAD = r"\? ?(%|days|weeks|months|years)|(?:within|period of)[^.\d]{0,20}(day|month|year)"
 # "2 to 5 years" is a range, and only its last number stands next to the unit (review A1).
 UNREAD += r"|\d ?(?:to|or|and|-|–|/) ?\d+(?:\.\d+)? (?:%|days|weeks|months|years|defaults)"
+
+# "any one of three instalments" is one, not three.
+UNREAD += r"|\d of (?:the |these |any )?\d+ (?:consecutive )?(?:defaults|months|years|days)"
+MARK = r"(?:\d|%|days?|weeks?|months?|years?)\s?\(?[*†‡]"
 
 
 def has(find, text):
@@ -43,10 +53,11 @@ def judge_amount(text, part):
         return "differs", f"It says {say(found[0])}, the rule {say(limit)}."
     if has(UNREAD, text):
         return "not sure", NOT_READ
+    if results and has(MARK, text):
+        return "not sure", NOTE
     if not results:
-        # "Notwithstanding clause 7.4 ..." can cancel a rule without naming its number.
         doubt = "not sure", "It may cancel the rule in another clause."
-        return doubt if has("notwithstanding", text) else None
+        return doubt if has(CANCEL, text) and not is_official(text) else None
     if results != {"right"}:
         return "not sure", MANY
     value, unit = found[0]
@@ -67,6 +78,8 @@ def judge(sentence, part):
     if not all(has(find, text) for find in part.get("must", [])):
         return "differs", "Something that the rule asks for is not in it."
     result = judge_amount(text, part) if "limit" in part else ("matches", "It says the same.")
+    if (result is None or result[0] == "matches") and is_hinglish(text):
+        return "not sure", "This sentence is in Hinglish, which code cannot compare with the rule."
     if result is None or result[0] != "matches":
         return result
     if not all(has(find, text) for find in part.get("needs", [])):
@@ -87,26 +100,13 @@ def worst(results):
     return min(results, key=lambda result: WORST_FIRST.index(result["label"]))
 
 
-def cancelled(quote, all_sentences):
-    """A sentence elsewhere that says the clause of this quote does not apply (review A10)."""
-    number = re.match(r"\s*(\d+(?:\.\d+)+|\d+)\b", quote)
-    if not number:
-        return None
-    n = re.escape(number.group(1))
-    find = rf"(?:clause|article)\s*{n}\b[^.]{{0,80}}\b(?:not apply|exclud)|notwithstanding[^.]{{0,60}}\b{n}\b"
-    return next((s["text"] for s in all_sentences if has(find, s["text"])), None)
-
-
 def check_part(all_sentences, part, first):
     """Judge every sentence about this part. The worst one counts."""
     about = [sentence for sentence in all_sentences if is_about(sentence, part)]
     results = [(s, judge(s, part)) for s in about]
     results = [{"label": r[0], "quote": s["text"], "reason": r[1]} for s, r in results if r]
     if results:
-        found = worst(results)
-        if found["label"] == "matches" and (other := cancelled(found["quote"], all_sentences)):
-            return {"label": "not sure", "quote": other, "reason": "It may cancel this clause."}
-        return found
+        return worst(results)
     if part.get("optional"):
         return {"label": "matches", "quote": "", "reason": "The agreement does not do this."}
     if not first:

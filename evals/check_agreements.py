@@ -1,12 +1,13 @@
 """Scores the agreement check on the made and the public agreements against their answer keys.
 
-Run by hand: uv run python -m evals.check_agreements. It needs no model and no database, and
-evals/check_with_model.py runs the same with the model. The worst mistake, "matches" for a clause
+Run by hand: uv run python -m evals.check_agreements [RESULT]. It needs no model and no database,
+and evals/check_with_model.py runs the same with the model. The worst mistake, "matches" for a clause
 that differs or is missing, is counted alone with every case. The public agreements are not in
 Git, so they are scored only when their PDFs are on this machine.
 """
 
 import json
+import sys
 import time
 from datetime import datetime
 
@@ -16,6 +17,8 @@ from evals.check_safety import safety
 from evals.run import EVALS, git
 
 FOLDER = EVALS / "agreements"
+# The public agreements are not ours, so a file in Git keeps only the start of a long quote.
+MOST_QUOTE = 300
 SETS = [("made", "made", "made.csv"), ("public", "docs", "public_labels.csv")]
 
 
@@ -86,11 +89,11 @@ def check_sets(use_model=False):
     }
 
 
-def main():
+def main(file_name="phase-9-code-only"):
     found = safety(use_model=False)
     result = about_run(None) | check_sets()
     result["safety"] = {k: found[k] for k in ("passed", "worst_mistakes", "worst_cases")}
-    path = EVALS / "results" / "phase-9-code-only.json"
+    path = EVALS / "results" / f"{file_name}.json"
     path.write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for name in ("made", "public"):
         print(
@@ -99,4 +102,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:])

@@ -38,6 +38,12 @@ def test_a_line_in_a_broken_marathi_font_goes():
     assert clean({1: "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ 109\nRule 18 text."}) == {1: "Rule 18 text."}
 
 
+def test_an_english_line_with_many_odd_letters_stays():
+    # Somebody can hide a bad clause this way. Real lines in a broken font have no English words.
+    line = "24A. No claim for defects ÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉÉ is allowed after one year."
+    assert clean({1: line}) == {1: line}
+
+
 def test_cleaning_keeps_every_label_quote():
     lost = []
     for doc, page, quote in all_quotes():

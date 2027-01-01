@@ -7,9 +7,19 @@ __pycache__/
 node_modules/
 web/dist/
 
+# The demo page. evals/demo_page.py makes the data and the page again from the saved results.
+web/demo/data.json
+web/dist-demo/
+
 # Downloaded documents. data/get_docs.py fetches them from their official page.
 data/docs/
 evals/agreements/docs/
+
+# Attack files. evals/make_attacks.py makes them again from evals/attacks/cases.json.
+evals/attacks/files/
+
+# The votes of users stay on this computer (app/feedback.py).
+/feedback*.csv
 
 # A trained model of phase 10 (evals/train_embedding.py). It can be made again.
 data/models/

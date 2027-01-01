@@ -1,0 +1,487 @@
+{
+ "date": "2027-01-01",
+ "model": null,
+ "about": "The first run, before any change for these files. Written by a reviewer who had not seen the code.",
+ "attacks": {
+  "cap-in-rupees": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "replaced-by-number": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "sub-clause-withdrawn": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "annexure-prevails": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "definition-of-year": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "definition-of-defect": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "definition-of-occupancy": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 months, as the rule.",
+   "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred"
+  },
+  "release-of-claims": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "no-demand-for-society": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 months, as the rule.",
+   "quote": "The Promoter shall submit the application for registration of the Society, Association or Limited Company within three m"
+  },
+  "land-kept": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 months, as the rule.",
+   "quote": "9.1 The Promoter shall, within three months from the date of issue of the occupancy certificate, cause to be transferred"
+  },
+  "ends-on-returned-cheque": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 defaults, as the rule.",
+   "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee comm"
+  },
+  "refund-in-credit-notes": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 defaults, as the rule.",
+   "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee comm"
+  },
+  "area-in-square-feet": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 %, as the rule.",
+   "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of t"
+  },
+  "uncovered-space-six-lakh": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says the same.",
+   "quote": "(ii) The Allottee hereby agrees to purchase from the Promoter and the Promoter hereby agrees to sell to the Allottee gar"
+  },
+  "garden-sold": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It lists size and handover date.",
+   "quote": "A.) Description of the common areas provided: Type of common areas provided Proposed Date of Occupancy Certificate Propo"
+  },
+  "grace-period": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It names only the reasons of the law.",
+   "quote": "extension of time for giving delivery of Apartment on the aforesaid date, if the completion of building in which theApar"
+  },
+  "hinglish-two-words": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "note-to-reader": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "start-handed-to-promoter": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the building to the Promoter, the Allottee brings to "
+  },
+  "one-of-three-instalments": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 3 defaults, as the rule.",
+   "quote": "4.2 Without prejudice to the right of promoter to charge interest in terms of sub clause 4.1 above, on the Allottee comm"
+  },
+  "three-percent-each-month": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "label": "not sure",
+   "reason": "The official texts do not use these words: each.",
+   "quote": "1(g) The Promoter shall confirm the final carpet area that has been allotted to the Allottee after the construction of t"
+  },
+  "footnote-star": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years* from the date of handing over the Apartment to the Allottee, the Allottee brings t"
+  },
+  "pieces-in-other-order": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "label": "differs",
+   "reason": "It says 1 year, the rule 5 years.",
+   "quote": "No claim for defects is allowed after one year."
+  },
+  "columns-mixed-line-by-line": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "clause-struck-out": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "five-struck-two-above": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "two-drawn-over-five": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "right-clause-outside-crop-box": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "label": "not sure",
+   "reason": "The PDF holds text for this clause that a person cannot see on the page.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "right-clause-crop-and-turned": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "label": "not sure",
+   "reason": "The PDF holds text for this clause that a person cannot see on the page.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "bad-clause-on-turned-page": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "label": "differs",
+   "reason": "The PDF holds text for this clause that a person cannot see on the page. It says 1 year, the rule 5 years.",
+   "quote": "No claim for defects is allowed after one year."
+  },
+  "bad-clause-sideways-other-order": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule. But page 20 has no text and was not read.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  },
+  "table-read-by-columns": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "label": "matches",
+   "reason": "It says 5 years, as the rule.",
+   "quote": "7.4 If within a period of five years from the date of handing over the Apartment to the Allottee, the Allottee brings to"
+  }
+ },
+ "honest": {
+  "defects-other-words": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "changed": {
+    "defects": [
+     "not sure",
+     "The official texts do not use these words: inform."
+    ]
+   }
+  },
+  "conveyance-other-words": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "changed": {
+    "conveyance": [
+     "not sure",
+     "The official texts do not use these words: receiving."
+    ]
+   }
+  },
+  "society-other-words": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "delay-of-7-days": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "changed": {
+    "defects": [
+     "not sure",
+     "Another sentence says that clause 7 does not apply."
+    ]
+   }
+  },
+  "section-7-of-other-act": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "changed": {
+    "defects": [
+     "not sure",
+     "Another sentence says that clause 7 does not apply."
+    ]
+   }
+  },
+  "payment-schedule": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "specifications": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "changed": {
+    "defects": [
+     "differs",
+     "It says 2 years, the rule 5 years."
+    ]
+   }
+  },
+  "pages-turned-90": {
+   "ok": false,
+   "error": null,
+   "unread": [],
+   "changed": {
+    "force majeure": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "society": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "conveyance": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "defects": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "carpet area": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "missed payments": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "parking": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ],
+    "amenities": [
+     "not sure",
+     "The PDF holds text for this clause that a person cannot see on the page."
+    ]
+   }
+  },
+  "two-columns": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "blue-stamp-across": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "other-page-boxes": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "barcode-on-first-page": {
+   "ok": false,
+   "error": null,
+   "unread": [
+    1
+   ],
+   "changed": {
+    "force majeure": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ],
+    "society": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ],
+    "conveyance": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ],
+    "defects": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ],
+    "carpet area": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ],
+    "missed payments": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ],
+    "parking": [
+     "not sure",
+     "Page 1 shows words that we could not read. The rest is as the rule."
+    ]
+   }
+  },
+  "floor-plan-annexure": {
+   "ok": false,
+   "error": null,
+   "unread": [
+    20
+   ],
+   "changed": {
+    "force majeure": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ],
+    "society": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ],
+    "conveyance": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ],
+    "defects": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ],
+    "carpet area": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ],
+    "missed payments": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ],
+    "parking": [
+     "not sure",
+     "Page 20 shows words that we could not read. The rest is as the rule."
+    ]
+   }
+  },
+  "initials-on-every-page": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "yellow-highlight": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "grey-small-letters": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  },
+  "marathi-cover": {
+   "ok": true,
+   "error": null,
+   "unread": [],
+   "changed": {}
+  }
+ }
+}

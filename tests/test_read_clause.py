@@ -5,6 +5,8 @@ changed clause, so the model can never turn a clause into "matches".
 """
 
 import json
+import time
+from threading import Event
 
 import pytest
 
@@ -109,6 +111,20 @@ def test_a_model_that_stops_changes_nothing(monkeypatch):
     assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
 
 
+def test_a_slow_model_is_not_waited_for(monkeypatch):
+    # The user gets the result of code after a fixed time, also when the server hangs.
+    go_on = Event()
+    monkeypatch.setattr(check, "MODEL_SECONDS", 0.2)
+    monkeypatch.setattr(read_clause, "chat", lambda *_, **__: go_on.wait(5))
+    steps, start = [], time.monotonic()
+    pages = {n: page.replace(*LIFTS) for n, page in FORM.items()}
+    found = check.check_pages(pages, use_model=True, steps=steps)
+    assert time.monotonic() - start < 3
+    assert found == check.check_pages(pages)
+    assert {"clause": "defects", "reply": None, "problem": read_clause.STOPPED} in steps
+    go_on.set()
+
+
 def test_an_unread_page_keeps_not_sure_with_the_model_on(model):
     """Review B1: the model step judged the parts again and lost the rule for unread pages."""
     asked = model("differs")
@@ -145,3 +161,17 @@ def test_official_wording_comes_from_sentences_that_code_calls_fine():
     assert "workmanship" in model_limits.official_words(parts["defects"][0])
     assert "registration of the Society" not in model_limits.official_words(parts["conveyance"][0])
     assert model_limits.official_words(parts["parking"][2]) == ""
+
+
+@pytest.mark.parametrize("reply", ["[]", "7", '{"label": "differs"}', '{"label": null}'])
+def test_a_reply_of_another_shape_keeps_the_result_of_code(model, reply):
+    model("differs", replies=[reply])
+    assert rows(*LIFTS) == rows(*LIFTS, use_model=False)
+
+
+def test_a_clause_cancelled_by_its_number_is_not_judged_again(model):
+    asked = model("matches")
+    pages = FORM | {3: "30. Clause 7.4 shall not apply. More words."}
+    found = {row["clause"]: row["label"] for row in check.check_pages(pages, use_model=True)}
+    assert found["defects"] == "not sure"
+    assert asked == []

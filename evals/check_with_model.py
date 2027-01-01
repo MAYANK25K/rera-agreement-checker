@@ -10,7 +10,7 @@ import json
 from app import llm
 from app.checked import prompt
 from app.read_clause import STOPPED
-from evals.check_agreements import EVALS, FOLDER, about_run, check_set, check_sets
+from evals.check_agreements import EVALS, FOLDER, MOST_QUOTE, about_run, check_set, check_sets
 from evals.check_labels import read_rows
 from evals.check_safety import safety
 
@@ -18,8 +18,6 @@ from evals.check_safety import safety
 # nobody changed the model step after reading them: a wrong "matches" there would be a warning.
 REPORTS = "deviation_labels.csv"
 PATH = EVALS / "results" / "phase-9-with-model.json"
-# The public agreements are not ours, so the file in Git keeps only the start of a long quote.
-MOST_QUOTE = 300
 
 
 def replies(steps):

@@ -185,6 +185,37 @@
      100
     ]
    }
+  },
+  "phase-7-answers-search-no-repeat.json": {
+   "name": "The same, without a repeated search line (phase 10, now)",
+   "right": {
+    "count": "77/110",
+    "range": [
+     60.9,
+     78.2
+    ]
+   },
+   "confident_and_wrong": {
+    "count": "28/110",
+    "range": [
+     18.2,
+     33.6
+    ]
+   },
+   "refused_and_should_not": {
+    "count": "7/100",
+    "range": [
+     2.0,
+     12.0
+    ]
+   },
+   "refused_and_should": {
+    "count": "7/10",
+    "range": [
+     40.0,
+     100
+    ]
+   }
   }
  },
  "compared": {
@@ -258,31 +289,45 @@
    ],
    "confident_and_wrong_proven": false
   },
-  "phase-2-a.json -> phase-7-answers-search.json": {
-   "right_gap": 23,
+  "phase-7-answers-search.json -> phase-7-answers-search-no-repeat.json": {
+   "right_gap": 1,
    "right_range": [
-    9.1,
-    31.8
+    -1.8,
+    3.6
    ],
-   "right_proven": true,
-   "confident_and_wrong_gap": -10,
+   "right_proven": false,
+   "confident_and_wrong_gap": -1,
    "confident_and_wrong_range": [
-    -19.1,
-    0.9
+    -3.6,
+    1.8
    ],
    "confident_and_wrong_proven": false
   },
-  "phase-2-b.json -> phase-7-answers-search.json": {
-   "right_gap": 30,
+  "phase-2-a.json -> phase-7-answers-search-no-repeat.json": {
+   "right_gap": 24,
    "right_range": [
-    17.3,
-    37.3
+    10.9,
+    32.7
    ],
    "right_proven": true,
-   "confident_and_wrong_gap": -8,
+   "confident_and_wrong_gap": -11,
    "confident_and_wrong_range": [
-    -16.4,
-    1.8
+    -19.1,
+    -0.9
+   ],
+   "confident_and_wrong_proven": true
+  },
+  "phase-2-b.json -> phase-7-answers-search-no-repeat.json": {
+   "right_gap": 31,
+   "right_range": [
+    18.2,
+    38.2
+   ],
+   "right_proven": true,
+   "confident_and_wrong_gap": -9,
+   "confident_and_wrong_range": [
+    -17.3,
+    0.9
    ],
    "confident_and_wrong_proven": false
   }

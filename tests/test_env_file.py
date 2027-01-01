@@ -1,6 +1,9 @@
 """Tests for reading database settings from the .env file. The files here are made in a temp folder."""
 
-from app import db
+import re
+from pathlib import Path
+
+from app import db, settings
 
 
 def test_lines_become_settings_and_comments_blank_lines_and_quotes_are_handled(tmp_path):
@@ -53,3 +56,11 @@ def test_the_environment_wins_over_the_file_and_the_file_wins_over_the_default(
     assert db.setting("POSTGRES_PORT", "default", path) == "2222"
     assert db.setting("POSTGRES_PASSWORD", "default", path) == "from-file"
     assert db.setting("NOT_SET_ANYWHERE", "default", path) == "default"
+
+
+def test_the_example_file_names_every_setting_and_no_unused_one():
+    example = Path(".env.example").read_text(encoding="utf-8")
+    named = set(re.findall(r"^#? ?([A-Z_]+)=", example, re.MULTILINE))
+    # OLD_POSTGRES_PASSWORD is for one command only, so it is explained there (app/db_password.py).
+    compose = set(re.findall(r"\$\{([A-Z_]+)", Path("compose.yaml").read_text(encoding="utf-8")))
+    assert named == {*settings.NUMBERS, *settings.OTHERS} | compose

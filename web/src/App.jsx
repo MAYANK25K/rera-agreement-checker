@@ -7,13 +7,8 @@ import { Ask } from "./Ask.jsx";
 import { checkFile } from "./check.js";
 import { downloadReport } from "./report.js";
 import { Legend, Results } from "./Results.jsx";
-import { CHECKING, LABELS, MOST_BYTES, WARNING } from "./words.js";
-
-function count(rows) {
-  return Object.entries(LABELS)
-    .map(([label, { word }]) => `${word}: ${rows.filter((row) => row.label === label).length}`)
-    .join(", ");
-}
+import { Vote } from "./Vote.jsx";
+import { CHECKING, MOST_BYTES, WARNING, countLabels, unreadText } from "./words.js";
 
 function Upload({ busy, onCheck }) {
   const send = (event) => {
@@ -53,17 +48,19 @@ function Outcome({ busy, error, done }) {
     <>
       <div role="alert">{error && <p className="error">{error}</p>}</div>
       <p role="status" className="count">
-        {busy ? CHECKING : done && count(done.rows)}
+        {busy ? CHECKING : done && countLabels(done.rows)}
       </p>
       {done && (
         <>
           <p className="small">
             File: {done.name}. Checked by: {done.checkedBy}
           </p>
+          {done.unread.length > 0 && <p className="warning">{unreadText(done.unread)}</p>}
           <Results rows={done.rows} />
-          <button type="button" onClick={() => downloadReport(done.rows, done.name, done.checkedBy)}>
+          <button type="button" onClick={() => downloadReport(done)}>
             Download the report
           </button>
+          <Vote key={done.id} id={done.id} about="check" rows={done.rows} />
         </>
       )}
     </>
@@ -81,7 +78,8 @@ export function App() {
     setDone(null);
     try {
       const answer = await checkFile(file);
-      setDone({ name: file.name, rows: answer.clauses, checkedBy: answer.checked_by });
+      const { id, clauses: rows, checked_by: checkedBy, unread = [] } = answer;
+      setDone({ id, name: file.name, rows, checkedBy, unread });
     } catch (problem) {
       setError(problem.message);
     }

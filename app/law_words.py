@@ -20,6 +20,11 @@ ITEM = r"(?:\d+\s?\.?\s?\(?[a-z]\)?|\([ivx]+\))\s+(?:\([ivx]+\)\s+)?[A-Z]"
 SENTENCE = re.compile(
     rf"(?<=[.;:])(?<!\bNo\.)(?<!\bNos\.)(?<!\bRs\.)(?<!\bft\.)\s+(?=[A-Z])|\s+(?={ITEM})"
 )
+# Small words that nearly every Hinglish sentence has and English does not.
+HINGLISH = (
+    "ka|ke|ki|ko|se|hai|hain|nahi|nahin|mein|tak|sirf|ek|aur|ya|bhi|sab|koi|kisi|apni|apne|baad|"
+    "pehle|bajay|agar|yeh|woh|hoga|hogi|karega|karegi|karna|karne|saal|mahine|din|sakta|sakte|sakti"
+)
 FORM, FORM_START = "order-60-2024", 17  # the model agreement starts on this page
 PARKING_CLAUSE = {("order-54-2024", 3), ("order-54-2024", 4)}  # the clause that builders must copy
 
@@ -61,11 +66,33 @@ def official_sentences():
     return found
 
 
+def letters(text):
+    return "".join(re.findall(r"[a-z0-9]", text.lower()))
+
+
+@cache
+def official_letters():
+    return frozenset(letters(sentence["text"]) for sentence in official_sentences())
+
+
+def is_official(text):
+    """True for a sentence that the official texts have, letter by letter."""
+    return letters(text) in official_letters()
+
+
+def is_hinglish(text):
+    """True with three different Hinglish words. One or two can be a name or a place."""
+    return len(set(re.findall(rf"\b(?:{HINGLISH})\b", text.lower()))) >= 3
+
+
 def is_about(sentence, part):
     text = sentence["text"]
     other = part.get("other")
     if other and re.search(other, text, re.IGNORECASE):
         return False
+    # Most patterns are English verbs, so a sentence in Hinglish needs only the subject.
+    if "subject" in part and is_hinglish(text):
+        return bool(re.search(part["subject"], text, re.IGNORECASE))
     return all(re.search(find, text, re.IGNORECASE) for find in part["about"])
 
 

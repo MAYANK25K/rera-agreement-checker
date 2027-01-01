@@ -7,7 +7,7 @@ page gets the same answer and quotes that were scored.
 import json
 from pathlib import Path
 
-from app import llm, question
+from app import answer_page, llm
 from app.answer_form import LAWYER
 from tests.fake_question import WORDS, model_says, parts, proof, send  # noqa: F401 - parts is used by pytest
 
@@ -59,7 +59,7 @@ def test_the_page_gets_the_answers_that_were_scored():
     answered = [row for row in rows if row["status"] == "answered"]
     assert answered
     for row in answered:
-        form = question.last_form(row["steps"])
-        assert row["answer"].startswith(question.only_answer(form)), row["id"]
+        form = answer_page.last_form(row["steps"])
+        assert row["answer"].startswith(answer_page.only_answer(form)), row["id"]
         assert form["quotes"]
         assert all(f'"{quote["quote"]}"' in row["answer"] for quote in form["quotes"]), row["id"]
