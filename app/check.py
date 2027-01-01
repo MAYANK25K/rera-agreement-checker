@@ -5,6 +5,7 @@ missing or not sure, and quotes the agreement and the law, each with its page. T
 app/clause_rules.py. The model may read only the "not sure" clauses (app/read_clause.py).
 """
 
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 from app import llm, read_clause
@@ -76,7 +77,8 @@ def decide_not_sure(found, all_sentences, steps):
 def check_pages(pages, use_model=False, steps=None):
     """Return one result for each protected clause from the page texts of an agreement.
     A list given as `steps` receives every reply of the model, for the tests in evals/."""
-    pages = clean(pages)
+    # A lone half of a letter pair cannot be sent as UTF-8, so the answer would fail (review B5).
+    pages = clean({n: re.sub("[\ud800-\udfff]", "", text) for n, text in pages.items()})
     unread = [n for n, text in pages.items() if len(text.strip()) < LEAST_LETTERS]
     if len(unread) == len(pages):
         raise NoText

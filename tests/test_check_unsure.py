@@ -4,6 +4,8 @@ pytest runs it. It uses the cases in evals/safety_cases.py. A clause that code c
 must be "not sure", because a wrong "matches" is the worst mistake.
 """
 
+import json
+
 import pytest
 from test_check import labels
 
@@ -104,3 +106,9 @@ def test_only_not_sure_goes_to_the_model(monkeypatch):
     form = {n: page.replace("five years", "five (2) years") for n, page in FORM.items()}
     assert check.check_pages(form, use_model=True) == check.check_pages(form)
     assert asked == ["defects"]
+
+
+def test_a_broken_letter_in_the_pdf_text_can_still_be_sent():
+    """Review B5: a lone half of a letter pair (U+D835) made the answer fail with a bare error."""
+    pages = {1: FORM[1].replace("Basement", "Basement\ud835"), 2: FORM[2]}
+    json.dumps(check.check_pages(pages), ensure_ascii=False).encode("utf-8")
