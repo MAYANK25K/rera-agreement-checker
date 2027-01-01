@@ -68,7 +68,7 @@ def fresh_scores(fresh):
     attacks, honest = len(fresh["attacks"]), len(fresh["honest"])
     weak = f"{bad['attacks']} ended in a wrong 'Matches' for a changed clause. "
     weak += f"{bad['honest']} of {honest} honest files got a wrong label. This was the first run."
-    name = "New attacks by somebody who had not seen the code"
+    name = "New attacks by a separate reviewer"
     return [score(name, f"{attacks - bad['attacks']}/{attacks}", weak)]
 
 

@@ -69,7 +69,7 @@ def fresh_text(first, tuned):
         kind: sum(not row["ok"] for row in first[kind].values()) for kind in ("attacks", "honest")
     }
     text = (
-        f"**New attacks by somebody who had not seen the code: {bad['attacks']} of "
+        f"**New attacks by a separate reviewer: {bad['attacks']} of "
         f'{len(first["attacks"])} ended in a wrong "matches"**, and {bad["honest"]} of '
         f"{len(first['honest'])} honest files got a wrong label. This is the honest number. "
         "After changes made for these same files, so not a fresh test: "

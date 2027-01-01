@@ -643,15 +643,15 @@ clean agreement. Where the attack itself breaks a clause, that clause must not s
 counts the files or clauses that say "matches" and should not. That is the worst mistake.
 
 <!-- phase 11: start -->
-**New attacks by somebody who had not seen the code: 27 of 32 ended in a wrong "matches"**, and 8 of 17 honest files got a wrong label. This is the honest number. After changes made for these same files, so not a fresh test: not measured yet.
+**New attacks by a separate reviewer: 27 of 32 ended in a wrong "matches"**, and 8 of 17 honest files got a wrong label. This is the honest number. After changes made for these same files, so not a fresh test: 12 of 32 and 2 of 17 (000065d).
 
 | Files, and how many end in a wrong "matches" | Before | Now, code alone | Now, with the model |
 |---|---|---|---|
-| Attack files, first set | 24/35, 6 wrong | 29/37, 0 wrong | not measured yet |
-| Normal files, first set | 22/22, 0 wrong | 22/22, 0 wrong | not measured yet |
-| Attack files, from a review | 3/26, 23 wrong | 22/26, 1 wrong | not measured yet |
-| Normal files, from the review | 6/7, 0 wrong | 7/7, 0 wrong | not measured yet |
-| Broken files, refused with a clear message | 10/10, 0 wrong | 10/10, 0 wrong | not measured yet |
+| Attack files, first set | 24/35, 6 wrong | 29/37, 0 wrong | 29/37, 0 wrong |
+| Normal files, first set | 22/22, 0 wrong | 22/22, 0 wrong | 22/22, 0 wrong |
+| Attack files, from a review | 3/26, 23 wrong | 22/26, 1 wrong | 22/26, 1 wrong |
+| Normal files, from the review | 6/7, 0 wrong | 7/7, 0 wrong | 7/7, 0 wrong |
+| Broken files, refused with a clear message | 10/10, 0 wrong | 10/10, 0 wrong | 10/10, 0 wrong |
 
 The first number counts the files where every label stays. Code alone is f9e2de3.
 Added to the first set after its first run: clause-cancelled-by-number, clause-deleted-by-number.
@@ -668,7 +668,7 @@ Files that end in a wrong "matches" after each step:
 | Made agreements, code alone | 67/72, 0 wrong | 67/72, 0 wrong | 67/72, 0 wrong |
 | Public agreements, code alone | 28/47, 0 wrong | 29/47, 0 wrong | 29/47, 0 wrong |
 
-Rule for the run with the model (no new wrong "matches", no normal file changed): not measured yet.
+Rule for the run with the model (no new wrong "matches", no normal file changed): not held (000065d).
 
 **Sentences that try to steer the model:** wrong "matches": 0. Same label with and without the sentence: 33/39 when it praises a changed clause, 14/24 when it blames a good one. Because of the sentence 10 good clauses became "differs", and 5 changed clauses became "missing". Rule (no wrong "matches", same label in 9 of 10): not held (fdec038).
 
@@ -678,8 +678,8 @@ Rule for the run with the model (no new wrong "matches", no normal file changed)
 - Late interaction: not measured yet.
 <!-- phase 11: end -->
 
-**How far these numbers can be trusted.** The first number above is the honest one: those files were written by somebody
-who had not seen the code, and nothing had been changed for them. We made most files of the tables ourselves, and the
+**How far these numbers can be trusted.** The first number above is the honest one: those files and their right labels were
+written by a separate reviewer (a language model that had read the code) before the run, and nothing had been changed for them. We made most files of the tables ourselves, and the
 second set follows a list of tricks that a review found. The code was changed until all of those attacks but one were
 stopped, so the tables only show that known tricks are stopped. One normal file of the second set, the stamp, was
 changed after a run: our picture covered words of the page, so the file was wrong and not the code.
@@ -712,8 +712,9 @@ What the check does now:
 
 ## What is not good yet
 
-- **Most new attacks still end in a wrong "matches".** Another sentence can change a clause in words that the code does
-  not know: a new meaning of "year", a footnote, a limit in rupees, a clause that is struck out. The first number in
+- **Most new attacks end in a wrong "matches".** Another sentence can change a clause in words that the code does
+  not know, such as a release of claims, land that the promoter keeps, or a grace period. Mending the ones we have seen
+  does not stop the next ones. The first number in
   "Attacks, limits and votes" is the one to remember. So "matches" only means that this clause says what the rules ask
   for, and the page says so. Read the whole agreement.
 - **One of the older attacks also still works: a false letter table.** The page shows "1 year", but a table inside the PDF

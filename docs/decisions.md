@@ -482,4 +482,4 @@ Pages: https://huggingface.co/ followed by the model name.
 
 **A second score gate for the agreement check.** The gate of phase 8 reads saved answers. `evals/agreement_gate.py` checks the nine made agreements again by code, because that needs no model. The public ones are left out, because their PDFs are not in Git.
 
-**The honest attack number stands first.** The new attacks were written by somebody who had not seen the code. Every number after a change made for the same files is called tuned.
+**The honest attack number stands first.** The new attacks were written by a separate reviewer (a language model that had read the code), with the right labels fixed before the run. Every number after a change made for the same files is called tuned.

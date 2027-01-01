@@ -12,7 +12,7 @@ from evals.check_labels import read_rows
 from evals.phase_7_tables import load
 
 EVALS = DATA.parent / "evals"
-ANSWERS = "phase-7-answers-search.json"
+ANSWERS = "phase-7-answers-search-no-repeat.json"
 RULE = (
     "The first question of each group in our test file, and the first one of each result that "
     "these do not show. Nobody chose them by hand."

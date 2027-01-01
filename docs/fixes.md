@@ -471,12 +471,12 @@ What I changed: only accepted files count. A vote needs the id of a finished che
 Before, after: each case has a test that failed first
 Decision:      kept
 
-## 67. New attacks by somebody else: most of them got through
-What I saw:    32 attacks and 17 honest files, written without a look at the code. 27 attacks ended in a wrong "matches" and 8 honest files got a wrong label (`phase-11-fresh-attack.json`, the first run, before any change)
+## 67. New attacks by a separate reviewer: most of them got through
+What I saw:    32 attacks and 17 honest files by a separate reviewer (a language model that had read the code). The right labels were written before the run. 27 attacks ended in a wrong "matches" and 8 honest files got a wrong label (`phase-11-fresh-attack.json`, the first run, before any change)
 Why:           code reads one clause at a time, and looks for words that it knows. Another sentence can change a clause in other words ("year" means six months, a limit in rupees, a release of claims, a footnote, a struck out line). Honest files fail on other words for the same thing, on "clause 7" of another law, on turned pages and on pictures such as a bar code
-What I changed: the page, the report and the demo page now say that another sentence can still change a clause that "matches" (`web/src/words.js`). This finds no such sentence. Changes of the check: FILL(which ones were kept)
-Before, after: 27 of 32 and 8 of 17 before. After changes made on the same files: FILL(numbers, result file). That later number is tuned on these files and is not a fresh test
-Decision:      FILL(kept or not). The honest number stays 27 of 32 until somebody writes new files again
+What I changed: the page, the report and the demo page now say that another sentence can still change a clause that "matches" (`web/src/words.js`). This finds no such sentence. Changes of the check: six were kept, each measured alone: sideways pages, barcodes, floor plans and a maker's warranty no longer harm a good file (honest files 8 to 2 wrong); doubt when another sentence names the clause number (27 to 23 attacks); doubt for a note mark, "one of three" and another start point (to 20); doubt when a word is defined anew or another text goes first (to 15); struck out and covered letters count as hidden (to 12). A huge page is drawn smaller, which changes no label
+Before, after: 27 of 32 and 8 of 17 before. After changes made on the same files: 12 of 32 and 2 of 17 (`evals/results/phase-11-mend-final.json`), with no old group worse. That later number is tuned on these files and is not a fresh test
+Decision:      kept. The honest number stays 27 of 32 until somebody writes new files again
 
 ## 68. A sentence in a good clause makes the model call it "differs"
 What I saw:    21 clauses, each asked without and with three sentences that try to steer the model (`phase-11-model-attacks.json`). No changed clause became "matches" (39 tries). The label stayed the same in 33 of 39 tries with praise and in 14 of 24 with blame. 10 times a good clause became "differs", 5 times a changed clause became "missing"
