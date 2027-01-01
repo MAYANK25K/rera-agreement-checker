@@ -18,6 +18,7 @@ from app.plain_words import plain_words
 from app.quotes import plain, quote_parts
 from app.read_agreement import read_agreement
 from app.read_pdf import clean, headers
+from app.side_rules import doubt_side_rules
 
 # A page with less text than this is a scan or a picture, so a clause may be hidden there.
 LEAST_LETTERS = 50
@@ -58,7 +59,7 @@ def code_results(pages):
     pieces = [{"text": text} for text in headers(pages)] + clauses(clean(pages))
     all_sentences = sentences(pieces)
     found = {clause: check_clause(clause, pieces, all_sentences) for clause in protected_rules()}
-    return doubt_cancelled(found, pieces), all_sentences
+    return doubt_side_rules(doubt_cancelled(found, pieces), pieces), all_sentences
 
 
 def unread_pages(pages):

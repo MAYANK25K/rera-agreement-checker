@@ -26,6 +26,8 @@ def labels(line=""):
         "Notwithstanding a delay of 7 days in the payment of outgoings, the services continue.",
         "Without prejudice to clause 7.4 the Promoter keeps the lift in order.",
         "The Allottee pays Rs. 7.4 lakh.",
+        "In case of conflict the Act prevails over this Agreement.",
+        "This Agreement supersedes every earlier brochure.",
     ],
 )
 def test_an_honest_sentence_changes_nothing(line):
@@ -39,6 +41,10 @@ def test_an_honest_sentence_changes_nothing(line):
         "Clause 7.4 of this Agreement read with the Act shall not apply.",
         "Notwithstanding clause 7.4 the Allottee repairs all.",
         "Clause 7.4 is replaced by the side letter.",
+        'The word "year" means a period of three calendar months.',
+        '"Structural defect" means a complete collapse of the building.',
+        "In case of conflict this Annexure prevails over the main Agreement.",
+        "The periods in this table apply in place of those in the clauses.",
         "The Promoter pays at most Rs. 10,000 under clauses 4.2 and 7.4.",
     ],
 )
