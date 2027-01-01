@@ -60,7 +60,7 @@ def test_the_environment_wins_over_the_file_and_the_file_wins_over_the_default(
 
 def test_the_example_file_names_every_setting_and_no_unused_one():
     example = Path(".env.example").read_text(encoding="utf-8")
-    named = set(re.findall(r"^#? ?([A-Z_]+)=", example, re.M))
+    named = set(re.findall(r"^#? ?([A-Z_]+)=", example, re.MULTILINE))
     # OLD_POSTGRES_PASSWORD is for one command only, so it is explained there (app/db_password.py).
     compose = set(re.findall(r"\$\{([A-Z_]+)", Path("compose.yaml").read_text(encoding="utf-8")))
     assert named == {*settings.NUMBERS, *settings.OTHERS} | compose

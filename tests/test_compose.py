@@ -28,7 +28,9 @@ def test_the_image_holds_all_that_its_code_imports():
     # The image has app/ and data/, but not evals/ (Dockerfile).
     files = [*Path("app").glob("*.py"), *Path("data").glob("*.py")]
     found = [
-        f.name for f in files if re.search(r"^\s*(from|import) evals", f.read_text("utf-8"), re.M)
+        f.name
+        for f in files
+        if re.search(r"^\s*(from|import) evals", f.read_text("utf-8"), re.MULTILINE)
     ]
     assert found == []
 
@@ -55,5 +57,5 @@ def test_compose_gives_the_database_and_the_models_to_the_app():
         assert line in COMPOSE
     for name in ("LLM_URL", "EMBED_URL", "RERANK_URL"):
         # 127.0.0.1 in .env is the computer itself, but inside a container it is the container.
-        address = re.search(rf"^ +{name}: \${{DOCKER_{name}:-(.+)}}$", COMPOSE, re.M)[1]
+        address = re.search(rf"^ +{name}: \${{DOCKER_{name}:-(.+)}}$", COMPOSE, re.MULTILINE)[1]
         assert address.startswith("http://host.docker.internal:")
