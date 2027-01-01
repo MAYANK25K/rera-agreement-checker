@@ -501,7 +501,7 @@ So Ragas does not replace the judge and the labeller here: its scores follow the
 
 Right answers, hidden against daily: the gap is -26.4 to 4.5 points.
 
-**The score gate.** On every pull request GitHub runs `evals/gate.py` on phase-7-answers-search.json against phase-7-answers-search.json (`evals/gate.json`). It fails when a prompt or one of the 15 files on the answer path changed since the answers were saved, when the judge's kappa is below 0.379 (the low end of its range above) or its prompt changed, or when the candidate is worse: fewer right or more confident wrong answers by more than luck, more than 2 right answers lost in one group, or fewer refusals on the questions that the documents do not answer. No model runs on GitHub, so a new version must be answered and judged on the laptop first.
+**The score gate.** On every pull request GitHub runs `evals/gate.py` on phase-7-answers-search-no-repeat.json against phase-7-answers-search.json (`evals/gate.json`). It fails when a prompt or one of the 16 files on the answer path changed since the answers were saved, when the judge's kappa is below 0.379 (the low end of its range above) or its prompt changed, or when the candidate is worse: fewer right or more confident wrong answers by more than luck, more than 2 right answers lost in one group, or fewer refusals on the questions that the documents do not answer. No model runs on GitHub, so a new version must be answered and judged on the laptop first.
 <!-- phase 8: end -->
 
 ## Checking an agreement
@@ -591,7 +591,7 @@ of several useless ways reaches by chance. Every comparison uses the same questi
 <!-- phase 10: start -->
 | Extra | Measure | Today | With the extra | Likely range, points | Decision |
 |---|---|---|---|---|---|
-| The model decides how often to search | right answers | not run yet | not run yet | not run yet | not run yet |
+| The model decides how often to search | right answers | 8 of 15 | 10 of 15 | 0.0 to 33.3 | removed |
 | Follow links outward | whole label in the 8 pieces | 50 | 51 | -4.1 to 6.1 | removed |
 | Follow links both ways | whole label in the 8 pieces | 50 | 49 | -7.1 to 5.1 | removed |
 | Embedding trained on our texts, alone | whole label in the 50 pieces | 72 | 75 | -5.1 to 11.2 | removed |
@@ -613,7 +613,7 @@ The search rows count 98 questions. Useless ways win this many by luck: links 5,
 
 **Similar questions.** Of 18 pairs that look alike and mean something else, the closest has 0.875 by words and 0.998 by meaning (1 is equal). Of 12 pairs with the same meaning, 0 and 0 lie above it.
 
-**Repeated search line.** 27 questions were searched twice, and in 17 the second line was the same as the first. Answers with the stop: not run yet.
+**Repeated search line.** 27 questions were searched twice, and in 17 the second line was the same as the first. Answers with the stop: right answers 76/110 to 77/110 (-1.8 to 3.6 points), confident and wrong 29/110 to 28/110 (-3.6 to 1.8 points); the score gate finds nothing worse.
 <!-- phase 10: end -->
 
 What we found:
