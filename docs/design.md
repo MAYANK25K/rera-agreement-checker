@@ -129,7 +129,7 @@ flowchart LR
 ```
 
 The check has no model, so it reads the saved answer files named in `evals/gate.json`. A change to a file on the
-answer path (15 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
+answer path (16 files: the app code, its prompts and `data/replaced.csv`) means the saved answers no longer belong to
 the code: run the answers and the judge again, then `python -m evals.gate fingerprint`. A new phase that wins names
 its answer file as the candidate; the old winner stays the baseline until the pull request is merged.
 
