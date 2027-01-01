@@ -381,7 +381,11 @@ Today the baseline and the candidate are the same file, so the gate checks that 
 
 **One limit for all users, not one for each.** The limit protects the laptop. Behind a tunnel all users can also have the same address.
 
-**A second check is refused, not queued.** A check takes less than a second, so "try again" is enough. This replaces the waiting of phase 9.
+**One PDF is read at a time.** The PDF library may not run in two threads at once. A second check waits for that read, up to `MAX_SECONDS`, but not for the model step. This replaces the waiting of phase 9.
+
+**The page is drawn to find hidden and unread words.** The drawing comes from the same PDF library (pypdfium2), so there is no new package. Reading a picture would need text recognition, which is slow and makes its own mistakes, so the page is only named.
+
+**Votes have fixed words only.** A free text field could hold a name. The id in a vote is the id of the check in the log, and only a check that this app made can get a vote.
 
 **Hiding is the second safety net.** The first rule is that no text goes into the log. `app/hide.py` cannot find a name in free text, in small letters or in Marathi script, and it does not look for addresses.
 

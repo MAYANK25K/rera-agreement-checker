@@ -27,7 +27,13 @@ def test_a_good_word_over_a_line_end_stays_fine():
 
 @pytest.mark.parametrize(
     "text",
-    ["within twenty-five days", "a self-contained Flat", "any one of them", "10 m\u00b2 and \u00bd"]
+    [
+        "it affects the price",
+        "within twenty-five days",
+        "a self-contained Flat",
+        "any one of them",
+        "10 m\u00b2 and \u00bd",
+    ]
     + ["Flat B - 12, Navi-Mumbai", "महाराष्ट्र शासन", "¨É½þÉ®úÉ¹]Åõ ¶ÉÉºÉxÉ ®úÉVÉ{ÉjÉ"],
 )
 def test_other_text_stays(text):

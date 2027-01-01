@@ -34,9 +34,12 @@ They are environment variables, and `.env.example` lists them. `docker compose` 
 | `MAX_MB` | 20 | The file is refused. The page has the same number in `web/src/words.js` |
 | `MAX_PAGES` | 200 | The file is refused |
 | `MAX_SECONDS` | 30 | The check is stopped |
-| `CHECKS_PER_MINUTE` | 10 | New files are refused for up to a minute. All users share this number |
+| `CHECKS_PER_MINUTE` | 10 | New files are refused for up to a minute, and the header `Retry-After` says how long. A refused file does not count. All users share this number |
+| `FEEDBACK_FILE` | `feedback.csv` | Not a limit: where the votes of users are stored. In Docker it is a volume |
 
-Only one agreement is checked at a time. A second one gets the message to try again.
+The model step has its own limit, `MODEL_SECONDS` in `app/check.py` (120 seconds). After that the user gets the result of code.
+
+One PDF is read at a time. A second one waits up to `MAX_SECONDS`, and then gets the message to try again. The model step does not hold up the next user.
 
 ## Reading the log
 
@@ -46,7 +49,17 @@ Only one agreement is checked at a time. A second one gets the message to try ag
 check id=0c249491 status=200 bytes=34526 pages=18 labels=matches:6,differs:2 seconds=0.3
 ```
 
-The same id is in the answer and in its header `X-Request-Id`. The log never holds text of an agreement.
+The same id is in the answer and in its header `X-Request-Id`. Lines that start with `trace` and have this id show each step: the reading of the PDF, and each reply of the model with its time and size. The log never holds text of an agreement.
+
+## Votes of users
+
+Under a result the user can say if it was right. A vote holds the date, the id, the clause and one of four fixed reasons, and no text of the user. Each check takes three votes at most, and none after a restart of the app. `uv run python -m evals.check_feedback` writes the thumbs down into `feedback-to-check.csv`. Put `yes` or `no` into the column `real`. Only a checked `yes` becomes a new test case, with a made agreement.
+
+In Docker, copy the votes out first:
+
+```
+docker compose cp app:/feedback/feedback.csv feedback.csv
+```
 
 ## When something is not right
 
@@ -88,4 +101,4 @@ docker compose up -d --build app
 git switch main
 ```
 
-The app stores nothing, so going back loses no data. An older commit from before the `Dockerfile` has no app in `compose.yaml`; start it with `uvicorn` as above.
+The app stores only the votes, in their own volume, so going back loses no data. `docker compose down -v` would delete the votes and the database. An older commit from before the `Dockerfile` has no app in `compose.yaml`; start it with `uvicorn` as above.

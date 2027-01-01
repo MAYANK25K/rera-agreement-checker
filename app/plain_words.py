@@ -43,8 +43,11 @@ def plain_line(line):
 
 
 def join(match):
+    """The official texts have typing errors such as "affectsthe". So over a space no part may be
+    a word of its own, and over a hyphen not both."""
     first, second = match[1].lower(), match[2].lower()
-    if first + second in known() and not {first, second} <= known():
+    words = {first, second} & known()
+    if first + second in known() and len(words) < (2 if "-" in match[0] else 1):
         return match[1]
     return match[0]
 

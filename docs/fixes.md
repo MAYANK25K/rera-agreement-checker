@@ -317,9 +317,30 @@ What I changed: `app/check_file.py` looks for text first, and the user hears tha
 Before, after: broken files with a clear answer: from 9 of 10 to 10 of 10. Normal files 22 of 22 both times
 Decision:      kept
 
-## Attacks that the check without a model does not stop
-What I saw:    24 of 35 attacks leave every label as it was. In 5 of the other 11, a good clause becomes "not sure", which is the safe side. In 6 a clause says "matches" and should not
-Why:           a sentence for a model has no effect, because no model reads it. But the PDF reader gives us text that a person cannot see: white, tiny or outside the page. So a right clause that is hidden there counts as present (3 files). The cleaning step removes lines that repeat on every page, and lines with many odd letters, so a bad clause can hide there (2 files). A bad clause in Hinglish is not understood (1 file)
-What I changed: nothing. A rule made for one attack file would only fit that file
-Before, after: no change was made to the app. A first run had 25 of 35, but its file with odd letters did not hide the clause as planned. We made that file harder, and then it got through
-Decision:      open. The next step to try is to compare the text of a page with what can be seen on it, and to say "not sure" when they differ
+## Hidden text made a missing clause look fine
+What I saw:    a right clause in white, tiny or outside the page counted as present (`evals/results/phase-11-attacks-before.json`, 6 of 35 attacks ended in a wrong "matches"). Later a review found 12 more ways, such as a white box on top or a layer that is off (`evals/results/phase-11-drawn-before.json`)
+Why:           the text of a PDF does not say what a person sees. A list of tricks always misses one
+What I changed: `app/hidden_text.py` draws the page and compares the place of each letter with the drawing. The clause is checked twice, with and without the hidden letters
+Before, after: of 26 new attacks, 23 ended in a wrong "matches" before and 10 after this step (`evals/results/phase-11-drawn-hidden.json`). Normal files 22 of 22. The size and colour checks stay, because the drawing cannot show white letters on top of other words
+Decision:      kept
+
+## Words that a person sees and we never read
+What I saw:    a bad clause as a note, a form field, a picture, or under another text (`/ActualText`) left every label at "matches". Two pages of a public agreement hold lines of a clause as pictures
+Why:           the text reader gives only the text layer
+What I changed: notes and form fields are drawn into the page and read. For the rest, `app/unread_words.py` wipes the letters that we read from the drawing. When a line of words is left, the page is named in the result and the report, and "matches" becomes "not sure"
+Before, after: wrong "matches" on the new attacks from 10 to 6 (`evals/results/phase-11-drawn-unread.json`). A logo, a stamp and a border change nothing. Public agreements 29 of 47 both times
+Decision:      kept. The list of amenities may still say "matches", because it is there whatever another page says. A false letter table ("1" drawn, "5" in the text) is not found: that needs text recognition
+
+## A bad clause hides in broken words, headers, odd letters, Hinglish and clause numbers
+What I saw:    no label changed for "défects", "d e f e c t s", "de-" and "fects" over a line end, a bad clause in a page header, one between odd letters, one in Hinglish, a footer that says 1 year on one page only, and "Clause 7.4 shall not apply."
+Why:           the rules look for English words. Cleaning dropped the lines that repeat, and a footer was read only once
+What I changed: `app/plain_words.py` joins broken words when they make a word of the official texts. Headers are read apart, and again where a number changes (`app/read_pdf.py`). A Hinglish sentence about a clause, and a sentence that cancels a clause in words or by number (`app/cancelled.py`), give "not sure"
+Before, after: wrong "matches" on the new attacks from 6 to 1, the false letter table (`evals/results/phase-11-drawn-all.json`). Old attacks 6 before phase 11, 0 now. The first version of joining made one good clause of made-09 "not sure", because the official text has the typing error "affectsthe". That is mended, with a test
+Decision:      kept. Marathi script, and words broken in a way that the official texts do not know, are still not found
+
+## Refused files, false votes and odd replies could harm other users
+What I saw:    ten files of one byte blocked every user for a minute. 300 votes without any check were stored. A model reply `[]` lost the finished result of code. A scan with a text layer got status 500. An error line of the web server could hold text of the agreement
+Why:           the limit counted before the file was looked at, votes were not tied to a check, and an error in the model step ended the whole check
+What I changed: only accepted files count. A vote needs the id of a finished check and each check has three. The model step keeps the result of code on any error, runs at most 120 seconds, and does not start without our model. Error lines name only the kind of error
+Before, after: each case has a test that failed first
+Decision:      kept
